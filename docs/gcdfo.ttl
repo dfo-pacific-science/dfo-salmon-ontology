@@ -958,12 +958,13 @@ gcdfo:RelativeHatcherySpawnerAbundanceTrend rdf:type owl:Class ;
 
 ###  https://w3id.org/gcdfo/salmon#RelativeSpawnerAbundance
 gcdfo:RelativeSpawnerAbundance rdf:type owl:Class ;
-                               rdfs:subClassOf gcdfo:SpawnerAbundance ;
+                               rdfs:subClassOf smn:ObservedRateOrAbundance ;
                                <http://purl.obolibrary.org/obo/IAO_0000115> "Spawner abundance expressed as a relative (dimensionless) abundance metric to a defined reference (commonly benchmarks), for within-series comparison; in rapid-status workflows, relative abundance is computed using the current generational average (geometric mean) divided by CU-specific lower and/or upper benchmarks."@en ;
                                <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under Fisheries and Oceans Canada Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004 (relative abundance metric definition and computation)."@en ;
                                dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
                                rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                rdfs:label "Relative spawner abundance"@en ;
+                               rdfs:seeAlso gcdfo:SpawnerAbundance ;
                                gcdfo:theme gcdfo:StockAssessmentTheme ,
                                            gcdfo:WildSalmonPolicyTheme .
 
