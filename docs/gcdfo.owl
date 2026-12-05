@@ -1287,12 +1287,13 @@
     <!-- https://w3id.org/gcdfo/salmon#RelativeSpawnerAbundance -->
 
     <owl:Class rdf:about="https://w3id.org/gcdfo/salmon#RelativeSpawnerAbundance">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/gcdfo/salmon#SpawnerAbundance"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/ObservedRateOrAbundance"/>
         <obo:IAO_0000115 xml:lang="en">Spawner abundance expressed as a relative (dimensionless) abundance metric to a defined reference (commonly benchmarks), for within-series comparison; in rapid-status workflows, relative abundance is computed using the current generational average (geometric mean) divided by CU-specific lower and/or upper benchmarks.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under Fisheries and Oceans Canada Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004 (relative abundance metric definition and computation).</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Relative spawner abundance</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/gcdfo/salmon#SpawnerAbundance"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
     </owl:Class>

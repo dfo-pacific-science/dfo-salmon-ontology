@@ -42,6 +42,7 @@ checks=(
   "scripts/sparql/no-legacy-variablehas.rq|$OUT_DIR/no-legacy-variablehas.tsv|No legacy variableHas* properties in canonical ontology"
   "scripts/sparql/skos-match-on-owl-properties.rq|$OUT_DIR/skos-match-on-owl-properties.tsv|No skos:*Match on OWL properties"
   "scripts/sparql/skos-match-on-owl-classes.rq|$OUT_DIR/skos-match-on-owl-classes.tsv|No skos:*Match on OWL classes"
+  "scripts/sparql/spawner-abundance-hierarchy.rq|$OUT_DIR/spawner-abundance-hierarchy.tsv|Relative spawner metrics are not counts"
 )
 
 failures=0
