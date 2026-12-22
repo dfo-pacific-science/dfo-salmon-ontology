@@ -1,0 +1,51 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# One IRI, one kind. A term is a class, a property, or a SKOS concept or scheme,
+# never two of these (docs/CONVENTIONS.md, "Punning Policy"). Earlier versions of
+# this ontology broke the rule many times, and OWL reasoning does not report it.
+#
+# Run by scripts/check-term-kinds.sh over core and over each core+module merge.
+# A concept named in rdfs:subClassOf is reported as class-and-concept, because
+# the OWL API declares any IRI in class position as a class.
+#
+# Not reported: a concept that is an *instance* of a class, which is how the
+# PFMA Area and Subarea vocabularies are modelled.
+SELECT DISTINCT ?term ?problem
+WHERE {
+  {
+    VALUES ?classType { owl:Class rdfs:Class }
+    VALUES ?skosType { skos:Concept skos:ConceptScheme }
+    ?term a ?classType , ?skosType .
+    BIND("class-and-concept" AS ?problem)
+  }
+  UNION
+  {
+    VALUES ?propertyType { owl:ObjectProperty owl:DatatypeProperty owl:AnnotationProperty rdf:Property }
+    VALUES ?skosType { skos:Concept skos:ConceptScheme }
+    ?term a ?propertyType , ?skosType .
+    BIND("property-and-concept" AS ?problem)
+  }
+  UNION
+  {
+    VALUES ?classType { owl:Class rdfs:Class }
+    VALUES ?propertyType { owl:ObjectProperty owl:DatatypeProperty owl:AnnotationProperty rdf:Property }
+    ?term a ?classType , ?propertyType .
+    BIND("class-and-property" AS ?problem)
+  }
+  UNION
+  {
+    # A class that stands where SKOS expects a concept or a scheme.
+    VALUES ?classType { owl:Class rdfs:Class }
+    VALUES ?skosLink { skos:broader skos:narrower skos:topConceptOf skos:hasTopConcept skos:inScheme }
+    { ?term ?skosLink ?other } UNION { ?other ?skosLink ?term }
+    ?term a ?classType .
+    FILTER NOT EXISTS { ?term a skos:Concept }
+    FILTER NOT EXISTS { ?term a skos:ConceptScheme }
+    BIND("class-in-skos-hierarchy" AS ?problem)
+  }
+  FILTER(isIRI(?term))
+}
+ORDER BY ?term ?problem

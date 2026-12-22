@@ -160,6 +160,7 @@
   [ADR-007](docs/adr/007-webvowl-duplicate-node-disambiguation.md).
 
 ### Changed
+- `make test` and `make check-modules` now check **term kinds** instead of ELK consistency: no IRI may be both a class or property and a SKOS concept or scheme. The two ELK checks could not fail, because core and smn declare no disjointness, so nothing could clash; both passed 10 of 10 planted errors. The new check (`make term-kinds`, `scripts/check-term-kinds.sh`) first has to report a known-bad file correctly (`scripts/sparql/known-bad/`). It found 4 conflicts that were already in core; they are listed in `scripts/sparql/term-kind-conflicts.known.tsv` and only new ones fail. `make reason` stays as a way to write the inferred file, and is no longer a check.
 - `make check-modules` now distinguishes two kinds of module. Its first check was
   "the merge declares no `gcdfo:`/`smn:` term core does not" — right for an
   alignment overlay, and a blanket ban on vocabulary modules: run unchanged
