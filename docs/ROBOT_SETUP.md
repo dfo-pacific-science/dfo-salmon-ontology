@@ -178,13 +178,12 @@ Measured 2026-09-10 with the amended profile over `ontology/dfo-salmon.ttl`
 in this section described the two-line profile and are gone; treat these as
 historical context too, not as a contract.
 
-### ERROR Level (2) — these fail the build
+### ERROR Level (0)
 
-- **2 `duplicate_label`:** `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme`
-  both carry `rdfs:label "Wild Salmon Policy"@en`. Found the moment the check
-  ran again. Which label changes is a term decision, not a build fix; until it
-  is made, `make quality-check` (and therefore `make ci`) fails here, which is
-  the gate doing its job. Do not silence it by editing the profile.
+None. The first run of the restored profile found two `duplicate_label` rows:
+`gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme` shared a label. The
+theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
+`make quality-check`, and therefore `make ci`; fix the term, not the profile.
 
 ### WARN Level (5) — reported, never fail the build
 

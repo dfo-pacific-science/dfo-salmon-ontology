@@ -49,11 +49,8 @@
     file is now the default profile from the pinned ROBOT 1.9.8 jar with
     exactly `missing_label` and `missing_definition` downgraded to INFO, and
     `make validation-selftest` fails if it ever differs from the default by
-    more than those two lines. **The re-enabled checks find a real defect:**
-    `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme` share
-    `rdfs:label "Wild Salmon Policy"@en` (`duplicate_label`, ERROR), so
-    `make quality-check` fails until one label changes — a term decision
-    left open on purpose rather than silenced in the profile.
+    more than those two lines. The re-enabled checks found
+    one defect, `duplicate_label`, which the label change below fixes.
   - **`scripts/robot-quality-check.sh` could not report a failure.** Under
     `set -e` a ROBOT exit of 1 killed the script before its ERROR branch, so
     a failing gate printed nothing. The call is now wrapped so the branch is
@@ -66,6 +63,13 @@
     rejected, and `duplicate_label` the only ERROR the profile raises on the
     duplicate-label fixture. Shown to go red against the pre-fix shapes and
     the pre-fix profile before it was wired in.
+
+- **`gcdfo:WildSalmonPolicyTheme` is now labelled "Wild Salmon Policy
+  Assessment".** It shared the label "Wild Salmon Policy" with
+  `gcdfo:WildSalmonPolicy`, the policy itself, which keeps that name. The new
+  label follows the theme's definition ("Conservation Unit based stock
+  assessment methods, metrics, and metadata"). The IRI and the definition do not
+  change.
 
 ### Added
 - `gcdfo:PacificFisheryManagementSubarea`, an `owl:Class`, and

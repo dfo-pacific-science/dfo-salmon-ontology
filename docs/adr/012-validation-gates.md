@@ -80,11 +80,10 @@ competing option worth recording.
   rules, and fails if any of the three gates stops being able to fail.
 - The first run of the re-enabled ROBOT checks found a genuine defect
   (`duplicate_label` on `gcdfo:WildSalmonPolicy` / `gcdfo:WildSalmonPolicyTheme`).
+  The theme is relabelled "Wild Salmon Policy Assessment" in the same pull request.
 
 ### Negative
 
-- `make ci` is red on `main` until that duplicate label is resolved — by a
-  label change, which is a term decision, not by editing the profile.
 - One Python gate in an otherwise Java toolchain; contributors need
   `pip install -r scripts/requirements.txt`.
 - SHACL reports for the conditional shapes name the shape, not the failing

@@ -55,26 +55,6 @@ queries use is declared by `ontology/dfo-salmon.ttl` or its import closure,
 each competency query returns at least one row against the example data, and
 the runner fails on zero rows.
 
-### 2026-09-10 — `duplicate_label`: `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme` share a label
-
-**What**: both carry `rdfs:label "Wild Salmon Policy"@en`. ROBOT's
-`duplicate_label` check is ERROR-level in the default profile and ran for the
-first time on 2026-09-10 when `robot-profile.yaml` stopped replacing that
-profile; it fails `make quality-check`, and therefore `make ci`, on `main`.
-
-**Why it is listed here and not fixed**: which label changes is a term
-decision (a theme concept and a policy instrument sharing a name is a
-modelling question, not a typo), and the fix that landed the check
-deliberately did not make it. Downgrading the rule in the profile would
-silence the first real finding the re-enabled gate produced, which is the
-failure mode the fix exists to end.
-
-**Retires when**: the two labels differ and `make quality-check` passes with
-`duplicate_label` still at ERROR. If a maintainer decides the check should
-not gate this repo, the downgrade goes in `robot-profile.yaml` **and** in
-the expected diff in `scripts/validation-selftest.sh` **and** in the table
-in `docs/ROBOT_SETUP.md`, in one change, with the reason.
-
 ### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
 
 **What**: `make release-snapshot` copies `docs/gcdfo.{ttl,owl,jsonld}` into
