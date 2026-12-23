@@ -1,0 +1,27 @@
+PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX smn: <https://w3id.org/smn/>
+
+# Absolute counts and relative metrics remain discoverable under the broad
+# result class, but a query for counts must not return a relative metric.
+SELECT DISTINCT ?term ?problem WHERE {
+  {
+    ?term rdfs:subClassOf* gcdfo:RelativeSpawnerAbundance ;
+          rdfs:subClassOf+ gcdfo:SpawnerAbundance .
+    BIND("relative metric inherits count classification" AS ?problem)
+  } UNION {
+    VALUES ?term {
+      gcdfo:SpawnerAbundance
+      gcdfo:RelativeSpawnerAbundance
+      gcdfo:RelativeWildSpawnerAbundance
+      gcdfo:RelativeHatcherySpawnerAbundance
+    }
+    FILTER NOT EXISTS { ?term rdfs:subClassOf+ smn:ObservedRateOrAbundance }
+    BIND("result lost broad abundance classification" AS ?problem)
+  } UNION {
+    VALUES ?term { gcdfo:RelativeWildSpawnerAbundance gcdfo:RelativeHatcherySpawnerAbundance }
+    FILTER NOT EXISTS { ?term rdfs:subClassOf+ gcdfo:RelativeSpawnerAbundance }
+    BIND("origin-specific metric lost relative classification" AS ?problem)
+  }
+}
+ORDER BY ?term ?problem

@@ -28,6 +28,10 @@ Product: Translation layer, SIL fields -> Working databases people use to genera
 
 ## Modelling Competency Questions
 
+### Spawner-abundance results
+
+**CQ-Spawner-1:** Can a consumer discover spawning-ground counts and benchmark-relative spawner metrics under `smn:ObservedRateOrAbundance`, while excluding benchmark-relative metrics from queries for `gcdfo:SpawnerAbundance` counts? The [hierarchy check](../scripts/sparql/spawner-abundance-hierarchy.rq) follows subclass paths and also checks that the wild and hatchery relative metrics stay under `gcdfo:RelativeSpawnerAbundance`. Run `make alpha-lint`.
+
 ## Compound Variables (I-ADOPT profile)
 
 - **CQ-Compound-1:** For each compound variable/metric SKOS concept that should behave as an I-ADOPT Variable, what are its `property`, `entity/object-of-interest`, `constraint`(s), and `procedure` IRIs?

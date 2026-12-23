@@ -214,6 +214,14 @@
   rewrite as the tech-debt entry and described the behaviour without naming any
   code, so a reader could not tell which of the two scripts in `scripts/` was
   live.
+- `gcdfo:RelativeSpawnerAbundance` is now a subclass of
+  `smn:ObservedRateOrAbundance` instead of `gcdfo:SpawnerAbundance`, with
+  `rdfs:seeAlso gcdfo:SpawnerAbundance` (#90). It is a ratio (generational
+  average divided by a benchmark) and `gcdfo:SpawnerAbundance` is a count, so a
+  subclass-aware query for counts returned ratios. **Query change:** a client
+  that found the relative metrics through `gcdfo:SpawnerAbundance` must ask for
+  `gcdfo:RelativeSpawnerAbundance` as well. The wild and hatchery variants stay
+  under it, and no IRI or definition changes. `make alpha-lint` now checks this.
 
 ### Fixed
 - **The `ontology-ci` pre-push hook can fail now.** Its command ended in

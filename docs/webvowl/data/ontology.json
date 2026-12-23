@@ -1037,7 +1037,7 @@
         ]
       },
       "label" : { "IRI-based" : "ObservedRateOrAbundance", "en" : "Observed rate or abundance" },
-      "subClasses" : [ "44", "99", "187", "143", "200", "159", "1", "35", "114", "237", "191", "224", "238", "210", "239" ],
+      "subClasses" : [ "1", "35", "44", "72", "99", "114", "143", "159", "187", "191", "200", "210", "224", "237", "238", "239" ],
       "attributes" : [ "external" ],
       "id" : "36",
       "superClasses" : [ "55" ]
@@ -1748,7 +1748,6 @@
       "baseIri" : "https://w3id.org/gcdfo/salmon",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
         "IAO_0000115" : [
           {
             "identifier" : "IAO_0000115",
@@ -1765,10 +1764,8 @@
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#SpawnerAbundance", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -1776,12 +1773,16 @@
             "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "RelativeSpawnerAbundance", "en" : "Relative spawner abundance" },
       "subClasses" : [ "161", "71" ],
       "id" : "72",
-      "superClasses" : [ "187" ]
+      "superClasses" : [ "36" ]
     },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#StockManagementUnit",
@@ -17118,7 +17119,6 @@
         ]
       },
       "label" : { "IRI-based" : "SpawnerAbundance", "en" : "Spawner abundance" },
-      "subClasses" : [ "72" ],
       "id" : "187",
       "superClasses" : [ "36" ]
     },
@@ -18696,7 +18696,6 @@
     { "id" : "182", "type" : "rdfs:SubClassOf" },
     { "id" : "184", "type" : "rdfs:SubClassOf" },
     { "id" : "185", "type" : "rdfs:SubClassOf" },
-    { "id" : "186", "type" : "rdfs:SubClassOf" },
     { "id" : "188", "type" : "rdfs:SubClassOf" },
     { "id" : "189", "type" : "owl:objectProperty" },
     { "id" : "193", "type" : "rdfs:SubClassOf" },
@@ -18801,7 +18800,8 @@
     { "id" : "323", "type" : "rdfs:SubClassOf" },
     { "id" : "324", "type" : "rdfs:SubClassOf" },
     { "id" : "325", "type" : "rdfs:SubClassOf" },
-    { "id" : "329", "type" : "rdfs:SubClassOf" }
+    { "id" : "329", "type" : "rdfs:SubClassOf" },
+    { "id" : "330", "type" : "rdfs:SubClassOf" }
   ],
   "propertyAttribute" : [
     { "range" : "2", "domain" : "1", "attributes" : [ "object", "anonymous" ], "id" : "0" },
@@ -19243,7 +19243,6 @@
     { "range" : "29", "domain" : "183", "attributes" : [ "object", "anonymous" ], "id" : "182" },
     { "range" : "29", "domain" : "28", "attributes" : [ "object", "anonymous" ], "id" : "184" },
     { "range" : "29", "domain" : "110", "attributes" : [ "object", "anonymous" ], "id" : "185" },
-    { "range" : "187", "domain" : "72", "attributes" : [ "object", "anonymous" ], "id" : "186" },
     { "range" : "34", "domain" : "79", "attributes" : [ "object", "anonymous" ], "id" : "188" },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#hasYearBasis",
@@ -19389,9 +19388,9 @@
       "id" : "218",
       "inverse" : "38"
     },
-    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
     { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#hasAssessmentReferencePoint",
       "inverse" : "226",
@@ -19707,6 +19706,7 @@
     { "range" : "36", "domain" : "35", "attributes" : [ "object", "anonymous" ], "id" : "323" },
     { "range" : "36", "domain" : "191", "attributes" : [ "object", "anonymous" ], "id" : "324" },
     { "range" : "36", "domain" : "237", "attributes" : [ "object", "anonymous" ], "id" : "325" },
-    { "range" : "65", "domain" : "328", "attributes" : [ "anonymous", "object" ], "id" : "329" }
+    { "range" : "65", "domain" : "328", "attributes" : [ "anonymous", "object" ], "id" : "329" },
+    { "range" : "36", "domain" : "72", "attributes" : [ "anonymous", "object" ], "id" : "330" }
   ]
 }
