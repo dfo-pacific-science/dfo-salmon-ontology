@@ -1,0 +1,10 @@
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX smn: <https://w3id.org/smn/>
+
+# An observed value cannot also be a target or limit. Run this on the ontology
+# merged with smn: each file alone can be clean while the two together are not.
+SELECT DISTINCT ?class WHERE {
+  ?class rdfs:subClassOf* smn:ObservedRateOrAbundance ;
+         rdfs:subClassOf* smn:TargetOrLimitRateOrAbundance .
+}
+ORDER BY ?class

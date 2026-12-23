@@ -18,7 +18,7 @@
 #   * a VOCABULARY MODULE enumerates the members of one SKOS concept scheme, so
 #     declaring individuals is its entire job.
 #
-# Five checks per module, each of which states what would retire it:
+# Six checks per module, each of which states what would retire it:
 #
 #   A1. Minted schema terms — the merge must not declare any gcdfo:/smn: class
 #       or property that the core closure does not already declare. This is the
@@ -33,9 +33,10 @@
 #       than that rule was for alignment overlays, which still add none.
 #       Retires if the repo stops holding controlled vocabularies in modules.
 #   B.  Mapping-strength conflicts — the merge must not assert two different
-#       skos:*Match predicates between the same ordered pair. Retires if the
-#       modules stop restating mappings the shared layer already makes, at which
-#       point there is nothing left to contradict.
+#       skos:*Match predicates between the same ordered pair. The overlays
+#       restate no smn mapping since 2026-12-23, but smn maps its concepts to
+#       gcdfo: concepts, so a module could still contradict one. Retires if smn
+#       stops doing that.
 #   C.  Term kinds — no IRI in the merge is both a class or property and a SKOS
 #       concept or scheme (scripts/check-term-kinds.sh). This replaced an ELK
 #       consistency check that could not fail. Retires if the punning policy in
@@ -46,15 +47,10 @@
 #       existed, moving a concept out of ontology/dfo-salmon.ttl silently
 #       dropped it from the only check that enforces that rule. Retires if
 #       gcdfo:theme stops being required.
-#
-# Deliberately NOT checked here: skos:*Match between OWL classes
-# (scripts/sparql/skos-match-on-owl-classes.rq). That is the shared layer's own
-# cross-framework idiom — the imported smn closure contributes 18 such rows
-# before any overlay is loaded, and smn deliberately demoted a subClassOf claim
-# to skos:closeMatch (alignment finding F7). Linting the overlays for it would
-# report upstream's modelling, not theirs. ADR-008 records the evidence. This
-# exemption retires if the shared layer moves off that idiom, at which point the
-# class lint can be run over the merged closure like any other check.
+#   E.  No skos:*Match on an OWL class in the merged closure, using the same
+#       query `make alpha-lint` runs over core. The overlays were exempt while
+#       smn itself used that idiom; smn 0.0.4 does not (ADR-008). Retires if the
+#       rule in docs/CONVENTIONS.md does.
 
 set -euo pipefail
 
@@ -235,6 +231,21 @@ for module in "${modules[@]}"; do
     failures=$((failures + 1))
   else
     echo "✅ Theme coverage: clean over the merged closure"
+  fi
+
+  # E. No skos:*Match on an OWL class.
+  class_matches="$OUT_DIR/$name-class-matches.tsv"
+  java -jar "$ROBOT_JAR" query \
+    --input "$merged" \
+    --query scripts/sparql/skos-match-on-owl-classes.rq "$class_matches"
+
+  if [ -s "$class_matches" ]; then
+    echo "❌ skos:*Match on OWL classes in the merged closure (see $class_matches)"
+    tail -n +2 "$class_matches" | sed 's/^/     /'
+    echo "     Use rdfs:seeAlso, or rdfs:subClassOf / owl:equivalentClass when confirmed."
+    failures=$((failures + 1))
+  else
+    echo "✅ Class links: no skos:*Match on an OWL class"
   fi
 done
 

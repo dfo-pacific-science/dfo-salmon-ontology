@@ -30,7 +30,7 @@ Product: Translation layer, SIL fields -> Working databases people use to genera
 
 ### Spawner-abundance results
 
-**CQ-Spawner-1:** Can a consumer discover spawning-ground counts and benchmark-relative spawner metrics under `smn:ObservedRateOrAbundance`, while excluding benchmark-relative metrics from queries for `gcdfo:SpawnerAbundance` counts? The [hierarchy check](../scripts/sparql/spawner-abundance-hierarchy.rq) follows subclass paths and also checks that the wild and hatchery relative metrics stay under `gcdfo:RelativeSpawnerAbundance`. Run `make alpha-lint`.
+**CQ-Spawner-1:** Can a consumer discover spawning-ground counts and benchmark-relative spawner metrics under `smn:ObservedRateOrAbundance`, while excluding benchmark-relative metrics from queries for `gcdfo:SpawnerAbundance` counts? The [hierarchy check](../scripts/sparql/spawner-abundance-hierarchy.rq) follows subclass paths and also checks that the wild and hatchery relative metrics stay under `gcdfo:RelativeSpawnerAbundance`, and that the relative change and percentile metrics stay out of the count-based ones. Run `make alpha-lint`.
 
 ## Compound Variables (I-ADOPT profile)
 

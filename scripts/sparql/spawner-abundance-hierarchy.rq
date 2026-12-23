@@ -6,15 +6,22 @@ PREFIX smn: <https://w3id.org/smn/>
 # result class, but a query for counts must not return a relative metric.
 SELECT DISTINCT ?term ?problem WHERE {
   {
-    ?term rdfs:subClassOf* gcdfo:RelativeSpawnerAbundance ;
-          rdfs:subClassOf+ gcdfo:SpawnerAbundance .
-    BIND("relative metric inherits count classification" AS ?problem)
+    VALUES (?relative ?plain) {
+      (gcdfo:RelativeSpawnerAbundance gcdfo:SpawnerAbundance)
+      (gcdfo:RelativeSpawnerAbundanceChange gcdfo:SpawnerAbundanceChange)
+      (gcdfo:RelativeSpawnerAbundancePercentile gcdfo:SpawnerAbundancePercentile)
+    }
+    ?term rdfs:subClassOf* ?relative ;
+          rdfs:subClassOf+ ?plain .
+    BIND("relative metric inherits the class of its count-based metric" AS ?problem)
   } UNION {
     VALUES ?term {
       gcdfo:SpawnerAbundance
       gcdfo:RelativeSpawnerAbundance
       gcdfo:RelativeWildSpawnerAbundance
       gcdfo:RelativeHatcherySpawnerAbundance
+      gcdfo:RelativeSpawnerAbundanceChange
+      gcdfo:RelativeSpawnerAbundancePercentile
     }
     FILTER NOT EXISTS { ?term rdfs:subClassOf+ smn:ObservedRateOrAbundance }
     BIND("result lost broad abundance classification" AS ?problem)

@@ -2,7 +2,10 @@
 
 ## Status
 
-Accepted
+Accepted. **The decision to keep `skos:*Match` between classes ended on 2026-12-23**, by the
+condition it states: smn 0.0.4 moved off that idiom. The overlays now hold only links from
+`gcdfo:` classes, as `rdfs:seeAlso`, and `make check-modules` runs the class lint. The counts
+below describe smn 0.0.3.
 
 ## Context
 
