@@ -140,6 +140,18 @@ committed artifact matches a deterministic run.
 `ontology/views/wsp-composite-escapement-view.ttl` produce byte-identical
 `.graphml` output.
 
+### 2026-12-23 — The estimate type definitions come from a draft report
+
+**What**: `gcdfo:Type1` to `gcdfo:Type6` take their definitions from Table 1 of "Guidance on an Updated Spawner Estimation Classification System", a DFO technical report that is still in review. They cite the version of 27 October 2026 (commit `44e4d1f` of `dfo-pacific-science/escapement-estimate-type-tech-report`).
+
+**Why**: the earlier definitions of Types 3 and 4 overlapped at 3 and 4 visits, and the report settles the wording.
+
+**Impact**: the published text can differ from these definitions, and the citation has no report number or DOI.
+
+**Intended fix path**: when the report is published, compare Table 1 with the six definitions, correct any difference, and replace `iao:0000119` and the GitHub link in `dcterms:source` with the published citation.
+
+**Retires when**: the six types cite the published report.
+
 ### 2026-08-25 — Regulation-derived value lists are hand-committed, and nothing re-checks them against the source
 
 **What**: the repo now carries 652 SKOS concepts transcribed from one external

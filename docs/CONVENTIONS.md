@@ -666,6 +666,7 @@ dfo:StatusAssessment a owl:Class ;
 - **DWC** (5 terms): Organism, MaterialEntity, Event, Occurrence, Identification (classes only)
 - **ODO** (5 terms): ECSO - year of measurement; SALMON - Fishery type, Fish measurement type, Salmon escapement count, Fish stock type
 - **ENVO** (7 terms): lentic water body, lake, pond, lotic water body, river, stream, bayou
+- **NCIT** (1 term): Probability
 - **ORG** (4 terms): Organization, Organizational Unit, has unit, has sub-organization
 
 **DwC strategy note:** We MIREOT only a small set of DwC *classes* so our OWL classes can subclass them (e.g., `dwc:Event`, `dwc:Organism`, `dwc:MaterialEntity`). We keep DwC *properties* prefix-only and validate their use with SHACL rather than global OWL domain/range axioms.
@@ -723,6 +724,7 @@ dfo:StatusAssessment a owl:Class ;
 | **DWC**    | Mixed       | 5 classes (MIREOT) + prefix-only properties | Biodiversity standard                  |
 | **ODO**    | MIREOT      | 5 classes                  | DataOne measurement, salmon ontology   |
 | **ENVO**   | MIREOT      | 7 classes                  | SIL/SEN environmental parameters       |
+| **NCIT**   | MIREOT      | 1 class                    | Property of the decline probability metric |
 | **ORG**    | MIREOT      | 2 classes, 2 properties    | DFO Organizational Structure           |
 | **PROV-O** | Prefix only | ~6 properties              | Provenance relations                   |
 | **RO**     | Prefix only | Reuse RO IRIs; align via `rdfs:subPropertyOf` / `owl:equivalentProperty` | Interoperable relations                |

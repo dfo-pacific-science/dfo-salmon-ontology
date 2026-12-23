@@ -382,6 +382,30 @@
   because they used `gcdfo:StockAssessment`, `gcdfo:SurveyEvent` and
   `smn:hasObservationResult`, which this ontology does not declare. They now use
   `smn:StockAssessment`, `smn:SurveyEvent` and `sosa:hasResult`.
+- **The estimate types now match the updated NuSEDS guidance** (Guidance on an
+  Updated Spawner Estimation Classification System, a DFO technical report in
+  review).
+  - `gcdfo:Type1` to `gcdfo:Type6` take their definitions from Table 1 of the
+    draft, and Types 1 to 5 take its labels as alternative labels. The preferred
+    labels stay, because NuSEDS records use them.
+  - The definitions no longer count visits. `gcdfo:Type3` said "typically 3 or
+    more site visits" and `gcdfo:Type4` said "1-4 trips", so 3 or 4 visits fit
+    both. The trip counts of the earlier NuSEDS table are now in a history note
+    on each type.
+  - `gcdfo:CalibratedTimeSeries` said that a robust calibration gives Type 2. The
+    draft says that calibration generally does not change the type.
+  - `gcdfo:VisualGroundCount` now covers boat and float surveys and lists the
+    other NuSEDS method values that the draft maps to it.
+- **`gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetric` described the wrong
+  quantity.** It said the risk that abundance is below the lower benchmark over a
+  forecast horizon. DFO's approved results give the probability that the percent
+  change in spawner abundance is at or below -25%.
+  - The definition and sources are corrected. The old source, Science Response
+    2024/004, does not describe this metric.
+  - Its property is now probability (`ncit:C54154`), not spawner abundance, and
+    `smn:SpawnerStageContext` keeps the link to spawners.
+  - The note on the status field no longer says that the field is "not currently
+    in use". DFO's variable descriptions say that about the metric.
 
 ### Fixed
 - **The `ontology-ci` pre-push hook can fail now.** Its command ended in

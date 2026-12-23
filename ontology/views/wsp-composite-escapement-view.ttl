@@ -666,13 +666,14 @@ gcdfo:PercentChangeMetric
 gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetric 
   a skos:Concept ;
   skos:prefLabel "Probability of decline below lower benchmark metric"@en ;
-  skos:definition "A probability metric estimating the risk that spawner abundance will be below the lower benchmark, given uncertainty in benchmark estimates and/or abundance estimates, for a defined forecast or assessment horizon."@en ;
+  skos:definition "The probability that the percent change in spawner abundance over the most recent three generations, or ten years if that is longer, is at or below the lower benchmark of the percent change metric (-25%), given uncertainty in the estimated trend."@en ;
+  skos:scopeNote "The approved rapid status results give this metric in percent (0 to 100). The rapid status algorithm does not use it."@en ;
   skos:inScheme :RapidStatusMetricScheme ;
   skos:broader gcdfo:RapidStatusMetric ;
   gcdfo:iadoptEntity gcdfo:ConservationUnit ;
-  gcdfo:iadoptConstraint gcdfo:LowerBenchmark ;
+  gcdfo:iadoptConstraint gcdfo:LowerBenchmark, smn:SpawnerStageContext ;
   gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
-  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> .
+  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf>, <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/344553.pdf> .
 
 gcdfo:AbundancePercentileMetric 
   a skos:Concept ;
@@ -913,7 +914,7 @@ gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetricStatus
   skos:prefLabel "Probability-of-decline-below-lower-benchmark metric status"@en ;
   skos:altLabel "ProbDeclBelowLBMCat"@en ;
   skos:definition "Categorical status derived from the probability-of-decline-below-lower-benchmark metric."@en ;
-  skos:scopeNote "Canonical approved output currently records this field as NA and variable metadata labels it as not currently in use."@en ;
+  skos:scopeNote "The approved rapid status results give NA for this field, because no benchmarks are set for the probability metric. The variable descriptions call the metric itself (ProbDeclBelowLBM) \"Not currently in use\", but the results hold values for it."@en ;
   skos:inScheme :WSPOutputVariableScheme ;
   skos:broader gcdfo:WSPOutputVariable ;
   gcdfo:iadoptEntity gcdfo:ConservationUnit ;
