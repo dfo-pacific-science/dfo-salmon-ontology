@@ -1131,7 +1131,7 @@ Why: Per SKOS and OWL best practices (W3C SKOS Reference) and community guidance
 
 **Why SHACL?** SHACL (Shapes Constraint Language) provides validation rules that can enforce data quality and ensure required fields are present. It separates data validation from classification logic. In our stack, shapes are used for validation only, not for inference or automated classification.
 
-**Note:** Estimate types are manually assigned based on Hyatt 1997 criteria. Automated classification is deferred to post-MVP.
+**Note:** Estimate types are manually assigned based on the updated NuSEDS guidance, which was developed from Hyatt 1997. Automated classification is deferred to post-MVP.
 
 **SHACL Shape for Method Validation:**
 
@@ -1168,7 +1168,7 @@ Why: Per SKOS and OWL best practices (W3C SKOS Reference) and community guidance
 
 1. **Data Entry** - Users create survey events with metadata
 2. **SHACL Validation** - Ensures required fields are present and valid
-3. **Manual Classification** - Estimate types assigned based on Hyatt 1997 criteria
+3. **Manual Classification** - Estimate types assigned based on the updated NuSEDS guidance
 4. **Quality Assessment** - Review data completeness and quality
 
 ### 2.6 Naming Conventions

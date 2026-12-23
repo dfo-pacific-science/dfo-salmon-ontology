@@ -2441,7 +2441,7 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#CalibratedTimeSeries">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdfs:comment xml:lang="en">Document calibration source years, transferability, diagnostics and revision history. Calibration is an analysis layer, not a new estimate type, so the type generally stays that of the underlying survey.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Document calibration source years, transferability, diagnostics and revision history. Calibration is an analysis layer, not a new estimate type, so the type of a recalibrated or revised value should generally stay the same.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Calibrated Time Series</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateMethod"/>
@@ -2781,7 +2781,7 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Estimate Type</rdfs:label>
-        <skos:definition xml:lang="en">Classification of escapement estimate quality based on Hyatt 1997 framework</skos:definition>
+        <skos:definition xml:lang="en">Classification of escapement estimate quality, developed from the Hyatt 1997 framework</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateTypeScheme"/>
         <skos:prefLabel xml:lang="en">Estimate Type</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
@@ -2795,7 +2795,7 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#EstimateTypeScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <skos:definition xml:lang="en">Controlled vocabulary for Hyatt 1997 estimate types</skos:definition>
+        <skos:definition xml:lang="en">Controlled vocabulary for the NuSEDS escapement estimate types (Types 1 to 6), developed from the Hyatt 1997 draft classification key</skos:definition>
         <skos:hasTopConcept rdf:resource="https://w3id.org/gcdfo/salmon#EstimateType"/>
         <skos:prefLabel xml:lang="en">Escapement Estimate Type Scheme</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -2893,7 +2893,7 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#FixedSiteCensusElectronic">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdfs:comment xml:lang="en">Legacy methods: Electronic/Optical counter, Resistivity Counter, Video/Camera counter</rdfs:comment>
+        <rdfs:comment xml:lang="en">Legacy methods: Electronic/Optical counter, Electronic Counters, Resistivity Counter, Video/Camera counter</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Fixed Site Census (Electronic)</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EnumerationMethod"/>
@@ -2910,7 +2910,7 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#FixedSiteCensusManual">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdfs:comment xml:lang="en">Legacy methods: Fence, Weir, Fixed Site Census (manual)</rdfs:comment>
+        <rdfs:comment xml:lang="en">Legacy methods: Fence, Weir, Fixed Site Census (manual), Enumeration by Hatchery, Broodstock Removal</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Fixed Site Census (Manual)</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EnumerationMethod"/>
@@ -3051,7 +3051,7 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#HydroacousticModelling">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdfs:comment xml:lang="en">Legacy methods: Hydroacoustics, Sonar (ARIS/DIDSON). Not Type-1 under Hyatt; interpolation and classification error are central downgrades.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Legacy methods: Hydroacoustics, Sonar (ARIS/DIDSON). Type 2 at best under the updated NuSEDS guidance; interpolation and classification error are central downgrades.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Hydroacoustic Modelling</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateMethod"/>
@@ -3068,7 +3068,7 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#HydroacousticSonarCount">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdfs:comment xml:lang="en">Legacy methods: Sonar-ARIS, Sonar-DIDSON, Hydroacoustic</rdfs:comment>
+        <rdfs:comment xml:lang="en">Legacy methods: Sonar-ARIS, Sonar-DIDSON, Hydroacoustic, Hydroacoustic Station</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Hydroacoustic Sonar Count</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EnumerationMethod"/>
@@ -5017,7 +5017,7 @@
         <skos:definition xml:lang="en">Categorical status derived from the probability-of-decline-below-lower-benchmark metric.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#WSPOutputVariableScheme"/>
         <skos:prefLabel xml:lang="en">Probability-of-decline-below-lower-benchmark metric status</skos:prefLabel>
-        <skos:scopeNote xml:lang="en">The approved rapid status results give NA for this field, because no benchmarks are set for the probability metric. The variable descriptions call the metric itself (ProbDeclBelowLBM) &quot;Not currently in use&quot;, but the results hold values for it.</skos:scopeNote>
+        <skos:scopeNote xml:lang="en">The approved rapid status results give NA for this field, because their metric specifications set no benchmarks for the probability metric. The variable descriptions call the metric itself (ProbDeclBelowLBM) &quot;Not currently in use&quot;, but the results hold values for it. DFO Research Document 2009/058 gives a probability of 0.10 as a possible lower benchmark.</skos:scopeNote>
         <iadoptConstraint rdf:resource="https://w3id.org/gcdfo/salmon#LowerBiologicalBenchmark"/>
         <iadoptEntity rdf:resource="https://w3id.org/gcdfo/salmon#ConservationUnit"/>
         <iadoptProperty rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
@@ -5525,7 +5525,7 @@
         <skos:altLabel xml:lang="en">Absolute abundance (census / near-census)</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateType"/>
         <skos:definition xml:lang="en">Absolute abundance (census / near-census). A direct count (or nearly complete census) with high confidence that missed fish are few or well constrained.</skos:definition>
-        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type: total, seasonal counts through fence or fishway; virtually no bypass. Reliable resolution of between year differences &gt;10% (in absolute units). (DFO Research Document 2026/020, Table C-1). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
+        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): total, seasonal counts through fence or fishway; virtually no bypass. Reliable resolution of between year differences &gt;10% (in absolute units). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateTypeScheme"/>
         <skos:prefLabel xml:lang="en">Type-1, True Abundance, high resolution</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
@@ -5546,7 +5546,7 @@
         <skos:altLabel xml:lang="en">Absolute abundance estimate (qualified)</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateType"/>
         <skos:definition xml:lang="en">Absolute abundance estimate (qualified). A standardized method estimating absolute abundance with qualified accuracy and, where available, quantified precision.</skos:definition>
-        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type: high effort (5 or more trips), standard methods (e.g. mark-recapture, serial counts for area under curve, etc.). Reliable resolution of between year differences &gt;25% (in absolute units). (DFO Research Document 2026/020, Table C-1). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
+        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): high effort (5 or more trips), standard methods (e.g. mark-recapture, serial counts for area under curve, etc.). Reliable resolution of between year differences &gt;25% (in absolute units). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateTypeScheme"/>
         <skos:prefLabel xml:lang="en">Type-2, True Abundance, medium resolution</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
@@ -5567,7 +5567,7 @@
         <skos:altLabel xml:lang="en">Relative abundance index (high resolution)</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateType"/>
         <skos:definition xml:lang="en">Relative abundance index (high resolution). A consistent, high-effort index that supports within-series (among years for a particular population) comparisons; absolute abundance and uncertainty may not be fully quantified.</skos:definition>
-        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type: high effort (5 or more trips), standard methods (e.g. equal effort surveys executed by walk, swim, overflight, etc.). Reliable resolution of between year differences &gt;25% (in absolute units). (DFO Research Document 2026/020, Table C-1). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
+        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): high effort (5 or more trips), standard methods (e.g. equal effort surveys executed by walk, swim, overflight, etc.). Reliable resolution of between year differences &gt;25% (in absolute units). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateTypeScheme"/>
         <skos:prefLabel xml:lang="en">Type-3, Relative Abundance, high resolution</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
@@ -5588,7 +5588,7 @@
         <skos:altLabel xml:lang="en">Relative abundance index (medium resolution)</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateType"/>
         <skos:definition xml:lang="en">Relative abundance index (medium resolution). A lower-effort index where comparability is more sensitive to timing, visibility, and coverage.</skos:definition>
-        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type: low to moderate effort (1-4 trips), known survey method. Reliable resolution of between year differences &gt;200% (in relative units). (DFO Research Document 2026/020, Table C-1). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
+        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): low to moderate effort (1-4 trips), known survey method. Reliable resolution of between year differences &gt;200% (in relative units). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateTypeScheme"/>
         <skos:prefLabel xml:lang="en">Type-4, Relative Abundance, medium resolution</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
@@ -5609,7 +5609,7 @@
         <skos:altLabel xml:lang="en">Relative abundance / estimate (low evidence)</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateType"/>
         <skos:definition xml:lang="en">Relative abundance / estimate (low evidence). A numeric estimate where method information, documentation, or key qualifiers are insufficient to support strong interpretation. Accuracy and precision unknown.</skos:definition>
-        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type: low effort (e.g. 1 trip), use of vaguely defined, inconsistent or poorly executed methods. Uncertain numeric comparisons, but high reliability for presence or absence. (DFO Research Document 2026/020, Table C-1). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
+        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): low effort (e.g. 1 trip), use of vaguely defined, inconsistent or poorly executed methods. Uncertain numeric comparisons, but high reliability for presence or absence. The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateTypeScheme"/>
         <skos:prefLabel xml:lang="en">Type-5, Relative Abundance, low resolution</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
@@ -5630,7 +5630,7 @@
         <skos:altLabel xml:lang="en">Presence/Not Detected</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateType"/>
         <skos:definition xml:lang="en">Presence / not detected. A non-numeric record indicating adults present or not detected with reliable species identification.</skos:definition>
-        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type: any of the survey methods of Types 1 to 5; analysis not required. Moderate to high reliability for presence/absence. (DFO Research Document 2026/020, Table C-1). The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
+        <skos:historyNote xml:lang="en">Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): any of the survey methods of Types 1 to 5; analysis not required. Moderate to high reliability for presence/absence. The updated guidance does not change the types already recorded in NuSEDS.</skos:historyNote>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateTypeScheme"/>
         <skos:prefLabel xml:lang="en">Type-6, Presence or Absence</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>

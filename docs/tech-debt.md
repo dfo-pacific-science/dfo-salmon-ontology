@@ -144,7 +144,7 @@ committed artifact matches a deterministic run.
 
 **What**: `gcdfo:Type1` to `gcdfo:Type6` take their definitions from Table 1 of "Guidance on an Updated Spawner Estimation Classification System", a DFO technical report that is still in review. They cite the version of 27 October 2026 (commit `44e4d1f` of `dfo-pacific-science/escapement-estimate-type-tech-report`).
 
-**Why**: the earlier definitions of Types 3 and 4 overlapped at 3 and 4 visits, and the report settles the wording.
+**Why**: the earlier definitions of Types 3 and 4 overlapped at 3 and 4 visits, and Table 1 of the draft gives wording without visit counts.
 
 **Impact**: the published text can differ from these definitions, and the citation has no report number or DOI.
 
