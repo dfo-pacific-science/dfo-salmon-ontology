@@ -147,7 +147,8 @@ with open(out, "w") as fh:
     fh.write(text if text.endswith("\n") else text + "\n")
 PY
 # Line-number-independent diff: one line per removed (-) or added (+) rule.
-actual_diff="$(diff --unchanged-line-format= --old-line-format='-%L' --new-line-format='+%L' "$default_profile" "$PROFILE_FILE" | LC_ALL=C sort || true)"
+# Plain `diff` plus sed, because macOS diff has no --old-line-format.
+actual_diff="$(diff "$default_profile" "$PROFILE_FILE" | sed -n -e 's/^< /-/p' -e 's/^> /+/p' | LC_ALL=C sort || true)"
 expected_diff="$(printf '%s\n' \
   $'+INFO\tmissing_definition' \
   $'+INFO\tmissing_label' \
