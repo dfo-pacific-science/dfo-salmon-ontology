@@ -1,17 +1,22 @@
 repos:
   - repo: local
     hooks:
+      # Runs the full CI bundle before a push that touches the canonical
+      # ontology, so a push cannot introduce what `.github/workflows/ci.yml`
+      # would reject.
+      #
+      # The build must stay the LAST command in `entry`: a shell returns the
+      # status of its last command. Until 2026-12 the chain ended in
+      # `git checkout -- docs/webvowl/data/ontology.json || true`, so the hook
+      # passed for every failing build, and on success it threw away the
+      # regenerated file that CI's clean-tree check then asks for. Nothing has
+      # to restore that file here: `make docs-widoco` puts the pre-run bytes
+      # back itself when it fails (docs/adr/011).
       - id: ontology-ci
         name: Run full ontology CI bundle (make ci)
-        entry: bash -lc 'if [ -z "${JAVA_HOME:-}" ]; then if [ -d /usr/local/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ]; then export JAVA_HOME=/usr/local/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home; export PATH="$JAVA_HOME/bin:$PATH"; elif command -v /usr/libexec/java_home >/dev/null 2>&1; then export JAVA_HOME=$(/usr/libexec/java_home -v 17 2>/dev/null || true); [ -n "${JAVA_HOME:-}" ] && export PATH="$JAVA_HOME/bin:$PATH"; fi; fi; if command -v devenv >/dev/null 2>&1; then devenv shell make ci; else make ci; fi; git checkout -- docs/webvowl/data/ontology.json || true'
+        entry: bash -lc 'if [ -z "${JAVA_HOME:-}" ]; then if [ -d /usr/local/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home ]; then export JAVA_HOME=/usr/local/opt/openjdk@17/libexec/openjdk.jdk/Contents/Home; export PATH="$JAVA_HOME/bin:$PATH"; elif command -v /usr/libexec/java_home >/dev/null 2>&1; then export JAVA_HOME=$(/usr/libexec/java_home -v 17 2>/dev/null || true); [ -n "${JAVA_HOME:-}" ] && export PATH="$JAVA_HOME/bin:$PATH"; fi; fi; if command -v devenv >/dev/null 2>&1; then devenv shell make ci; else make ci; fi'
         language: system
         files: ^ontology/dfo-salmon\.ttl$
         pass_filenames: false
         always_run: false
         stages: [pre-push, manual]
-
-
-
-
-
-

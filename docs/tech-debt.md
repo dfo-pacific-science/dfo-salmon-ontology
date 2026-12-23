@@ -164,27 +164,6 @@ It does not catch a restatement that is merely looser than upstream, like the
 all. Rows that only echo `smn` belong upstream; the overlays should carry what DFO adds. Do
 this with a domain reviewer, not as a cleanup pass.
 
-### 2026-08-16 — A failed `make docs-widoco` can re-baseline WebVOWL output to raw generator bytes
-
-**What**: `docs-widoco` snapshots the working-tree `docs/webvowl/data/ontology.json` as the
-normalizer baseline, then `rsync` overwrites that path with fresh WIDOCO output before the
-normalizer runs. If the recipe fails after the rsync — which it now does loudly — the working
-tree is left holding raw generator bytes. Re-running `make docs-widoco` adopts those raw bytes
-as the baseline, the normalizer finds the new raw output semantically equal to them, restores
-them, and the build goes green over un-normalized output.
-
-**Why it exists**: the baseline is taken from the working tree so that repeated local refreshes
-compare against the previous local run rather than against the last commit.
-
-**Impact**: local only. CI checks out clean, so its baseline is always the committed file, and
-the drift check now covers `docs/webvowl/data/ontology.json`, so raw output pushed from a
-poisoned local baseline fails CI. Locally, run
-`git checkout -- docs/webvowl/data/ontology.json` before retrying a failed docs build.
-
-**Intended fix**: take the baseline from `git show HEAD:docs/webvowl/data/ontology.json` —
-which `scripts/normalize_webvowl_json.py` already implements as its fallback in
-`load_git_head_text` — instead of from the working-tree copy.
-
 ### 2026-08-25 — Regulation-derived value lists are hand-committed, and nothing re-checks them against the source
 
 **What**: the repo now carries 652 SKOS concepts transcribed from one external
@@ -299,6 +278,43 @@ definition defines a term, it does not give file paths.
 the repository.
 
 ## Resolved Technical Debt
+
+### 2026-09-14 — A failed `make docs-widoco` could re-baseline WebVOWL output to raw generator bytes
+
+**Resolved Date**: 2026-09-14
+
+**What it was**: `docs-widoco` snapshots the working-tree `docs/webvowl/data/ontology.json` as the
+normalizer baseline, then `rsync` overwrites that same path with fresh WIDOCO output before the
+normalizer runs. A failure after the rsync — which since 2026-08-16 fails loudly rather than
+silently — left the working tree holding raw generator bytes. The next `make docs-widoco` then
+adopted those raw bytes as its baseline, found the fresh raw output semantically equal to them,
+restored them, and went green over un-normalized output. Local only: CI checks out clean, so its
+baseline is always the committed file.
+
+**Resolution**: the recipe keeps the working-tree baseline and arms a shell `trap … EXIT` that puts
+the pre-run bytes of `docs/webvowl/data/ontology.json` back on any non-zero exit. It can restore them
+exactly, because the baseline copy the recipe already takes *is* those bytes — the property that made
+the defect possible is the one that makes the repair free. The trap is disarmed as soon as the
+normalizer succeeds, since from that point the file holds normalized output and every remaining
+command is cleanup. It does not cover a shell killed by a signal, where no `EXIT` trap runs at all and
+`git checkout -- docs/webvowl/data/ontology.json` is still the repair. Decision, alternative and
+verification: [ADR-011](adr/011-docs-widoco-restores-prerun-webvowl-baseline.md).
+
+**The `Intended fix` this entry used to carry was rejected, and is recorded here rather than
+deleted** so that the repository is not left teaching a discarded option. That intended fix was to
+take the baseline from `git show HEAD:docs/webvowl/data/ontology.json` — the fallback
+`scripts/normalize_webvowl_json.py` already implements in `load_git_head_text` — instead of from the
+working-tree copy. Brett ruled against it on 2026-09-14. The working-tree baseline is deliberate: it
+is what makes repeated local refreshes compare against the previous local run rather than against the
+last commit, and closing a failure window by discarding a wanted property is the wrong trade when a
+trap closes the same window and keeps it. ADR-011 has the full comparison.
+
+**Lessons Learned**: when one file is both the baseline a later step compares against and the target
+an earlier step overwrites, a failure between the two does not merely fail — it silently changes what
+"unchanged" means for the next run, so the second run is the one that reports success. The repair
+belongs in the failure path rather than in the comparison. Note also which half of this the
+2026-08-16 `set -e` fix bought: it made the failure visible, and a visible failure that still leaves
+its output in the tree is exactly what this entry then described.
 
 ### 2026-08-16 — WebVOWL output-stabilization gate was reporting success while doing nothing
 
