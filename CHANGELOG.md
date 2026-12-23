@@ -413,6 +413,10 @@
     `smn:SpawnerStageContext` keeps the link to spawners.
   - The note on the status field no longer says that the field is "not currently
     in use". DFO's variable descriptions say that about the metric.
+- **`gcdfo:PercentChangeMetric` now gives the ten-year rule.** It said "three
+  generations", but DFO uses ten years when that is longer (Research Document
+  2009/058, section 3.2). Interior Fraser Coho and Fraser Pink use ten years in
+  the approved results.
 
 ### Fixed
 - **The `ontology-ci` pre-push hook can fail now.** Its command ended in
