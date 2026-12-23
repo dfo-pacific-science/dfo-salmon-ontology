@@ -17,7 +17,7 @@
   `skos:exactMatch smn:EnumerationMethod`: smn minted that concept from this
   one, and the two definitions are word for word the same. Ruled by Brett
   Johnson on 2026-10-23 (hub item B-76): both method branches stay in this
-  ontology. See
+  ontology. `mappings/gcdfo-to-smn.sssom.tsv` carries the match as a row. See
   [ADR-010](docs/adr/010-gcdfo-method-scheme-top-concepts.md). metasalmon and
   metasalmonpy already map the NuSEDS value "Based on Angling Catch" to this
   IRI, which no release since 0.0.8 had declared.
