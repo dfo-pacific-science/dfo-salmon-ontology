@@ -18,7 +18,7 @@ SMN_PIN ?= f7205eea45817cc6a58e4f15b4f31f344da8434f
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
-.PHONY: help quality-check reason convert clean install-robot install-widoco theme-coverage alpha-lint check-modules test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess prepare-import-catalog release-snapshot
+.PHONY: help quality-check reason term-kinds convert clean install-robot install-widoco theme-coverage alpha-lint check-modules test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess prepare-import-catalog release-snapshot
 
 # Default target
 help:
@@ -26,12 +26,13 @@ help:
 	@echo ""
 	@echo "Quality & Validation:"
 	@echo "  quality-check    Run ROBOT quality check with proper configuration"
-	@echo "  reason          Run OWL reasoner (ELK) to check logical consistency"
+	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
+	@echo "  reason          Write the ELK-inferred ontology to release/artifacts/ (an output, not a check)"
 	@echo "  reason-all      Run all available reasoners (ELK, HermiT, JFact)"
 	@echo "  theme-coverage  Run gcdfo:theme coverage SPARQL check (writes release/tmp/theme-coverage.tsv)"
 	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint)"
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
-	@echo "  test            Run fast validation bundle: theme-coverage + alpha-lint + ELK reasoning + check-modules"
+	@echo "  test            Run fast validation bundle: theme-coverage + alpha-lint + term-kinds + check-modules"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
 	@echo ""
 	@echo "Format Conversion:"
@@ -88,7 +89,8 @@ quality-check: prepare-import-catalog
 	@echo "🔍 Running ROBOT quality check..."
 	@ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/robot-quality-check.sh
 
-# OWL reasoning
+# OWL reasoning. These targets write inferred files. They are not a check: no
+# axiom in core or smn can clash, so the reasoner reports no error on any input.
 reason: prepare-import-catalog
 	@echo "🧠 Running OWL reasoner (ELK)..."
 	@mkdir -p release/artifacts
@@ -148,6 +150,9 @@ theme-coverage: check-robot prepare-import-catalog
 alpha-lint: check-robot prepare-import-catalog
 	@ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/run-sparql-lint.sh ontology/dfo-salmon.ttl
 
+term-kinds: check-robot prepare-import-catalog
+	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/check-term-kinds.sh ontology/dfo-salmon.ttl
+
 verify-mappings:
 	@python3 scripts/verify_mappings.py
 
@@ -160,8 +165,8 @@ verify-mappings:
 check-modules: check-robot prepare-import-catalog
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/check-modules.sh
 
-test: verify-mappings theme-coverage alpha-lint reason check-modules
-	@echo "✅ Test bundle completed (mapping-set structure + theme coverage + alpha-lint + ELK reasoning + module overlays)."
+test: verify-mappings theme-coverage alpha-lint term-kinds check-modules
+	@echo "✅ Test bundle completed (mapping-set structure + theme coverage + alpha-lint + term kinds + module overlays)."
 
 ci:
 	@echo "🔁 Running full CI bundle (tests, quality, docs)..."

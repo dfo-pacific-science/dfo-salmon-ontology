@@ -126,6 +126,11 @@ Current posture:
 - same-label overlap is **not** enough to move a term upstream; boundary decisions must respect semantic drift
 - current cleanup mode is conservative: align the safe overlaps, document the deferred ones, and avoid bulk namespace swaps
 
+### Pull requests
+
+- Agents always ask before they open a pull request here.
+- Agents never merge a pull request here without the maintainer's review.
+
 ### Agent Context (agent-maintained)
 
 Keep this small and current; agents should update it when behavior/wiring changes.
