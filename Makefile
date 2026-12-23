@@ -18,7 +18,7 @@ SMN_PIN ?= f7205eea45817cc6a58e4f15b4f31f344da8434f
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
-.PHONY: help quality-check reason term-kinds convert clean install-robot install-widoco theme-coverage alpha-lint check-modules test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess prepare-import-catalog release-snapshot
+.PHONY: help quality-check reason term-kinds convert clean install-robot install-widoco theme-coverage alpha-lint check-modules shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess prepare-import-catalog release-snapshot
 
 # Default target
 help:
@@ -32,7 +32,10 @@ help:
 	@echo "  theme-coverage  Run gcdfo:theme coverage SPARQL check (writes release/tmp/theme-coverage.tsv)"
 	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint)"
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
-	@echo "  test            Run fast validation bundle: theme-coverage + alpha-lint + term-kinds + check-modules"
+	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
+	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail on a parse error"
+	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
+	@echo "  test            Run fast validation bundle: theme-coverage + alpha-lint + term-kinds + check-modules + shacl-validate + competency-questions + validation-selftest"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
 	@echo ""
 	@echo "Format Conversion:"
@@ -166,8 +169,24 @@ verify-mappings:
 check-modules: check-robot prepare-import-catalog
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/check-modules.sh
 
-test: verify-mappings theme-coverage alpha-lint term-kinds check-modules
-	@echo "✅ Test bundle completed (mapping-set structure + theme coverage + alpha-lint + term kinds + module overlays)."
+# The SHACL shapes, the competency queries and the self-test that proves both
+# (and the ROBOT gate) can fail. Until 2026-09-10 none of the three ran
+# anywhere: the shapes were never executed (and, once executed, rejected the
+# repo's own example data), the competency file held three queries in one
+# .rq so no engine could parse it, and robot-profile.yaml replaced ROBOT's
+# default profile with two INFO rules. They are part of `test` on purpose;
+# a gate outside `make ci` is a gate nothing runs.
+shacl-validate:
+	@./scripts/shacl-validate.sh
+
+competency-questions: check-robot prepare-import-catalog
+	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/run-competency-questions.sh
+
+validation-selftest: check-robot prepare-import-catalog
+	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/validation-selftest.sh
+
+test: verify-mappings theme-coverage alpha-lint term-kinds check-modules shacl-validate competency-questions validation-selftest
+	@echo "✅ Test bundle completed (mapping-set structure + theme coverage + alpha-lint + term kinds + module overlays + SHACL + competency questions + validation self-test)."
 
 ci:
 	@echo "🔁 Running full CI bundle (tests, quality, docs)..."

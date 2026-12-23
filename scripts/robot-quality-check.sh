@@ -1,6 +1,21 @@
 #!/bin/bash
 # ROBOT Quality Check Script for DFO Salmon Ontology
 # This script runs ROBOT with appropriate configuration for our hybrid OWL+SKOS ontology
+#
+# The profile. ROBOT's `--profile` REPLACES its default report profile; it
+# does not amend it. From 2025 until 2026-09-10 robot-profile.yaml held two
+# lines (INFO missing_label, INFO missing_definition), so `--fail-on ERROR`
+# ran exactly two checks, both at a level that cannot fail, and the sixteen
+# ERROR-level checks in the default profile (duplicate_label,
+# illegal_use_of_built_in_vocabulary, label_whitespace, ...) never ran.
+# robot-profile.yaml is now the default profile copied out of the pinned
+# ROBOT jar with only those two rules downgraded -- missing_label because
+# this ontology labels SKOS concepts with skos:prefLabel, which ROBOT does
+# not read as a label, and missing_definition because it is WARN by default
+# and the repo had already chosen INFO. ROBOT rejects comment lines in a
+# profile, so that provenance lives here and in docs/ROBOT_SETUP.md, and
+# scripts/validation-selftest.sh (inside `make test`) fails if the file
+# ever differs from the default by more than those two lines.
 
 set -e  # Exit on any error
 
@@ -61,6 +76,13 @@ fi
 # - ERROR-level violations will still fail the build (genuine issues)
 # - INFO-level violations won't fail the build (expected violations)
 
+# `set -e` is suspended around the ROBOT call on purpose. Under `set -e` a
+# ROBOT exit of 1 (ERROR-level violations found) killed this script on the
+# spot, so the ERROR branch below -- the one that prints which violations
+# failed the build -- was unreachable, and a failing gate printed nothing.
+# Unnoticed until 2026-09-10 because the two-line profile could never
+# produce an ERROR.
+set +e
 if [ -f "$PROFILE_FILE" ]; then
     echo "📋 Using custom profile: $PROFILE_FILE"
     java -jar tools/robot.jar report \
@@ -70,6 +92,7 @@ if [ -f "$PROFILE_FILE" ]; then
         --fail-on ERROR \
         --output "$REPORT_FILE" \
         > "$LOG_FILE" 2>&1
+    EXIT_CODE=$?
 else
     echo "⚠️  Custom profile not found, using default settings"
     java -jar tools/robot.jar report \
@@ -78,10 +101,9 @@ else
         --fail-on ERROR \
         --output "$REPORT_FILE" \
         > "$LOG_FILE" 2>&1
+    EXIT_CODE=$?
 fi
-
-# Check exit code
-EXIT_CODE=$?
+set -e
 
 if [ $EXIT_CODE -eq 0 ]; then
     echo -e "${GREEN}✅ ROBOT quality check completed successfully${NC}"
@@ -102,10 +124,24 @@ elif [ $EXIT_CODE -eq 1 ]; then
     echo ""
     echo "🔍 Check the report for details. ERROR-level violations need attention."
     
-    # Show ERROR violations
+    # Show ERROR violations. The HTML report is for reading; the log only
+    # carries counts, so re-run the report as TSV to print the failing rows.
     if [ -f "$LOG_FILE" ]; then
         echo "❌ ERROR violations found:"
         grep "ERROR" "$LOG_FILE" || echo "No ERROR violations in log"
+    fi
+    TSV_FILE="${REPORT_FILE%.html}.tsv"
+    java -jar tools/robot.jar report \
+        "${CATALOG_ARGS[@]}" \
+        --input "$ONTOLOGY_FILE" \
+        --profile "$PROFILE_FILE" \
+        --fail-on none \
+        --format TSV \
+        --output "$TSV_FILE" > /dev/null 2>&1 || true
+    if [ -f "$TSV_FILE" ]; then
+        echo ""
+        echo "   Failing rows ($TSV_FILE):"
+        awk -F'\t' 'NR > 1 && $1 == "ERROR"' "$TSV_FILE" | sed 's/^/   /'
     fi
     
     # Fail the build for ERROR-level violations
@@ -124,11 +160,9 @@ else
 fi
 
 echo ""
-echo "🎯 Expected violations (acceptable):"
-echo "   • 31 SKOS label 'errors' (W3C SKOS compliant)"
-echo "   • 8 Darwin Core label 'errors' (external imports)"
-echo "   • 7 hybrid OWL+SKOS definition 'warnings' (ROBOT limitation)"
-echo "   • 3 BFO definition 'warnings' (MIREOT approach)"
-echo "   • 8 Darwin Core definition 'warnings' (external imports)"
+echo "🎯 Expected non-failing rows (INFO/WARN never fail the build):"
+echo "   • missing_label at INFO: SKOS concepts labelled with skos:prefLabel, which ROBOT does not read"
+echo "   • missing_definition at INFO: definitions carried in properties ROBOT does not read"
+echo "   • annotation_whitespace, missing_obsolete_label at WARN: see docs/ROBOT_SETUP.md"
 echo ""
-echo "📚 See docs/ROBOT_SETUP.md for detailed explanation of expected violations"
+echo "📚 See docs/ROBOT_SETUP.md for the profile's provenance and the current baseline"

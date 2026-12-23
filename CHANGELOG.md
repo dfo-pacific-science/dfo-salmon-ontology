@@ -10,6 +10,67 @@
 
 ## [Unreleased]
 
+### Fixed
+- **The validation layer was inert; it now runs, and can be shown to fail.**
+  Three quality gates this repo documented (ADR-005, ADR-009, ADR-010 in
+  `docs/ADR.md`) had never executed. Verified 2026-08-10 in the metasalmon
+  hub (queue item B-44), fixed here.
+  - **SHACL.** Nothing ran `ontology/shapes/dfo-salmon-shapes.ttl`. The first
+    run, over the repo's own `ontology/examples/sample-survey-data.ttl`, found
+    7 violations: the snorkel-specific and aerial-specific shapes both used
+    `sh:targetClass` on every escapement survey event, so every event had to
+    be a snorkel survey *and* an aerial survey, and `countUnitIRI` demanded an
+    `xsd:anyURI` literal where the data gives an IRI node. The two
+    method-specific shapes now use a SHACL-core implication (`sh:or` of
+    "not that method" and the method's constraints) so they apply only to
+    events of their method; the unit constraint accepts an IRI node or an
+    `xsd:anyURI` literal until the ontology declares a range for the
+    property. `make shacl-validate` (`scripts/shacl-validate.sh`, pyshacl,
+    pinned in `scripts/requirements.txt`) runs the shapes over the example
+    data inside `make test`. The shapes deliberately use no SHACL-AF
+    construct: an engine without SHACL-AF ignores one silently and reports a
+    vacuous pass. [ADR-012](docs/adr/012-validation-gates.md).
+  - **Competency questions.** `ontology/sparql/example-competency-questions.rq`
+    held three `SELECT`s in one file, which no SPARQL engine parses
+    (`Encountered "PREFIX" ... Was expecting <EOF>`), so none of the three had
+    ever run. Split into `ontology/sparql/competency/cq-0{1,2,3}-*.rq`, each
+    declaring its prefixes and unchanged in what it asks;
+    `make competency-questions` (`scripts/run-competency-questions.sh`)
+    executes each separately against the ontology merged with the example
+    data and fails on any parse error. All three return zero rows today
+    because they name `gcdfo:StockStatusZone`, `gcdfo:SurveyEvent`,
+    `gcdfo:ManagementUnit` and `gcdfo:hasMember`, none of which the ontology
+    declares; the runner prints the count rather than failing, and
+    `docs/tech-debt.md` records the term decision that would change that.
+  - **ROBOT report.** `robot report --profile` *replaces* the default
+    profile, and `robot-profile.yaml` listed two INFO rules, so
+    `--fail-on ERROR` had run two checks that cannot fail since 2025 and
+    dropped the sixteen ERROR-level checks in ROBOT's default profile. The
+    file is now the default profile from the pinned ROBOT 1.9.8 jar with
+    exactly `missing_label` and `missing_definition` downgraded to INFO, and
+    `make validation-selftest` fails if it ever differs from the default by
+    more than those two lines. The re-enabled checks found
+    one defect, `duplicate_label`, which the label change below fixes.
+  - **`scripts/robot-quality-check.sh` could not report a failure.** Under
+    `set -e` a ROBOT exit of 1 killed the script before its ERROR branch, so
+    a failing gate printed nothing. The call is now wrapped so the branch is
+    reachable, and it prints the failing rows.
+  - **A self-test proves each gate can fail.** `make validation-selftest`
+    (`scripts/validation-selftest.sh`, inside `make test`) points each gate
+    at a fixture under `tests/fixtures/` that is broken on purpose and
+    asserts it fails for the documented reason: every listed SHACL message
+    present and the aerial control node absent, the undeclared-prefix query
+    rejected, and `duplicate_label` the only ERROR the profile raises on the
+    duplicate-label fixture. Shown to go red against the pre-fix shapes and
+    the pre-fix profile before it was wired in.
+
+- **`gcdfo:WildSalmonPolicyTheme` is now labelled "Wild Salmon Policy
+  Assessment".** It shared the label "Wild Salmon Policy" with
+  `gcdfo:WildSalmonPolicy`, the policy itself, which keeps that name. The new
+  label follows the theme's definition ("Conservation Unit based stock
+  assessment methods, metrics, and metadata"). The IRI and the definition do not
+  change.
+
 ### Added
 - `gcdfo:EnumerationMethod` is declared again, with the IRI and definition it
   had in releases 0.0.2 and 0.0.999. It is a `skos:Concept` and a

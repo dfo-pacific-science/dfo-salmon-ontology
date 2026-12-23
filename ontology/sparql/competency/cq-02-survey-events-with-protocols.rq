@@ -1,0 +1,16 @@
+# Competency question 2: Find all survey events with their protocols.
+#
+# One query per file: a .rq file is a single SPARQL request, and every prefix
+# it uses is declared here. Executed by scripts/run-competency-questions.sh
+# (`make competency-questions`) against ontology/dfo-salmon.ttl merged with
+# ontology/examples/sample-survey-data.ttl. Placeholder query carried over
+# from the original example file, unchanged in what it asks.
+
+PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
+PREFIX dwc: <http://rs.tdwg.org/dwc/terms/>
+
+SELECT ?event ?protocol ?date WHERE {
+  ?event a gcdfo:SurveyEvent ;
+         dwc:samplingProtocol ?protocol ;
+         dwc:eventDate ?date .
+}

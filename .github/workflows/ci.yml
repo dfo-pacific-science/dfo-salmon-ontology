@@ -35,7 +35,7 @@ jobs:
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          python -m pip install rdflib==7.2.1
+          python -m pip install -r scripts/requirements.txt
 
       - name: Cache ROBOT jar
         id: cache-robot
@@ -82,4 +82,5 @@ jobs:
           name: robot-quality-report
           path: |
             release/artifacts/robot-quality-report.html
+            release/artifacts/robot-quality-report.tsv
             release/artifacts/robot-quality-check.log
