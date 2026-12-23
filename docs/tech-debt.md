@@ -258,11 +258,14 @@ the repository.
 ### 2026-08-16 — Alignment overlays restate mappings the shared layer already owns
 
 **Resolved Date**: 2026-12-23
-**Resolution**: smn 0.0.4 changed its class-to-class `skos:*Match` rows to `rdfs:seeAlso`, so the
+**Resolution**: smn 0.0.4 changed the class-to-class `skos:*Match` rows of its default build to `rdfs:seeAlso`, so the
 copies in `alignment-main.ttl` and `alignment-research.ttl` no longer agreed with upstream. The
-copies are removed, and the overlays carry only links from `gcdfo:` classes and the SOSA to PROV
-links, which smn does not state. `make check-modules` fails if a `skos:*Match` on an OWL class
-comes back.
+copies are removed, except `gcdfo:FisheriesReferencePointLower rdfs:seeAlso iadopt:Constraint`,
+which smn states too, and the overlays carry only links from `gcdfo:` terms and the SOSA to PROV
+links, which smn's flat file does not carry. One removed row was not a copy: `iadopt:Variable
+skos:closeMatch sosa:Property`. smn's narrower `iadopt:Variable rdfs:seeAlso
+sosa:ObservableProperty` replaces it. `make check-modules` fails if a `skos:*Match` on an OWL
+class comes back.
 
 ### 2026-09-14 — A failed `make docs-widoco` could re-baseline WebVOWL output to raw generator bytes
 

@@ -14,8 +14,10 @@
 # DFO class cross-references (annotation only)
 #
 # Only gcdfo: subjects. The rows about smn:, SOSA, I-ADOPT and Darwin Core
-# terms were copies of smn's own alignment module, which arrives through the
-# import, and were removed on 2026-12-23 (ADR-008).
+# terms were removed on 2026-12-23 (ADR-008). All but one were copies of
+# smn's own alignment module, which arrives through the import. The other,
+# iadopt:Variable to sosa:Property, gives way to smn's narrower row to
+# sosa:ObservableProperty.
 #
 # rdfs:seeAlso, as in smn 0.0.4: these are OWL classes, and skos:closeMatch
 # is for concepts (docs/CONVENTIONS.md). Promote a row to rdfs:subClassOf or
@@ -34,7 +36,7 @@ gcdfo:FisheriesReferencePointLower rdfs:seeAlso <https://w3id.org/iadopt/ont/Con
 gcdfo:hasConservationUnit rdfs:subPropertyOf ro:0002351 .
 
 #################################################################
-# SOSA -> PROV links (from the SSN alignment; smn does not state them)
+# SOSA -> PROV links (from the SSN alignment; smn's flat file lacks them)
 #################################################################
 
 <http://www.w3.org/ns/sosa/hasFeatureOfInterest> rdfs:subPropertyOf prov:used .

@@ -81,7 +81,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 - **Use `gcdfo:` for DFO-specific or deferred-profile semantics.** Terms such as DFO program/policy constructs — and any term intentionally kept out of the shared layer — remain canonical in `gcdfo:`.
 - **Practical resolution order for downstream tools:** use `smn:` wherever a shared term exists in the Salmon Domain Ontology; use `gcdfo:` only for DFO-specific terms with no shared replacement.
 - `ontology/dfo-salmon.ttl` explicitly imports `https://w3id.org/smn`.
-- Local build/docs pipeline resolves that import to flat root `../salmon-domain-ontology/salmon-domain-ontology.ttl` (settable via `SMN_FLAT_TTL`) when present; otherwise it falls back to remote `https://w3id.org/smn` resolution.
+- Local build/docs pipeline resolves that import to flat root `../salmon-domain-ontology/salmon-domain-ontology.ttl` (settable via `SMN_FLAT_TTL`) when present; otherwise it fetches the smn release commit pinned as `SMN_PIN` in the Makefile.
 - This repo now uses the hard-migrated shared identifiers directly for overlapping shared terms (for example: `Stock`, `Deme`, `Population`, `SurveyEvent`, `Escapement`, `ReferencePoint`, `MetricBenchmark`, and related shared SKOS schemes/concepts/properties). The two method schemes are the exception: both keep their top concepts here (`gcdfo:EnumerationMethod`, `skos:exactMatch smn:EnumerationMethod`, and `gcdfo:EstimateMethod`); see [ADR-010](docs/adr/010-gcdfo-method-scheme-top-concepts.md).
 - **Transition note:** some upstream migration artifacts may still show draft shared IRIs under `salmon:` / `http://w3id.org/salmon/`. Treat those as pre-`smn` placeholders rather than the preferred steady-state target.
 - Historical conservative-boundary notes remain in `docs/plans/2026-03-13-smn-boundary-passable.md` as change history, not current policy.
@@ -97,7 +97,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 5. **Use Protégé Desktop** to edit `ontology/dfo-salmon.ttl` with OntoGraf for visualization.
 6. **Use project targets for quality control**: `make term-kinds` (or `make quality-check` for the full ROBOT report).
 7. **Discuss changes** in GitHub Issues before creating PRs.
-8. **Run validations**: run `make theme-coverage` (smoke), `make alpha-lint` (alpha migration lints), or `make test` (mapping-set structure + theme coverage + alpha-lint + term kinds + module overlays + SHACL shapes over the example data + competency questions + a self-test that proves each gate can fail); use `make quality-check` for the full ROBOT report. Note: if using `devenv`/`nix` (optional), prefix commands with `devenv shell`.
+8. **Run validations**: run `make theme-coverage` (smoke), `make alpha-lint` (alpha migration lints), or `make test` (mapping-set structure + theme coverage + alpha-lint + term kinds + observed and target + module overlays + SHACL shapes over the example data + competency questions + a self-test that proves each gate can fail); use `make quality-check` for the full ROBOT report. Note: if using `devenv`/`nix` (optional), prefix commands with `devenv shell`.
 9. **Single local+CI entrypoint**: `make ci` (runs tests, ROBOT quality-check, and `make docs-refresh` so that ontology + docs + serializations stay in sync).
 
 ### For Users

@@ -2,33 +2,56 @@ PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX smn: <https://w3id.org/smn/>
 
-# Absolute counts and relative metrics remain discoverable under the broad
-# result class, but a query for counts must not return a relative metric.
+# Each metric keeps its parent, a query for a count-based class must not return
+# the relative abundance, change or percentile, and a query for counts must not
+# return a change, a trend or a percentile. The relative trends stay under
+# gcdfo:SpawnerAbundanceTrend.
 SELECT DISTINCT ?term ?problem WHERE {
   {
-    VALUES (?relative ?plain) {
-      (gcdfo:RelativeSpawnerAbundance gcdfo:SpawnerAbundance)
-      (gcdfo:RelativeSpawnerAbundanceChange gcdfo:SpawnerAbundanceChange)
-      (gcdfo:RelativeSpawnerAbundancePercentile gcdfo:SpawnerAbundancePercentile)
+    VALUES (?term ?parent) {
+      (gcdfo:SpawnerAbundance smn:ObservedRateOrAbundance)
+      (gcdfo:RelativeSpawnerAbundance smn:ObservedRateOrAbundance)
+      (gcdfo:RelativeWildSpawnerAbundance gcdfo:RelativeSpawnerAbundance)
+      (gcdfo:RelativeHatcherySpawnerAbundance gcdfo:RelativeSpawnerAbundance)
+      (gcdfo:RelativeSpawnerAbundanceChange smn:ObservedRateOrAbundance)
+      (gcdfo:RelativeWildSpawnerAbundanceChange gcdfo:RelativeSpawnerAbundanceChange)
+      (gcdfo:RelativeHatcherySpawnerAbundanceChange gcdfo:RelativeSpawnerAbundanceChange)
+      (gcdfo:RelativeSpawnerAbundancePercentile smn:ObservedRateOrAbundance)
+      (gcdfo:RelativeWildSpawnerAbundancePercentile gcdfo:RelativeSpawnerAbundancePercentile)
+      (gcdfo:RelativeHatcherySpawnerAbundancePercentile gcdfo:RelativeSpawnerAbundancePercentile)
+      (gcdfo:SpawnerAbundanceChange smn:ObservedRateOrAbundance)
+      (gcdfo:SpawnerAbundanceTrend smn:ObservedRateOrAbundance)
+      (gcdfo:SpawnerAbundancePercentile smn:ObservedRateOrAbundance)
+      (gcdfo:RelativeSpawnerAbundanceTrend gcdfo:SpawnerAbundanceTrend)
+      (gcdfo:RelativeWildSpawnerAbundanceTrend gcdfo:RelativeSpawnerAbundanceTrend)
+      (gcdfo:RelativeHatcherySpawnerAbundanceTrend gcdfo:RelativeSpawnerAbundanceTrend)
     }
-    ?term rdfs:subClassOf* ?relative ;
-          rdfs:subClassOf+ ?plain .
-    BIND("relative metric inherits the class of its count-based metric" AS ?problem)
+    FILTER NOT EXISTS { ?term rdfs:subClassOf+ ?parent }
+    BIND("metric lost its expected parent" AS ?problem)
   } UNION {
-    VALUES ?term {
-      gcdfo:SpawnerAbundance
+    VALUES ?relative {
       gcdfo:RelativeSpawnerAbundance
-      gcdfo:RelativeWildSpawnerAbundance
-      gcdfo:RelativeHatcherySpawnerAbundance
       gcdfo:RelativeSpawnerAbundanceChange
       gcdfo:RelativeSpawnerAbundancePercentile
     }
-    FILTER NOT EXISTS { ?term rdfs:subClassOf+ smn:ObservedRateOrAbundance }
-    BIND("result lost broad abundance classification" AS ?problem)
+    VALUES ?plain {
+      gcdfo:SpawnerAbundance
+      gcdfo:SpawnerAbundanceChange
+      gcdfo:SpawnerAbundanceTrend
+      gcdfo:SpawnerAbundancePercentile
+    }
+    ?term rdfs:subClassOf* ?relative ;
+          rdfs:subClassOf+ ?plain .
+    BIND("relative metric is under a count-based class" AS ?problem)
   } UNION {
-    VALUES ?term { gcdfo:RelativeWildSpawnerAbundance gcdfo:RelativeHatcherySpawnerAbundance }
-    FILTER NOT EXISTS { ?term rdfs:subClassOf+ gcdfo:RelativeSpawnerAbundance }
-    BIND("origin-specific metric lost relative classification" AS ?problem)
+    VALUES ?derived {
+      gcdfo:SpawnerAbundanceChange
+      gcdfo:SpawnerAbundanceTrend
+      gcdfo:SpawnerAbundancePercentile
+    }
+    ?term rdfs:subClassOf* ?derived ;
+          rdfs:subClassOf+ gcdfo:SpawnerAbundance .
+    BIND("change, trend or percentile is under the count class" AS ?problem)
   }
 }
 ORDER BY ?term ?problem

@@ -323,25 +323,45 @@
     They now carry smn's definition, and each earlier DFO wording stays as an
     `rdfs:comment` that starts "DFO profile note". Two labels now match smn's
     capitals (`smn:EscapementSurveyEvent`, `smn:SalmonOriginScheme`).
+  - **Earlier decisions that this replaces.** `smn:IndicatorRiver` as a stratum
+    (#42); `smn:TotalExploitationRate` as an observed rate (#39, merged in #46);
+    `gcdfo:ConservationUnit` as the domain of `smn:hasPopulation` and the range of
+    `smn:populationOf` (#31); the definition of `smn:TargetOrLimitRateOrAbundance`
+    without the words "or reference points" (#28); and the sentence "A stock is a
+    management unit or reporting stratum, not a biological organism" in the
+    definition of `smn:Stock` (#31), whose parent does not change.
+  - **Known gap.** smn's definition of `smn:LimitReferencePoint` does not mention
+    serious harm, although the DFO glossary that it cites does. Our earlier text
+    was the glossary's entry for "Serious harm". The correction belongs in smn.
   - **Query change:** a query for `smn:ReportingOrManagementStratum` no longer
     returns `smn:IndicatorRiver`, and one for `gcdfo:ObservedExploitationRate` or
     `smn:ObservedRateOrAbundance` no longer returns `smn:TotalExploitationRate`.
+    One for `prov:Activity` no longer returns the two survey event classes, and
+    one for `sosa:Result` no longer returns `smn:EscapementEstimate`. smn 0.0.4
+    itself moved `smn:ExploitationRate`, so one for
+    `smn:TargetOrLimitRateOrAbundance` no longer returns that class,
+    `smn:TotalExploitationRate` or `gcdfo:ObservedExploitationRate`.
 - `gcdfo:RelativeSpawnerAbundanceChange` and
   `gcdfo:RelativeSpawnerAbundancePercentile` are now subclasses of
   `smn:ObservedRateOrAbundance`, with `rdfs:seeAlso` to the class they left, for
   the same reason as `gcdfo:RelativeSpawnerAbundance` above. **Query change:** ask
   for the relative class as well. `gcdfo:RelativeSpawnerAbundanceTrend` does not
-  move: its definition is a ratio of two averages of plain spawner abundance.
-- `gcdfo:GenerationalAverageAbundance` and
-  `gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetric` have
-  `gcdfo:iadoptProperty smn:Abundance` instead of `gcdfo:SpawnerAbundance`. Ruled
-  by Brett Johnson on 2026-12-23 (hub question Q-09): `smn:Abundance` is the
-  property, and `gcdfo:SpawnerAbundance` is a whole variable.
-- The two alignment overlays carry only what DFO adds. Their copies of smn's
-  mapping rows are gone, because smn 0.0.4 states them as `rdfs:seeAlso` and
-  loading an overlay put the old `skos:closeMatch` back. The links from `gcdfo:`
-  classes are now `rdfs:seeAlso` too. `make check-modules` now fails on a
-  `skos:*Match` on an OWL class (ADR-008).
+  move: its definition is a ratio of two averages of plain spawner abundance. Its
+  wild and hatchery subclasses are defined from relative abundance but stay under
+  it, so a query for `gcdfo:SpawnerAbundanceTrend` still returns them.
+- `gcdfo:GenerationalAverageAbundance` has `gcdfo:iadoptProperty smn:Abundance`
+  instead of `gcdfo:SpawnerAbundance`. Ruled by Brett Johnson on 2026-12-23 (hub
+  question Q-09): `smn:Abundance` is the property, and `gcdfo:SpawnerAbundance` is
+  a whole variable. The constraint `smn:SpawnerStageContext` now says that the
+  fish are spawners.
+- The two alignment overlays carry only links from `gcdfo:` terms and the SOSA
+  to PROV links. Their copies of smn's mapping rows are gone, because smn 0.0.4
+  states them as `rdfs:seeAlso`, or for `smn:IndicatorRiver` as a parent class,
+  and loading an overlay put the old `skos:closeMatch` back. One removed row was not a copy: `iadopt:Variable
+  skos:closeMatch sosa:Property`, which smn's narrower link to
+  `sosa:ObservableProperty` replaces. The links from `gcdfo:` classes are now
+  `rdfs:seeAlso` too, and `docs/CONVENTIONS.md` says what such a link may do.
+  `make check-modules` now fails on a `skos:*Match` on an OWL class (ADR-008).
 - `make observed-target`, inside `make test`, fails when a class is both an
   observed value and a target or limit once smn is loaded. smn 0.0.3 and this
   ontology together had two such classes, and neither file showed it alone.

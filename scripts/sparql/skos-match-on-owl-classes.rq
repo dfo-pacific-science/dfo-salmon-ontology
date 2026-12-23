@@ -7,6 +7,8 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 # Prevent skos:*Match mappings on OWL/RDFS classes.
 # Class↔class mappings should use class semantics (e.g.,
 # rdfs:subClassOf / owl:equivalentClass), not SKOS mapping predicates.
+# Outside classes such as sosa:Property often have no type in the loaded files,
+# so SOSA, PROV, I-ADOPT and Darwin Core terms count as classes by namespace.
 SELECT DISTINCT ?term ?termType ?matchPredicate ?matchedTerm ?matchedType
 WHERE {
   FILTER EXISTS {
@@ -34,6 +36,10 @@ WHERE {
     FILTER(?matchedType IN (owl:Class, rdfs:Class))
   }
 
-  FILTER(BOUND(?termType) || BOUND(?matchedType))
+  BIND("^(http://www.w3.org/ns/(sosa/|prov#)|https://w3id.org/iadopt/ont/|https?://rs.tdwg.org/dwc/)" AS ?classNamespaces)
+  FILTER(
+    BOUND(?termType) || BOUND(?matchedType)
+    || REGEX(STR(?term), ?classNamespaces) || REGEX(STR(?matchedTerm), ?classNamespaces)
+  )
 }
 ORDER BY ?term ?matchPredicate ?matchedTerm

@@ -34,7 +34,7 @@
 #       Retires if the repo stops holding controlled vocabularies in modules.
 #   B.  Mapping-strength conflicts — the merge must not assert two different
 #       skos:*Match predicates between the same ordered pair. The overlays
-#       restate no smn mapping since 2026-12-23, but smn maps its concepts to
+#       restate no smn skos:*Match row since 2026-12-23, but smn maps its concepts to
 #       gcdfo: concepts, so a module could still contradict one. Retires if smn
 #       stops doing that.
 #   C.  Term kinds — no IRI in the merge is both a class or property and a SKOS
@@ -49,7 +49,7 @@
 #       gcdfo:theme stops being required.
 #   E.  No skos:*Match on an OWL class in the merged closure, using the same
 #       query `make alpha-lint` runs over core. The overlays were exempt while
-#       smn itself used that idiom; smn 0.0.4 does not (ADR-008). Retires if the
+#       smn itself used that idiom; smn 0.0.4's default build does not (ADR-008). Retires if the
 #       rule in docs/CONVENTIONS.md does.
 
 set -euo pipefail

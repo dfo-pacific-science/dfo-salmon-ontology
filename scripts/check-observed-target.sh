@@ -15,6 +15,9 @@ ONTOLOGY_FILE="${1:-ontology/dfo-salmon.ttl}"
 ROBOT_JAR="${ROBOT_JAR:-tools/robot.jar}"
 ROBOT_CATALOG="${ROBOT_CATALOG:-release/tmp/robot-catalog.xml}"
 
+# ROBOT ignores a missing catalog and reads the live smn instead.
+[ -f "$ROBOT_CATALOG" ] || { echo "❌ Observed and target: no ROBOT catalog at $ROBOT_CATALOG; run 'make prepare-import-catalog' first." >&2; exit 1; }
+
 mkdir -p release/tmp
 run_dir="$(mktemp -d release/tmp/observed-target.XXXXXX)"
 trap 'rm -rf "$run_dir"' EXIT

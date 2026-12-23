@@ -117,7 +117,7 @@ paragraph.
 ## Notes
 
 - These modules are intended to be loaded **alongside** core ontology, not as replacements.
-- Use `rdfs:seeAlso` between classes unless exact equivalence has been confirmed.
+- Use `rdfs:seeAlso` between classes until the pairing is confirmed; then use `rdfs:subClassOf` or `owl:equivalentClass`.
 - Validation rules should remain in SHACL where appropriate.
 
 ## Verifying a module
@@ -184,10 +184,10 @@ java -jar tools/robot.jar merge \
 
 ### Links between OWL classes
 
-Use `rdfs:seeAlso`, as smn does since 0.0.4, and check E enforces it: `skos:*Match` is for
-concepts (`docs/CONVENTIONS.md`). Promote a row to `rdfs:subClassOf`/`owl:equivalentClass` when
-the pairing has been confirmed **and** the shared layer states it in OWL. A mapping whose subject
-is an `smn:` term belongs in smn, not here.
+Use `rdfs:seeAlso`, as smn's default build does since 0.0.4. It is only a pointer and makes no
+claim about meaning (`docs/CONVENTIONS.md`). Check E rejects `skos:*Match`, which is for concepts.
+Promote a row to `rdfs:subClassOf`/`owl:equivalentClass` when the pairing has been confirmed. A
+mapping whose subject is an `smn:` term belongs in smn, not here.
 
 ## SDP decomposition workflow (practical split)
 

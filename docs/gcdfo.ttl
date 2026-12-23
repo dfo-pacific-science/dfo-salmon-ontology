@@ -2311,7 +2311,8 @@ gcdfo:GenerationalAverageAbundance rdf:type owl:NamedIndividual ,
                                    skos:definition "The generational average of spawner abundance, calculated as a geometric mean across the number of years corresponding to the most common age at return (generation length), optionally after smoothing depending on CU group."@en ;
                                    skos:inScheme gcdfo:RapidStatusMetricScheme ;
                                    skos:prefLabel "Generational average abundance"@en ;
-                                   gcdfo:iadoptConstraint gcdfo:ReturnYear ;
+                                   gcdfo:iadoptConstraint gcdfo:ReturnYear ,
+                                                          smn:SpawnerStageContext ;
                                    gcdfo:iadoptEntity gcdfo:ConservationUnit ;
                                    gcdfo:iadoptProperty smn:Abundance ;
                                    gcdfo:theme gcdfo:DataModelProvenanceTheme ,
@@ -4060,7 +4061,7 @@ gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetric rdf:type owl:NamedIndividual ,
                                                   skos:prefLabel "Probability of decline below lower benchmark metric"@en ;
                                                   gcdfo:iadoptConstraint gcdfo:LowerBenchmark ;
                                                   gcdfo:iadoptEntity gcdfo:ConservationUnit ;
-                                                  gcdfo:iadoptProperty smn:Abundance ;
+                                                  gcdfo:iadoptProperty gcdfo:SpawnerAbundance ;
                                                   gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                                               gcdfo:StockAssessmentTheme ,
                                                               gcdfo:WildSalmonPolicyTheme .
