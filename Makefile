@@ -51,7 +51,8 @@ help:
 
 prepare-import-catalog:
 	@mkdir -p release/tmp
-	@SMN_FILE="$(SMN_FLAT_TTL)"; \
+	@set -e; \
+	SMN_FILE="$(SMN_FLAT_TTL)"; \
 	GCDFO_URI=$$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' ontology/dfo-salmon.ttl); \
 	if [ -f "$$SMN_FILE" ]; then \
 		SMN_URI=$$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' "$$SMN_FILE"); \
@@ -192,7 +193,8 @@ CI_ARTIFACT_PATHS := \
 # was fixed for.
 ci-sync-artifacts: ci
 	@git add -- $(CI_ARTIFACT_PATHS)
-	@STAGED="$$(git diff --cached --name-only -- $(CI_ARTIFACT_PATHS))"; \
+	@set -e; \
+	STAGED="$$(git diff --cached --name-only -- $(CI_ARTIFACT_PATHS))"; \
 	if [ -n "$$STAGED" ]; then \
 		echo "✅ Staged generated docs artifacts after make ci:"; \
 		printf '%s\n' "$$STAGED" | sed 's/^/   /'; \

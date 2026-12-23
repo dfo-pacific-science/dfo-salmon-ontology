@@ -220,6 +220,11 @@
   for every failing build, and on success it discarded the regenerated file that
   CI's clean-tree check then asks for. The build is now the last command. A
   deliberately broken ontology gives exit 2; the old hook gave exit 0.
+- **`make prepare-import-catalog` fails when it cannot write the catalog.** It
+  printed its success mark over a failed write and exited 0, so ROBOT could then
+  resolve the smn import another way and nothing said so. The recipe now runs
+  under `set -e`, and so does the last step of `ci-sync-artifacts`. The other
+  success marks in the Makefile already follow commands that stop the recipe.
 - **A failed `make docs-widoco` no longer re-baselines WebVOWL output to raw
   generator bytes.** The recipe snapshots the working-tree
   `docs/webvowl/data/ontology.json` as the normalizer baseline and then `rsync`
