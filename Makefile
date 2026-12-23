@@ -52,7 +52,8 @@ help:
 
 prepare-import-catalog:
 	@mkdir -p release/tmp
-	@SMN_FILE="$(SMN_FLAT_TTL)"; \
+	@set -e; \
+	SMN_FILE="$(SMN_FLAT_TTL)"; \
 	GCDFO_URI=$$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' ontology/dfo-salmon.ttl); \
 	if [ -f "$$SMN_FILE" ]; then \
 		SMN_URI=$$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' "$$SMN_FILE"); \
@@ -197,7 +198,8 @@ CI_ARTIFACT_PATHS := \
 # was fixed for.
 ci-sync-artifacts: ci
 	@git add -- $(CI_ARTIFACT_PATHS)
-	@STAGED="$$(git diff --cached --name-only -- $(CI_ARTIFACT_PATHS))"; \
+	@set -e; \
+	STAGED="$$(git diff --cached --name-only -- $(CI_ARTIFACT_PATHS))"; \
 	if [ -n "$$STAGED" ]; then \
 		echo "✅ Staged generated docs artifacts after make ci:"; \
 		printf '%s\n' "$$STAGED" | sed 's/^/   /'; \
@@ -259,14 +261,40 @@ docs-widoco-input: check-robot prepare-import-catalog
 		--output $(WIDOCO_ONTOLOGY_INPUT)
 	@echo "✅ Wrote $(WIDOCO_ONTOLOGY_INPUT)"
 
+# The normalizer's baseline is the WORKING-TREE copy of
+# docs/webvowl/data/ontology.json, deliberately: repeated local refreshes then
+# compare against the previous local run rather than against the last commit.
+# The cost of that choice is that one file is both the baseline source and the
+# rsync target, so a failure anywhere between the rsync and a successful
+# normalize would leave raw generator bytes sitting exactly where the next run
+# reads its baseline — and that next run finds the raw output semantically equal
+# to its (raw) baseline, restores it, and goes green over un-normalized output.
+#
+# The trap closes that window by putting the pre-run bytes back on failure. It
+# can do so exactly, because $$BASELINE already IS a copy of those bytes; the
+# property that makes the defect possible is the one that makes the repair free.
+# It is disarmed the moment the normalizer succeeds: from there the file holds
+# normalized output and every remaining command is cleanup.
+#
+# What it covers: any non-zero exit under `set -e`. What it does not: the shell
+# being killed by a signal, where no EXIT trap runs at all and
+# `git checkout -- docs/webvowl/data/ontology.json` is still the repair.
+#
+# Retires when: docs-widoco stops overwriting the file it uses as its own
+# baseline — e.g. if the normalizer runs inside $$OUT and only normalized bytes
+# are ever copied into docs/. It does NOT retire by taking the baseline from
+# `git show HEAD:`: that was considered and rejected, because it discards the
+# local-refresh comparison above (ADR-011, ruled 2026-09-14).
 docs-widoco: check-widoco docs-widoco-input
 	@echo "🧙 Regenerating WIDOCO docs..."
 	@set -e; \
 	OUT="release/tmp/widoco"; \
 	BASELINE="release/tmp/webvowl-baseline.json"; \
+	WEBVOWL_JSON="docs/webvowl/data/ontology.json"; \
 	rm -rf "$$OUT"; \
 	mkdir -p "$$OUT"; \
-	if [ -f docs/webvowl/data/ontology.json ]; then cp docs/webvowl/data/ontology.json "$$BASELINE"; else rm -f "$$BASELINE"; fi; \
+	if [ -f "$$WEBVOWL_JSON" ]; then cp "$$WEBVOWL_JSON" "$$BASELINE"; PRERUN="$$BASELINE"; else rm -f "$$BASELINE"; PRERUN=""; fi; \
+	trap 'st=$$?; [ "$$st" -eq 0 ] || { echo "↩️  docs-widoco failed (status $$st); restoring the pre-run $$WEBVOWL_JSON rather than leaving raw WIDOCO output in the tree" >&2; if [ -n "$$PRERUN" ]; then cp "$$PRERUN" "$$WEBVOWL_JSON"; else rm -f "$$WEBVOWL_JSON"; fi; }; exit $$st' EXIT; \
 		java -jar $(WIDOCO_JAR) \
 			-ontFile $(WIDOCO_ONTOLOGY_INPUT) \
 			-outFolder "$$OUT" \
@@ -279,11 +307,12 @@ docs-widoco: check-widoco docs-widoco-input
 		cp "$$OUT/index-en.html" "$$OUT/index.html"; \
 	fi; \
 	rsync -a --exclude "/ontology.*" --exclude "/readme.md" "$$OUT/" docs/; \
-	if [ -f "$$BASELINE" ]; then \
-		python3 scripts/normalize_webvowl_json.py docs/webvowl/data/ontology.json --baseline "$$BASELINE" --ontology $(WIDOCO_ONTOLOGY_INPUT); \
+	if [ -n "$$PRERUN" ]; then \
+		python3 scripts/normalize_webvowl_json.py "$$WEBVOWL_JSON" --baseline "$$PRERUN" --ontology $(WIDOCO_ONTOLOGY_INPUT); \
 	else \
-		python3 scripts/normalize_webvowl_json.py docs/webvowl/data/ontology.json --ontology $(WIDOCO_ONTOLOGY_INPUT); \
+		python3 scripts/normalize_webvowl_json.py "$$WEBVOWL_JSON" --ontology $(WIDOCO_ONTOLOGY_INPUT); \
 	fi; \
+	trap - EXIT; \
 	rm -f docs/ontology.jsonld docs/ontology.nt docs/ontology.owl docs/ontology.ttl; \
 	rm -f "$$BASELINE"; \
 	rm -rf "$$OUT"; \
