@@ -95,9 +95,9 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 3. **Read the [Competency Questions](docs/COMPETENCY_QUESTIONS.md)** to understand scope and goals.
 4. **Check the boundary policy above** before minting a new `gcdfo:` term.
 5. **Use Protégé Desktop** to edit `ontology/dfo-salmon.ttl` with OntoGraf for visualization.
-6. **Use project targets for quality control**: `make reason` (or `make quality-check` for the full ROBOT report).
+6. **Use project targets for quality control**: `make term-kinds` (or `make quality-check` for the full ROBOT report).
 7. **Discuss changes** in GitHub Issues before creating PRs.
-8. **Run validations**: run `make theme-coverage` (smoke), `make alpha-lint` (alpha migration lints), or `make test` (mapping-set structure + theme coverage + alpha-lint + ELK reasoning + module overlays + SHACL shapes over the example data + competency questions + a self-test that proves each gate can fail); use `make quality-check` for the full ROBOT report. Note: if using `devenv`/`nix` (optional), prefix commands with `devenv shell`.
+8. **Run validations**: run `make theme-coverage` (smoke), `make alpha-lint` (alpha migration lints), or `make test` (mapping-set structure + theme coverage + alpha-lint + term kinds + module overlays + SHACL shapes over the example data + competency questions + a self-test that proves each gate can fail); use `make quality-check` for the full ROBOT report. Note: if using `devenv`/`nix` (optional), prefix commands with `devenv shell`.
 9. **Single local+CI entrypoint**: `make ci` (runs tests, ROBOT quality-check, and `make docs-refresh` so that ontology + docs + serializations stay in sync).
 
 ### For Users

@@ -150,7 +150,7 @@ What it checks, per module — each with the condition that would retire it:
 | **A1** The merge declares no `gcdfo:`/`smn:` **class or property** that core does not | never in practice — it depends on the OWL API minting declarations for untyped IRIs |
 | **A2** Every `gcdfo:`/`smn:` **individual** the merge adds is a `skos:Concept` in a `skos:ConceptScheme` the module itself declares | the repo stops holding controlled vocabularies in modules |
 | **B** No pair of terms carries two different `skos:*Match` predicates | the overlays stop restating mappings the shared layer already makes |
-| **C** The merged closure is ELK-consistent | never; it is the minimum a loadable module must meet |
+| **C** No IRI in the merged closure is newly both a class or property and a SKOS concept or scheme | the punning policy in `docs/CONVENTIONS.md` changes |
 | **D** The merged closure passes the same `gcdfo:theme` coverage query `make theme-coverage` runs over core | `gcdfo:theme` stops being required |
 
 A1 and A2 were one check until the first vocabulary module arrived. The old rule was

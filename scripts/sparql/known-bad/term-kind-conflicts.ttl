@@ -1,0 +1,32 @@
+# Known-bad input for scripts/sparql/term-kind-conflicts.rq. Not part of the
+# ontology. scripts/check-term-kinds.sh requires the query to report exactly the
+# rows in term-kind-conflicts.expected.tsv: every Bad* term, no Good* term.
+@prefix ex: <https://example.org/known-bad#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<https://example.org/known-bad> a owl:Ontology .
+
+skos:broader a owl:ObjectProperty .
+skos:hasTopConcept a owl:ObjectProperty .
+skos:inScheme a owl:ObjectProperty .
+
+ex:GoodClass a owl:Class .
+ex:GoodSubclass a owl:Class ; rdfs:subClassOf ex:GoodClass .
+ex:goodProperty a owl:ObjectProperty ; rdfs:domain ex:GoodClass .
+ex:GoodScheme a skos:ConceptScheme .
+ex:GoodConcept a skos:Concept ; skos:inScheme ex:GoodScheme .
+# The PFMA pattern: a concept that is an instance of a class.
+ex:GoodConceptInstance a ex:GoodClass , skos:Concept ;
+  skos:broader ex:GoodConcept ; skos:inScheme ex:GoodScheme .
+
+ex:BadClassAndConcept a owl:Class , skos:Concept .
+ex:BadClassAndScheme a owl:Class , skos:ConceptScheme .
+ex:BadConceptWithParentClass a skos:Concept ; rdfs:subClassOf ex:GoodClass .
+ex:badPropertyAndConcept a owl:ObjectProperty , skos:Concept .
+ex:badClassAndProperty a owl:Class , owl:ObjectProperty .
+ex:BadClassAsBroader a owl:Class .
+ex:GoodNarrower a skos:Concept ; skos:broader ex:BadClassAsBroader .
+ex:BadClassAsTopConcept a owl:Class .
+ex:GoodScheme skos:hasTopConcept ex:BadClassAsTopConcept .
