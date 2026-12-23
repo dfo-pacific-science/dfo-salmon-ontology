@@ -36,8 +36,10 @@
 #       skos:*Match predicates between the same ordered pair. Retires if the
 #       modules stop restating mappings the shared layer already makes, at which
 #       point there is nothing left to contradict.
-#   C.  ELK consistency of the merged closure. Retires never; it is the minimum
-#       claim a loadable module has to meet.
+#   C.  Term kinds — no IRI in the merge is both a class or property and a SKOS
+#       concept or scheme (scripts/check-term-kinds.sh). This replaced an ELK
+#       consistency check that could not fail. Retires if the punning policy in
+#       docs/CONVENTIONS.md does.
 #   D.  Theme coverage of the merged closure, using the same query `make
 #       theme-coverage` runs over core. A term that leaves core for a module
 #       must not thereby escape the gcdfo:theme rule — before this check
@@ -214,15 +216,8 @@ for module in "${modules[@]}"; do
     echo "✅ Mapping strength: no pair carries two different skos:*Match predicates"
   fi
 
-  # C. Consistency.
-  if java -jar "$ROBOT_JAR" reason \
-    --input "$merged" \
-    --reasoner ELK \
-    --output "$OUT_DIR/$name-reasoned.ttl" >"$OUT_DIR/$name-reason.log" 2>&1; then
-    echo "✅ ELK: merged closure is consistent"
-  else
-    echo "❌ ELK: merged closure is inconsistent (see $OUT_DIR/$name-reason.log)"
-    tail -n 20 "$OUT_DIR/$name-reason.log" | sed 's/^/     /'
+  # C. Term kinds.
+  if ! ROBOT_JAR="$ROBOT_JAR" ./scripts/check-term-kinds.sh "$merged"; then
     failures=$((failures + 1))
   fi
 

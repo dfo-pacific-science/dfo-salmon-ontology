@@ -40,11 +40,11 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 
 ## Test
 
-- Test command(s): `make test` (mapping-set structure + theme coverage + alpha-lint + ELK reasoning + module overlays)
+- Test command(s): `make test` (mapping-set structure + theme coverage + alpha-lint + term kinds + module overlays)
 - Fast smoke: `make theme-coverage` or `make alpha-lint`
 - Optional modules: `make check-modules`
   - the only path that validates `ontology/modules/*.ttl`; every other target loads `ontology/dfo-salmon.ttl`, which does not import them
-  - merges each module with core — the documented contributor path, see [`ontology/modules/README.md`](../ontology/modules/README.md) — then runs five checks on the merge: no minted `gcdfo:`/`smn:` class or property, minted individuals only as members of a scheme the module declares, no conflicting `skos:*Match` strengths, ELK consistency, and `gcdfo:theme` coverage
+  - merges each module with core — the documented contributor path, see [`ontology/modules/README.md`](../ontology/modules/README.md) — then runs five checks on the merge: no minted `gcdfo:`/`smn:` class or property, minted individuals only as members of a scheme the module declares, no conflicting `skos:*Match` strengths, no IRI used as two kinds of term, and `gcdfo:theme` coverage
   - the theme check is there because `make theme-coverage` loads core alone: a concept that moves out of `ontology/dfo-salmon.ttl` into a module would otherwise leave the theme rule behind with it
   - runs inside `make test`, so the modules are no longer excluded from validation; run it standalone when iterating on a module
 

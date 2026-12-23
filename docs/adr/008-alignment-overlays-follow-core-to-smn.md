@@ -191,6 +191,8 @@ records the condition that retires that exemption: the shared layer moving off t
    `sosa:Sampling skos:closeMatch dwc:Event` while `smn` asserts `skos:broadMatch` on the same
    pair. Fixed here by mirroring upstream.
 3. **ELK consistency** of the merged closure — the claim this ADR makes above, made executable.
+   Replaced in December 2026 by a term-kind check, because no axiom in the closure can clash and
+   ELK therefore passed every input. See `scripts/check-term-kinds.sh`.
 
 The overlays restate several mappings `smn` already owns. Where a restatement agrees it is a
 harmless duplicate triple; check 2 is what catches one that does not.
