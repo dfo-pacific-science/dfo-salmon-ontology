@@ -366,6 +366,22 @@
   observed value and a target or limit once smn is loaded. smn 0.0.3 and this
   ontology together had two such classes, and neither file showed it alone.
 - Parallel runs of `scripts/check-term-kinds.sh` no longer share a result file.
+- **Rapid status notes now match DFO's approved results.** No definition changes.
+  - `gcdfo:LongTermTrendMetricStatus` gave its limits as 0.50 and 0.75, but the
+    results give the metric in percent. Used as written, 317 of the 943 results
+    get the wrong status. The note now says 50 and 75.
+  - `gcdfo:PercentChangeMetricStatus` called -25% and -15% operational
+    thresholds. They are the Wild Salmon Policy benchmarks; the algorithm uses
+    -70%.
+  - `gcdfo:RapidStatusScoreMetric` now says that 1 is Green and 5 is Red.
+  - `gcdfo:RapidStatusConfidenceMedium` has the label "Moderate" too, because the
+    results use that word.
+  - The composite escapement view gives percent, not unitless, for `LongTrend`
+    and `ProbDeclBelowLBM`.
+- The five process queries in `docs/COMPETENCY_QUESTIONS.md` returned nothing,
+  because they used `gcdfo:StockAssessment`, `gcdfo:SurveyEvent` and
+  `smn:hasObservationResult`, which this ontology does not declare. They now use
+  `smn:StockAssessment`, `smn:SurveyEvent` and `sosa:hasResult`.
 
 ### Fixed
 - **The `ontology-ci` pre-push hook can fail now.** Its command ended in
