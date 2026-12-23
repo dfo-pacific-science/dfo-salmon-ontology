@@ -214,6 +214,38 @@
   code, so a reader could not tell which of the two scripts in `scripts/` was
   live.
 
+### Fixed
+- **The `ontology-ci` pre-push hook can fail now.** Its command ended in
+  `git checkout -- docs/webvowl/data/ontology.json || true`, so the hook passed
+  for every failing build, and on success it discarded the regenerated file that
+  CI's clean-tree check then asks for. The build is now the last command. A
+  deliberately broken ontology gives exit 2; the old hook gave exit 0.
+- **A failed `make docs-widoco` no longer re-baselines WebVOWL output to raw
+  generator bytes.** The recipe snapshots the working-tree
+  `docs/webvowl/data/ontology.json` as the normalizer baseline and then `rsync`
+  overwrites that same path with fresh WIDOCO output, so a failure between the
+  two left raw generator bytes in the tree. The *next* run adopted those raw
+  bytes as its baseline, found the fresh raw output semantically equal to them,
+  restored them, and exited 0 — a failed docs build turning itself into a green
+  build over un-normalized output. The recipe now arms a shell `trap … EXIT` that
+  puts the pre-run bytes back on any non-zero exit, and disarms it once the
+  normalizer has succeeded. Local only; CI checks out clean, so its baseline was
+  always the committed file.
+  - **The working-tree baseline is kept deliberately**, because it is what makes
+    repeated local refreshes compare against the previous local run rather than
+    against the last commit. Sourcing the baseline from
+    `git show HEAD:docs/webvowl/data/ontology.json` instead was considered and
+    rejected for that reason; the comparison is recorded in
+    [ADR-011](docs/adr/011-docs-widoco-restores-prerun-webvowl-baseline.md) so the
+    discarded option is not re-proposed as an improvement.
+  - Verified by reproduction rather than by a clean run, because a clean run never
+    enters the failure path: with an injected normalizer abort, the unfixed recipe
+    leaves raw bytes and the repaired re-run exits 0 over them (8219 lines changed
+    against the committed artifact, `git status` dirty, and a different hash again
+    on each run); with the trap, the failed run restores the pre-run bytes and the
+    repaired re-run is green on a clean tree. Breaking the build proves nothing on
+    its own here — both versions fail identically at that step.
+
 ## [0.0.9] - 2026-08-16
 
 First release cut after the S9 step-3 shared-layer boundary work (PR #78). This
