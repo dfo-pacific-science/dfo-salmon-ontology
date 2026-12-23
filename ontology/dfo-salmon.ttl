@@ -21,6 +21,7 @@
 @prefix smn:     <https://w3id.org/smn/> .
 @prefix oa:      <http://www.w3.org/ns/oa#> .
 @prefix envo:    <http://purl.obolibrary.org/obo/ENVO_> .
+@prefix ncit:    <http://purl.obolibrary.org/obo/NCIT_> .
 @prefix org:     <http://www.w3.org/ns/org#> .
 @prefix :        <https://w3id.org/gcdfo/salmon#> .
 
@@ -440,6 +441,15 @@ envo:00000234 a owl:Class ;
   rdfs:isDefinedBy <http://purl.obolibrary.org/obo/envo.owl> .
 
 #################################################################
+# NCI Thesaurus (NCIT)
+#################################################################
+
+ncit:C54154 a owl:Class ;
+  rdfs:label "Probability"@en ;
+  iao:0000115 "A measure of the expectation of the occurrence of a particular event."@en ; # definition
+  rdfs:isDefinedBy <http://purl.obolibrary.org/obo/ncit.owl> .
+
+#################################################################
 # SKOS Schemes for Controlled Vocabularies
 #################################################################
 
@@ -467,7 +477,7 @@ envo:00000234 a owl:Class ;
 :EstimateTypeScheme a skos:ConceptScheme ;
   skos:prefLabel "Escapement Estimate Type Scheme"@en ;
   skos:hasTopConcept :EstimateType ;
-  skos:definition "Controlled vocabulary for Hyatt 1997 estimate types"@en ;
+  skos:definition "Controlled vocabulary for the NuSEDS escapement estimate types (Types 1 to 6), developed from the Hyatt 1997 draft classification key"@en ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1047,7 +1057,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   skos:definition "Salmon are guided through a controlled opening in a fence/weir where trained observers visually tally each passage event on a continuous or daily schedule. Counting chambers/windows and SIL/SEN daily logs document coverage; bypass routes are monitored and closed where possible."@en ;
   skos:inScheme :EnumerationMethodScheme ;
   skos:broader :EnumerationMethod ;
-  rdfs:comment "Legacy methods: Fence, Weir, Fixed Site Census (manual)"@en ;
+  rdfs:comment "Legacy methods: Fence, Weir, Fixed Site Census (manual), Enumeration by Hatchery, Broodstock Removal"@en ;
   gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1057,17 +1067,17 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   skos:definition "Automated counting at a constrained opening using electronic/optical counters, resistivity counters, or video/camera systems. QA review of automated events, cross-section coverage, and uptime/coverage are documented."@en ;
   skos:inScheme :EnumerationMethodScheme ;
   skos:broader :EnumerationMethod ;
-  rdfs:comment "Legacy methods: Electronic/Optical counter, Resistivity Counter, Video/Camera counter"@en ;
+  rdfs:comment "Legacy methods: Electronic/Optical counter, Electronic Counters, Resistivity Counter, Video/Camera counter"@en ;
   gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 :VisualGroundCount a skos:Concept ;
   skos:prefLabel "Visual Ground Count"@en ;
   rdfs:label "Visual Ground Count"@en ;
-  skos:definition "Visual surveys conducted by stream/bank walk with documented visit schedule, reach coverage, timing, and visibility conditions."@en ;
+  skos:definition "Visual surveys conducted by stream or bank walk, boat or float, with documented visit schedule, reach coverage, timing, and visibility conditions."@en ;
   skos:inScheme :EnumerationMethodScheme ;
   skos:broader :EnumerationMethod ;
-  rdfs:comment "Legacy methods: Stream Walk, Ground count, Bank Walk"@en ;
+  rdfs:comment "Legacy methods: Stream Walk, Ground count, Bank Walk, Walk, Boat, Float, Strip Counts, Spot Checks, Dead Pitch, Peak Live and Dead Count"@en ;
   gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
   gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -1098,7 +1108,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   skos:definition "Sonar detections (ARIS, DIDSON, or other hydroacoustic systems) with documented coverage, visibility/noise conditions, and uptime. Raw detections require processing through a modelling/classification pipeline."@en ;
   skos:inScheme :EnumerationMethodScheme ;
   skos:broader :EnumerationMethod ;
-  rdfs:comment "Legacy methods: Sonar-ARIS, Sonar-DIDSON, Hydroacoustic"@en ;
+  rdfs:comment "Legacy methods: Sonar-ARIS, Sonar-DIDSON, Hydroacoustic, Hydroacoustic Station"@en ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1181,7 +1191,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   skos:definition "Model pipeline converts sonar detections to passage totals; sets range/angle/blind zones; species/size attribution rules documented."@en ;
   skos:inScheme :EstimateMethodScheme ;
   skos:broader :EstimateMethod ;
-  rdfs:comment "Legacy methods: Hydroacoustics, Sonar (ARIS/DIDSON). Not Type-1 under Hyatt; interpolation and classification error are central downgrades."@en ;
+  rdfs:comment "Legacy methods: Hydroacoustics, Sonar (ARIS/DIDSON). Type 2 at best under the updated NuSEDS guidance; interpolation and classification error are central downgrades."@en ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1201,7 +1211,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   skos:definition "Regression/state-space model calibrated to a Type-1/2 series converts a lower-precision index to abundance."@en ;
   skos:inScheme :EstimateMethodScheme ;
   skos:broader :EstimateMethod ;
-  rdfs:comment "Document calibration source years, transferability, diagnostics. Type-2 when calibration robust and applicable; else Type-3."@en ;
+  rdfs:comment "Document calibration source years, transferability, diagnostics and revision history. Calibration is an analysis layer, not a new estimate type, so the type of a recalibrated or revised value should generally stay the same."@en ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1263,45 +1273,65 @@ gcdfo:WSPRapidStatusAssessmentMethod a skos:Concept ;
 :Type1 a skos:Concept ;
   skos:prefLabel "Type-1, True Abundance, high resolution"@en ;
   rdfs:label "Type-1, True Abundance, high resolution"@en ;
-  skos:definition "Total, seasonal counts through fence or fishway; virtually no bypass. Simple, often single step analysis. Reliable resolution of between year differences >10% (in absolute units)."@en ;
+  skos:altLabel "Absolute abundance (census / near-census)"@en ;
+  skos:definition "Absolute abundance (census / near-census). A direct count (or nearly complete census) with high confidence that missed fish are few or well constrained."@en ;
+  skos:historyNote "Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): total, seasonal counts through fence or fishway; virtually no bypass. Reliable resolution of between year differences >10% (in absolute units). The updated guidance does not change the types already recorded in NuSEDS."@en ;
   skos:inScheme :EstimateTypeScheme ;
   skos:broader :EstimateType ;
+  iao:0000119 "Johnson, B., Borea, I., Glavas, M., Smith, B., Brown, N., Doutaz, D., and Anderson, E. 2026. Guidance on an Updated Spawner Estimation Classification System. Draft DFO technical report in review, version of 27 October 2026, Table 1."@en ;
+  dcterms:source <https://github.com/dfo-pacific-science/escapement-estimate-type-tech-report/blob/44e4d1f1e9f5e7d2743a9a56726cca97be3a462d/01_introduction.Rmd>, <https://publications.gc.ca/site/eng/9.960166/publication.html> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 :Type2 a skos:Concept ;
   skos:prefLabel "Type-2, True Abundance, medium resolution"@en ;
   rdfs:label "Type-2, True Abundance, medium resolution"@en ;
-  skos:definition "Indirect estimate of total spawner abundance with qualified accuracy and known precision (i.e., a variance estimate—an explicit quantitative measure of uncertainty around the estimate). Derived from high-effort, standardized methods (e.g., mark-recapture, serial counts for area under the curve) with documented analytical conversions (including interpolation/calibration as needed). Reported in absolute units (estimate ± variance). Reliable resolution of between-year differences >25% (in absolute units)."@en ;
+  skos:altLabel "Absolute abundance estimate (qualified)"@en ;
+  skos:definition "Absolute abundance estimate (qualified). A standardized method estimating absolute abundance with qualified accuracy and, where available, quantified precision."@en ;
+  skos:historyNote "Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): high effort (5 or more trips), standard methods (e.g. mark-recapture, serial counts for area under curve, etc.). Reliable resolution of between year differences >25% (in absolute units). The updated guidance does not change the types already recorded in NuSEDS."@en ;
   skos:inScheme :EstimateTypeScheme ;
   skos:broader :EstimateType ;
+  iao:0000119 "Johnson, B., Borea, I., Glavas, M., Smith, B., Brown, N., Doutaz, D., and Anderson, E. 2026. Guidance on an Updated Spawner Estimation Classification System. Draft DFO technical report in review, version of 27 October 2026, Table 1."@en ;
+  dcterms:source <https://github.com/dfo-pacific-science/escapement-estimate-type-tech-report/blob/44e4d1f1e9f5e7d2743a9a56726cca97be3a462d/01_introduction.Rmd>, <https://publications.gc.ca/site/eng/9.960166/publication.html> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 :Type3 a skos:Concept ;
   skos:prefLabel "Type-3, Relative Abundance, high resolution"@en ;
   rdfs:label "Type-3, Relative Abundance, high resolution"@en ;
-  skos:definition "Relative abundance index (i.e., not an absolute count) derived from moderate to high effort surveys (typically 3 or more site visits) using standardized methods applied consistently between and within years (e.g., equal-effort surveys executed by walk, swim, overflight). Accuracy and precision are not fully quantified (i.e., no explicit variance estimate), but are assumed stable enough for within-series comparisons. Reliable resolution of between-year differences >25% (in relative units)."@en ;
+  skos:altLabel "Relative abundance index (high resolution)"@en ;
+  skos:definition "Relative abundance index (high resolution). A consistent, high-effort index that supports within-series (among years for a particular population) comparisons; absolute abundance and uncertainty may not be fully quantified."@en ;
+  skos:historyNote "Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): high effort (5 or more trips), standard methods (e.g. equal effort surveys executed by walk, swim, overflight, etc.). Reliable resolution of between year differences >25% (in absolute units). The updated guidance does not change the types already recorded in NuSEDS."@en ;
   skos:inScheme :EstimateTypeScheme ;
   skos:broader :EstimateType ;
+  iao:0000119 "Johnson, B., Borea, I., Glavas, M., Smith, B., Brown, N., Doutaz, D., and Anderson, E. 2026. Guidance on an Updated Spawner Estimation Classification System. Draft DFO technical report in review, version of 27 October 2026, Table 1."@en ;
+  dcterms:source <https://github.com/dfo-pacific-science/escapement-estimate-type-tech-report/blob/44e4d1f1e9f5e7d2743a9a56726cca97be3a462d/01_introduction.Rmd>, <https://publications.gc.ca/site/eng/9.960166/publication.html> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 :Type4 a skos:Concept ;
   skos:prefLabel "Type-4, Relative Abundance, medium resolution"@en ;
   rdfs:label "Type-4, Relative Abundance, medium resolution"@en ;
-  skos:definition "Low to moderate effort (1-4 trips), known survey method. Simple analysis by known methods. Reliable resolution of between year differences >200% (in relative units)."@en ;
+  skos:altLabel "Relative abundance index (medium resolution)"@en ;
+  skos:definition "Relative abundance index (medium resolution). A lower-effort index where comparability is more sensitive to timing, visibility, and coverage."@en ;
+  skos:historyNote "Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): low to moderate effort (1-4 trips), known survey method. Reliable resolution of between year differences >200% (in relative units). The updated guidance does not change the types already recorded in NuSEDS."@en ;
   skos:inScheme :EstimateTypeScheme ;
   skos:broader :EstimateType ;
+  iao:0000119 "Johnson, B., Borea, I., Glavas, M., Smith, B., Brown, N., Doutaz, D., and Anderson, E. 2026. Guidance on an Updated Spawner Estimation Classification System. Draft DFO technical report in review, version of 27 October 2026, Table 1."@en ;
+  dcterms:source <https://github.com/dfo-pacific-science/escapement-estimate-type-tech-report/blob/44e4d1f1e9f5e7d2743a9a56726cca97be3a462d/01_introduction.Rmd>, <https://publications.gc.ca/site/eng/9.960166/publication.html> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 :Type5 a skos:Concept ;
   skos:prefLabel "Type-5, Relative Abundance, low resolution"@en ;
   rdfs:label "Type-5, Relative Abundance, low resolution"@en ;
-  skos:definition "Low effort (e.g. 1 trip), use of vaguely defined, inconsistent or poorly executed methods. Unknown to ill defined; inconsistent or poorly executed. Uncertain numeric comparisons, but high reliability for presence or absence."@en ;
+  skos:altLabel "Relative abundance / estimate (low evidence)"@en ;
+  skos:definition "Relative abundance / estimate (low evidence). A numeric estimate where method information, documentation, or key qualifiers are insufficient to support strong interpretation. Accuracy and precision unknown."@en ;
+  skos:historyNote "Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): low effort (e.g. 1 trip), use of vaguely defined, inconsistent or poorly executed methods. Uncertain numeric comparisons, but high reliability for presence or absence. The updated guidance does not change the types already recorded in NuSEDS."@en ;
   skos:inScheme :EstimateTypeScheme ;
   skos:broader :EstimateType ;
+  iao:0000119 "Johnson, B., Borea, I., Glavas, M., Smith, B., Brown, N., Doutaz, D., and Anderson, E. 2026. Guidance on an Updated Spawner Estimation Classification System. Draft DFO technical report in review, version of 27 October 2026, Table 1."@en ;
+  dcterms:source <https://github.com/dfo-pacific-science/escapement-estimate-type-tech-report/blob/44e4d1f1e9f5e7d2743a9a56726cca97be3a462d/01_introduction.Rmd>, <https://publications.gc.ca/site/eng/9.960166/publication.html> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1309,16 +1339,19 @@ gcdfo:WSPRapidStatusAssessmentMethod a skos:Concept ;
   skos:prefLabel "Type-6, Presence or Absence"@en ;
   rdfs:label "Type-6, Presence or Absence"@en ;
   skos:altLabel "Presence/Not Detected"@en ;
-  skos:definition "Non-numeric, year-specific record of presence/not detected (i.e., present/absent without estimating a count), tied to an explicit time and location, with reliable species identification. Underlying field methods may be highly variable; analysis is not required."@en ;
+  skos:definition "Presence / not detected. A non-numeric record indicating adults present or not detected with reliable species identification."@en ;
+  skos:historyNote "Earlier NuSEDS guidance for this type (DFO Research Document 2026/020, Table C-1): any of the survey methods of Types 1 to 5; analysis not required. Moderate to high reliability for presence/absence. The updated guidance does not change the types already recorded in NuSEDS."@en ;
   skos:inScheme :EstimateTypeScheme ;
   skos:broader :EstimateType ;
+  iao:0000119 "Johnson, B., Borea, I., Glavas, M., Smith, B., Brown, N., Doutaz, D., and Anderson, E. 2026. Guidance on an Updated Spawner Estimation Classification System. Draft DFO technical report in review, version of 27 October 2026, Table 1."@en ;
+  dcterms:source <https://github.com/dfo-pacific-science/escapement-estimate-type-tech-report/blob/44e4d1f1e9f5e7d2743a9a56726cca97be3a462d/01_introduction.Rmd>, <https://publications.gc.ca/site/eng/9.960166/publication.html> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 :EstimateType a skos:Concept ;
   skos:prefLabel "Estimate Type"@en ;
   rdfs:label "Estimate Type"@en ;
-  skos:definition "Classification of escapement estimate quality based on Hyatt 1997 framework"@en ;
+  skos:definition "Classification of escapement estimate quality, developed from the Hyatt 1997 framework"@en ;
   skos:inScheme :EstimateTypeScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -2261,16 +2294,17 @@ gcdfo:BenchmarkRatioMetric a skos:Concept ;
 gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetric a skos:Concept ;
   skos:prefLabel "Probability of decline below lower benchmark metric"@en ;
   rdfs:label "Probability of decline below lower benchmark metric"@en ;
-  skos:definition "A probability metric estimating the risk that spawner abundance will be below the lower benchmark, given uncertainty in benchmark estimates and/or abundance estimates, for a defined forecast or assessment horizon."@en ;
-  iao:0000115 "A probability metric estimating the risk that spawner abundance will be below the lower benchmark, given uncertainty in benchmark estimates and/or abundance estimates, for a defined forecast or assessment horizon."@en ;
+  skos:definition "The probability that the percent change in spawner abundance over the most recent three generations, or ten years if that is longer, is at or below the lower benchmark of the percent change metric (-25%), given uncertainty in the estimated trend."@en ;
+  iao:0000115 "The probability that the percent change in spawner abundance over the most recent three generations, or ten years if that is longer, is at or below the lower benchmark of the percent change metric (-25%), given uncertainty in the estimated trend."@en ;
+  skos:scopeNote "The approved rapid status results give this metric in percent (0 to 100). The rapid status algorithm does not use it."@en ;
   skos:inScheme :RapidStatusMetricScheme ;
   skos:broader gcdfo:RapidStatusMetric ;
-  gcdfo:iadoptProperty gcdfo:SpawnerAbundance ;
+  gcdfo:iadoptProperty ncit:C54154 ; # probability
   gcdfo:iadoptEntity gcdfo:ConservationUnit ;
-  gcdfo:iadoptConstraint gcdfo:LowerBenchmark ;
+  gcdfo:iadoptConstraint gcdfo:LowerBenchmark, smn:SpawnerStageContext ;
   gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
-  iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
-  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
+  iao:0000119 "Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, Table 3. Grant, S.C.H., MacDonald, B.L., Cone, T.E., Holt, C.A., Cass, A., Porszt, E.J., Hume, J.M.B., and Pon, L.B. 2011. Evaluation of Uncertainty in Fraser Sockeye (Oncorhynchus nerka) Wild Salmon Policy Status using Abundance and Trends in Abundance Metrics. DFO Can. Sci. Advis. Sec. Res. Doc. 2011/087, p. 36."@en ;
+  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf>, <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/344553.pdf> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -2543,7 +2577,7 @@ gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetricStatus a skos:Concept ;
   rdfs:label "Probability-of-decline-below-lower-benchmark metric status"@en ;
   skos:altLabel "ProbDeclBelowLBMCat"@en ;
   skos:definition "Categorical status derived from the probability-of-decline-below-lower-benchmark metric."@en ;
-  skos:scopeNote "Canonical approved output currently records this field as NA and variable metadata labels it as not currently in use."@en ;
+  skos:scopeNote "The approved rapid status results give NA for this field, because their metric specifications set no benchmarks for the probability metric. The variable descriptions call the metric itself (ProbDeclBelowLBM) \"Not currently in use\", but the results hold values for it. DFO Research Document 2009/058 gives a probability of 0.10 as a possible lower benchmark."@en ;
   skos:inScheme :WSPOutputVariableScheme ;
   skos:broader gcdfo:WSPOutputVariable ;
   gcdfo:iadoptEntity gcdfo:ConservationUnit ;

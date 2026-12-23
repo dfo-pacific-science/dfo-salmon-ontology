@@ -646,7 +646,7 @@ $(function(){
     <div id="overview"><h2 id="overv" class="list">DFO Salmon Ontology: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
 <span class="markdown">
 This section lists the formal classes, properties, and controlled vocabularies that implement the overview above. If you are reviewing from a science or biology perspective, start with the <a href="#start-here">Start here</a> panel first.</span>
-<h4>Classes</h4><details class="gcdfo-collapsible gcdfo-overview-collapsible" open><summary>132 items (expand)</summary><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+<h4>Classes</h4><details class="gcdfo-collapsible gcdfo-overview-collapsible" open><summary>133 items (expand)</summary><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     class="hlist">
    <li>
@@ -889,6 +889,9 @@ This section lists the formal classes, properties, and controlled vocabularies t
    </li>
    <li>
       <a href="#https://w3id.org/smn/Population" title="https://w3id.org/smn/Population">Population</a>
+   </li>
+   <li>
+      <a href="#http://purl.obolibrary.org/obo/NCIT_C54154" title="http://purl.obolibrary.org/obo/NCIT_C54154">Probability</a>
    </li>
    <li>
       <a href="#http://www.w3.org/ns/sosa/Procedure" title="http://www.w3.org/ns/sosa/Procedure">
@@ -1568,7 +1571,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
       </tr>
       <tr>
         <td><a href="#VisualGroundCount">Visual Ground Count</a></td>
-        <td>Visual surveys conducted by stream/bank walk with documented visit schedule, reach coverage, timing, and visibility conditions.</td>
+        <td>Visual surveys conducted by stream or bank walk, boat or float, with documented visit schedule, reach coverage, timing, and visibility conditions.</td>
       </tr>
       <tr>
         <td><a href="#VisualSnorkelCount">Visual Snorkel Count</a></td>
@@ -1638,7 +1641,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
 </div>
 <div class="scheme" id="scheme-escapement-estimate-type-scheme">
   <h3 id="scheme-escapement-estimate-type-scheme" class="list">Escapement Estimate Type Scheme</h3>
-  <p class="markdown">Controlled vocabulary for Hyatt 1997 estimate types</p>
+  <p class="markdown">Controlled vocabulary for the NuSEDS escapement estimate types (Types 1 to 6), developed from the Hyatt 1997 draft classification key</p>
   <table class="gcdfo-scheme-table">
     <thead>
       <tr><th scope="col">Term</th><th scope="col">Definition</th></tr>
@@ -1646,31 +1649,31 @@ This section lists the formal classes, properties, and controlled vocabularies t
     <tbody>
       <tr>
         <td><a href="#EstimateType">Estimate Type</a></td>
-        <td>Classification of escapement estimate quality based on Hyatt 1997 framework</td>
+        <td>Classification of escapement estimate quality, developed from the Hyatt 1997 framework</td>
       </tr>
       <tr>
         <td><a href="#Type1">Type-1, True Abundance, high resolution</a></td>
-        <td>Total, seasonal counts through fence or fishway; virtually no bypass. Simple, often single step analysis. Reliable resolution of between year differences &gt;10% (in absolute units).</td>
+        <td>Absolute abundance (census / near-census). A direct count (or nearly complete census) with high confidence that missed fish are few or well constrained.</td>
       </tr>
       <tr>
         <td><a href="#Type2">Type-2, True Abundance, medium resolution</a></td>
-        <td>Indirect estimate of total spawner abundance with qualified accuracy and known precision (i.e., a variance estimate—an explicit quantitative measure of uncertainty around the estimate). Derived from high-effort, standardized methods (e.g., mark-recapture, serial counts for area under the curve) with documented analytical conversions (including interpolation/calibration as needed). Reported in absolute units (estimate ± variance). Reliable resolution of between-year differences &gt;25% (in absolute units).</td>
+        <td>Absolute abundance estimate (qualified). A standardized method estimating absolute abundance with qualified accuracy and, where available, quantified precision.</td>
       </tr>
       <tr>
         <td><a href="#Type3">Type-3, Relative Abundance, high resolution</a></td>
-        <td>Relative abundance index (i.e., not an absolute count) derived from moderate to high effort surveys (typically 3 or more site visits) using standardized methods applied consistently between and within years (e.g., equal-effort surveys executed by walk, swim, overflight). Accuracy and precision are not fully quantified (i.e., no explicit variance estimate), but are assumed stable enough for within-series comparisons. Reliable resolution of between-year differences &gt;25% (in relative units).</td>
+        <td>Relative abundance index (high resolution). A consistent, high-effort index that supports within-series (among years for a particular population) comparisons; absolute abundance and uncertainty may not be fully quantified.</td>
       </tr>
       <tr>
         <td><a href="#Type4">Type-4, Relative Abundance, medium resolution</a></td>
-        <td>Low to moderate effort (1-4 trips), known survey method. Simple analysis by known methods. Reliable resolution of between year differences &gt;200% (in relative units).</td>
+        <td>Relative abundance index (medium resolution). A lower-effort index where comparability is more sensitive to timing, visibility, and coverage.</td>
       </tr>
       <tr>
         <td><a href="#Type5">Type-5, Relative Abundance, low resolution</a></td>
-        <td>Low effort (e.g. 1 trip), use of vaguely defined, inconsistent or poorly executed methods. Unknown to ill defined; inconsistent or poorly executed. Uncertain numeric comparisons, but high reliability for presence or absence.</td>
+        <td>Relative abundance / estimate (low evidence). A numeric estimate where method information, documentation, or key qualifiers are insufficient to support strong interpretation. Accuracy and precision unknown.</td>
       </tr>
       <tr>
         <td><a href="#Type6">Type-6, Presence or Absence</a></td>
-        <td>Non-numeric, year-specific record of presence/not detected (i.e., present/absent without estimating a count), tied to an explicit time and location, with reliable species identification. Underlying field methods may be highly variable; analysis is not required.</td>
+        <td>Presence / not detected. A non-numeric record indicating adults present or not detected with reliable species identification.</td>
       </tr>
       <tr>
         <td><a href="#UnrankedIndexQuality">Unranked index quality</a></td>
@@ -2122,7 +2125,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
       </tr>
       <tr>
         <td><a href="#ProbabilityDeclineBelowLowerBenchmarkMetric">Probability of decline below lower benchmark metric</a></td>
-        <td>A probability metric estimating the risk that spawner abundance will be below the lower benchmark, given uncertainty in benchmark estimates and/or abundance estimates, for a defined forecast or assessment horizon.</td>
+        <td>The probability that the percent change in spawner abundance over the most recent three generations, or ten years if that is longer, is at or below the lower benchmark of the percent change metric (-25%), given uncertainty in the estimated trend.</td>
       </tr>
       <tr>
         <td><a href="#RapidStatusMetric">Rapid status metric</a></td>
@@ -3186,7 +3189,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Escapement Estimate Type Scheme<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#EstimateTypeScheme</p>
   <div class="comment">
-    <span class="markdown">Controlled vocabulary for Hyatt 1997 estimate types</span>
+    <span class="markdown">Controlled vocabulary for the NuSEDS escapement estimate types (Types 1 to 6), developed from the Hyatt 1997 draft classification key</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -3212,7 +3215,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Estimate Type<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#EstimateType</p>
   <div class="comment">
-    <span class="markdown">Classification of escapement estimate quality based on Hyatt 1997 framework</span>
+    <span class="markdown">Classification of escapement estimate quality, developed from the Hyatt 1997 framework</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -4825,7 +4828,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Probability of decline below lower benchmark metric<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#ProbabilityDeclineBelowLowerBenchmarkMetric</p>
   <div class="comment">
-    <span class="markdown">A probability metric estimating the risk that spawner abundance will be below the lower benchmark, given uncertainty in benchmark estimates and/or abundance estimates, for a defined forecast or assessment horizon.</span>
+    <span class="markdown">The probability that the percent change in spawner abundance over the most recent three generations, or ten years if that is longer, is at or below the lower benchmark of the percent change metric (-25%), given uncertainty in the estimated trend.</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -5339,7 +5342,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Type-1, True Abundance, high resolution<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#Type1</p>
   <div class="comment">
-    <span class="markdown">Total, seasonal counts through fence or fishway; virtually no bypass. Simple, often single step analysis. Reliable resolution of between year differences &gt;10% (in absolute units).</span>
+    <span class="markdown">Absolute abundance (census / near-census). A direct count (or nearly complete census) with high confidence that missed fish are few or well constrained.</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -5354,7 +5357,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Type-2, True Abundance, medium resolution<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#Type2</p>
   <div class="comment">
-    <span class="markdown">Indirect estimate of total spawner abundance with qualified accuracy and known precision (i.e., a variance estimate—an explicit quantitative measure of uncertainty around the estimate). Derived from high-effort, standardized methods (e.g., mark-recapture, serial counts for area under the curve) with documented analytical conversions (including interpolation/calibration as needed). Reported in absolute units (estimate ± variance). Reliable resolution of between-year differences &gt;25% (in absolute units).</span>
+    <span class="markdown">Absolute abundance estimate (qualified). A standardized method estimating absolute abundance with qualified accuracy and, where available, quantified precision.</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -5369,7 +5372,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Type-3, Relative Abundance, high resolution<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#Type3</p>
   <div class="comment">
-    <span class="markdown">Relative abundance index (i.e., not an absolute count) derived from moderate to high effort surveys (typically 3 or more site visits) using standardized methods applied consistently between and within years (e.g., equal-effort surveys executed by walk, swim, overflight). Accuracy and precision are not fully quantified (i.e., no explicit variance estimate), but are assumed stable enough for within-series comparisons. Reliable resolution of between-year differences &gt;25% (in relative units).</span>
+    <span class="markdown">Relative abundance index (high resolution). A consistent, high-effort index that supports within-series (among years for a particular population) comparisons; absolute abundance and uncertainty may not be fully quantified.</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -5384,7 +5387,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Type-4, Relative Abundance, medium resolution<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#Type4</p>
   <div class="comment">
-    <span class="markdown">Low to moderate effort (1-4 trips), known survey method. Simple analysis by known methods. Reliable resolution of between year differences &gt;200% (in relative units).</span>
+    <span class="markdown">Relative abundance index (medium resolution). A lower-effort index where comparability is more sensitive to timing, visibility, and coverage.</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -5399,7 +5402,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Type-5, Relative Abundance, low resolution<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#Type5</p>
   <div class="comment">
-    <span class="markdown">Low effort (e.g. 1 trip), use of vaguely defined, inconsistent or poorly executed methods. Unknown to ill defined; inconsistent or poorly executed. Uncertain numeric comparisons, but high reliability for presence or absence.</span>
+    <span class="markdown">Relative abundance / estimate (low evidence). A numeric estimate where method information, documentation, or key qualifiers are insufficient to support strong interpretation. Accuracy and precision unknown.</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -5414,7 +5417,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Type-6, Presence or Absence<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#Type6</p>
   <div class="comment">
-    <span class="markdown">Non-numeric, year-specific record of presence/not detected (i.e., present/absent without estimating a count), tied to an explicit time and location, with reliable species identification. Underlying field methods may be highly variable; analysis is not required.</span>
+    <span class="markdown">Presence / not detected. A non-numeric record indicating adults present or not detected with reliable species identification.</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -5504,7 +5507,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Visual Ground Count<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#VisualGroundCount</p>
   <div class="comment">
-    <span class="markdown">Visual surveys conducted by stream/bank walk with documented visit schedule, reach coverage, timing, and visibility conditions.</span>
+    <span class="markdown">Visual surveys conducted by stream or bank walk, boat or float, with documented visit schedule, reach coverage, timing, and visibility conditions.</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -5735,6 +5738,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <li><a href="#http://purl.obolibrary.org/obo/IAO_0000104" title="http://purl.obolibrary.org/obo/IAO_0000104">plan specification</a></li>
   <li><a href="#http://purl.obolibrary.org/obo/ENVO_00000033" title="http://purl.obolibrary.org/obo/ENVO_00000033">pond</a></li>
   <li><a href="#https://w3id.org/smn/Population" title="https://w3id.org/smn/Population">Population</a></li>
+  <li><a href="#http://purl.obolibrary.org/obo/NCIT_C54154" title="http://purl.obolibrary.org/obo/NCIT_C54154">Probability</a></li>
   <li><a href="#http://www.w3.org/ns/sosa/Procedure" title="http://www.w3.org/ns/sosa/Procedure"> <span>Procedure</span> </a></li>
   <li><a href="#http://purl.obolibrary.org/obo/BFO_0000015" title="http://purl.obolibrary.org/obo/BFO_0000015">process</a></li>
   <li><a href="#ProportionHatcheryOriginSpawners" title="https://w3id.org/gcdfo/salmon#ProportionHatcheryOriginSpawners">Proportion of hatchery-origin spawners</a></li>
@@ -7980,6 +7984,21 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="#https://w3id.org/smn/demeOf" title="https://w3id.org/smn/demeOf">deme of</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasAssessmentSubject" title="https://w3id.org/gcdfo/salmon#hasAssessmentSubject">has assessment subject</a> <sup class="type-op" title="object property">op</sup>, <a href="#https://w3id.org/smn/hasPopulation" title="https://w3id.org/smn/hasPopulation">has population</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="http://purl.obolibrary.org/obo/NCIT_C54154">
+  <h3>Probability<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> http://purl.obolibrary.org/obo/NCIT_C54154</p>
+  <div class="comment">
+   <span class="markdown">A measure of the expectation of the occurrence of a particular event.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/ncit.owl">http://purl.obolibrary.org/obo/ncit.owl</a>
    </dd>
   </dl>
  </div>
@@ -10961,6 +10980,8 @@ This section provides details for each class and property defined by DFO Salmon 
 <ul>
 <li>Added: SubClass of http://purl.obolibrary.org/obo/NCBITaxon_8015</li>
 </ul>
+</li>
+<li><a href="#http://purl.obolibrary.org/obo/NCIT_C54154">http://purl.obolibrary.org/obo/NCIT_C54154</a>
 </li>
 <li><a href="#http://purl.org/linked-data/cube#DimensionProperty">http://purl.org/linked-data/cube#DimensionProperty</a>
 </li>

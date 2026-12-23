@@ -666,6 +666,7 @@ dfo:StatusAssessment a owl:Class ;
 - **DWC** (5 terms): Organism, MaterialEntity, Event, Occurrence, Identification (classes only)
 - **ODO** (5 terms): ECSO - year of measurement; SALMON - Fishery type, Fish measurement type, Salmon escapement count, Fish stock type
 - **ENVO** (7 terms): lentic water body, lake, pond, lotic water body, river, stream, bayou
+- **NCIT** (1 term): Probability
 - **ORG** (4 terms): Organization, Organizational Unit, has unit, has sub-organization
 
 **DwC strategy note:** We MIREOT only a small set of DwC *classes* so our OWL classes can subclass them (e.g., `dwc:Event`, `dwc:Organism`, `dwc:MaterialEntity`). We keep DwC *properties* prefix-only and validate their use with SHACL rather than global OWL domain/range axioms.
@@ -723,6 +724,7 @@ dfo:StatusAssessment a owl:Class ;
 | **DWC**    | Mixed       | 5 classes (MIREOT) + prefix-only properties | Biodiversity standard                  |
 | **ODO**    | MIREOT      | 5 classes                  | DataOne measurement, salmon ontology   |
 | **ENVO**   | MIREOT      | 7 classes                  | SIL/SEN environmental parameters       |
+| **NCIT**   | MIREOT      | 1 class                    | Property of the decline probability metric |
 | **ORG**    | MIREOT      | 2 classes, 2 properties    | DFO Organizational Structure           |
 | **PROV-O** | Prefix only | ~6 properties              | Provenance relations                   |
 | **RO**     | Prefix only | Reuse RO IRIs; align via `rdfs:subPropertyOf` / `owl:equivalentProperty` | Interoperable relations                |
@@ -1129,7 +1131,7 @@ Why: Per SKOS and OWL best practices (W3C SKOS Reference) and community guidance
 
 **Why SHACL?** SHACL (Shapes Constraint Language) provides validation rules that can enforce data quality and ensure required fields are present. It separates data validation from classification logic. In our stack, shapes are used for validation only, not for inference or automated classification.
 
-**Note:** Estimate types are manually assigned based on Hyatt 1997 criteria. Automated classification is deferred to post-MVP.
+**Note:** Estimate types are manually assigned based on the updated NuSEDS guidance, which was developed from Hyatt 1997. Automated classification is deferred to post-MVP.
 
 **SHACL Shape for Method Validation:**
 
@@ -1166,7 +1168,7 @@ Why: Per SKOS and OWL best practices (W3C SKOS Reference) and community guidance
 
 1. **Data Entry** - Users create survey events with metadata
 2. **SHACL Validation** - Ensures required fields are present and valid
-3. **Manual Classification** - Estimate types assigned based on Hyatt 1997 criteria
+3. **Manual Classification** - Estimate types assigned based on the updated NuSEDS guidance
 4. **Quality Assessment** - Review data completeness and quality
 
 ### 2.6 Naming Conventions
