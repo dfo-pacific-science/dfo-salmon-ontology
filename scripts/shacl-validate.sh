@@ -14,7 +14,7 @@
 # of docs/gcdfo.jsonld, so it cannot float). ROBOT bundles no SHACL engine
 # (its jar carries jena-arq, not jena-shacl -- checked 2026-09-10 against
 # ROBOT 1.9.8), which is why this gate is Python where every other gate in
-# this repo is Java. See docs/adr/010.
+# this repo is Java. See docs/adr/012.
 #
 # No --advanced flag on purpose: the shapes are SHACL core only. A
 # SHACL-AF feature (a SPARQL-based target, a rule) is ignored silently by an
