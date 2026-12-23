@@ -31,10 +31,11 @@ if [ -n "$ROBOT_CATALOG" ] && [ -f "$ROBOT_CATALOG" ]; then
 fi
 
 mkdir -p "$OUT_DIR"
-name="$(basename "$ONTOLOGY_FILE" .ttl)"
-known_bad_out="$OUT_DIR/term-kinds-known-bad.tsv"
-out="$OUT_DIR/term-kinds-$name.tsv"
-rm -f "$known_bad_out" "$out"
+# A directory per run, so that parallel runs cannot read each other's results.
+# It stays after a failure, because the messages below point at it.
+run_dir="$(mktemp -d "$OUT_DIR/term-kinds.XXXXXX")"
+known_bad_out="$run_dir/known-bad.tsv"
+out="$run_dir/$(basename "$ONTOLOGY_FILE" .ttl).tsv"
 
 java -jar "$ROBOT_JAR" query --input "$KNOWN_BAD" --query "$QUERY" "$known_bad_out"
 if ! diff "$EXPECTED" "$known_bad_out"; then
@@ -52,5 +53,6 @@ if ! diff <(tail -n +2 "$KNOWN") <(tail -n +2 "$out"); then
   exit 1
 fi
 
+rm -rf "$run_dir"
 known_count="$(tail -n +2 "$KNOWN" | wc -l | tr -d ' ')"
 echo "✅ Term kinds: no new IRI is both a class or property and a SKOS concept or scheme in $ONTOLOGY_FILE ($known_count known conflicts still open)"

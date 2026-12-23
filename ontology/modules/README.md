@@ -45,12 +45,12 @@ rendered docs even then.
 
 - `alignment-main.ttl` *(alignment overlay)*
   - Conservative, near-term merge-safe bridges.
-  - Uses mostly `skos:closeMatch` and a few safe `rdfs:subPropertyOf` links.
+  - Links `gcdfo:` classes with `rdfs:seeAlso`, plus a few safe `rdfs:subPropertyOf` links.
   - Recommended default when contributors want context without strong logical commitments.
 
 - `alignment-research.ttl` *(alignment overlay)*
-  - Fuller exploratory alignment for analysis/design.
-  - Includes stronger candidate subclass and property bridge axioms.
+  - `alignment-main` plus exploratory links for analysis/design.
+  - The stronger candidate axioms about smn terms are in smn's own `alignment-research` module.
   - Not intended for immediate core merge without targeted review + competency-query checks.
 
 - `vocabulary-pfma-subareas.ttl` *(vocabulary module)*
@@ -117,7 +117,7 @@ paragraph.
 ## Notes
 
 - These modules are intended to be loaded **alongside** core ontology, not as replacements.
-- Prefer `skos:closeMatch` unless exact equivalence has been confirmed.
+- Use `rdfs:seeAlso` between classes until the pairing is confirmed; then use `rdfs:subClassOf` or `owl:equivalentClass`.
 - Validation rules should remain in SHACL where appropriate.
 
 ## Verifying a module
@@ -149,9 +149,10 @@ What it checks, per module — each with the condition that would retire it:
 |---|---|
 | **A1** The merge declares no `gcdfo:`/`smn:` **class or property** that core does not | never in practice — it depends on the OWL API minting declarations for untyped IRIs |
 | **A2** Every `gcdfo:`/`smn:` **individual** the merge adds is a `skos:Concept` in a `skos:ConceptScheme` the module itself declares | the repo stops holding controlled vocabularies in modules |
-| **B** No pair of terms carries two different `skos:*Match` predicates | the overlays stop restating mappings the shared layer already makes |
+| **B** No pair of terms carries two different `skos:*Match` predicates | smn stops mapping its concepts to `gcdfo:` concepts |
 | **C** No IRI in the merged closure is newly both a class or property and a SKOS concept or scheme | the punning policy in `docs/CONVENTIONS.md` changes |
 | **D** The merged closure passes the same `gcdfo:theme` coverage query `make theme-coverage` runs over core | `gcdfo:theme` stops being required |
+| **E** No `skos:*Match` on an OWL class in the merged closure | the rule in `docs/CONVENTIONS.md` changes |
 
 A1 and A2 were one check until the first vocabulary module arrived. The old rule was
 "the merge declares nothing core does not", which is right for an alignment overlay and
@@ -181,24 +182,12 @@ java -jar tools/robot.jar merge \
   --output /tmp/merged.ttl
 ```
 
-### Why these files use `skos:closeMatch` between OWL classes
+### Links between OWL classes
 
-`scripts/sparql/skos-match-on-owl-classes.rq` lints against `skos:*Match` where either side is
-an OWL class, and it reports these overlays' class bridges. `check-modules` deliberately does
-not run it, because that lint is scoped to the terms this repo authors and these bridges are
-not the overlays' invention: the imported `smn` closure contributes **18** such rows before any
-overlay is loaded, including `smn:SurveyEvent skos:closeMatch sosa:Sampling` and
-`smn:ReferencePoint skos:closeMatch iadopt:Constraint` — every row the retarget produces is
-already one of them. The shared layer also deliberately *demoted* a `sosa:Sampling` superclass
-claim to `skos:closeMatch` (alignment finding F7). Rewriting the overlays as
-`rdfs:subClassOf`/`owl:equivalentClass` would assert unconfirmed equivalence in the file whose
-stated purpose is to avoid brittle equivalence axioms, and would contradict that upstream
-decision.
-
-This exemption retires if the shared layer moves off the `skos:*Match` idiom for class-to-class
-alignment; at that point the class lint can run over the merged closure like any other check.
-Individual rows graduate earlier: promote one to `rdfs:subClassOf`/`owl:equivalentClass` when
-the pairing has been confirmed **and** the shared layer states it in OWL.
+Use `rdfs:seeAlso`, as smn's default build does since 0.0.4. It is only a pointer and makes no
+claim about meaning (`docs/CONVENTIONS.md`). Check E rejects `skos:*Match`, which is for concepts.
+Promote a row to `rdfs:subClassOf`/`owl:equivalentClass` when the pairing has been confirmed. A
+mapping whose subject is an `smn:` term belongs in smn, not here.
 
 ## SDP decomposition workflow (practical split)
 

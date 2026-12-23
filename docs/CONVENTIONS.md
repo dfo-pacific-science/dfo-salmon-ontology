@@ -269,7 +269,7 @@ The `ontology/dfo-salmon.ttl` file must contain **schema elements only** - no in
 1. **Candidate**: record as candidate only (no logical mapping axiom).
 2. **Broadly aligned**: assert `rdfs:subPropertyOf` / `rdfs:subClassOf`.
 3. **Semantically equivalent**: assert `owl:equivalentProperty` / `owl:equivalentClass`.
-Do not use `rdfs:seeAlso` for semantic alignment.
+Do not use `rdfs:seeAlso` for semantic alignment: it makes no claim about meaning. It may point to a related class or to a candidate that is not yet reviewed, as the overlays in `ontology/modules/` do.
 
 #### 2.3.3 Datatype Properties
 
@@ -1733,12 +1733,12 @@ Use inverse properties where they materially improve query ergonomics.
 - **Map via equivalence/subproperty**: Use `owl:equivalentProperty` or `rdfs:subPropertyOf` to align with RO
 - **For classes**: Use `owl:equivalentClass` or `rdfs:subClassOf` to align with external ontologies
 - **For SKOS concepts**: Use `skos:exactMatch` or `skos:closeMatch` for concept-level mappings (not for OWL properties)
-- **Do NOT use `rdfs:seeAlso` for alignment**: `rdfs:seeAlso` is for helpful extra links, not semantic alignment
+- **Do NOT use `rdfs:seeAlso` for alignment**: `rdfs:seeAlso` is for helpful extra links and for candidates that are not yet reviewed, not semantic alignment
 - **Avoid label conflicts**: OBO Foundry review flags non-RO relations with RO-equivalent labels
 
 **Mapping confidence ladder (required):**
 
-1. **Candidate (no axiom yet):** keep as an editorial candidate (notes/issue only), no logical mapping axiom.
+1. **Candidate (no axiom yet):** keep as an editorial candidate (a note, an issue or an `rdfs:seeAlso` pointer), no logical mapping axiom.
 2. **Hierarchy-level confidence:** use `rdfs:subPropertyOf` (properties) or `rdfs:subClassOf` (classes).
 3. **Equivalence-level confidence:** use `owl:equivalentProperty` (properties) or `owl:equivalentClass` (classes).
 4. **Concept mappings only:** use `skos:exactMatch` / `skos:closeMatch` only for concept-to-concept mappings.
@@ -1765,7 +1765,7 @@ Use inverse properties where they materially improve query ergonomics.
     rdfs:label "has member"@en .
 
 # Do NOT do this for alignment:
-# :hasMember rdfs:seeAlso <http://purl.obolibrary.org/obo/RO_0002351> .  # Wrong - seeAlso is not for alignment
+# :hasMember rdfs:seeAlso <http://purl.obolibrary.org/obo/RO_0002351> .  # Wrong as a mapping - it only points to a candidate
 ```
 
 **Implementation:**
@@ -1774,7 +1774,7 @@ Use inverse properties where they materially improve query ergonomics.
 - **Classes**: Import external ontologies or map via `owl:equivalentClass` / `rdfs:subClassOf`
 - **SKOS concepts**: Use `skos:exactMatch`/`skos:closeMatch` only for concept-level mappings
 - **rdfs:isDefinedBy**: Point at the ontology/module that owns the term IRI (required). Do not point shared `smn:` terms at GCDFO just because they are referenced in `dfo-salmon.ttl`.
-- **rdfs:seeAlso**: Use only for helpful extra links, not for semantic alignment
+- **rdfs:seeAlso**: Use only for helpful extra links and for candidates that are not yet reviewed, not for semantic alignment
 - Store external IRIs as literals in `…UnitIRI` properties (for units, may transition to object properties)
 - Use `dcterms:source` to reference external vocabularies
 - Check RO for existing relations before defining new ones

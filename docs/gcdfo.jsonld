@@ -4801,6 +4801,9 @@
     "https://w3id.org/gcdfo/salmon#iadoptConstraint": [
       {
         "@id": "https://w3id.org/gcdfo/salmon#ReturnYear"
+      },
+      {
+        "@id": "https://w3id.org/smn/SpawnerStageContext"
       }
     ],
     "https://w3id.org/gcdfo/salmon#iadoptEntity": [
@@ -4810,7 +4813,7 @@
     ],
     "https://w3id.org/gcdfo/salmon#iadoptProperty": [
       {
-        "@id": "https://w3id.org/gcdfo/salmon#SpawnerAbundance"
+        "@id": "https://w3id.org/smn/Abundance"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -13285,9 +13288,14 @@
         "@value": "Relative spawner abundance change"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
         "@id": "https://w3id.org/gcdfo/salmon#SpawnerAbundanceChange"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://w3id.org/smn/ObservedRateOrAbundance"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -13332,9 +13340,14 @@
         "@value": "Relative spawner abundance percentile"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
         "@id": "https://w3id.org/gcdfo/salmon#SpawnerAbundancePercentile"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
+      {
+        "@id": "https://w3id.org/smn/ObservedRateOrAbundance"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -16908,9 +16921,6 @@
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
         "@id": "http://purl.obolibrary.org/obo/IAO_0000109"
-      },
-      {
-        "@id": "http://www.w3.org/ns/sosa/Result"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -16941,7 +16951,7 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Escapement Survey Event"
+        "@value": "Escapement survey event"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
@@ -16952,7 +16962,7 @@
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
       {
         "@language": "en",
-        "@value": "Escapement Survey Event"
+        "@value": "Escapement survey event"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -16972,7 +16982,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "A fishing mortality rate expressed as the proportion of the total return removed by fishing over a specified assessment period."
+        "@value": "The proportion of returning adult salmon removed by fishing activity over a defined period."
       }
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
@@ -16984,6 +16994,12 @@
     "http://purl.org/dc/terms/source": [
       {
         "@id": "https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "DFO profile note: before December 2026 this ontology worded the definition as: A fishing mortality rate expressed as the proportion of the total return removed by fishing over a specified assessment period."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -17130,12 +17146,18 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "A reporting and assessment stratum identifying monitored indicator streams that provide representative indices of spawner abundance for nearby streams."
+        "@value": "A river or stream used as a relatively reliable abundance index for nearby salmon returns due to survey intensity and method quality."
       }
     ],
     "http://purl.org/dc/terms/source": [
       {
         "@id": "https://www.salmonexplorer.ca/methods/glossary.html"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "DFO profile note: before December 2026 this ontology worded the definition as: A reporting and assessment stratum identifying monitored indicator streams that provide representative indices of spawner abundance for nearby streams."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -17151,7 +17173,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "https://w3id.org/smn/ReportingOrManagementStratum"
+        "@id": "https://w3id.org/smn/GeographicFeature"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#altLabel": [
@@ -17252,7 +17274,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan."
+        "@value": "A lower threshold indicating stock status where stronger mitigation or rebuilding action is triggered."
       }
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
@@ -17264,6 +17286,12 @@
     "http://purl.org/dc/terms/source": [
       {
         "@id": "https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "DFO profile note: before December 2026 this ontology worded the definition as: A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -17430,7 +17458,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "Benchmark value for a metric that helps delineate status zones (for example, the limit reference point for absolute abundance)."
+        "@value": "Benchmark value for a metric used to delineate status categories."
       }
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
@@ -17447,7 +17475,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "DFO profile note: this ontology applies `smn:MetricBenchmark` in Wild Salmon Policy status-zone workflows."
+        "@value": "DFO profile note: this ontology applies `smn:MetricBenchmark` in Wild Salmon Policy status-zone workflows. Before December 2026 this ontology worded the definition as: Benchmark value for a metric that helps delineate status zones (for example, the limit reference point for absolute abundance)."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -17675,7 +17703,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "Reference points are used as targets to achieve or as limits to avoid."
+        "@value": "A target or limit used to guide management actions."
       }
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
@@ -17692,7 +17720,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "DFO profile note: this ontology applies `smn:ReferencePoint` in DFO fisheries-management and assessment workflows."
+        "@value": "DFO profile note: this ontology applies `smn:ReferencePoint` in DFO fisheries-management and assessment workflows. Before December 2026 this ontology worded the definition as: Reference points are used as targets to achieve or as limits to avoid."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -17869,7 +17897,7 @@
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
       {
         "@language": "en",
-        "@value": "Salmon Origin Scheme"
+        "@value": "Salmon origin scheme"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -17936,7 +17964,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "An operationally-defined grouping of salmon used for assessment and management purposes. A stock is a management unit or reporting stratum, not a biological organism."
+        "@value": "An operationally defined grouping of salmon used for assessment and management purposes."
       }
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
@@ -17948,6 +17976,12 @@
     "http://purl.org/dc/terms/source": [
       {
         "@id": "https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "DFO profile note: before December 2026 this ontology worded the definition as: An operationally-defined grouping of salmon used for assessment and management purposes. A stock is a management unit or reporting stratum, not a biological organism."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -17992,7 +18026,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "The scientific process of analyzing data to estimate the abundance and productivity of fish stocks in the past, present, and future. It is the backbone of successful science-based fisheries management"
+        "@value": "The scientific process of analyzing data to estimate abundance and productivity across time."
       }
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
@@ -18004,6 +18038,12 @@
     "http://purl.org/dc/terms/source": [
       {
         "@id": "https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/module-1/09-eng.html"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "DFO profile note: before December 2026 this ontology worded the definition as: The scientific process of analyzing data to estimate the abundance and productivity of fish stocks in the past, present, and future. It is the backbone of successful science-based fisheries management"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -18036,7 +18076,7 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "A field event that collects information about key fish stocks to track their status, and track progress to implement fishery policies and measures for these stocks."
+        "@value": "A field event that collects information about fish populations to evaluate status and support management decisions."
       }
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
@@ -18053,7 +18093,7 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Mirror updated 2026-08-13: the sosa:Sampling superclass was removed to match upstream, which demoted that claim to skos:closeMatch (smn alignment pass, finding F7)."
+        "@value": "DFO profile note: before December 2026 this ontology worded the definition as: A field event that collects information about key fish stocks to track their status, and track progress to implement fishery policies and measures for these stocks."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -18070,9 +18110,6 @@
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
         "@id": "http://rs.tdwg.org/dwc/terms/Event"
-      },
-      {
-        "@id": "http://www.w3.org/ns/prov#Activity"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -18136,7 +18173,13 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."
+        "@value": "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "DFO profile note: before December 2026 this ontology worded the definition as: A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -18235,7 +18278,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#subClassOf": [
       {
-        "@id": "https://w3id.org/gcdfo/salmon#ObservedExploitationRate"
+        "@id": "https://w3id.org/smn/ExploitationRate"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -18342,18 +18385,18 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "Relates a Conservation Unit to one of its constituent populations."
+        "@value": "Relates a reporting or management stratum to one of its constituent populations."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "DFO profile note: within this ontology, `smn:hasPopulation` is primarily used for ConservationUnit-to-Population composition."
+        "@value": "DFO profile note: within this ontology, `smn:hasPopulation` is primarily used for ConservationUnit-to-Population composition. Before December 2026 this ontology worded the definition as: Relates a Conservation Unit to one of its constituent populations."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
-        "@id": "https://w3id.org/gcdfo/salmon#ConservationUnit"
+        "@id": "https://w3id.org/smn/ReportingOrManagementStratum"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -18389,13 +18432,13 @@
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
         "@language": "en",
-        "@value": "Relates a population to the Conservation Unit it belongs to."
+        "@value": "Relates a population to the reporting or management stratum it belongs to."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "DFO profile note: within this ontology, `smn:populationOf` is primarily used for Population-to-ConservationUnit composition."
+        "@value": "DFO profile note: within this ontology, `smn:populationOf` is primarily used for Population-to-ConservationUnit composition. Before December 2026 this ontology worded the definition as: Relates a population to the Conservation Unit it belongs to."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
@@ -18416,7 +18459,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "https://w3id.org/gcdfo/salmon#ConservationUnit"
+        "@id": "https://w3id.org/smn/ReportingOrManagementStratum"
       }
     ],
     "http://www.w3.org/2002/07/owl#inverseOf": [

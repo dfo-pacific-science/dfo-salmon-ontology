@@ -307,6 +307,65 @@
   that found the relative metrics through `gcdfo:SpawnerAbundance` must ask for
   `gcdfo:RelativeSpawnerAbundance` as well. The wild and hatchery variants stay
   under it, and no IRI or definition changes. `make alpha-lint` now checks this.
+- **smn 0.0.4 is the pinned shared layer, and this ontology no longer describes
+  smn's terms differently from smn** (hub item B-460). `SMN_PIN` and the mapping
+  set's `object_source_version` moved from 0.0.3. No mapped smn term changed its
+  label or definition between the two releases.
+  - **Parents, domain and range.** Six statements about smn terms that smn does
+    not make are now smn's own: `smn:IndicatorRiver` is under
+    `smn:GeographicFeature`, not `smn:ReportingOrManagementStratum`, so a river
+    is no longer also an information record; `smn:TotalExploitationRate` is under
+    `smn:ExploitationRate`; `smn:SurveyEvent` is no longer a `prov:Activity` and
+    `smn:EscapementEstimate` no longer a `sosa:Result`; and `smn:hasPopulation`
+    and `smn:populationOf` point at `smn:ReportingOrManagementStratum`, so a stock
+    with a population is no longer inferred to be a Conservation Unit.
+  - **Definitions.** Eleven smn terms had a second, different `iao:0000115` here.
+    They now carry smn's definition, and each earlier DFO wording stays as an
+    `rdfs:comment` that starts "DFO profile note". Two labels now match smn's
+    capitals (`smn:EscapementSurveyEvent`, `smn:SalmonOriginScheme`).
+  - **Earlier decisions that this replaces.** `smn:IndicatorRiver` as a stratum
+    (#42); `smn:TotalExploitationRate` as an observed rate (#39, merged in #46);
+    `gcdfo:ConservationUnit` as the domain of `smn:hasPopulation` and the range of
+    `smn:populationOf` (#31); the definition of `smn:TargetOrLimitRateOrAbundance`
+    without the words "or reference points" (#28); and the sentence "A stock is a
+    management unit or reporting stratum, not a biological organism" in the
+    definition of `smn:Stock` (#31), whose parent does not change.
+  - **Known gap.** smn's definition of `smn:LimitReferencePoint` does not mention
+    serious harm, although the DFO glossary that it cites does. Our earlier text
+    was the glossary's entry for "Serious harm". The correction belongs in smn.
+  - **Query change:** a query for `smn:ReportingOrManagementStratum` no longer
+    returns `smn:IndicatorRiver`, and one for `gcdfo:ObservedExploitationRate` or
+    `smn:ObservedRateOrAbundance` no longer returns `smn:TotalExploitationRate`.
+    One for `prov:Activity` no longer returns the two survey event classes, and
+    one for `sosa:Result` no longer returns `smn:EscapementEstimate`. smn 0.0.4
+    itself moved `smn:ExploitationRate`, so one for
+    `smn:TargetOrLimitRateOrAbundance` no longer returns that class,
+    `smn:TotalExploitationRate` or `gcdfo:ObservedExploitationRate`.
+- `gcdfo:RelativeSpawnerAbundanceChange` and
+  `gcdfo:RelativeSpawnerAbundancePercentile` are now subclasses of
+  `smn:ObservedRateOrAbundance`, with `rdfs:seeAlso` to the class they left, for
+  the same reason as `gcdfo:RelativeSpawnerAbundance` above. **Query change:** ask
+  for the relative class as well. `gcdfo:RelativeSpawnerAbundanceTrend` does not
+  move: its definition is a ratio of two averages of plain spawner abundance. Its
+  wild and hatchery subclasses are defined from relative abundance but stay under
+  it, so a query for `gcdfo:SpawnerAbundanceTrend` still returns them.
+- `gcdfo:GenerationalAverageAbundance` has `gcdfo:iadoptProperty smn:Abundance`
+  instead of `gcdfo:SpawnerAbundance`. Ruled by Brett Johnson on 2026-12-23 (hub
+  question Q-09): `smn:Abundance` is the property, and `gcdfo:SpawnerAbundance` is
+  a whole variable. The constraint `smn:SpawnerStageContext` now says that the
+  fish are spawners.
+- The two alignment overlays carry only links from `gcdfo:` terms and the SOSA
+  to PROV links. Their copies of smn's mapping rows are gone, because smn 0.0.4
+  states them as `rdfs:seeAlso`, or for `smn:IndicatorRiver` as a parent class,
+  and loading an overlay put the old `skos:closeMatch` back. One removed row was not a copy: `iadopt:Variable
+  skos:closeMatch sosa:Property`, which smn's narrower link to
+  `sosa:ObservableProperty` replaces. The links from `gcdfo:` classes are now
+  `rdfs:seeAlso` too, and `docs/CONVENTIONS.md` says what such a link may do.
+  `make check-modules` now fails on a `skos:*Match` on an OWL class (ADR-008).
+- `make observed-target`, inside `make test`, fails when a class is both an
+  observed value and a target or limit once smn is loaded. smn 0.0.3 and this
+  ontology together had two such classes, and neither file showed it alone.
+- Parallel runs of `scripts/check-term-kinds.sh` no longer share a result file.
 
 ### Fixed
 - **The `ontology-ci` pre-push hook can fail now.** Its command ended in

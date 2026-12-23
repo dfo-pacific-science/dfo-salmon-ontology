@@ -2,7 +2,12 @@
 
 ## Status
 
-Accepted
+Accepted. **Two decisions ended on 2026-12-23.** The decision to keep `skos:*Match` between classes
+ended by the condition it states: smn 0.0.4 moved its default build off that idiom. The rows that
+this ADR retargeted at `smn:` terms are removed, because a mapping whose subject is an `smn:` term
+belongs in smn. The overlays now hold `rdfs:seeAlso` links from `gcdfo:` classes, one `gcdfo:`
+property link to RO, and the SOSA to PROV links, and `make check-modules` runs the class lint. The
+counts below describe the smn commits that the table names.
 
 ## Context
 

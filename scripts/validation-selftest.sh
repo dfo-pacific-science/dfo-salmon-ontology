@@ -14,7 +14,7 @@
 # incidental one. It runs inside `make test`, so a change that makes a
 # gate vacuous again fails CI instead of waiting for a reader to notice.
 #
-# Four checks. Each states what would retire it.
+# Five checks. Each states what would retire it.
 #
 #   1. SHACL. scripts/shacl-validate.sh over tests/fixtures/shacl/
 #      invalid-survey-data.ttl must fail, must report every message that
@@ -37,6 +37,10 @@
 #      upgrade that changed the default -- fails here with the diff, so the
 #      profile cannot quietly become a replacement again. Retires with
 #      check 3; the same ROBOT feature would make both moot.
+#   5. Observed and target. scripts/check-observed-target.sh over
+#      tests/fixtures/robot/observed-and-target.ttl must fail and must name
+#      ex:Bad only. The fixture is wrong only together with smn, so this also
+#      proves that the check loads smn. Retires with that check.
 
 set -euo pipefail
 
@@ -159,6 +163,18 @@ if [ "$actual_diff" = "$expected_diff" ]; then
 else
   fail "$PROFILE_FILE differs from ROBOT's default profile in more than the two documented downgrades. Re-derive it from the default (see docs/ROBOT_SETUP.md). Diff (- default, + ours):"
   printf '%s\n' "$actual_diff" | sed 's/^/     /'
+fi
+
+# --------------------------------------------- 5. Observed and target
+echo ""
+echo "── Observed-and-target check vs $FIXTURES/robot/observed-and-target.ttl"
+observed_log="$OUT_DIR/observed-and-target.log"
+if ROBOT_JAR="$ROBOT_JAR" ROBOT_CATALOG="$ROBOT_CATALOG" ./scripts/check-observed-target.sh "$FIXTURES/robot/observed-and-target.ttl" > "$observed_log" 2>&1; then
+  fail "The observed-and-target check PASSED its broken fixture (see $observed_log). It may not be loading smn."
+elif [ "$(grep -o 'observed-and-target#[A-Za-z]*' "$observed_log" | sort -u)" = "observed-and-target#Bad" ]; then
+  echo "✅ Observed-and-target check rejected the fixture, and named only ex:Bad"
+else
+  fail "The observed-and-target check failed, but not on ex:Bad alone (see $observed_log)"
 fi
 
 echo ""

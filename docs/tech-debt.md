@@ -140,30 +140,6 @@ committed artifact matches a deterministic run.
 `ontology/views/wsp-composite-escapement-view.ttl` produce byte-identical
 `.graphml` output.
 
-### 2026-08-16 — Alignment overlays restate mappings the shared layer already owns
-
-**What**: `ontology/modules/alignment-main.ttl` and `alignment-research.ttl` assert
-cross-framework `skos:*Match` rows that the imported `smn` closure already asserts —
-`sosa:Observation`↔`dwc:Occurrence`, `sosa:Sample`↔`dwc:MaterialEntity`,
-`sosa:Procedure`↔`dwc:Protocol`, `sosa:Property`↔`iadopt:Property` and, after the ADR-008
-retarget, several `smn:` class and property bridges. Where the restatement agrees it is a
-duplicate triple in the merged closure and changes nothing.
-
-**Why it is debt**: where a restatement *disagrees*, it silently contradicts upstream. Two
-cases found on 2026-08-16: `sosa:Sampling skos:closeMatch dwc:Event` against upstream's
-`skos:broadMatch` (fixed, ADR-008), and `iadopt:Variable skos:closeMatch sosa:Property`
-against upstream's more precise `skos:closeMatch sosa:ObservableProperty` (left as-is —
-changing a crosswalk claim is a domain decision, not a review fix).
-
-**Impact**: low and now bounded. `make check-modules` fails on any pair carrying two
-different `skos:*Match` predicates, so a future divergence of this shape cannot land quietly.
-It does not catch a restatement that is merely looser than upstream, like the
-`iadopt:Variable` row.
-
-**Intended fix**: decide per row whether the overlay should own a cross-framework mapping at
-all. Rows that only echo `smn` belong upstream; the overlays should carry what DFO adds. Do
-this with a domain reviewer, not as a cleanup pass.
-
 ### 2026-08-25 — Regulation-derived value lists are hand-committed, and nothing re-checks them against the source
 
 **What**: the repo now carries 652 SKOS concepts transcribed from one external
@@ -278,6 +254,18 @@ definition defines a term, it does not give file paths.
 the repository.
 
 ## Resolved Technical Debt
+
+### 2026-08-16 — Alignment overlays restate mappings the shared layer already owns
+
+**Resolved Date**: 2026-12-23
+**Resolution**: smn 0.0.4 changed the class-to-class `skos:*Match` rows of its default build to `rdfs:seeAlso`, so the
+copies in `alignment-main.ttl` and `alignment-research.ttl` no longer agreed with upstream. The
+copies are removed, except `gcdfo:FisheriesReferencePointLower rdfs:seeAlso iadopt:Constraint`,
+which smn states too, and the overlays carry only links from `gcdfo:` terms and the SOSA to PROV
+links, which smn's flat file does not carry. One removed row was not a copy: `iadopt:Variable
+skos:closeMatch sosa:Property`. smn's narrower `iadopt:Variable rdfs:seeAlso
+sosa:ObservableProperty` replaces it. `make check-modules` fails if a `skos:*Match` on an OWL
+class comes back.
 
 ### 2026-09-14 — A failed `make docs-widoco` could re-baseline WebVOWL output to raw generator bytes
 

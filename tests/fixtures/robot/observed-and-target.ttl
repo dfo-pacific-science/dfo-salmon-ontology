@@ -1,0 +1,16 @@
+# Broken on purpose, for scripts/validation-selftest.sh. Not part of the
+# ontology. This file alone says only that ex:Bad is a catch abundance and a
+# target. That smn:CatchAbundance is an observed value is in smn, so the check
+# reports ex:Bad only if it loads smn as well.
+@prefix ex:   <https://example.org/observed-and-target#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix smn:  <https://w3id.org/smn/> .
+
+<https://example.org/observed-and-target> a owl:Ontology ;
+  owl:imports <https://w3id.org/smn> .
+
+ex:Bad a owl:Class ;
+  rdfs:subClassOf smn:CatchAbundance, smn:TargetOrLimitRateOrAbundance .
+ex:GoodObserved a owl:Class ; rdfs:subClassOf smn:CatchAbundance .
+ex:GoodTarget a owl:Class ; rdfs:subClassOf smn:TargetOrLimitRateOrAbundance .

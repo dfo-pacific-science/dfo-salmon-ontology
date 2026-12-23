@@ -99,7 +99,6 @@
     { "id" : "12", "type" : "owl:Class" },
     { "id" : "14", "type" : "owl:Class" },
     { "id" : "16", "type" : "owl:Class" },
-    { "id" : "17", "type" : "owl:Class" },
     { "id" : "19", "type" : "owl:Class" },
     { "id" : "21", "type" : "owl:Class" },
     { "id" : "22", "type" : "owl:Class" },
@@ -113,7 +112,6 @@
     { "id" : "34", "type" : "owl:Class" },
     { "id" : "35", "type" : "owl:Class" },
     { "id" : "36", "type" : "owl:Class" },
-    { "id" : "37", "type" : "owl:Thing" },
     { "id" : "40", "type" : "owl:Class" },
     { "id" : "41", "type" : "owl:Class" },
     { "id" : "43", "type" : "owl:Class" },
@@ -147,7 +145,6 @@
     { "id" : "81", "type" : "owl:Class" },
     { "id" : "82", "type" : "owl:Class" },
     { "id" : "85", "type" : "owl:Class" },
-    { "id" : "86", "type" : "owl:Class" },
     { "id" : "87", "type" : "owl:Class" },
     { "id" : "89", "type" : "owl:Class" },
     { "id" : "90", "type" : "owl:Class" },
@@ -220,8 +217,6 @@
     { "id" : "203", "type" : "rdfs:Datatype" },
     { "id" : "205", "type" : "owl:Class" },
     { "id" : "210", "type" : "owl:Class" },
-    { "id" : "211", "type" : "owl:Class" },
-    { "id" : "212", "type" : "owl:Class" },
     { "id" : "213", "type" : "owl:Class" },
     { "id" : "216", "type" : "owl:Class" },
     { "id" : "217", "type" : "owl:Class" },
@@ -229,7 +224,6 @@
     { "id" : "222", "type" : "owl:Class" },
     { "id" : "224", "type" : "owl:Class" },
     { "id" : "231", "type" : "owl:unionOf" },
-    { "id" : "232", "type" : "owl:Class" },
     { "id" : "236", "type" : "owl:Class" },
     { "id" : "237", "type" : "owl:Class" },
     { "id" : "238", "type" : "owl:Class" },
@@ -243,7 +237,10 @@
     { "id" : "271", "type" : "owl:Class" },
     { "id" : "272", "type" : "owl:Class" },
     { "id" : "308", "type" : "owl:Class" },
-    { "id" : "328", "type" : "owl:Class" }
+    { "id" : "328", "type" : "owl:Class" },
+    { "id" : "331", "type" : "owl:Class" },
+    { "id" : "332", "type" : "owl:Thing" },
+    { "id" : "333", "type" : "owl:Thing" }
   ],
   "classAttribute" : [
     {
@@ -283,7 +280,6 @@
         ]
       },
       "label" : { "IRI-based" : "ObservedExploitationRate", "en" : "Observed exploitation rate" },
-      "subClasses" : [ "4" ],
       "id" : "1",
       "superClasses" : [ "36", "2" ]
     },
@@ -298,12 +294,6 @@
             "identifier" : "IAO_0000115",
             "language" : "en",
             "value" : "The proportion of returning adult salmon removed by fishing activity over a defined period.",
-            "type" : "label"
-          },
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "A fishing mortality rate expressed as the proportion of the total return removed by fishing over a specified assessment period.",
             "type" : "label"
           }
         ],
@@ -330,9 +320,12 @@
       },
       "label" : { "IRI-based" : "ExploitationRate", "en" : "Exploitation rate" },
       "subClasses" : [ "43", "1", "4" ],
+      "comment" : {
+        "en" : "DFO profile note: before December 2026 this ontology worded the definition as: A fishing mortality rate expressed as the proportion of the total return removed by fishing over a specified assessment period."
+      },
       "attributes" : [ "external" ],
       "id" : "2",
-      "superClasses" : [ "66", "55" ]
+      "superClasses" : [ "55" ]
     },
     {
       "iri" : "https://w3id.org/smn/TotalExploitationRate",
@@ -372,7 +365,7 @@
       "label" : { "IRI-based" : "TotalExploitationRate", "en" : "Total exploitation rate" },
       "attributes" : [ "external" ],
       "id" : "4",
-      "superClasses" : [ "1", "2" ]
+      "superClasses" : [ "2" ]
     },
     {
       "iri" : "http://rs.tdwg.org/dwc/terms/Occurrence",
@@ -435,7 +428,7 @@
       "subClasses" : [ "60", "8", "125", "113", "126" ],
       "attributes" : [ "external" ],
       "id" : "9",
-      "superClasses" : [ "17" ]
+      "superClasses" : [ "331" ]
     },
     {
       "iri" : "https://w3id.org/smn/alevin",
@@ -526,27 +519,12 @@
       "superClasses" : [ "7" ]
     },
     {
-      "iri" : "http://www.w3.org/ns/sosa/Property",
-      "baseIri" : "http://www.w3.org/ns/sosa",
-      "instances" : 0,
-      "label" : { "IRI-based" : "Property" },
-      "subClasses" : [ "9" ],
-      "attributes" : [ "external" ],
-      "id" : "17"
-    },
-    {
       "iri" : "https://w3id.org/smn/StockAssessment",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
       "annotations" : {
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "The scientific process of analyzing data to estimate the abundance and productivity of fish stocks in the past, present, and future. It is the backbone of successful science-based fisheries management",
-            "type" : "label"
-          },
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
@@ -573,6 +551,9 @@
         ]
       },
       "label" : { "IRI-based" : "StockAssessment", "en" : "Stock assessment" },
+      "comment" : {
+        "en" : "DFO profile note: before December 2026 this ontology worded the definition as: The scientific process of analyzing data to estimate the abundance and productivity of fish stocks in the past, present, and future. It is the backbone of successful science-based fisheries management"
+      },
       "attributes" : [ "external" ],
       "id" : "19",
       "superClasses" : [ "7" ]
@@ -949,7 +930,7 @@
       "baseIri" : "http://www.w3.org/ns/sosa",
       "instances" : 0,
       "annotations" : {
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/Occurrence", "type" : "iri" } ]
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/Occurrence", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "Observation" },
       "subClasses" : [ "34" ],
@@ -1037,12 +1018,11 @@
         ]
       },
       "label" : { "IRI-based" : "ObservedRateOrAbundance", "en" : "Observed rate or abundance" },
-      "subClasses" : [ "1", "35", "44", "72", "99", "114", "143", "159", "187", "191", "200", "210", "224", "237", "238", "239" ],
+      "subClasses" : [ "1", "35", "44", "72", "98", "99", "114", "143", "153", "159", "187", "191", "200", "210", "224", "237", "238", "239" ],
       "attributes" : [ "external" ],
       "id" : "36",
       "superClasses" : [ "55" ]
     },
-    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "37", "label" : { "undefined" : "Thing" } },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#RemovalReference",
       "baseIri" : "https://w3id.org/gcdfo/salmon",
@@ -1081,17 +1061,7 @@
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-        "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "Reference points are used as targets to achieve or as limits to avoid.",
-            "type" : "label"
-          },
-          { "identifier" : "IAO_0000115", "language" : "en", "value" : "A target or limit used to guide management actions.", "type" : "label" }
-        ],
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ],
+        "IAO_0000115" : [ { "identifier" : "IAO_0000115", "language" : "en", "value" : "A target or limit used to guide management actions.", "type" : "label" } ],
         "IAO_0000119" : [
           {
             "identifier" : "IAO_0000119",
@@ -1100,11 +1070,8 @@
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#FisheriesManagementTheme", "type" : "iri" }
-        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -1112,11 +1079,18 @@
             "value" : "https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#FisheriesManagementTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "ReferencePoint", "en" : "Reference point" },
       "subClasses" : [ "51", "109", "40" ],
-      "comment" : { "en" : "DFO profile note: this ontology applies `smn:ReferencePoint` in DFO fisheries-management and assessment workflows." },
+      "comment" : {
+        "en" : "DFO profile note: this ontology applies `smn:ReferencePoint` in DFO fisheries-management and assessment workflows. Before December 2026 this ontology worded the definition as: Reference points are used as targets to achieve or as limits to avoid."
+      },
       "attributes" : [ "external" ],
       "id" : "41",
       "superClasses" : [ "47" ]
@@ -1306,8 +1280,8 @@
           }
         ],
         "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "FRP-L", "type" : "label" } ],
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ],
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ],
         "theme" : [
           { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
           { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
@@ -1328,12 +1302,6 @@
       "annotations" : {
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan.",
-            "type" : "label"
-          },
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
@@ -1366,6 +1334,9 @@
       },
       "label" : { "IRI-based" : "LimitReferencePoint", "en" : "Limit reference point" },
       "subClasses" : [ "50" ],
+      "comment" : {
+        "en" : "DFO profile note: before December 2026 this ontology worded the definition as: A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan."
+      },
       "attributes" : [ "external" ],
       "id" : "51",
       "superClasses" : [ "41" ]
@@ -1528,7 +1499,6 @@
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "IAO_0000115" : [
           {
             "identifier" : "IAO_0000115",
@@ -1537,7 +1507,6 @@
             "type" : "label"
           }
         ],
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest", "type" : "iri" } ],
         "IAO_0000119" : [
           {
             "identifier" : "IAO_0000119",
@@ -1546,10 +1515,8 @@
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" }
-        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -1557,10 +1524,14 @@
             "value" : "https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "ReportingOrManagementStratum", "en" : "Reporting or management stratum" },
-      "subClasses" : [ "64", "68", "74", "76", "78", "328" ],
+      "subClasses" : [ "64", "68", "74", "76", "328" ],
       "attributes" : [ "external" ],
       "id" : "65",
       "superClasses" : [ "47" ]
@@ -1572,12 +1543,6 @@
       "annotations" : {
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY.",
-            "type" : "label"
-          },
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
@@ -1608,7 +1573,10 @@
         ]
       },
       "label" : { "IRI-based" : "TargetOrLimitRateOrAbundance", "en" : "Target or limit rate or abundance" },
-      "subClasses" : [ "43", "2" ],
+      "subClasses" : [ "43" ],
+      "comment" : {
+        "en" : "DFO profile note: before December 2026 this ontology worded the definition as: A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."
+      },
       "attributes" : [ "external" ],
       "id" : "66",
       "superClasses" : [ "55" ]
@@ -1618,22 +1586,14 @@
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "IAO_0000115" : [
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
             "value" : "An operationally defined grouping of salmon used for assessment and management purposes.",
             "type" : "label"
-          },
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "An operationally-defined grouping of salmon used for assessment and management purposes. A stock is a management unit or reporting stratum, not a biological organism.",
-            "type" : "label"
           }
         ],
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest", "type" : "iri" } ],
         "IAO_0000119" : [
           {
             "identifier" : "IAO_0000119",
@@ -1642,12 +1602,9 @@
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#FisheriesManagementTheme", "type" : "iri" }
-        ],
         "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Fish stock", "type" : "label" } ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -1655,9 +1612,17 @@
             "value" : "https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#FisheriesManagementTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "Stock", "en" : "Stock" },
+      "comment" : {
+        "en" : "DFO profile note: before December 2026 this ontology worded the definition as: An operationally-defined grouping of salmon used for assessment and management purposes. A stock is a management unit or reporting stratum, not a biological organism."
+      },
       "attributes" : [ "external" ],
       "id" : "68",
       "superClasses" : [ "65" ]
@@ -5309,15 +5274,7 @@
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest", "type" : "iri" } ],
         "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "A reporting and assessment stratum identifying monitored indicator streams that provide representative indices of spawner abundance for nearby streams.",
-            "type" : "label"
-          },
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
@@ -5326,17 +5283,21 @@
           }
         ],
         "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Indicator stream", "type" : "label" } ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://www.salmonexplorer.ca/methods/glossary.html", "type" : "iri" } ],
         "theme" : [
           { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
           { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
           { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" }
-        ],
-        "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://www.salmonexplorer.ca/methods/glossary.html", "type" : "iri" } ]
+        ]
       },
       "label" : { "IRI-based" : "IndicatorRiver", "en" : "Indicator river" },
+      "comment" : {
+        "en" : "DFO profile note: before December 2026 this ontology worded the definition as: A reporting and assessment stratum identifying monitored indicator streams that provide representative indices of spawner abundance for nearby streams."
+      },
       "attributes" : [ "external" ],
       "id" : "78",
-      "superClasses" : [ "65", "101" ]
+      "superClasses" : [ "101" ]
     },
     {
       "iri" : "https://w3id.org/smn/Measurement",
@@ -5398,15 +5359,7 @@
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/Sampling", "type" : "iri" } ],
         "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "A field event that collects information about key fish stocks to track their status, and track progress to implement fishery policies and measures for these stocks.",
-            "type" : "label"
-          },
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
@@ -5422,10 +5375,8 @@
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" }
-        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/Sampling", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -5433,37 +5384,29 @@
             "value" : "https://www.dfo-mpo.gc.ca/reports-rapports/regs/sff-cpd/survey-sondage/about-propos-en.html",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "SurveyEvent", "en" : "Survey event" },
       "subClasses" : [ "87" ],
       "comment" : {
-        "en" : "Mirror updated 2026-08-13: the sosa:Sampling superclass was removed to match upstream, which demoted that claim to skos:closeMatch (smn alignment pass, finding F7)."
+        "en" : "DFO profile note: before December 2026 this ontology worded the definition as: A field event that collects information about key fish stocks to track their status, and track progress to implement fishery policies and measures for these stocks."
       },
       "attributes" : [ "external" ],
       "id" : "85",
-      "superClasses" : [ "12", "86" ]
-    },
-    {
-      "iri" : "http://www.w3.org/ns/prov#Activity",
-      "baseIri" : "http://www.w3.org/ns/prov",
-      "instances" : 0,
-      "label" : { "IRI-based" : "Activity" },
-      "subClasses" : [ "85" ],
-      "attributes" : [ "external" ],
-      "id" : "86"
+      "superClasses" : [ "12" ]
     },
     {
       "iri" : "https://w3id.org/smn/EscapementSurveyEvent",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "IAO_0000115" : [
           { "identifier" : "IAO_0000115", "language" : "en", "value" : "A survey event specifically for estimating escapement.", "type" : "label" }
         ],
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/Sampling", "type" : "iri" } ],
-        "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Escapement Survey Event", "type" : "label" } ],
         "IAO_0000119" : [
           {
             "identifier" : "IAO_0000119",
@@ -5472,10 +5415,9 @@
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Escapement survey event", "type" : "label" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/Sampling", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -5483,9 +5425,13 @@
             "value" : "https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
         ]
       },
-      "label" : { "IRI-based" : "EscapementSurveyEvent", "en" : "Escapement Survey Event" },
+      "label" : { "IRI-based" : "EscapementSurveyEvent", "en" : "Escapement survey event" },
       "attributes" : [ "external" ],
       "id" : "87",
       "superClasses" : [ "85" ]
@@ -5526,7 +5472,7 @@
       "baseIri" : "https://w3id.org/iadopt/ont",
       "instances" : 0,
       "annotations" : {
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest", "type" : "iri" } ]
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "Entity" },
       "subClasses" : [ "90" ],
@@ -5574,12 +5520,6 @@
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
-            "value" : "Benchmark value for a metric that helps delineate status zones (for example, the limit reference point for absolute abundance).",
-            "type" : "label"
-          },
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
             "value" : "Benchmark value for a metric used to delineate status categories.",
             "type" : "label"
           }
@@ -5607,7 +5547,9 @@
       },
       "label" : { "IRI-based" : "MetricBenchmark", "en" : "Metric benchmark" },
       "subClasses" : [ "124", "271" ],
-      "comment" : { "en" : "DFO profile note: this ontology applies `smn:MetricBenchmark` in Wild Salmon Policy status-zone workflows." },
+      "comment" : {
+        "en" : "DFO profile note: this ontology applies `smn:MetricBenchmark` in Wild Salmon Policy status-zone workflows. Before December 2026 this ontology worded the definition as: Benchmark value for a metric that helps delineate status zones (for example, the limit reference point for absolute abundance)."
+      },
       "attributes" : [ "external" ],
       "id" : "96",
       "superClasses" : [ "47" ]
@@ -5656,7 +5598,6 @@
       "baseIri" : "https://w3id.org/gcdfo/salmon",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
         "IAO_0000115" : [
           {
             "identifier" : "IAO_0000115",
@@ -5673,10 +5614,8 @@
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#SpawnerAbundanceChange", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -5684,12 +5623,16 @@
             "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "RelativeSpawnerAbundanceChange", "en" : "Relative spawner abundance change" },
       "subClasses" : [ "100", "97" ],
       "id" : "98",
-      "superClasses" : [ "99" ]
+      "superClasses" : [ "36" ]
     },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#SpawnerAbundanceChange",
@@ -5733,7 +5676,6 @@
         ]
       },
       "label" : { "IRI-based" : "SpawnerAbundanceChange", "en" : "Spawner abundance change" },
-      "subClasses" : [ "98" ],
       "id" : "99",
       "superClasses" : [ "36" ]
     },
@@ -6177,9 +6119,7 @@
       "iri" : "http://www.w3.org/ns/sosa/Sampling",
       "baseIri" : "http://www.w3.org/ns/sosa",
       "instances" : 0,
-      "annotations" : {
-        "broadMatch" : [ { "identifier" : "broadMatch", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/Event", "type" : "iri" } ]
-      },
+      "annotations" : { "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/Event", "type" : "iri" } ] },
       "label" : { "IRI-based" : "Sampling" },
       "subClasses" : [ "121" ],
       "attributes" : [ "external" ],
@@ -6261,8 +6201,6 @@
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://qudt.org/vocab/quantitykind/Population", "type" : "iri" } ],
         "IAO_0000115" : [
           {
             "identifier" : "IAO_0000115",
@@ -6271,9 +6209,13 @@
             "type" : "label"
           }
         ],
-        "broadMatch" : [ { "identifier" : "broadMatch", "language" : "undefined", "value" : "http://qudt.org/vocab/quantitykind/Count", "type" : "iri" } ],
-        "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "http://qudt.org/vocab/quantitykind/Population", "type" : "iri" } ],
-        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/individualCount", "type" : "iri" } ]
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://qudt.org/vocab/quantitykind/Count", "type" : "iri" },
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://qudt.org/vocab/quantitykind/Population", "type" : "iri" },
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/individualCount", "type" : "iri" }
+        ],
+        "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "http://qudt.org/vocab/quantitykind/Population", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "Abundance", "en" : "Abundance" },
       "comment" : {
@@ -7274,10 +7216,7 @@
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
             "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-            "prefLabel" : [
-              { "identifier" : "prefLabel", "language" : "en", "value" : "Salmon origin scheme", "type" : "label" },
-              { "identifier" : "prefLabel", "language" : "en", "value" : "Salmon Origin Scheme", "type" : "label" }
-            ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Salmon origin scheme", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -8966,7 +8905,10 @@
                 "type" : "label"
               }
             ],
-            "iadoptConstraint" : [ { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ReturnYear", "type" : "iri" } ],
+            "iadoptConstraint" : [
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ReturnYear", "type" : "iri" },
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/smn/SpawnerStageContext", "type" : "iri" }
+            ],
             "theme" : [
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
@@ -8988,9 +8930,7 @@
                 "type" : "iri"
               }
             ],
-            "iadoptProperty" : [
-              { "identifier" : "iadoptProperty", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#SpawnerAbundance", "type" : "iri" }
-            ],
+            "iadoptProperty" : [ { "identifier" : "iadoptProperty", "language" : "undefined", "value" : "https://w3id.org/smn/Abundance", "type" : "iri" } ],
             "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ]
           },
           "labels" : { "IRI-based" : "GenerationalAverageAbundance", "en" : "Generational average abundance" }
@@ -16812,7 +16752,6 @@
       "baseIri" : "https://w3id.org/gcdfo/salmon",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
         "IAO_0000115" : [
           {
             "identifier" : "IAO_0000115",
@@ -16829,9 +16768,9 @@
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#SpawnerAbundancePercentile", "type" : "iri" }
         ],
         "source" : [
           {
@@ -16840,12 +16779,16 @@
             "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "RelativeSpawnerAbundancePercentile", "en" : "Relative spawner abundance percentile" },
       "subClasses" : [ "152", "155" ],
       "id" : "153",
-      "superClasses" : [ "159" ]
+      "superClasses" : [ "36" ]
     },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#RelativeWildSpawnerAbundancePercentile",
@@ -16928,7 +16871,6 @@
         ]
       },
       "label" : { "IRI-based" : "SpawnerAbundancePercentile", "en" : "Spawner abundance percentile" },
-      "subClasses" : [ "153" ],
       "id" : "159",
       "superClasses" : [ "36" ]
     },
@@ -17206,7 +17148,7 @@
       "baseIri" : "https://w3id.org/iadopt/ont",
       "instances" : 0,
       "annotations" : {
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/ObservableProperty", "type" : "iri" } ]
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/ObservableProperty", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "Variable" },
       "attributes" : [ "external" ],
@@ -17356,14 +17298,11 @@
       "id" : "210",
       "superClasses" : [ "36" ]
     },
-    { "instances" : 0, "union" : [ "65", "64" ], "attributes" : [ "union", "anonymous" ], "id" : "211" },
-    { "instances" : 0, "union" : [ "65", "64" ], "attributes" : [ "union", "anonymous" ], "id" : "212" },
     {
       "iri" : "https://w3id.org/smn/EscapementEstimate",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "IAO_0000115" : [
           {
             "identifier" : "IAO_0000115",
@@ -17372,7 +17311,6 @@
             "type" : "label"
           }
         ],
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/Result", "type" : "iri" } ],
         "IAO_0000119" : [
           {
             "identifier" : "IAO_0000119",
@@ -17381,10 +17319,8 @@
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/Result", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -17392,6 +17328,10 @@
             "value" : "https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "EscapementEstimate", "en" : "Escapement estimate" },
@@ -17400,7 +17340,7 @@
       },
       "attributes" : [ "external" ],
       "id" : "213",
-      "superClasses" : [ "232", "55" ]
+      "superClasses" : [ "55" ]
     },
     {
       "iri" : "http://purl.obolibrary.org/obo/IAO_0000104",
@@ -18042,20 +17982,11 @@
     },
     { "instances" : 0, "union" : [ "65", "25" ], "attributes" : [ "union", "anonymous" ], "id" : "231" },
     {
-      "iri" : "http://www.w3.org/ns/sosa/Result",
-      "baseIri" : "http://www.w3.org/ns/sosa",
-      "instances" : 0,
-      "label" : { "IRI-based" : "Result" },
-      "subClasses" : [ "213" ],
-      "attributes" : [ "external" ],
-      "id" : "232"
-    },
-    {
       "iri" : "http://www.w3.org/ns/sosa/Procedure",
       "baseIri" : "http://www.w3.org/ns/sosa",
       "instances" : 0,
       "annotations" : {
-        "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "https://rs.tdwg.org/dwc/dp/terms/Protocol", "type" : "iri" } ]
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://rs.tdwg.org/dwc/dp/terms/Protocol", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "Procedure" },
       "individuals" : [
@@ -18502,9 +18433,9 @@
       "baseIri" : "http://www.w3.org/ns/sosa",
       "instances" : 0,
       "annotations" : {
-        "closeMatch" : [
-          { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/MaterialSample", "type" : "iri" },
-          { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/MaterialEntity", "type" : "iri" }
+        "seeAlso" : [
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/MaterialEntity", "type" : "iri" },
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/MaterialSample", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "Sample" },
@@ -18725,7 +18656,18 @@
       "label" : { "IRI-based" : "PacificFisheryManagementSubarea", "en" : "Pacific fishery management subarea" },
       "id" : "328",
       "superClasses" : [ "65" ]
-    }
+    },
+    {
+      "iri" : "http://www.w3.org/ns/sosa/ObservableProperty",
+      "baseIri" : "http://www.w3.org/ns/sosa",
+      "instances" : 0,
+      "label" : { "IRI-based" : "ObservableProperty" },
+      "subClasses" : [ "9" ],
+      "attributes" : [ "external" ],
+      "id" : "331"
+    },
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "332", "label" : { "undefined" : "Thing" } },
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "333", "label" : { "undefined" : "Thing" } }
   ],
   "property" : [
     { "id" : "0", "type" : "rdfs:SubClassOf" },
@@ -18740,21 +18682,16 @@
     { "id" : "27", "type" : "owl:objectProperty" },
     { "id" : "30", "type" : "owl:objectProperty" },
     { "id" : "32", "type" : "owl:objectProperty" },
-    { "id" : "38", "type" : "owl:objectProperty" },
-    { "id" : "39", "type" : "rdfs:SubClassOf" },
     { "id" : "42", "type" : "rdfs:SubClassOf" },
     { "id" : "45", "type" : "rdfs:SubClassOf" },
     { "id" : "48", "type" : "rdfs:SubClassOf" },
     { "id" : "54", "type" : "rdfs:SubClassOf" },
-    { "id" : "56", "type" : "owl:objectProperty" },
     { "id" : "58", "type" : "rdfs:SubClassOf" },
     { "id" : "63", "type" : "rdfs:SubClassOf" },
     { "id" : "67", "type" : "rdfs:SubClassOf" },
     { "id" : "73", "type" : "rdfs:SubClassOf" },
     { "id" : "75", "type" : "rdfs:SubClassOf" },
-    { "id" : "77", "type" : "rdfs:SubClassOf" },
     { "id" : "83", "type" : "owl:objectProperty" },
-    { "id" : "84", "type" : "owl:objectProperty" },
     { "id" : "88", "type" : "rdfs:SubClassOf" },
     { "id" : "95", "type" : "rdfs:SubClassOf" },
     { "id" : "102", "type" : "rdfs:SubClassOf" },
@@ -18775,7 +18712,6 @@
     { "id" : "151", "type" : "rdfs:SubClassOf" },
     { "id" : "154", "type" : "rdfs:SubClassOf" },
     { "id" : "156", "type" : "owl:datatypeProperty" },
-    { "id" : "158", "type" : "rdfs:SubClassOf" },
     { "id" : "160", "type" : "rdfs:SubClassOf" },
     { "id" : "162", "type" : "rdfs:SubClassOf" },
     { "id" : "163", "type" : "rdfs:SubClassOf" },
@@ -18806,9 +18742,7 @@
     { "id" : "207", "type" : "rdfs:SubClassOf" },
     { "id" : "208", "type" : "rdfs:SubClassOf" },
     { "id" : "209", "type" : "rdfs:SubClassOf" },
-    { "id" : "214", "type" : "rdfs:SubClassOf" },
     { "id" : "215", "type" : "rdfs:SubClassOf" },
-    { "id" : "218", "type" : "owl:objectProperty" },
     { "id" : "219", "type" : "rdf:Property" },
     { "id" : "221", "type" : "rdf:Property" },
     { "id" : "223", "type" : "rdf:Property" },
@@ -18818,7 +18752,6 @@
     { "id" : "229", "type" : "owl:objectProperty" },
     { "id" : "233", "type" : "rdfs:SubClassOf" },
     { "id" : "234", "type" : "rdfs:SubClassOf" },
-    { "id" : "235", "type" : "rdfs:SubClassOf" },
     { "id" : "242", "type" : "owl:objectProperty" },
     { "id" : "243", "type" : "rdfs:SubClassOf" },
     { "id" : "244", "type" : "rdfs:SubClassOf" },
@@ -18831,7 +18764,6 @@
     { "id" : "252", "type" : "rdfs:SubClassOf" },
     { "id" : "253", "type" : "rdfs:SubClassOf" },
     { "id" : "254", "type" : "rdfs:SubClassOf" },
-    { "id" : "255", "type" : "rdfs:SubClassOf" },
     { "id" : "256", "type" : "rdfs:SubClassOf" },
     { "id" : "257", "type" : "rdfs:SubClassOf" },
     { "id" : "258", "type" : "rdfs:SubClassOf" },
@@ -18848,21 +18780,18 @@
     { "id" : "274", "type" : "rdfs:SubClassOf" },
     { "id" : "275", "type" : "rdfs:SubClassOf" },
     { "id" : "276", "type" : "rdfs:SubClassOf" },
-    { "id" : "277", "type" : "rdfs:SubClassOf" },
     { "id" : "278", "type" : "rdfs:SubClassOf" },
     { "id" : "279", "type" : "rdfs:SubClassOf" },
     { "id" : "280", "type" : "rdfs:SubClassOf" },
     { "id" : "281", "type" : "rdfs:SubClassOf" },
     { "id" : "282", "type" : "rdfs:SubClassOf" },
     { "id" : "283", "type" : "owl:objectProperty" },
-    { "id" : "284", "type" : "owl:objectProperty" },
     { "id" : "285", "type" : "rdfs:SubClassOf" },
     { "id" : "286", "type" : "rdfs:SubClassOf" },
     { "id" : "287", "type" : "rdfs:SubClassOf" },
     { "id" : "288", "type" : "rdfs:SubClassOf" },
     { "id" : "289", "type" : "rdfs:SubClassOf" },
     { "id" : "290", "type" : "rdfs:SubClassOf" },
-    { "id" : "291", "type" : "rdfs:SubClassOf" },
     { "id" : "292", "type" : "rdfs:SubClassOf" },
     { "id" : "293", "type" : "rdfs:SubClassOf" },
     { "id" : "294", "type" : "owl:objectProperty" },
@@ -18897,7 +18826,15 @@
     { "id" : "324", "type" : "rdfs:SubClassOf" },
     { "id" : "325", "type" : "rdfs:SubClassOf" },
     { "id" : "329", "type" : "rdfs:SubClassOf" },
-    { "id" : "330", "type" : "rdfs:SubClassOf" }
+    { "id" : "330", "type" : "rdfs:SubClassOf" },
+    { "id" : "334", "type" : "owl:objectProperty" },
+    { "id" : "335", "type" : "owl:objectProperty" },
+    { "id" : "336", "type" : "owl:objectProperty" },
+    { "id" : "337", "type" : "owl:objectProperty" },
+    { "id" : "338", "type" : "owl:objectProperty" },
+    { "id" : "339", "type" : "rdfs:SubClassOf" },
+    { "id" : "340", "type" : "rdfs:SubClassOf" },
+    { "id" : "341", "type" : "rdfs:SubClassOf" }
   ],
   "propertyAttribute" : [
     { "range" : "2", "domain" : "1", "attributes" : [ "object", "anonymous" ], "id" : "0" },
@@ -18946,10 +18883,10 @@
     {
       "iri" : "http://purl.obolibrary.org/obo/RO_0002351",
       "baseIri" : "http://purl.obolibrary.org/obo",
-      "range" : "37",
+      "range" : "332",
       "label" : { "IRI-based" : "RO_0002351" },
-      "domain" : "37",
-      "subproperty" : [ "24", "38" ],
+      "domain" : "332",
+      "subproperty" : [ "24", "335" ],
       "attributes" : [ "object", "external" ],
       "id" : "27"
     },
@@ -19005,60 +18942,15 @@
       "id" : "32",
       "inverse" : "30"
     },
-    {
-      "iri" : "https://w3id.org/smn/hasPopulation",
-      "inverse" : "218",
-      "baseIri" : "https://w3id.org/smn",
-      "range" : "25",
-      "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-        "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "Relates a reporting or management stratum to one of its constituent populations.",
-            "type" : "label"
-          },
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "Relates a Conservation Unit to one of its constituent populations.",
-            "type" : "label"
-          }
-        ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-        ]
-      },
-      "label" : { "IRI-based" : "hasPopulation", "en" : "has population" },
-      "superproperty" : [ "27" ],
-      "domain" : "211",
-      "comment" : { "en" : "DFO profile note: within this ontology, `smn:hasPopulation` is primarily used for ConservationUnit-to-Population composition." },
-      "attributes" : [ "object", "external" ],
-      "id" : "38"
-    },
-    { "range" : "1", "domain" : "4", "attributes" : [ "object", "anonymous" ], "id" : "39" },
     { "range" : "2", "domain" : "43", "attributes" : [ "object", "anonymous" ], "id" : "42" },
     { "range" : "47", "domain" : "46", "attributes" : [ "object", "anonymous" ], "id" : "45" },
     { "range" : "47", "domain" : "49", "attributes" : [ "object", "anonymous" ], "id" : "48" },
     { "range" : "47", "domain" : "55", "attributes" : [ "object", "anonymous" ], "id" : "54" },
-    {
-      "iri" : "https://w3id.org/smn/characteristicFor",
-      "baseIri" : "https://w3id.org/smn",
-      "range" : "57",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
-      "label" : { "IRI-based" : "characteristicFor", "en" : "characteristic for" },
-      "domain" : "17",
-      "attributes" : [ "object", "external" ],
-      "id" : "56"
-    },
     { "range" : "60", "domain" : "59", "attributes" : [ "object", "anonymous" ], "id" : "58" },
     { "range" : "65", "domain" : "64", "attributes" : [ "object", "anonymous" ], "id" : "63" },
     { "range" : "65", "domain" : "68", "attributes" : [ "object", "anonymous" ], "id" : "67" },
     { "range" : "65", "domain" : "74", "attributes" : [ "object", "anonymous" ], "id" : "73" },
     { "range" : "65", "domain" : "76", "attributes" : [ "object", "anonymous" ], "id" : "75" },
-    { "range" : "65", "domain" : "78", "attributes" : [ "object", "anonymous" ], "id" : "77" },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#isTargetOrLimitForObservedExploitationRate",
       "baseIri" : "https://w3id.org/gcdfo/salmon",
@@ -19084,16 +18976,6 @@
       "attributes" : [ "object" ],
       "id" : "83",
       "inverse" : "283"
-    },
-    {
-      "iri" : "https://w3id.org/smn/observedTaxonSpecies",
-      "baseIri" : "https://w3id.org/smn",
-      "range" : "53",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
-      "label" : { "IRI-based" : "observedTaxonSpecies", "en" : "observed taxon species" },
-      "domain" : "33",
-      "attributes" : [ "object", "external" ],
-      "id" : "84"
     },
     { "range" : "47", "domain" : "89", "attributes" : [ "object", "anonymous" ], "id" : "88" },
     { "range" : "47", "domain" : "96", "attributes" : [ "object", "anonymous" ], "id" : "95" },
@@ -19136,7 +19018,7 @@
         ]
       },
       "label" : { "IRI-based" : "returnYear", "en" : "return year" },
-      "domain" : "37",
+      "domain" : "332",
       "attributes" : [ "datatype", "external" ],
       "id" : "106"
     },
@@ -19247,9 +19129,9 @@
     {
       "iri" : "http://www.w3.org/ns/prov#used",
       "baseIri" : "http://www.w3.org/ns/prov",
-      "range" : "37",
+      "range" : "332",
       "label" : { "IRI-based" : "used" },
-      "domain" : "37",
+      "domain" : "332",
       "subproperty" : [ "116", "225" ],
       "attributes" : [ "object", "external" ],
       "id" : "120"
@@ -19257,7 +19139,7 @@
     {
       "iri" : "http://www.w3.org/ns/dqv#inDimension",
       "baseIri" : "http://www.w3.org/ns/dqv",
-      "range" : "37",
+      "range" : "332",
       "annotations" : {
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "http://www.w3.org/ns/dqv#", "type" : "iri" } ],
         "IAO_0000115" : [
@@ -19271,7 +19153,7 @@
         "IAO_0000119" : [ { "identifier" : "IAO_0000119", "language" : "undefined", "value" : "https://www.w3.org/TR/vocab-dqv/", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "inDimension", "en" : "in dimension" },
-      "domain" : "37",
+      "domain" : "332",
       "comment" : {
         "en" : "Dimensions are meant to systematically organize metrics, quality certificates and quality annotations. The Data Quality Vocabulary defines no specific cardinality constraints for dqv:inDimension, since distinct quality frameworks might have different perspectives over a metric. A metric may therefore be associated to more than one dimension. However, those who define new quality metrics should try to avoid this as much as possible and assign only one dimension to the metrics they define. More than one dimension can be indicated for each quality annotation or certificate."
       },
@@ -19318,11 +19200,10 @@
         ]
       },
       "label" : { "IRI-based" : "catchYear", "en" : "catch year" },
-      "domain" : "37",
+      "domain" : "332",
       "attributes" : [ "datatype", "external" ],
       "id" : "156"
     },
-    { "range" : "159", "domain" : "153", "attributes" : [ "object", "anonymous" ], "id" : "158" },
     { "range" : "72", "domain" : "161", "attributes" : [ "object", "anonymous" ], "id" : "160" },
     { "range" : "57", "domain" : "90", "attributes" : [ "object", "anonymous" ], "id" : "162" },
     { "range" : "164", "domain" : "47", "attributes" : [ "object", "anonymous" ], "id" : "163" },
@@ -19441,7 +19322,7 @@
         ]
       },
       "label" : { "IRI-based" : "broodYear", "en" : "brood year" },
-      "domain" : "37",
+      "domain" : "332",
       "attributes" : [ "datatype", "external" ],
       "id" : "202"
     },
@@ -19450,43 +19331,10 @@
     { "range" : "33", "domain" : "34", "attributes" : [ "object", "anonymous" ], "id" : "207" },
     { "range" : "79", "domain" : "81", "attributes" : [ "object", "anonymous" ], "id" : "208" },
     { "range" : "79", "domain" : "80", "attributes" : [ "object", "anonymous" ], "id" : "209" },
-    { "range" : "17", "domain" : "9", "attributes" : [ "object", "anonymous" ], "id" : "214" },
     { "range" : "8", "domain" : "10", "attributes" : [ "object", "anonymous" ], "id" : "215" },
-    {
-      "iri" : "https://w3id.org/smn/populationOf",
-      "baseIri" : "https://w3id.org/smn",
-      "range" : "212",
-      "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-        "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "Relates a population to the Conservation Unit it belongs to.",
-            "type" : "label"
-          },
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "Relates a population to the reporting or management stratum it belongs to.",
-            "type" : "label"
-          }
-        ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-        ]
-      },
-      "label" : { "IRI-based" : "populationOf", "en" : "population of" },
-      "domain" : "25",
-      "comment" : { "en" : "DFO profile note: within this ontology, `smn:populationOf` is primarily used for Population-to-ConservationUnit composition." },
-      "attributes" : [ "object", "external" ],
-      "id" : "218",
-      "inverse" : "38"
-    },
-    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#hasAssessmentReferencePoint",
       "inverse" : "226",
@@ -19567,7 +19415,7 @@
     {
       "iri" : "https://w3id.org/gcdfo/salmon#usedProcedure",
       "baseIri" : "https://w3id.org/gcdfo/salmon",
-      "range" : "37",
+      "range" : "332",
       "annotations" : {
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
         "IAO_0000115" : [
@@ -19584,13 +19432,12 @@
         ]
       },
       "label" : { "IRI-based" : "usedProcedure", "en" : "used procedure" },
-      "domain" : "37",
+      "domain" : "332",
       "attributes" : [ "object" ],
       "id" : "229"
     },
     { "range" : "191", "domain" : "128", "attributes" : [ "object", "anonymous" ], "id" : "233" },
     { "range" : "70", "domain" : "69", "attributes" : [ "object", "anonymous" ], "id" : "234" },
-    { "range" : "86", "domain" : "85", "attributes" : [ "object", "anonymous" ], "id" : "235" },
     {
       "iri" : "https://w3id.org/smn/basedOn",
       "baseIri" : "https://w3id.org/smn",
@@ -19612,7 +19459,6 @@
     { "range" : "9", "domain" : "126", "attributes" : [ "object", "anonymous" ], "id" : "252" },
     { "range" : "9", "domain" : "113", "attributes" : [ "object", "anonymous" ], "id" : "253" },
     { "range" : "9", "domain" : "125", "attributes" : [ "object", "anonymous" ], "id" : "254" },
-    { "range" : "99", "domain" : "98", "attributes" : [ "object", "anonymous" ], "id" : "255" },
     { "range" : "105", "domain" : "101", "attributes" : [ "object", "anonymous" ], "id" : "256" },
     { "range" : "9", "domain" : "8", "attributes" : [ "object", "anonymous" ], "id" : "257" },
     { "range" : "9", "domain" : "60", "attributes" : [ "object", "anonymous" ], "id" : "258" },
@@ -19629,7 +19475,6 @@
     { "range" : "36", "domain" : "44", "attributes" : [ "object", "anonymous" ], "id" : "274" },
     { "range" : "125", "domain" : "217", "attributes" : [ "object", "anonymous" ], "id" : "275" },
     { "range" : "122", "domain" : "121", "attributes" : [ "object", "anonymous" ], "id" : "276" },
-    { "range" : "232", "domain" : "213", "attributes" : [ "object", "anonymous" ], "id" : "277" },
     { "range" : "125", "domain" : "135", "attributes" : [ "object", "anonymous" ], "id" : "278" },
     { "range" : "55", "domain" : "108", "attributes" : [ "object", "anonymous" ], "id" : "279" },
     { "range" : "55", "domain" : "2", "attributes" : [ "object", "anonymous" ], "id" : "280" },
@@ -19661,23 +19506,12 @@
       "attributes" : [ "object" ],
       "id" : "283"
     },
-    {
-      "iri" : "https://w3id.org/smn/observedTaxonFamily",
-      "baseIri" : "https://w3id.org/smn",
-      "range" : "148",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
-      "label" : { "IRI-based" : "observedTaxonFamily", "en" : "observed taxon family" },
-      "domain" : "33",
-      "attributes" : [ "object", "external" ],
-      "id" : "284"
-    },
     { "range" : "55", "domain" : "167", "attributes" : [ "object", "anonymous" ], "id" : "285" },
     { "range" : "92", "domain" : "205", "attributes" : [ "object", "anonymous" ], "id" : "286" },
     { "range" : "55", "domain" : "36", "attributes" : [ "object", "anonymous" ], "id" : "287" },
     { "range" : "66", "domain" : "43", "attributes" : [ "object", "anonymous" ], "id" : "288" },
     { "range" : "145", "domain" : "144", "attributes" : [ "object", "anonymous" ], "id" : "289" },
     { "range" : "92", "domain" : "172", "attributes" : [ "object", "anonymous" ], "id" : "290" },
-    { "range" : "66", "domain" : "2", "attributes" : [ "object", "anonymous" ], "id" : "291" },
     { "range" : "47", "domain" : "269", "attributes" : [ "object", "anonymous" ], "id" : "292" },
     { "range" : "47", "domain" : "272", "attributes" : [ "object", "anonymous" ], "id" : "293" },
     {
@@ -19803,6 +19637,96 @@
     { "range" : "36", "domain" : "191", "attributes" : [ "object", "anonymous" ], "id" : "324" },
     { "range" : "36", "domain" : "237", "attributes" : [ "object", "anonymous" ], "id" : "325" },
     { "range" : "65", "domain" : "328", "attributes" : [ "anonymous", "object" ], "id" : "329" },
-    { "range" : "36", "domain" : "72", "attributes" : [ "anonymous", "object" ], "id" : "330" }
+    { "range" : "36", "domain" : "72", "attributes" : [ "anonymous", "object" ], "id" : "330" },
+    {
+      "iri" : "https://w3id.org/smn/characteristicFor",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "57",
+      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "label" : { "IRI-based" : "characteristicFor", "en" : "characteristic for" },
+      "domain" : "331",
+      "attributes" : [ "external", "object" ],
+      "id" : "334"
+    },
+    {
+      "iri" : "https://w3id.org/smn/hasPopulation",
+      "inverse" : "338",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "25",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a reporting or management stratum to one of its constituent populations.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "hasPopulation", "en" : "has population" },
+      "superproperty" : [ "27" ],
+      "domain" : "65",
+      "comment" : {
+        "en" : "DFO profile note: within this ontology, `smn:hasPopulation` is primarily used for ConservationUnit-to-Population composition. Before December 2026 this ontology worded the definition as: Relates a Conservation Unit to one of its constituent populations."
+      },
+      "attributes" : [ "external", "object" ],
+      "id" : "335"
+    },
+    {
+      "iri" : "https://w3id.org/smn/observedTaxonFamily",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "333",
+      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "label" : { "IRI-based" : "observedTaxonFamily", "en" : "observed taxon family" },
+      "domain" : "33",
+      "attributes" : [ "external", "object" ],
+      "id" : "336"
+    },
+    {
+      "iri" : "https://w3id.org/smn/observedTaxonSpecies",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "333",
+      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "label" : { "IRI-based" : "observedTaxonSpecies", "en" : "observed taxon species" },
+      "domain" : "33",
+      "attributes" : [ "external", "object" ],
+      "id" : "337"
+    },
+    {
+      "iri" : "https://w3id.org/smn/populationOf",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "65",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a population to the reporting or management stratum it belongs to.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "populationOf", "en" : "population of" },
+      "domain" : "25",
+      "comment" : {
+        "en" : "DFO profile note: within this ontology, `smn:populationOf` is primarily used for Population-to-ConservationUnit composition. Before December 2026 this ontology worded the definition as: Relates a population to the Conservation Unit it belongs to."
+      },
+      "attributes" : [ "external", "object" ],
+      "id" : "338",
+      "inverse" : "335"
+    },
+    { "range" : "36", "domain" : "98", "attributes" : [ "anonymous", "object" ], "id" : "339" },
+    { "range" : "36", "domain" : "153", "attributes" : [ "anonymous", "object" ], "id" : "340" },
+    { "range" : "331", "domain" : "9", "attributes" : [ "anonymous", "object" ], "id" : "341" }
   ]
 }
