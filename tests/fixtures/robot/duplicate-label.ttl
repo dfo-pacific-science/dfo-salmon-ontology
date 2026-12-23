@@ -1,0 +1,42 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iao:     <http://purl.obolibrary.org/obo/IAO_> .
+@prefix :        <https://example.invalid/selftest#> .
+
+#################################################################
+# Deliberately BROKEN ontology fixture for the ROBOT report gate.
+#
+# Two classes share one rdfs:label. `duplicate_label` is one of the sixteen
+# ERROR-level checks in ROBOT's default report profile that robot-profile.yaml
+# silently dropped from 2025 until 2026-09-10, when it listed only two rules
+# (`--profile` REPLACES the default profile rather than amending it).
+# scripts/validation-selftest.sh runs `robot report --profile
+# robot-profile.yaml --fail-on ERROR` over this file and asserts that the
+# gate exits 1 and that the only ERROR rows are `duplicate_label` -- i.e.
+# the failure comes from a re-enabled check, not from the two rules the old
+# profile already ran.
+#
+# The ontology header carries a title, description and licence on purpose,
+# so that the three `missing_ontology_*` checks do not fire and the failure
+# is attributable to exactly one rule. Both classes carry a definition so
+# `missing_definition` (INFO) does not muddy the report either.
+#
+# Do not fix this ontology. Retires when: ROBOT gains a way to amend rather
+# than replace the default profile (robot-profile.yaml then holds only the
+# two overrides and this fixture proves nothing the default does not), or
+# the ROBOT gate is removed.
+#################################################################
+
+<https://example.invalid/selftest> a owl:Ontology ;
+  dcterms:title "Self-test fixture: duplicate label"@en ;
+  dcterms:description "A minimal ontology whose only defect is two classes sharing one label."@en ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+:FirstThing a owl:Class ;
+  rdfs:label "Duplicated label"@en ;
+  iao:0000115 "The first of two classes that share a label."@en .
+
+:SecondThing a owl:Class ;
+  rdfs:label "Duplicated label"@en ;
+  iao:0000115 "The second of two classes that share a label."@en .

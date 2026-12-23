@@ -138,7 +138,7 @@ stack:
   - OWL
   - SKOS
   - ROBOT
-  - Python (rdflib helper scripts)
+  - Python (rdflib helper scripts; pyshacl for the SHACL gate)
 entrypoints:
   - ontology/dfo-salmon.ttl
   - README.md
@@ -155,7 +155,7 @@ autonomy:
     - bulk replacing overlapping gcdfo terms with smn terms without term-by-term review
     - changing W3ID/publication contract without explicit instruction
     - deleting historical DFO policy/process concepts just because a shared term has a similar label
-last_updated: 2026-03-13
+last_updated: 2026-09-10
 ```
 
 ### Before changing ontology / docs / build outputs

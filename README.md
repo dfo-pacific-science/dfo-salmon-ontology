@@ -97,7 +97,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 5. **Use Protégé Desktop** to edit `ontology/dfo-salmon.ttl` with OntoGraf for visualization.
 6. **Use project targets for quality control**: `make reason` (or `make quality-check` for the full ROBOT report).
 7. **Discuss changes** in GitHub Issues before creating PRs.
-8. **Run validations**: run `make theme-coverage` (smoke), `make alpha-lint` (alpha migration lints), or `make test` (mapping-set structure + theme coverage + alpha-lint + ELK reasoning); use `make quality-check` for the full ROBOT report. Note: if using `devenv`/`nix` (optional), prefix commands with `devenv shell`.
+8. **Run validations**: run `make theme-coverage` (smoke), `make alpha-lint` (alpha migration lints), or `make test` (mapping-set structure + theme coverage + alpha-lint + ELK reasoning + module overlays + SHACL shapes over the example data + competency questions + a self-test that proves each gate can fail); use `make quality-check` for the full ROBOT report. Note: if using `devenv`/`nix` (optional), prefix commands with `devenv shell`.
 9. **Single local+CI entrypoint**: `make ci` (runs tests, ROBOT quality-check, and `make docs-refresh` so that ontology + docs + serializations stay in sync).
 
 ### For Users
@@ -118,7 +118,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 - **Release paths**: root-level `release/` is for transient local/CI build outputs; canonical published artifacts and immutable version snapshots live under `docs/` and `docs/releases/X.Y.Z/`.
 - **OBO-style workflow**: use ROBOT for quality control and release management.
 - **Pre-commit validation**: install pre-commit hooks (`pre-commit install`) to validate ontology before commit.
-- **CI validation**: pull requests to `main` and pushes to `main` run ROBOT ELK reasoning + ROBOT report (with custom profile); CI runs `make ci` and fails if it produces uncommitted diffs.
+- **CI validation**: pull requests to `main` and pushes to `main` run `make ci` — the `make test` bundle (including SHACL validation of the example data, the competency queries, and the validation self-test), ROBOT report with `robot-profile.yaml` (ROBOT's default profile amended, not replaced), and `make docs-refresh` — and fail if it produces uncommitted diffs.
 - **Windows**: use WSL2 + `nix`/`direnv` (optional) or Git Bash; `make install-robot` fetches the pinned ROBOT jar used by CI/pre-commit.
 - **GitHub-based collaboration**: all changes via Pull Requests with Issues for discussion.
 - **Quality first**: use competency questions and design patterns to guide development.

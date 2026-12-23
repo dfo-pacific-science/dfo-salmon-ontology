@@ -80,9 +80,56 @@ java -jar tools/robot.jar report \
 
 **Key Configuration Options:**
 
-1. **Custom Profile (`robot-profile.yaml`):** Downgrades violation severity for known acceptable issues
+1. **Custom Profile (`robot-profile.yaml`):** ROBOT's default report profile with two rules downgraded — see the next section for why it has to carry the whole default and not only the two lines
 2. **`--fail-on ERROR`:** Still fails on genuine ERROR-level issues, but expected violations are downgraded to INFO level
 3. **Quality Check Script:** Handles all configuration automatically
+
+### The profile amends the default; it does not replace it
+
+`robot report --profile FILE` **replaces** ROBOT's built-in profile with the
+rules listed in `FILE`. It does not merge them. From 2025 until 2026-09-10
+`robot-profile.yaml` was two lines —
+
+```
+INFO	missing_label
+INFO	missing_definition
+```
+
+— so the report ran exactly two checks, both at a level `--fail-on ERROR`
+cannot fail on, and the sixteen ERROR-level checks in the default profile
+(`duplicate_label`, `illegal_use_of_built_in_vocabulary`,
+`label_whitespace`, `deprecated_class_reference`, `multiple_labels`,
+`missing_ontology_license`, …) never ran at all. The gate was green for
+every commit in that window and could not have been anything else.
+Verified 2026-08-10 (metasalmon hub, queue item B-44), fixed 2026-09-10.
+
+`robot-profile.yaml` is now `report_profile.txt` copied out of the pinned
+`tools/robot.jar` (ROBOT 1.9.8, 32 rules) with exactly two changes:
+
+| rule | default | here | why |
+|---|---|---|---|
+| `missing_label` | ERROR | INFO | this ontology labels SKOS concepts with `skos:prefLabel`, which ROBOT does not read as a label; every `gcdfo:` subject carries one |
+| `missing_definition` | WARN | INFO | definitions live in `iao:0000115` / `skos:definition`, which ROBOT does not read; WARN would not fail the build either, INFO is the level the repo had already chosen |
+
+Nothing else differs, and that is enforced: `scripts/validation-selftest.sh`
+(inside `make test`) extracts the default profile from the jar and fails if
+`robot-profile.yaml` differs from it by anything other than those two
+lines — including after a ROBOT upgrade that changes the default, which is
+the signal to re-derive the file. ROBOT rejects comment lines in a profile
+(`REPORT LEVEL ERROR '# …' is not a valid reporting level`), so the file
+itself cannot say any of this; this section and the header of
+`scripts/robot-quality-check.sh` are where it is said.
+
+To re-derive after a ROBOT bump:
+
+```bash
+python3 -c 'import zipfile; print(zipfile.ZipFile("tools/robot.jar").read("report_profile.txt").decode())' \
+  | sed -e 's/^ERROR\tmissing_label/INFO\tmissing_label/' -e 's/^WARN\tmissing_definition/INFO\tmissing_definition/' \
+  > robot-profile.yaml
+```
+
+The self-test also proves the gate can fail: `tests/fixtures/robot/duplicate-label.ttl`
+must exit 1 under this profile with `duplicate_label` as its only ERROR rule.
 
 ### Multi-Reasoner Analysis
 
@@ -126,25 +173,34 @@ robot reason --input ontology/dfo-salmon.ttl --reasoner JFact --output release/a
 
 ## Expected Baseline Violations
 
-When running ROBOT report, expect these violations as acceptable:
+Measured 2026-09-10 with the amended profile over `ontology/dfo-salmon.ttl`
+(import closure resolved through the catalog). The counts before that date
+in this section described the two-line profile and are gone; treat these as
+historical context too, not as a contract.
 
-### ERROR Level (39 total)
+### ERROR Level (2) — these fail the build
 
-- **31 SKOS concepts:** Missing `rdfs:label` (have `skos:prefLabel` - acceptable per W3C SKOS)
-- **8 Darwin Core terms:** Missing `rdfs:label` (external imports - acceptable)
+- **2 `duplicate_label`:** `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme`
+  both carry `rdfs:label "Wild Salmon Policy"@en`. Found the moment the check
+  ran again. Which label changes is a term decision, not a build fix; until it
+  is made, `make quality-check` (and therefore `make ci`) fails here, which is
+  the gate doing its job. Do not silence it by editing the profile.
 
-### WARN Level (159 total) - Updated after whitespace fix
+### WARN Level (5) — reported, never fail the build
 
-- **147 missing definitions:**
-  - 3 BFO MIREOT terms (expected - have `oboInOwl:hasDefinition`)
-  - 8 Darwin Core terms (expected - external imports)
-  - 7 hybrid OWL+SKOS concepts (ROBOT limitation - have `skos:definition`)
-  - 129 DFO terms (ROBOT limitation - have `rdfs:comment` but not recognized)
-- **1 other minor annotation issue**
+- **2 `annotation_whitespace`:** trailing space in the `skos:definition` of
+  `gcdfo:AmberZone` and the `iao:0000115` of `gcdfo:UpperStockReferencePoint`
+- **3 `missing_obsolete_label`:** the deprecated `gcdfo:IntegratedStatusBinary`,
+  `gcdfo:IntegratedStatusFiveCategoryAlias` and
+  `gcdfo:IntegratedStatusThreeCategory` lack the OBO `obsolete ` label prefix;
+  an OBO convention this repo has not adopted, kept at WARN rather than
+  downgraded so the choice stays visible
 
-### INFO Level (52 total)
+### INFO Level (54)
 
-- **52 missing superclasses:** To be analyzed for appropriateness (see superclass-analysis.md)
+- **25 `missing_label`** (SKOS concepts with `skos:prefLabel` only) and
+  **20 `missing_definition`** — the two downgraded rules
+- **7 `missing_superclass`**, **2 `lowercase_definition`** — default INFO rules
 
 ## 3. Definition Property Recognition Issues
 
@@ -219,5 +275,5 @@ Before submitting changes:
 
 ---
 
-_Last updated: 2026-02-25_
+_Last updated: 2026-09-10_
 _ROBOT version: 1.9.8_

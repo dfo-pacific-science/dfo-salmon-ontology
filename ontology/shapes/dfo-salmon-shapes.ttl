@@ -12,6 +12,21 @@
 #
 # Note: Estimate types are manually assigned based on Hyatt 1997 criteria
 # Note: No instance data in main ontology file; instances go in examples/
+#
+# Executed by `make shacl-validate` (scripts/shacl-validate.sh) over
+# ontology/examples/sample-survey-data.ttl; `make validation-selftest`
+# proves these shapes still reject tests/fixtures/shacl/invalid-survey-data.ttl.
+#
+# Before 2026-09-10 nothing ran this file. The first run found that the
+# two method-specific shapes below contradicted each other: both used
+# sh:targetClass on every escapement survey event, so every event was
+# required to be a snorkel survey AND an aerial survey at once, and the
+# repo's own example data could not conform. They now use a conditional
+# idiom that is SHACL core only. A SPARQL-based target (SHACL-AF) reads
+# more directly, but an engine that does not implement SHACL-AF -- or a
+# pyshacl run without --advanced -- ignores such a target silently and
+# reports a vacuous pass, which is the failure class this file has already
+# exhibited once. See docs/adr/012-validation-gates.md.
 #################################################################
 
 <https://w3id.org/gcdfo/salmon/shapes> a owl:Ontology ;
@@ -56,41 +71,77 @@
 
 #################################################################
 # Snorkel Survey Specific Validation
+#
+# Applies only to survey events whose enumeration method is
+# gcdfo:VisualSnorkelCount. Written as an implication in SHACL core: a
+# focus node conforms if it is NOT a snorkel survey (first sh:or branch)
+# OR it meets every snorkel-specific constraint (second branch). Engines
+# report an sh:or failure at the shape level, so the message names every
+# constraint the second branch holds. The constraints themselves are the
+# ones this shape has always carried.
 #################################################################
 
 :SnorkelSurveyShape a sh:NodeShape ;
     sh:targetClass gcdfo:EscapementSurveyEvent ;
-    sh:property [
-        sh:path gcdfo:usesEnumerationMethod ;
-        sh:hasValue :VisualSnorkelCount ;
-        sh:message "Snorkel surveys must use VisualSnorkelCount method"
-    ] ;
-    sh:property [
-        sh:path gcdfo:measuredObserverEfficiency ;
-        sh:datatype xsd:decimal ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:message "Observer efficiency must be between 0.0 and 1.0"
-    ] ;
-    sh:property [
-        sh:path gcdfo:percentRiverSwam ;
-        sh:datatype xsd:decimal ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 100.0 ;
-        sh:message "Percent river swam must be between 0.0 and 100.0"
-    ] .
+    sh:message "Snorkel survey (usesEnumerationMethod = VisualSnorkelCount) violates a snorkel-specific constraint: observer efficiency must be a decimal between 0.0 and 1.0, and percent river swam a decimal between 0.0 and 100.0" ;
+    sh:or (
+        [
+            sh:property [
+                sh:path gcdfo:usesEnumerationMethod ;
+                sh:not [ sh:hasValue :VisualSnorkelCount ]
+            ]
+        ]
+        [
+            sh:property [
+                sh:path gcdfo:usesEnumerationMethod ;
+                sh:hasValue :VisualSnorkelCount ;
+                sh:message "Snorkel surveys must use VisualSnorkelCount method"
+            ] ;
+            sh:property [
+                sh:path gcdfo:measuredObserverEfficiency ;
+                sh:datatype xsd:decimal ;
+                sh:minInclusive 0.0 ;
+                sh:maxInclusive 1.0 ;
+                sh:message "Observer efficiency must be between 0.0 and 1.0"
+            ] ;
+            sh:property [
+                sh:path gcdfo:percentRiverSwam ;
+                sh:datatype xsd:decimal ;
+                sh:minInclusive 0.0 ;
+                sh:maxInclusive 100.0 ;
+                sh:message "Percent river swam must be between 0.0 and 100.0"
+            ]
+        ]
+    ) .
 
 #################################################################
 # Aerial Survey Specific Validation
+#
+# Same implication: conforms if the event is not an aerial survey, or if
+# it meets the aerial-specific constraints. The only aerial-specific
+# constraint on record is the method itself, so today this shape cannot
+# fail on well-formed data; it is kept so aerial-specific constraints
+# have a home when they are written.
 #################################################################
 
 :AerialSurveyShape a sh:NodeShape ;
     sh:targetClass gcdfo:EscapementSurveyEvent ;
-    sh:property [
-        sh:path gcdfo:usesEnumerationMethod ;
-        sh:hasValue :AerialSurveyCount ;
-        sh:message "Aerial surveys must use AerialSurveyCount method"
-    ] .
+    sh:message "Aerial survey (usesEnumerationMethod = AerialSurveyCount) violates an aerial-specific constraint" ;
+    sh:or (
+        [
+            sh:property [
+                sh:path gcdfo:usesEnumerationMethod ;
+                sh:not [ sh:hasValue :AerialSurveyCount ]
+            ]
+        ]
+        [
+            sh:property [
+                sh:path gcdfo:usesEnumerationMethod ;
+                sh:hasValue :AerialSurveyCount ;
+                sh:message "Aerial surveys must use AerialSurveyCount method"
+            ]
+        ]
+    ) .
 
 #################################################################
 # Measurement Validation
@@ -114,8 +165,15 @@
         sh:minInclusive 0 ;
         sh:message "Count value must be a non-negative integer"
     ] ;
+    # This constraint read `sh:datatype xsd:anyURI` (an IRI as a typed
+    # literal) while ontology/examples/sample-survey-data.ttl gives an IRI
+    # node, and the ontology declares no range for gcdfo:countUnitIRI that
+    # would say which is right. Until it does, either rendering of an IRI
+    # is accepted and anything else (a bare string, a number) is rejected.
+    # Retires when: gcdfo:countUnitIRI is declared with a range, at which
+    # point this narrows to the one branch that matches the declaration.
     sh:property [
         sh:path gcdfo:countUnitIRI ;
-        sh:datatype xsd:anyURI ;
+        sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:anyURI ] ) ;
         sh:message "Count unit must be a valid IRI"
     ] .

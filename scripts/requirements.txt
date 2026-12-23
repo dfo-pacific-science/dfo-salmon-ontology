@@ -1,11 +1,22 @@
-# Pinned to the version CI installs (.github/workflows/ci.yml). Not a taste
-# preference: rdflib decides the bytes of docs/gcdfo.jsonld, which CI's
-# post-`make ci` clean-tree check enforces. Under the previous `>=6.2,<7`
-# range, rdflib 6.3.2 drops `"@type": "xsd:integer"` from 20 skos:notation
-# values that 7.2.1 keeps, so a contributor following this file could not
-# produce a tree CI accepts, no matter what they committed. Bump this and
-# the CI pin together, and regenerate docs/gcdfo.jsonld in the same commit.
+# CI installs this file (.github/workflows/ci.yml), so the pins here are the
+# pins CI runs under; there is no second copy to keep in step.
+#
+# rdflib is pinned exactly, and not as a taste preference: it decides the
+# bytes of docs/gcdfo.jsonld, which CI's post-`make ci` clean-tree check
+# enforces. Under the previous `>=6.2,<7` range, rdflib 6.3.2 drops
+# `"@type": "xsd:integer"` from 20 skos:notation values that 7.2.1 keeps, so a
+# contributor following this file could not produce a tree CI accepts, no
+# matter what they committed. Bump it and regenerate docs/gcdfo.jsonld in the
+# same commit.
 rdflib==7.2.1
+
+# The SHACL engine behind `make shacl-validate` (scripts/shacl-validate.sh).
+# ROBOT bundles no SHACL engine, so this is the one Python gate. Pinned to the
+# newest pyshacl that resolves against the rdflib pin above (pyshacl 0.40.x
+# requires a newer rdflib, and floating rdflib would change the JSON-LD bytes
+# the pin above protects). Bump the two together, and only after confirming
+# `make docs-serializations` still leaves docs/gcdfo.jsonld unchanged.
+pyshacl==0.31.0
 
 # Only scripts/extract-term-tables.py needs this, and that flow is the
 # deprecated local-only utility documented in docs/entrypoints.md — it is not

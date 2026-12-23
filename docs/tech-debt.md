@@ -5,6 +5,76 @@ Keep it short, specific, and tied to real boundary/publishing risks.
 
 ## Active Technical Debt
 
+### 2026-09-10 — The shapes, the example data and the competency queries name terms the ontology does not declare
+
+**What**: now that the SHACL shapes and the competency queries actually run
+(see `CHANGELOG.md`, Unreleased), what they run *against* is visible.
+`ontology/shapes/dfo-salmon-shapes.ttl` targets two classes and eleven
+properties in the `gcdfo:` namespace that `ontology/dfo-salmon.ttl` does not
+declare: `gcdfo:EscapementSurveyEvent`, `gcdfo:EscapementMeasurement`,
+`gcdfo:usesEnumerationMethod`, `gcdfo:usesEstimateMethod`,
+`gcdfo:measuredVisits`, `gcdfo:measuredReachCoverage`,
+`gcdfo:measuredVisibility`, `gcdfo:measuredObserverEfficiency`,
+`gcdfo:percentRiverSwam`, `gcdfo:aboutStock`, `gcdfo:observedDuring`,
+`gcdfo:countValue`, `gcdfo:countUnitIRI`. `ontology/examples/sample-survey-data.ttl`
+types its instances with the same two classes (plus `gcdfo:taxonIRI`,
+`gcdfo:hasDocumentation`, `gcdfo:hasQAReport`, also undeclared). The three
+competency queries name `gcdfo:StockStatusZone`, `gcdfo:SurveyEvent`,
+`gcdfo:ManagementUnit` and `gcdfo:hasMember`, none declared, and so return
+zero rows against the example data.
+
+**Why it happened**: the shapes, data and queries were written against an
+early draft vocabulary and never executed, so they never had to track the
+ontology. The two event classes moved to `smn:` on 2026-08-13
+(`smn:SurveyEvent`, `smn:EscapementSurveyEvent`; `smn:EscapementEstimate`
+was `gcdfo:EscapementMeasurement`); `gcdfo:StockStatusZoneScheme` is a legacy
+alias whose canonical scheme is `gcdfo:WSPBiologicalStatusZoneScheme`;
+`gcdfo:StockManagementUnit` exists where the query says
+`gcdfo:ManagementUnit`. The eleven survey/measurement properties have never
+existed in any namespace.
+
+**Impact**: the SHACL gate validates the example data against shapes whose
+vocabulary the ontology does not own, so it is a consistency check between
+two files rather than against the ontology; the competency gate proves the
+queries parse and run, and nothing more. Both are honest about this — the
+runner prints the zero row counts — but neither is yet the gate ADR-009 in
+`docs/ADR.md` describes.
+
+**Intended fix path**: a term-by-term decision, not a bulk retarget (the
+same rule as `AGENTS.md`'s red list). For each undeclared IRI: retarget the
+shape/data/query to the term that now exists (`smn:EscapementSurveyEvent`,
+`gcdfo:StockManagementUnit`, `skos:inScheme gcdfo:WSPBiologicalStatusZoneScheme`,
+…), mint the term in `gcdfo:` if it is DFO-specific survey metadata, or
+delete the constraint/query. Then flip `scripts/run-competency-questions.sh`
+to fail on zero rows (its header says where), and widen
+`scripts/validation-selftest.sh` to assert every `sh:targetClass` and
+`sh:path` in the shapes is declared by the import closure.
+
+**Retires when**: every IRI the shapes, the example data and the competency
+queries use is declared by `ontology/dfo-salmon.ttl` or its import closure,
+each competency query returns at least one row against the example data, and
+the runner fails on zero rows.
+
+### 2026-09-10 — `duplicate_label`: `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme` share a label
+
+**What**: both carry `rdfs:label "Wild Salmon Policy"@en`. ROBOT's
+`duplicate_label` check is ERROR-level in the default profile and ran for the
+first time on 2026-09-10 when `robot-profile.yaml` stopped replacing that
+profile; it fails `make quality-check`, and therefore `make ci`, on `main`.
+
+**Why it is listed here and not fixed**: which label changes is a term
+decision (a theme concept and a policy instrument sharing a name is a
+modelling question, not a typo), and the fix that landed the check
+deliberately did not make it. Downgrading the rule in the profile would
+silence the first real finding the re-enabled gate produced, which is the
+failure mode the fix exists to end.
+
+**Retires when**: the two labels differ and `make quality-check` passes with
+`duplicate_label` still at ERROR. If a maintainer decides the check should
+not gate this repo, the downgrade goes in `robot-profile.yaml` **and** in
+the expected diff in `scripts/validation-selftest.sh` **and** in the table
+in `docs/ROBOT_SETUP.md`, in one change, with the reason.
+
 ### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
 
 **What**: `make release-snapshot` copies `docs/gcdfo.{ttl,owl,jsonld}` into
