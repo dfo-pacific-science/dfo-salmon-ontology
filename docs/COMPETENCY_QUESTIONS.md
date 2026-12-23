@@ -55,7 +55,7 @@ ORDER BY ?variable ?property ?entity ?constraint ?procedure
 
 ```sparql
 SELECT ?assessment ?subject WHERE {
-  ?assessment a gcdfo:StockAssessment ;
+  ?assessment a smn:StockAssessment ;
               gcdfo:hasAssessmentSubject ?subject .
 }
 ORDER BY ?assessment ?subject
@@ -65,7 +65,7 @@ ORDER BY ?assessment ?subject
 
 ```sparql
 SELECT ?assessment ?datum WHERE {
-  ?assessment a gcdfo:StockAssessment ;
+  ?assessment a smn:StockAssessment ;
               gcdfo:usesAssessmentDatum ?datum .
   ?datum a iao:0000109 .
 }
@@ -76,7 +76,7 @@ ORDER BY ?assessment ?datum
 
 ```sparql
 SELECT ?assessment ?referencePoint WHERE {
-  ?assessment a gcdfo:StockAssessment ;
+  ?assessment a smn:StockAssessment ;
               gcdfo:hasAssessmentReferencePoint ?referencePoint .
 }
 ORDER BY ?assessment ?referencePoint
@@ -86,8 +86,8 @@ ORDER BY ?assessment ?referencePoint
 
 ```sparql
 SELECT ?surveyEvent ?datum ?assessment WHERE {
-  ?surveyEvent a gcdfo:SurveyEvent ;
-               smn:hasObservationResult ?datum .
+  ?surveyEvent a smn:SurveyEvent ;
+               sosa:hasResult ?datum .
   ?datum gcdfo:isDatumUsedInAssessment ?assessment .
 }
 ORDER BY ?surveyEvent ?assessment
@@ -97,11 +97,11 @@ ORDER BY ?surveyEvent ?assessment
 
 ```sparql
 SELECT ?subject ?surveyEvent ?datum ?assessment ?referencePoint WHERE {
-  ?assessment a gcdfo:StockAssessment ;
+  ?assessment a smn:StockAssessment ;
               gcdfo:hasAssessmentSubject ?subject ;
               gcdfo:hasAssessmentReferencePoint ?referencePoint .
-  ?surveyEvent a gcdfo:SurveyEvent ;
-               smn:hasObservationResult ?datum .
+  ?surveyEvent a smn:SurveyEvent ;
+               sosa:hasResult ?datum .
   ?datum gcdfo:isDatumUsedInAssessment ?assessment .
 }
 ORDER BY ?subject ?assessment ?surveyEvent

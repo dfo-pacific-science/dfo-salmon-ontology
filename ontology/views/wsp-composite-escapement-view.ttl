@@ -249,7 +249,7 @@ wspview:var_LongTrend
   wspview:mappedTerm smn:ObservedRateOrAbundance ;
   wspview:mappedProperty quantitykind:DimensionlessRatio ;
   wspview:mappedEntity gcdfo:ConservationUnit ;
-  wspview:mappedUnit unit:UNITLESS ;
+  wspview:mappedUnit unit:PERCENT ;
   wspview:legacyIri "https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance" ;
   wspview:mappingStatus "mapped" .
 
@@ -273,7 +273,7 @@ wspview:var_ProbDeclBelowLBM
   wspview:mappedTerm smn:ObservedRateOrAbundance ;
   wspview:mappedProperty quantitykind:DimensionlessRatio ;
   wspview:mappedEntity gcdfo:ConservationUnit ;
-  wspview:mappedUnit unit:UNITLESS ;
+  wspview:mappedUnit unit:PERCENT ;
   wspview:legacyIri "https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance" ;
   wspview:mappingStatus "mapped" .
 
@@ -887,7 +887,7 @@ gcdfo:LongTermTrendMetricStatus
   skos:prefLabel "Long-term trend metric status"@en ;
   skos:altLabel "LongTrendCat"@en ;
   skos:definition "Categorical status derived from the long-term trend metric using WSP status-zone thresholds."@en ;
-  skos:scopeNote "Operational thresholds are typically 0.50 (lower) and 0.75 (upper) of long-term average abundance."@en ;
+  skos:scopeNote "The Wild Salmon Policy benchmarks for this metric are 50% (lower) and 75% (upper) of long-term average abundance. The approved rapid status results give the metric in percent, so compare it with 50 and 75. The rapid status algorithm uses other thresholds, 79% and 233% (DFO Science Response 2024/004)."@en ;
   skos:inScheme :WSPOutputVariableScheme ;
   skos:broader gcdfo:WSPOutputVariable ;
   gcdfo:iadoptEntity gcdfo:ConservationUnit ;
@@ -900,7 +900,7 @@ gcdfo:PercentChangeMetricStatus
   skos:prefLabel "Percent change metric status"@en ;
   skos:altLabel "PercChangeCat"@en ;
   skos:definition "Categorical status derived from the percent-change metric using WSP status-zone thresholds."@en ;
-  skos:scopeNote "Operational thresholds in current rapid-status implementations commonly use -25% and -15% boundaries."@en ;
+  skos:scopeNote "The Wild Salmon Policy benchmarks for this metric are -25% (lower) and -15% (upper). The rapid status algorithm does not use them. It has one threshold for percent change, -70% (DFO Science Response 2024/004)."@en ;
   skos:inScheme :WSPOutputVariableScheme ;
   skos:broader gcdfo:WSPOutputVariable ;
   gcdfo:iadoptEntity gcdfo:ConservationUnit ;

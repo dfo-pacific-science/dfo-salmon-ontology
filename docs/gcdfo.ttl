@@ -2673,7 +2673,7 @@ gcdfo:LongTermTrendMetricStatus rdf:type owl:NamedIndividual ,
                                 skos:definition "Categorical status derived from the long-term trend metric using WSP status-zone thresholds."@en ;
                                 skos:inScheme gcdfo:WSPOutputVariableScheme ;
                                 skos:prefLabel "Long-term trend metric status"@en ;
-                                skos:scopeNote "Operational thresholds are typically 0.50 (lower) and 0.75 (upper) of long-term average abundance."@en ;
+                                skos:scopeNote "The Wild Salmon Policy benchmarks for this metric are 50% (lower) and 75% (upper) of long-term average abundance. The approved rapid status results give the metric in percent, so compare it with 50 and 75. The rapid status algorithm uses other thresholds, 79% and 233% (DFO Science Response 2024/004)."@en ;
                                 gcdfo:iadoptConstraint gcdfo:WSPBiologicalStatusZone ;
                                 gcdfo:iadoptEntity gcdfo:ConservationUnit ;
                                 gcdfo:iadoptProperty gcdfo:WSPBiologicalStatusZone ;
@@ -3940,7 +3940,7 @@ gcdfo:PercentChangeMetricStatus rdf:type owl:NamedIndividual ,
                                 skos:definition "Categorical status derived from the percent-change metric using WSP status-zone thresholds."@en ;
                                 skos:inScheme gcdfo:WSPOutputVariableScheme ;
                                 skos:prefLabel "Percent change metric status"@en ;
-                                skos:scopeNote "Operational thresholds in current rapid-status implementations commonly use -25% and -15% boundaries."@en ;
+                                skos:scopeNote "The Wild Salmon Policy benchmarks for this metric are -25% (lower) and -15% (upper). The rapid status algorithm does not use them. It has one threshold for percent change, -70% (DFO Science Response 2024/004)."@en ;
                                 gcdfo:iadoptConstraint gcdfo:WSPBiologicalStatusZone ;
                                 gcdfo:iadoptEntity gcdfo:ConservationUnit ;
                                 gcdfo:iadoptProperty gcdfo:WSPBiologicalStatusZone ;
@@ -4124,7 +4124,8 @@ gcdfo:RapidStatusConfidenceMedium rdf:type owl:NamedIndividual ,
                                   <http://purl.obolibrary.org/obo/IAO_0000115> "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information."@en ;
                                   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                   rdfs:label "Medium confidence"@en ;
-                                  skos:altLabel "Medium rapid-status confidence"@en ;
+                                  skos:altLabel "Medium rapid-status confidence"@en ,
+                                                "Moderate"@en ;
                                   skos:definition "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information."@en ;
                                   skos:inScheme gcdfo:RapidStatusConfidenceScheme ;
                                   skos:prefLabel "Medium confidence"@en ;
@@ -4183,6 +4184,7 @@ gcdfo:RapidStatusScoreMetric rdf:type owl:NamedIndividual ,
                              skos:definition "A numeric score produced by a rapid-status algorithm used to represent an ordered status outcome and/or decision-rule position."@en ;
                              skos:inScheme gcdfo:RapidStatusMetricScheme ;
                              skos:prefLabel "Rapid status score metric"@en ;
+                             skos:scopeNote "Scores run from 1 (Green) to 5 (Red), so a higher score is a poorer status. A score of 2 is Amber/Green, 3 is Amber and 4 is Red/Amber (DFO Science Response 2024/004, Table 1)."@en ;
                              gcdfo:iadoptConstraint gcdfo:WildSalmonPolicy ;
                              gcdfo:iadoptEntity gcdfo:ConservationUnit ;
                              gcdfo:iadoptProperty gcdfo:WSPBiologicalStatusZone ;

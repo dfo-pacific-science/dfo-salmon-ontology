@@ -9772,7 +9772,7 @@
               {
                 "identifier" : "scopeNote",
                 "language" : "en",
-                "value" : "Operational thresholds are typically 0.50 (lower) and 0.75 (upper) of long-term average abundance.",
+                "value" : "The Wild Salmon Policy benchmarks for this metric are 50% (lower) and 75% (upper) of long-term average abundance. The approved rapid status results give the metric in percent, so compare it with 50 and 75. The rapid status algorithm uses other thresholds, 79% and 233% (DFO Science Response 2024/004).",
                 "type" : "label"
               }
             ]
@@ -13602,7 +13602,7 @@
               {
                 "identifier" : "scopeNote",
                 "language" : "en",
-                "value" : "Operational thresholds in current rapid-status implementations commonly use -25% and -15% boundaries.",
+                "value" : "The Wild Salmon Policy benchmarks for this metric are -25% (lower) and -15% (upper). The rapid status algorithm does not use them. It has one threshold for percent change, -70% (DFO Science Response 2024/004).",
                 "type" : "label"
               }
             ]
@@ -13991,7 +13991,10 @@
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ],
-            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Medium rapid-status confidence", "type" : "label" } ]
+            "altLabel" : [
+              { "identifier" : "altLabel", "language" : "en", "value" : "Medium rapid-status confidence", "type" : "label" },
+              { "identifier" : "altLabel", "language" : "en", "value" : "Moderate", "type" : "label" }
+            ]
           },
           "labels" : { "IRI-based" : "RapidStatusConfidenceMedium", "en" : "Medium confidence" }
         },
@@ -14025,8 +14028,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#RapidStatusScoreMetric",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "IAO_0000115" : [
               {
                 "identifier" : "IAO_0000115",
@@ -14035,10 +14036,6 @@
                 "type" : "label"
               }
             ],
-            "inScheme" : [
-              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
-            ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Rapid status score metric", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -14047,14 +14044,7 @@
                 "type" : "label"
               }
             ],
-            "iadoptConstraint" : [
-              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicy", "type" : "iri" }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -14063,6 +14053,10 @@
                 "type" : "label"
               }
             ],
+            "iadoptConstraint" : [
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicy", "type" : "iri" }
+            ],
+            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
             "iadoptProperty" : [
               {
                 "identifier" : "iadoptProperty",
@@ -14071,7 +14065,19 @@
                 "type" : "iri"
               }
             ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Rapid status score metric", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "Scores run from 1 (Green) to 5 (Red), so a higher score is a poorer status. A score of 2 is Amber/Green, 3 is Amber and 4 is Red/Amber (DFO Science Response 2024/004, Table 1).",
+                "type" : "label"
+              }
+            ],
             "source" : [
               {
                 "identifier" : "source",
@@ -14079,6 +14085,11 @@
                 "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf",
                 "type" : "iri"
               }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "RapidStatusScoreMetric", "en" : "Rapid status score metric" }
@@ -17474,7 +17485,10 @@
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ],
-            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Medium rapid-status confidence", "type" : "label" } ]
+            "altLabel" : [
+              { "identifier" : "altLabel", "language" : "en", "value" : "Medium rapid-status confidence", "type" : "label" },
+              { "identifier" : "altLabel", "language" : "en", "value" : "Moderate", "type" : "label" }
+            ]
           },
           "labels" : { "IRI-based" : "RapidStatusConfidenceMedium", "en" : "Medium confidence" }
         },
@@ -19332,9 +19346,9 @@
     { "range" : "79", "domain" : "81", "attributes" : [ "object", "anonymous" ], "id" : "208" },
     { "range" : "79", "domain" : "80", "attributes" : [ "object", "anonymous" ], "id" : "209" },
     { "range" : "8", "domain" : "10", "attributes" : [ "object", "anonymous" ], "id" : "215" },
-    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#hasAssessmentReferencePoint",
       "inverse" : "226",

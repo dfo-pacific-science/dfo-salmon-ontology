@@ -57,13 +57,13 @@ WebVowl is a poor fit for this review problem because the important content is s
 | IntStatus_Short | mapped | gcdfo:IntegratedStatusCollapsedCode |  |  |  |  |  |
 | IntStatusRaw | mapped | gcdfo:IntegratedStatusRaw |  |  |  |  |  |
 | IntStatusRaw_Short | mapped | gcdfo:IntegratedStatusRawCode |  |  |  |  |  |
-| LongTrend | mapped | smn:ObservedRateOrAbundance | quantitykind:DimensionlessRatio | gcdfo:ConservationUnit |  | unit:UNITLESS | legacy: https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance |
+| LongTrend | mapped | smn:ObservedRateOrAbundance | quantitykind:DimensionlessRatio | gcdfo:ConservationUnit |  | unit:PERCENT | legacy: https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance |
 | LongTrendCat | mapped | gcdfo:LongTermTrendMetricStatus |  |  |  |  |  |
 | PercChange | mapped | smn:ObservedRateOrAbundance | quantitykind:DimensionlessRatio | gcdfo:ConservationUnit |  | unit:PERCENT | legacy: https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance |
 | PercChangeCat | mapped | gcdfo:PercentChangeMetricStatus |  |  |  |  |  |
 | Percentile | mapped | smn:ObservedRateOrAbundance | quantitykind:DimensionlessRatio | gcdfo:ConservationUnit |  | unit:UNITLESS | legacy: https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance |
 | PercentileCat | mapped | gcdfo:AbundancePercentileMetricStatus |  |  |  |  |  |
-| ProbDeclBelowLBM | mapped | smn:ObservedRateOrAbundance | quantitykind:DimensionlessRatio | gcdfo:ConservationUnit |  | unit:UNITLESS | legacy: https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance |
+| ProbDeclBelowLBM | mapped | smn:ObservedRateOrAbundance | quantitykind:DimensionlessRatio | gcdfo:ConservationUnit |  | unit:PERCENT | legacy: https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance |
 | ProbDeclBelowLBMCat | mapped | gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetricStatus |  |  |  |  |  |
 | RapidScore | mapped | smn:ObservedRateOrAbundance | quantitykind:DimensionlessRatio | gcdfo:ConservationUnit |  | unit:UNITLESS | legacy: https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance |
 | RapidStatus | mapped | gcdfo:WSPRapidStatus |  | gcdfo:ConservationUnit |  |  |  |
@@ -95,9 +95,9 @@ WebVowl is a poor fit for this review problem because the important content is s
 | Integrated status (binary red/not-red) (`gcdfo:IntegratedStatusBinary`) | yes | gcdfo:WSPOutputVariable; gcdfo:WSPOutputVariableScheme | gcdfo:ConservationUnit | gcdfo:IntegratedStatusOutcome | gcdfo:WildSalmonPolicy | deprecated |
 | Integrated status (raw) (`gcdfo:IntegratedStatusRaw`) | no | gcdfo:WSPOutputVariable; gcdfo:WSPOutputVariableScheme | gcdfo:ConservationUnit | gcdfo:IntegratedStatusOutcome | gcdfo:WildSalmonPolicy | Observed canonical values include Red, Amber, Green, RedAmber, AmberGreen, DD, and UD. |
 | Integrated status outcome (`gcdfo:IntegratedStatusOutcome`) | no | gcdfo:IntegratedStatusOutcomeScheme |  |  |  |  |
-| Long-term trend metric status (`gcdfo:LongTermTrendMetricStatus`) | no | gcdfo:WSPOutputVariable; gcdfo:WSPOutputVariableScheme | gcdfo:ConservationUnit | gcdfo:WSPBiologicalStatusZone | gcdfo:WSPBiologicalStatusZone | Operational thresholds are typically 0.50 (lower) and 0.75 (upper) of long-term average abundance. |
+| Long-term trend metric status (`gcdfo:LongTermTrendMetricStatus`) | no | gcdfo:WSPOutputVariable; gcdfo:WSPOutputVariableScheme | gcdfo:ConservationUnit | gcdfo:WSPBiologicalStatusZone | gcdfo:WSPBiologicalStatusZone | The Wild Salmon Policy benchmarks for this metric are 50% (lower) and 75% (upper) of long-term average abundance. The approved rapid status results give the metric in percent, so compare it with 50 and 75. The rapid status algorithm uses other thresholds, 79% and 233% (DFO Science Response 2024/004). |
 | Not-red integrated status (`gcdfo:IntegratedStatusNotRed`) | no | gcdfo:IntegratedStatusOutcomeScheme |  |  |  |  |
-| Percent change metric status (`gcdfo:PercentChangeMetricStatus`) | no | gcdfo:WSPOutputVariable; gcdfo:WSPOutputVariableScheme | gcdfo:ConservationUnit | gcdfo:WSPBiologicalStatusZone | gcdfo:WSPBiologicalStatusZone | Operational thresholds in current rapid-status implementations commonly use -25% and -15% boundaries. |
+| Percent change metric status (`gcdfo:PercentChangeMetricStatus`) | no | gcdfo:WSPOutputVariable; gcdfo:WSPOutputVariableScheme | gcdfo:ConservationUnit | gcdfo:WSPBiologicalStatusZone | gcdfo:WSPBiologicalStatusZone | The Wild Salmon Policy benchmarks for this metric are -25% (lower) and -15% (upper). The rapid status algorithm does not use them. It has one threshold for percent change, -70% (DFO Science Response 2024/004). |
 | Probability-of-decline-below-lower-benchmark metric status (`gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetricStatus`) | no | gcdfo:WSPOutputVariable; gcdfo:WSPOutputVariableScheme | gcdfo:ConservationUnit | gcdfo:WSPBiologicalStatusZone | gcdfo:LowerBiologicalBenchmark | Canonical approved output currently records this field as NA and variable metadata labels it as not currently in use. |
 | Raw integrated status code (`gcdfo:IntegratedStatusRawCode`) | no | gcdfo:WSPOutputVariable; gcdfo:WSPOutputVariableScheme | gcdfo:ConservationUnit | gcdfo:IntegratedStatusOutcome |  | Observed canonical codes include R, RA, A, AG, G, DD, and UD. |
 | Red/Amber integrated status (`gcdfo:IntegratedStatusRedAmber`) | no | gcdfo:IntegratedStatusOutcomeScheme |  |  |  |  |
