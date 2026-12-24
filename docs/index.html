@@ -1456,7 +1456,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
       </tr>
       <tr>
         <td><a href="#DeviceConfiguration">Device Configuration</a></td>
-        <td>Device not within operational specifications</td>
+        <td>Device settings not documented or unstable</td>
       </tr>
       <tr>
         <td><a href="#Documentation">Documentation</a></td>
@@ -3013,7 +3013,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <h3>Device Configuration<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#DeviceConfiguration</p>
   <div class="comment">
-    <span class="markdown">Device not within operational specifications</span>
+    <span class="markdown">Device settings not documented or unstable</span>
   </div>
   <dl class="definedBy">
     <dt>Is defined by</dt>
@@ -8275,7 +8275,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <h3>Relative hatchery spawner abundance change<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#RelativeHatcherySpawnerAbundanceChange</p>
   <div class="comment">
-   <span class="markdown">A change metric (delta or percent change, as defined by the workflow) computed from relative hatchery-origin spawner abundance values over time; in rapid-status workflows, percent change is derived from log-transformed series and quantified over the most recent three generations.</span>
+   <span class="markdown">A change metric (delta or percent change, as defined by the workflow) computed from relative hatchery-origin spawner abundance values over time; in rapid-status workflows, percent change is derived from log-transformed series and quantified over the most recent three generations, or ten years if that is longer.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -8290,7 +8290,10 @@ This section provides details for each class and property defined by DFO Salmon 
     Source
    </dt>
    <dd>
-    Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change as a short-term trend over three generations).
+    Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change as a short-term trend over three generations). Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2 (the longer of three generations and ten years, for trends in spawner abundance).
+   </dd>
+   <dd>
+    <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf</a>
    </dd>
    <dd>
     <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf</a>
@@ -8417,7 +8420,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <h3>Relative spawner abundance change<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#RelativeSpawnerAbundanceChange</p>
   <div class="comment">
-   <span class="markdown">A change metric (delta or percent change, as defined by the workflow) computed from relative spawner abundance values over time; where rapid-status percent-change approaches are used, it represents change in abundance over the most recent three generations after log transformation (and smoothing where applicable).</span>
+   <span class="markdown">A change metric (delta or percent change, as defined by the workflow) computed from relative spawner abundance values over time; where rapid-status percent-change approaches are used, it represents change in abundance over the most recent three generations, or ten years if that is longer, after log transformation (and smoothing where applicable).</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -8432,7 +8435,10 @@ This section provides details for each class and property defined by DFO Salmon 
     Source
    </dt>
    <dd>
-    Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change as a short-term trend over three generations).
+    Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change as a short-term trend over three generations). Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2 (the longer of three generations and ten years, for trends in spawner abundance).
+   </dd>
+   <dd>
+    <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf</a>
    </dd>
    <dd>
     <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf</a>
@@ -8574,7 +8580,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <h3>Relative wild spawner abundance change<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#RelativeWildSpawnerAbundanceChange</p>
   <div class="comment">
-   <span class="markdown">A change metric (delta or percent change, as defined by the workflow) computed from relative natural-origin spawner abundance values over time; in rapid-status workflows, percent change is defined over the most recent three generations using log-transformed abundance series.</span>
+   <span class="markdown">A change metric (delta or percent change, as defined by the workflow) computed from relative natural-origin spawner abundance values over time; in rapid-status workflows, percent change is defined over the most recent three generations, or ten years if that is longer, using log-transformed abundance series.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -8589,7 +8595,10 @@ This section provides details for each class and property defined by DFO Salmon 
     Source
    </dt>
    <dd>
-    Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change over the most recent three generations).
+    Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change over the most recent three generations). Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2 (the longer of three generations and ten years, for trends in spawner abundance).
+   </dd>
+   <dd>
+    <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf</a>
    </dd>
    <dd>
     <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf</a>
@@ -9048,7 +9057,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <h3>Spawner abundance change<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#SpawnerAbundanceChange</p>
   <div class="comment">
-   <span class="markdown">A change metric (delta or percent change, as defined by the workflow) computed from spawner abundance values over time; in rapid-status workflows, percent change is quantified as a linear change in log-transformed abundance over the most recent three generations.</span>
+   <span class="markdown">A change metric (delta or percent change, as defined by the workflow) computed from spawner abundance values over time; in rapid-status workflows, percent change is quantified as a linear change in log-transformed abundance over the most recent three generations, or ten years if that is longer.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -9063,7 +9072,10 @@ This section provides details for each class and property defined by DFO Salmon 
     Source
    </dt>
    <dd>
-    Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (percent change definition and computation notes). COSEWIC. 2017. Sockeye Salmon assessment and status report (log-linear rate-of-change model and percent-change derivation over three generations).
+    Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (percent change definition and computation notes). COSEWIC. 2017. Sockeye Salmon assessment and status report (log-linear rate-of-change model and percent-change derivation over three generations). Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2 (the longer of three generations and ten years).
+   </dd>
+   <dd>
+    <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf</a>
    </dd>
    <dd>
     <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf</a>
@@ -10806,6 +10818,17 @@ This section provides details for each class and property defined by DFO Salmon 
 <li>Added: rdfs:seeAlso https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea</li>
 </ul>
 </li>
+<li><a href="#RelativeHatcherySpawnerAbundanceChange">https://w3id.org/gcdfo/salmon#RelativeHatcherySpawnerAbundanceChange</a>
+<ul>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A change metric (delta or percent change, as defined by the workflow) computed from relative hatchery-origin spawner abundance values over time; in rapid-status workflows, percent change is derived from log-transformed series and quantified over the most recent three generations, or ten years if that is longer."@en</li>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change as a short-term trend over three generations). Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2 (the longer of three generations and ten years, for trends in spawner abundance)."@en</li>
+<li>Added: <http://purl.org/dc/terms/source> https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf</li>
+</ul>
+<ul>
+<li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000115> "A change metric (delta or percent change, as defined by the workflow) computed from relative hatchery-origin spawner abundance values over time; in rapid-status workflows, percent change is derived from log-transformed series and quantified over the most recent three generations."@en</li>
+<li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change as a short-term trend over three generations)."@en</li>
+</ul>
+</li>
 <li><a href="#RelativeSpawnerAbundance">https://w3id.org/gcdfo/salmon#RelativeSpawnerAbundance</a>
 <ul>
 <li>Added: SubClass of https://w3id.org/smn/ObservedRateOrAbundance</li>
@@ -10817,10 +10840,15 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#RelativeSpawnerAbundanceChange">https://w3id.org/gcdfo/salmon#RelativeSpawnerAbundanceChange</a>
 <ul>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A change metric (delta or percent change, as defined by the workflow) computed from relative spawner abundance values over time; where rapid-status percent-change approaches are used, it represents change in abundance over the most recent three generations, or ten years if that is longer, after log transformation (and smoothing where applicable)."@en</li>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change as a short-term trend over three generations). Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2 (the longer of three generations and ten years, for trends in spawner abundance)."@en</li>
+<li>Added: <http://purl.org/dc/terms/source> https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf</li>
 <li>Added: SubClass of https://w3id.org/smn/ObservedRateOrAbundance</li>
 <li>Added: rdfs:seeAlso https://w3id.org/gcdfo/salmon#SpawnerAbundanceChange</li>
 </ul>
 <ul>
+<li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000115> "A change metric (delta or percent change, as defined by the workflow) computed from relative spawner abundance values over time; where rapid-status percent-change approaches are used, it represents change in abundance over the most recent three generations after log transformation (and smoothing where applicable)."@en</li>
+<li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change as a short-term trend over three generations)."@en</li>
 <li>Deleted: SubClass of https://w3id.org/gcdfo/salmon#SpawnerAbundanceChange</li>
 </ul>
 </li>
@@ -10831,6 +10859,28 @@ This section provides details for each class and property defined by DFO Salmon 
 </ul>
 <ul>
 <li>Deleted: SubClass of https://w3id.org/gcdfo/salmon#SpawnerAbundancePercentile</li>
+</ul>
+</li>
+<li><a href="#RelativeWildSpawnerAbundanceChange">https://w3id.org/gcdfo/salmon#RelativeWildSpawnerAbundanceChange</a>
+<ul>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A change metric (delta or percent change, as defined by the workflow) computed from relative natural-origin spawner abundance values over time; in rapid-status workflows, percent change is defined over the most recent three generations, or ten years if that is longer, using log-transformed abundance series."@en</li>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change over the most recent three generations). Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2 (the longer of three generations and ten years, for trends in spawner abundance)."@en</li>
+<li>Added: <http://purl.org/dc/terms/source> https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf</li>
+</ul>
+<ul>
+<li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000115> "A change metric (delta or percent change, as defined by the workflow) computed from relative natural-origin spawner abundance values over time; in rapid-status workflows, percent change is defined over the most recent three generations using log-transformed abundance series."@en</li>
+<li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change over the most recent three generations)."@en</li>
+</ul>
+</li>
+<li><a href="#SpawnerAbundanceChange">https://w3id.org/gcdfo/salmon#SpawnerAbundanceChange</a>
+<ul>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A change metric (delta or percent change, as defined by the workflow) computed from spawner abundance values over time; in rapid-status workflows, percent change is quantified as a linear change in log-transformed abundance over the most recent three generations, or ten years if that is longer."@en</li>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (percent change definition and computation notes). COSEWIC. 2017. Sockeye Salmon assessment and status report (log-linear rate-of-change model and percent-change derivation over three generations). Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2 (the longer of three generations and ten years)."@en</li>
+<li>Added: <http://purl.org/dc/terms/source> https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf</li>
+</ul>
+<ul>
+<li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000115> "A change metric (delta or percent change, as defined by the workflow) computed from spawner abundance values over time; in rapid-status workflows, percent change is quantified as a linear change in log-transformed abundance over the most recent three generations."@en</li>
+<li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (percent change definition and computation notes). COSEWIC. 2017. Sockeye Salmon assessment and status report (log-linear rate-of-change model and percent-change derivation over three generations)."@en</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/Deme">https://w3id.org/smn/Deme</a>

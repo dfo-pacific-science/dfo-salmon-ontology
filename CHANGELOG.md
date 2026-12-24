@@ -417,6 +417,13 @@
   generations", but DFO uses ten years when that is longer (Research Document
   2009/058, section 3.2). Interior Fraser Coho and Fraser Pink use ten years in
   the approved results.
+- **The four spawner abundance change terms give the same ten-year rule.**
+  `gcdfo:SpawnerAbundanceChange` and its relative, relative wild and relative
+  hatchery versions said "three generations" only. They now also cite Research
+  Document 2009/058.
+- **`gcdfo:DeviceConfiguration` now matches the draft technical report.** It said
+  "Device not within operational specifications". The report's downgrade criteria
+  table says "Device settings not documented or unstable".
 
 ### Fixed
 - **The `ontology-ci` pre-push hook can fail now.** Its command ended in
