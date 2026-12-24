@@ -1309,7 +1309,7 @@ smn:IndicatorRiver rdf:type owl:Class ;
 ###  https://w3id.org/smn/LimitReferencePoint
 smn:LimitReferencePoint rdf:type owl:Class ;
                         rdfs:subClassOf smn:ReferencePoint ;
-                        <http://purl.obolibrary.org/obo/IAO_0000115> "A lower threshold indicating stock status where stronger mitigation or rebuilding action is triggered."@en ;
+                        <http://purl.obolibrary.org/obo/IAO_0000115> "A reference point that marks the stock status below which serious harm is occurring to the stock."@en ;
                         <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html."@en ;
                         dcterms:source <https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html> ;
                         rdfs:comment "DFO profile note: before December 2026 this ontology worded the definition as: A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan."@en ;
@@ -1423,8 +1423,7 @@ smn:SurveyEvent rdf:type owl:Class ;
 ###  https://w3id.org/smn/TargetOrLimitRateOrAbundance
 smn:TargetOrLimitRateOrAbundance rdf:type owl:Class ;
                                  rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000109> ;
-                                 <http://purl.obolibrary.org/obo/IAO_0000115> "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points."@en ;
-                                 rdfs:comment "DFO profile note: before December 2026 this ontology worded the definition as: A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."@en ;
+                                 <http://purl.obolibrary.org/obo/IAO_0000115> "A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."@en ;
                                  rdfs:isDefinedBy <https://w3id.org/smn> ;
                                  rdfs:label "Target or limit rate or abundance"@en ;
                                  gcdfo:theme gcdfo:DataModelProvenanceTheme ,
