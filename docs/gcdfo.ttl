@@ -3923,14 +3923,15 @@ gcdfo:PeakCountAnalysis rdf:type owl:NamedIndividual ,
 gcdfo:PercentChangeMetric rdf:type owl:NamedIndividual ,
                                    skos:Concept ;
                           gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
-                          <http://purl.obolibrary.org/obo/IAO_0000115> "A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations."@en ;
-                          <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
-                          dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
+                          <http://purl.obolibrary.org/obo/IAO_0000115> "A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations, or ten years if that is longer."@en ;
+                          <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004. Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2."@en ;
+                          dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf> ,
+                                         <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
                           rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                           rdfs:label "Percent change metric"@en ;
                           skos:altLabel "Rapid-status percent change metric"@en ;
                           skos:broader gcdfo:RapidStatusMetric ;
-                          skos:definition "A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations."@en ;
+                          skos:definition "A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations, or ten years if that is longer."@en ;
                           skos:inScheme gcdfo:RapidStatusMetricScheme ;
                           skos:prefLabel "Percent change metric"@en ;
                           gcdfo:iadoptConstraint gcdfo:WildSalmonPolicy ;
