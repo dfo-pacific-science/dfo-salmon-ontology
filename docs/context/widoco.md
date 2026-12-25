@@ -13,7 +13,7 @@ This file is **repo-specific** guidance for using WIDOCO here. Upstream/referenc
 
 - Canonical ontology source: `ontology/dfo-salmon.ttl`
 - Published site/artifacts (GitHub Pages): everything under `docs/`
-- Immutable version snapshots (per release): `docs/releases/<version>/` (GitHub Pages serves from `/docs`)
+- Immutable version snapshots (per release): `docs/releases/<version>/` (GitHub Pages serves from `/docs`), each with a `MANIFEST.sha256` of its ontology files
 - `make docs-refresh` regenerates:
   - `docs/` HTML via WIDOCO (`make docs-widoco`, uses `tools/widoco.jar`; runs with `-ignoreIndividuals` so SKOS concepts are not duplicated as “Named Individuals”, and `-webVowl` so a WebVOWL diagram is published under `docs/webvowl/`)
     - `make docs-widoco` first builds `release/tmp/dfo-salmon-docs-input.ttl` via ROBOT `merge --collapse-import-closure true`

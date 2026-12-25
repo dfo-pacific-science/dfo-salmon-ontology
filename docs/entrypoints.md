@@ -42,7 +42,7 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 
 ## Test
 
-- Test command(s): `make test` (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + repeated smn terms + SHACL + competency questions + validation self-test)
+- Test command(s): `make test` (mapping-set structure + released terms + release checksums + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + repeated smn terms + SHACL + competency questions + validation self-test)
 - Fast smoke: `make theme-coverage` or `make alpha-lint`
 - Declared terms: `make declared-terms` — `scripts/check_declared_terms.py` refuses a `gcdfo:` or `smn:` name in the shapes, the example data or the queries that nobody declares or that is retired. `scripts/config/undeclared-terms.known.tsv` lists the names that stay undeclared for a stated reason and the files that may name them, and an exception that is no longer needed fails too.
 - Repeated smn terms: `make repeated-smn-terms` — `scripts/check_repeated_smn_terms.py` compares each smn term that `ontology/dfo-salmon.ttl` repeats with the smn file that the build uses, and fails if the kind, definition, parents, domain, range, inverse, `skos:broader` or `skos:inScheme` here is not in smn. It does not compare labels, themes, comments and notes, because this ontology adds its own. It has to report its built-in wrong example correctly first
@@ -56,6 +56,7 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 - ROBOT report: `make quality-check` — `scripts/robot-quality-check.sh` with `robot-profile.yaml`, which **amends** ROBOT's default profile (`--profile` replaces it, so the file carries all 32 default rules with two downgraded); see `docs/ROBOT_SETUP.md`
   - it runs two reports: one on `ontology/dfo-salmon.ttl` alone, and one on `release/tmp/dfo-salmon-docs-input.ttl`, which holds this ontology and smn (`make docs-widoco-input` writes it). The second one finds a term that smn defines in other words, or a label that smn uses for another term
 - Released terms: `make released-terms` — `scripts/verify_released_terms.py` compares `ontology/dfo-salmon.ttl` and `ontology/modules/` with the Turtle files of every release in `docs/releases/`, also `modules/*.ttl` when a release has them, and fails if a published term vanished or changed kind with no row in `ontology/released-term-changes.csv`, or if a replacement (in a row, in `dcterms:isReplacedBy`, or in `rdfs:seeAlso` of a retired term) is a `gcdfo:` or `smn:` term that is not declared or is itself deprecated; it has to report its built-in known-bad fixture correctly before it reads the ontology
+- Release checksums: `make release-checksums` — `scripts/verify_release_checksums.py` fails if a folder in `docs/releases/` has no `MANIFEST.sha256`, or if that file does not list `gcdfo.{ttl,owl,jsonld}` and `modules/*.ttl` with the SHA-256 that they have. metasalmon and metasalmonpy read the same file. It has to report its built-in wrong example correctly first
 - Observed and target: `make observed-target` — `scripts/check-observed-target.sh` merges the ontology with smn and fails if a class is both an observed value and a target or limit; it reads the merge because each file can be clean alone
 - Mapping set: `make verify-mappings` — `scripts/verify_mappings.py` checks the structure of `mappings/gcdfo-to-smn.sssom.tsv` and refuses an `smn:` term that the smn release in `SMN_PIN` does not have; it always reads the pinned release, also when `SMN_FLAT_TTL` names another file, so it needs the network the first time, and it has to report its known-bad file in `tests/fixtures/sssom/` correctly before it reads the mapping set
 - Optional modules: `make check-modules`
@@ -98,7 +99,7 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 
 1. Update ontology header metadata (`dcterms:modified`, `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion`)
 2. Promote `CHANGELOG.md` `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`
-3. Run `make release-snapshot VERSION=X.Y.Z`
+3. Run `make release-snapshot VERSION=X.Y.Z`, which also writes `MANIFEST.sha256`
 4. Run `make ci` (or `make ci-sync-artifacts`), which fails if the snapshot is missing, and commit generated docs artifacts
 5. Commit/push `docs/` + `docs/releases/X.Y.Z/`
 6. After merge: annotated bare tag `X.Y.Z` on the merge commit, then `gh release create X.Y.Z --prerelease` with the changelog entry as the body

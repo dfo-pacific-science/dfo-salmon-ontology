@@ -23,7 +23,7 @@ SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
-.PHONY: help quality-check reason released-terms term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules declared-terms repeated-smn-terms shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
+.PHONY: help quality-check reason released-terms release-checksums term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules declared-terms repeated-smn-terms shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
 
 # Default target
 help:
@@ -32,6 +32,7 @@ help:
 	@echo "Quality & Validation:"
 	@echo "  quality-check    Run the ROBOT report on this ontology, alone and together with smn"
 	@echo "  released-terms  Check that no published term vanished or changed kind without a record"
+	@echo "  release-checksums  Check that each release in docs/releases/ agrees with its MANIFEST.sha256"
 	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
 	@echo "  observed-target Check that no class is both an observed value and a target, with smn loaded"
 	@echo "  reason          Write the ELK-inferred ontology to release/artifacts/ (an output, not a check)"
@@ -46,7 +47,7 @@ help:
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
 	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail if one does not parse or finds nothing"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
-	@echo "  test            Run fast validation bundle: released-terms + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + declared-terms + repeated-smn-terms + shacl-validate + competency-questions + validation-selftest"
+	@echo "  test            Run fast validation bundle: released-terms + release-checksums + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + declared-terms + repeated-smn-terms + shacl-validate + competency-questions + validation-selftest"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
 	@echo ""
 	@echo "Format Conversion:"
@@ -183,6 +184,9 @@ verify-mappings: $(SMN_PINNED_TTL)
 released-terms: prepare-import-catalog
 	@python3 scripts/verify_released_terms.py --catalog $(ROBOT_CATALOG)
 
+release-checksums:
+	@python3 scripts/verify_release_checksums.py
+
 # The optional overlays in ontology/modules/ are not imported by core, so every
 # other target in this file loads core without them. This one merges each overlay
 # with core the way ontology/modules/README.md tells contributors to, and checks
@@ -216,8 +220,8 @@ competency-questions: check-robot prepare-import-catalog
 validation-selftest: check-robot prepare-import-catalog
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/validation-selftest.sh
 
-test: verify-mappings released-terms theme-coverage alpha-lint term-kinds observed-target check-modules declared-terms repeated-smn-terms shacl-validate competency-questions validation-selftest
-	@echo "✅ Test bundle completed (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + repeated smn terms + SHACL + competency questions + validation self-test)."
+test: verify-mappings released-terms release-checksums theme-coverage alpha-lint term-kinds observed-target check-modules declared-terms repeated-smn-terms shacl-validate competency-questions validation-selftest
+	@echo "✅ Test bundle completed (mapping-set structure + released terms + release checksums + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + repeated smn terms + SHACL + competency questions + validation self-test)."
 
 ci:
 	@echo "🔁 Running full CI bundle (tests, quality, docs)..."
@@ -425,6 +429,8 @@ release-snapshot: docs-refresh
 		cp docs/gcdfo.jsonld "$$DEST/gcdfo.jsonld"; \
 		mkdir -p "$$DEST/modules"; \
 		cp docs/modules/*.ttl "$$DEST/modules/"; \
+		if command -v sha256sum >/dev/null 2>&1; then SHA256="sha256sum"; else SHA256="shasum -a 256"; fi; \
+		(cd "$$DEST" && $$SHA256 gcdfo.ttl gcdfo.owl gcdfo.jsonld modules/*.ttl > MANIFEST.sha256); \
 		MODULE_LINKS="$$(cd docs/modules && for f in *.ttl; do printf '      <li><a href="modules/%s">Module %s (TTL)</a></li>\n' "$$f" "$${f%.ttl}"; done)"; \
 		printf '%s\n' \
 			'<!DOCTYPE html>' \
@@ -455,7 +461,7 @@ release-snapshot: docs-refresh
 			'</body>' \
 			'</html>' \
 			> "$$DEST/index.html"
-	@echo "✅ Wrote snapshot: docs/releases/$(VERSION)/ (index.html + gcdfo.{ttl,owl,jsonld} + modules/*.ttl)"
+	@echo "✅ Wrote snapshot: docs/releases/$(VERSION)/ (index.html + gcdfo.{ttl,owl,jsonld} + modules/*.ttl + MANIFEST.sha256)"
 
 # Check if ROBOT is installed
 check-robot:
