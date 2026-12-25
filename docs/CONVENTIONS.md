@@ -322,7 +322,7 @@ Do not use `rdfs:seeAlso` for semantic alignment: it makes no claim about meanin
 
 - **Type declaration:** `a skos:Concept`
 - **Label:** `skos:prefLabel "Human Name"@en` - A human-readable name (required, ≤1 per language)
-- **Scheme membership:** `skos:inScheme :SchemeName` - The concept scheme this concept belongs to (required)
+- **Scheme membership:** `skos:inScheme :SchemeName` - The concept scheme this concept belongs to (required). One concept has none: `gcdfo:ExpansionFactor` is a number that an estimate method uses, and no scheme here holds such numbers.
 - **Definition:** `skos:definition "1–2 sentence definition."@en` - A clear explanation (recommended, 1×)
 - **Source attribution:** `rdfs:isDefinedBy <owning ontology IRI>` - Required. Use the ontology that owns the concept IRI (`gcdfo:` → `https://w3id.org/gcdfo/salmon`, shared `smn:` → `https://w3id.org/smn`).
 
