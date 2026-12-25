@@ -20,9 +20,10 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
   - regenerates WIDOCO HTML in `docs/`
   - regenerates `docs/gcdfo.{ttl,owl,jsonld}` from `ontology/dfo-salmon.ttl`
   - refreshes SKOS sections in `docs/index.html`
+  - publishes `ontology/modules/` to `docs/modules/`: a copy of each module, named after the last part of its ontology IRI, and an HTML page for each vocabulary module, which `docs/index.html` links to
 - Full CI-equivalent local run: `make ci`
 - Supported way to stage regenerated artifacts locally: `make ci-sync-artifacts`
-  - runs `make ci`, then stages every tracked path it regenerates, listed once in the Makefile as `CI_ARTIFACT_PATHS`: `docs/gcdfo.{ttl,owl,jsonld}`, `docs/index.html`, `docs/index-en.html`, and the WIDOCO-owned `docs/provenance/`, `docs/resources/`, `docs/webvowl/` trees
+  - runs `make ci`, then stages every tracked path it regenerates, listed once in the Makefile as `CI_ARTIFACT_PATHS`: `docs/gcdfo.{ttl,owl,jsonld}`, `docs/index.html`, `docs/index-en.html`, `docs/modules/`, and the WIDOCO-owned `docs/provenance/`, `docs/resources/`, `docs/webvowl/` trees
   - that list is what CI's post-`make ci` clean-tree check enforces, so the two must not diverge; the CI failure message points here rather than repeating the paths
 - WIDOCO only: `make docs-widoco`
   - internally builds `release/tmp/dfo-salmon-docs-input.ttl` via `make docs-widoco-input` (collapsed import closure for deterministic docs rendering)
@@ -41,32 +42,43 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 
 ## Test
 
-- Test command(s): `make test` (mapping-set structure + theme coverage + alpha-lint + term kinds + observed and target + module overlays + SHACL + competency questions + validation self-test)
+- Test command(s): `make test` (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + SHACL + competency questions + validation self-test)
 - Fast smoke: `make theme-coverage` or `make alpha-lint`
+- Declared terms: `make declared-terms` — `scripts/check_declared_terms.py` refuses a `gcdfo:` or `smn:` name in the shapes, the example data or the queries that nobody declares or that is retired. `scripts/config/undeclared-terms.known.tsv` lists the names that stay undeclared for a stated reason and the files that may name them, and an exception that is no longer needed fails too.
 - SHACL: `make shacl-validate` — `scripts/shacl-validate.sh` runs `ontology/shapes/dfo-salmon-shapes.ttl` over `ontology/examples/sample-survey-data.ttl` with pyshacl (pinned in `scripts/requirements.txt`; ROBOT bundles no SHACL engine, see [ADR-012](adr/012-validation-gates.md))
+  - every shape must find a record in that example file; for another file, give its path to the script, and one shape that finds a record is enough
   - the shapes are SHACL core only, on purpose: a SHACL-AF construct is ignored silently by an engine that lacks it, and a silently vacuous shape is what this gate replaced
 - Competency questions: `make competency-questions` — `scripts/run-competency-questions.sh` merges the ontology with the example data and executes each `ontology/sparql/competency/*.rq` **separately**, failing on any parse error (an undeclared prefix is one); one `SELECT` per file, every prefix declared in the file
-  - it prints a row count per query and does not fail on zero rows; all three shipped queries return zero today because they name terms the ontology does not declare — a term decision, tracked in `docs/tech-debt.md`
+  - it prints a row count per query, and a query that finds nothing fails, so the example data must hold an answer to every question
 - Validation self-test: `make validation-selftest` — `scripts/validation-selftest.sh` points each gate at a fixture under `tests/fixtures/` that is broken on purpose and asserts the gate fails **for the documented reason**: the SHACL gate on `tests/fixtures/shacl/invalid-survey-data.ttl` (every listed message present, the aerial control node absent), the competency runner on `tests/fixtures/sparql/undeclared-prefix.rq`, and `robot report --profile robot-profile.yaml --fail-on ERROR` on `tests/fixtures/robot/duplicate-label.ttl` (exit 1, `duplicate_label` the only ERROR rule), and the observed and target check on `tests/fixtures/robot/observed-and-target.ttl` (it names only `ex:Bad`); it also asserts `robot-profile.yaml` is ROBOT's own default profile with exactly `missing_label` and `missing_definition` downgraded to INFO
   - runs inside `make test`, so a gate that becomes vacuous again fails CI rather than waiting for a reader; the fixtures are not example data and must not be "fixed"
 - ROBOT report: `make quality-check` — `scripts/robot-quality-check.sh` with `robot-profile.yaml`, which **amends** ROBOT's default profile (`--profile` replaces it, so the file carries all 32 default rules with two downgraded); see `docs/ROBOT_SETUP.md`
+- Released terms: `make released-terms` — `scripts/verify_released_terms.py` compares `ontology/dfo-salmon.ttl` and `ontology/modules/` with the Turtle files of every release in `docs/releases/`, also `modules/*.ttl` when a release has them, and fails if a published term vanished or changed kind with no row in `ontology/released-term-changes.csv`, or if a replacement (in a row, in `dcterms:isReplacedBy`, or in `rdfs:seeAlso` of a retired term) is a `gcdfo:` or `smn:` term that is not declared or is itself deprecated; it has to report its built-in known-bad fixture correctly before it reads the ontology
 - Observed and target: `make observed-target` — `scripts/check-observed-target.sh` merges the ontology with smn and fails if a class is both an observed value and a target or limit; it reads the merge because each file can be clean alone
+- Mapping set: `make verify-mappings` — `scripts/verify_mappings.py` checks the structure of `mappings/gcdfo-to-smn.sssom.tsv` and refuses an `smn:` term that the smn release in `SMN_PIN` does not have; it always reads the pinned release, not a sibling checkout, so it needs the network the first time, and it has to report its known-bad file in `tests/fixtures/sssom/` correctly before it reads the mapping set
 - Optional modules: `make check-modules`
   - the only path that validates `ontology/modules/*.ttl`; every other target loads `ontology/dfo-salmon.ttl`, which does not import them
   - merges each module with core — the documented contributor path, see [`ontology/modules/README.md`](../ontology/modules/README.md) — then runs six checks on the merge: no minted `gcdfo:`/`smn:` class or property, minted individuals only as members of a scheme the module declares, no conflicting `skos:*Match` strengths, no IRI used as two kinds of term, `gcdfo:theme` coverage, and no `skos:*Match` on an OWL class
   - the theme check is there because `make theme-coverage` loads core alone: a concept that moves out of `ontology/dfo-salmon.ttl` into a module would otherwise leave the theme rule behind with it
   - runs inside `make test`, so the modules are no longer excluded from validation; run it standalone when iterating on a module
 
+- Published modules: `make published-modules` — `scripts/verify_published_modules.py` fails if a module has no file in `docs/modules/`, uses a `gcdfo:` term that neither `docs/gcdfo.ttl` nor `docs/modules/` declares, or has a concept that is not an anchor on its page
+  - runs last in `make ci` and not in `make test`, because it reads what `make docs-refresh` writes; `make validation-selftest` proves that it fails on `tests/fixtures/modules/`
+
+- Version header: `make version-header` — `scripts/verify_version_header.py` fails if `docs/gcdfo.ttl` has the version of a release that it differs from or that `docs/releases/` does not have, or if a development version (`X.Y.Z-dev`) has an `owl:versionIRI` or is not later than the last release
+  - runs last in `make ci`, for the same reason as `make published-modules`; `make validation-selftest` proves that it fails on `tests/fixtures/version/`
+
 ## App Entry Points / Wiring
 
 - Canonical ontology source: `ontology/dfo-salmon.ttl`
 - Shared-layer ontology IRI import: `ontology/dfo-salmon.ttl` imports `https://w3id.org/smn`
 - Shared-layer build resolution (default local): `make prepare-import-catalog` maps `https://w3id.org/smn` to `../salmon-domain-ontology/salmon-domain-ontology.ttl` (flat, import-free root artifact) when present.
-- Shared-layer fallback resolution: if `SMN_FLAT_TTL` is missing, `make prepare-import-catalog` fetches the smn release commit pinned as `SMN_PIN` in the Makefile. When it moves, update `object_source_version` in `mappings/gcdfo-to-smn.sssom.tsv` too.
+- Shared-layer fallback resolution: if `SMN_FLAT_TTL` is missing, `make prepare-import-catalog` fetches the smn release commit pinned as `SMN_PIN` in the Makefile. When it moves, update `object_source_version` in `mappings/gcdfo-to-smn.sssom.tsv` too; `make verify-mappings` fails until you do.
 - Namespace boundary policy (canonical): see [`README.md` — "Namespace Boundary and Shared-Layer Preference"](../README.md#namespace-boundary-and-shared-layer-preference).
 - Locally-owned optional modules: `ontology/modules/alignment-main.ttl`, `ontology/modules/alignment-research.ttl` (alignment overlays) and `ontology/modules/vocabulary-pfma-subareas.ttl` (a vocabulary module: the 604 PFMA Subarea concepts) — none imported by core, each importing core, loaded by contributors alongside it, validated by `make check-modules`.
 - Import direction is forced, not stylistic: `https://w3id.org/gcdfo/salmon` resolves and `https://w3id.org/gcdfo/salmon/modules/…` 404s, so a module can import core but core cannot import a module without a W3ID redirect PR. See [`ontology/modules/README.md`](../ontology/modules/README.md) and [ADR-009](adr/009-pfma-subarea-scheme-separation.md).
-- Modules are outside every generated artifact: `docs/index.html`, `docs/gcdfo.{ttl,owl,jsonld}` and `docs/webvowl/` are all built from `ontology/dfo-salmon.ttl` and its import closure. Adding a module changes no `docs/` byte, which is the point for `vocabulary-pfma-subareas.ttl`.
+- Modules are published only in `docs/modules/`: `docs/gcdfo.{ttl,owl,jsonld}` and `docs/webvowl/` are built from `ontology/dfo-salmon.ttl` and its import closure, which do not hold them, and `docs/index.html` has only a link to the page of each vocabulary module. That is the point for `vocabulary-pfma-subareas.ttl`.
+- A subarea address such as `https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea12-14` opens `docs/index.html`, because a server never sees the part after the `#`. `forwardToModulePage()` in `docs/resources/gcdfo-enhancements.js` sends the browser on to the module's page.
 - Optional metamodel/upper-level views are no longer owned here; use the shared SMN `ontology/views/` layer for that perspective.
 - Boundary detail here is intentionally minimized; this file only records the import/wiring mechanics above.
 - Runtime routes/handlers: none
@@ -84,10 +96,11 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 
 1. Update ontology header metadata (`dcterms:modified`, `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion`)
 2. Promote `CHANGELOG.md` `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`
-3. Run `make ci` (or `make ci-sync-artifacts`) and commit generated docs artifacts
-4. Run `make release-snapshot VERSION=X.Y.Z`
+3. Run `make release-snapshot VERSION=X.Y.Z`
+4. Run `make ci` (or `make ci-sync-artifacts`), which fails if the snapshot is missing, and commit generated docs artifacts
 5. Commit/push `docs/` + `docs/releases/X.Y.Z/`
 6. After merge: annotated bare tag `X.Y.Z` on the merge commit, then `gh release create X.Y.Z --prerelease` with the changelog entry as the body
+7. Open the next development version: `owl:versionInfo "X.Y.Z-dev"`, `owl:priorVersion` the release, `dcterms:modified` the date, no `owl:versionIRI`
 
 Version numbers are strictly increasing (`0.0.8 → 0.0.9 → …`). `0.0.999` is a
 documented anomaly from an abandoned beta scheme, not a version to exceed.
@@ -98,4 +111,4 @@ See `README.md` § CI + Release Workflow for the full command sequence.
 - Canonical published outputs: `docs/`, `docs/releases/X.Y.Z/`
 - Non-canonical transient build outputs: `release/`
 - Deprecated local-only term-table outputs: `release/artifacts/term-tables/`, `scripts/sparql/*-terms.rq`
-- Deliberately broken fixtures, read only by `scripts/validation-selftest.sh`: `tests/fixtures/{shacl,sparql,robot}/`
+- Deliberately broken fixtures, read only by `scripts/validation-selftest.sh`: `tests/fixtures/{shacl,sparql,sparql-no-rows,robot,modules,version}/`. The checks `declared-terms` and `verify-mappings` read their own, in `tests/fixtures/{declared-terms,sssom}/`

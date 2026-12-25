@@ -1,0 +1,53 @@
+@prefix gcdfo:    <https://w3id.org/gcdfo/salmon#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix ro:       <http://purl.obolibrary.org/obo/RO_> .
+@prefix :         <https://w3id.org/gcdfo/salmon/modules/alignment-research#> .
+
+: a owl:Ontology ;
+  rdfs:label "DFO Salmon Ontology Alignment Module (research)"@en ;
+  rdfs:comment "Exploratory upper-level alignment bridges for DFO terms, derived from SOSA/I-ADOPT/DwC crosswalk workbooks (files 74, 75, 76, 77). Not intended for immediate merge without validation. The stronger candidate axioms about smn terms are in smn's own alignment-research module."@en ;
+  owl:imports <https://w3id.org/gcdfo/salmon> .
+
+#################################################################
+# External class stubs (WebVOWL readability)
+#################################################################
+
+<http://www.w3.org/ns/sosa/FeatureOfInterest> a owl:Class ;
+  rdfs:label "SOSA Feature of Interest"@en ;
+  rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+<https://w3id.org/iadopt/ont/Variable> a owl:Class ;
+  rdfs:label "I-ADOPT Variable"@en ;
+  rdfs:isDefinedBy <https://w3id.org/iadopt/ont/> .
+
+<https://w3id.org/iadopt/ont/Constraint> a owl:Class ;
+  rdfs:label "I-ADOPT Constraint"@en ;
+  rdfs:isDefinedBy <https://w3id.org/iadopt/ont/> .
+
+#################################################################
+# DFO class cross-references (annotation only)
+#
+# Only gcdfo: subjects; see the note in alignment-main.ttl. Removed on
+# 2026-12-23: copies of smn's alignment-main rows, and the candidate
+# rdfs:subClassOf axioms on smn:SurveyEvent, smn:EscapementSurveyEvent and
+# smn:EscapementEstimate, which smn states in its own alignment-research.
+#################################################################
+
+gcdfo:ConservationUnit rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
+gcdfo:StockManagementUnit rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
+gcdfo:LowerBiologicalBenchmark rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
+gcdfo:FisheriesReferencePointLower rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
+gcdfo:WSPRapidStatus rdfs:seeAlso <https://w3id.org/iadopt/ont/Variable> .
+
+#################################################################
+# Property links
+#################################################################
+
+gcdfo:hasConservationUnit rdfs:subPropertyOf ro:0002351 .
+
+# SOSA -> PROV links (from the SSN alignment; smn's flat file lacks them)
+<http://www.w3.org/ns/sosa/hasFeatureOfInterest> rdfs:subPropertyOf prov:used .
+<http://www.w3.org/ns/sosa/hasResult> rdfs:subPropertyOf prov:generated .
+<http://www.w3.org/ns/sosa/isSampleOf> rdfs:subPropertyOf prov:wasDerivedFrom .

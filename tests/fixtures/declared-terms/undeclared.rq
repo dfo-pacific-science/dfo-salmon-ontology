@@ -1,0 +1,24 @@
+# Deliberately WRONG terms. scripts/check_declared_terms.py reads this file first
+# and must refuse exactly the names below, each for the reason given. Do not fix it.
+#
+# expect: https://w3id.org/gcdfo/salmon#ManagementUnit | not declared in gcdfo
+# In a property path:
+# expect: https://w3id.org/gcdfo/salmon#hasMember | not declared in gcdfo
+# Written in full, and inside a string:
+# expect: https://w3id.org/smn/NoSuchClass | not declared in the pinned smn
+# expect: https://w3id.org/gcdfo/salmon#NoSuchTheme | not declared in gcdfo
+# With a prefix that the file does not declare:
+# expect: other:Thing | its prefix is not declared in the file
+#
+# Not used, only mentioned: gcdfo:OnlyInAComment
+
+PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?unit WHERE {
+  ?unit a gcdfo:ManagementUnit ; # gcdfo:AlsoInAComment
+        (gcdfo:hasConservationUnit|gcdfo:hasMember)+ ?part .
+  ?part a <https://w3id.org/smn/NoSuchClass> , other:Thing .
+  FILTER(STR(?part) != "https://w3id.org/gcdfo/salmon#NoSuchTheme")
+  FILTER(STRSTARTS(STR(?part), "https://w3id.org/gcdfo/salmon#"))
+}

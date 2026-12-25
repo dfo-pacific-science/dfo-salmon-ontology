@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Structural checks for mappings/gcdfo-to-smn.sssom.tsv (stdlib only, CI-fatal).
+"""Checks for mappings/gcdfo-to-smn.sssom.tsv (CI-fatal).
+
+Usage: verify_mappings.py --smn SMN_TTL --smn-pin COMMIT
+`make verify-mappings` gives it the smn file of the commit in SMN_PIN.
 
 Deep validation is run out-of-band with sssom-py
 (`uv run --prerelease=allow --with "sssom==0.4.21" -- sssom validate -V
 JsonSchema mappings/gcdfo-to-smn.sssom.tsv`) and with metasalmon's
 `read_sssom_mapping_set()`, both of which accepted this file when it was
-authored. This CI check keeps the byte and structure contract from decaying
-without adding heavy dependencies to the workflow:
+authored. This CI check keeps the byte and structure contract from decaying:
 
 - UTF-8, no BOM, LF-only line endings, trailing newline
 - required metadata fields present (the superset metasalmon requires)
@@ -14,14 +16,30 @@ without adding heavy dependencies to the workflow:
 - subject/predicate/object rows unique
 - every CURIE prefix used is declared in the curie_map
 - predicates limited to the reviewed tier vocabulary
+
+It also keeps the smn side true:
+
+- object_source_version names the pinned smn commit
+- every smn: object is declared in the smn release file of that commit. A term that
+  is only in a module that this file leaves out, such as smn's exploratory
+  alignment-research, is refused. A request to the address of a term proves
+  nothing: it answers 200 for any name.
+
+The check reads a known-bad mapping set first, so a green result means that it can
+still fail.
 """
 
+import argparse
 import csv
 import io
-import sys
 from pathlib import Path
 
-PATH = Path(__file__).resolve().parents[1] / "mappings" / "gcdfo-to-smn.sssom.tsv"
+from rdflib import RDF, Graph, URIRef
+
+ROOT = Path(__file__).resolve().parents[1]
+PATH = ROOT / "mappings" / "gcdfo-to-smn.sssom.tsv"
+KNOWN_BAD = ROOT / "tests" / "fixtures" / "sssom" / "unpublished-smn-term.sssom.tsv"
+SMN = "https://w3id.org/smn/"
 REQUIRED_METADATA = [
     "curie_map:",
     "mapping_set_id:",
@@ -49,9 +67,17 @@ ALLOWED_PREDICATES = {"skos:exactMatch", "skos:closeMatch", "skos:relatedMatch",
                       "skos:broadMatch", "skos:narrowMatch"}
 
 
-def main() -> None:
+def released_smn_terms(smn_ttl: Path) -> set[str]:
+    """CURIEs of the smn terms that the file declares, not only mentions."""
+    graph = Graph().parse(smn_ttl, format="turtle")
+    return {"smn:" + str(term)[len(SMN):] for term in graph.subjects(RDF.type, None)
+            if isinstance(term, URIRef) and str(term).startswith(SMN)}
+
+
+def check(path: Path, smn_terms: set[str], smn_pin: str) -> tuple[list[str], int]:
+    """The faults in one mapping set, and its number of unique rows."""
     failures = []
-    raw = PATH.read_bytes()
+    raw = path.read_bytes()
     if raw.startswith(b"\xef\xbb\xbf"):
         failures.append("file starts with a UTF-8 BOM")
     if b"\r" in raw:
@@ -65,6 +91,9 @@ def main() -> None:
     for field in REQUIRED_METADATA:
         if field not in joined:
             failures.append(f"metadata missing required field: {field}")
+    object_version = next((l for l in meta if l.startswith("# object_source_version:")), "")
+    if smn_pin not in object_version:
+        failures.append(f"object_source_version does not name the pinned smn commit {smn_pin}")
 
     prefixes = set()
     in_map = False
@@ -104,13 +133,36 @@ def main() -> None:
             prefix = value.split(":", 1)[0]
             if prefix not in prefixes:
                 failures.append(f"row {i}: prefix '{prefix}' not in curie_map ({value})")
+        if rec["object_id"].startswith("smn:") and rec["object_id"] not in smn_terms:
+            failures.append(f"row {i}: {rec['object_id']} is not in the pinned smn release")
+    return failures, len(seen)
 
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Check the gcdfo to smn mapping set.")
+    parser.add_argument("--smn", type=Path, required=True,
+                        help="smn Turtle file of the pinned commit")
+    parser.add_argument("--smn-pin", required=True, help="the pinned smn commit")
+    args = parser.parse_args()
+    smn_terms = released_smn_terms(args.smn)
+
+    expected = [
+        f"object_source_version does not name the pinned smn commit {args.smn_pin}",
+        "row 3: smn:InventedTermXyz123 is not in the pinned smn release",
+    ]
+    reported, _ = check(KNOWN_BAD, smn_terms, args.smn_pin)
+    if reported != expected:
+        print(f"The check does not report {KNOWN_BAD.relative_to(ROOT)} correctly, "
+              "so its result cannot be trusted. It reported:", *reported, sep="\n")
+        raise SystemExit(1)
+
+    failures, row_count = check(PATH, smn_terms, args.smn_pin)
     if failures:
         for failure in failures:
             print(failure)
         raise SystemExit(1)
-    print(f"Mapping set verified: {len(seen)} unique rows, prefixes complete, "
-          "byte contract holds.")
+    print(f"Mapping set verified: {row_count} unique rows, prefixes complete, "
+          "byte contract holds, every smn term is in the pinned release.")
 
 
 if __name__ == "__main__":

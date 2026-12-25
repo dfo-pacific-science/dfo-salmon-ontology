@@ -12,6 +12,7 @@ We will use:
 - **Versioning**: Semantic versioning with `owl:versionInfo` and `owl:versionIRI`
 - **Dereferenceability**: W3ID redirects resolve version IRIs to immutable GitHub Pages snapshots (an immutable snapshot is a versioned copy that never changes)
 - **Stability**: No breaking changes to existing IRIs
+- **Between releases** (added 2026-12-24): `owl:versionInfo` is the next version with `-dev`, a Semantic Versioning pre-release, and there is no `owl:versionIRI`, because a version IRI resolves to an immutable snapshot and `docs/gcdfo.ttl` on `main` is not one
 
 ## Rationale
 

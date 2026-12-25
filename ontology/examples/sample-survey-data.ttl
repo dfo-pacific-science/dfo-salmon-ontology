@@ -5,125 +5,131 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix dwc:     <http://rs.tdwg.org/dwc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix :        <https://w3id.org/gcdfo/salmon#> .
+@prefix iao:     <http://purl.obolibrary.org/obo/IAO_> .
+@prefix ex:      <https://example.org/gcdfo-survey-data#> .
 
 #################################################################
 # Sample Survey Data for Testing
 # This file contains instance data (not schema)
+#
+# Every record here is invented, so records are named under example.org and
+# never under gcdfo: or smn:. That way each gcdfo: or smn: name below is a term,
+# and `make declared-terms` can refuse one that nobody declares.
 #################################################################
 
 # Sample Stock
-:SkeenaSockeyeStock a smn:Stock ;
+ex:SkeenaSockeyeStock a smn:Stock ;
     rdfs:label "Skeena Sockeye Stock"@en ;
-    gcdfo:taxonIRI <http://www.gbif.org/species/2447516> .
+    gcdfo:taxonIRI <https://www.gbif.org/species/5204039> .
 
 # Sample Conservation Unit
-:SkeenaSockeyeCU a gcdfo:ConservationUnit ;
+ex:SkeenaSockeyeCU a gcdfo:ConservationUnit ;
     rdfs:label "Skeena Sockeye Conservation Unit"@en .
 
 # Sample Management Unit
-:SkeenaMU a gcdfo:StockManagementUnit ;
-    rdfs:label "Skeena Management Unit"@en .
+ex:SkeenaMU a gcdfo:StockManagementUnit ;
+    rdfs:label "Skeena Management Unit"@en ;
+    gcdfo:hasConservationUnit ex:SkeenaSockeyeCU .
 
 # Sample Survey Event 1: Snorkel Survey (Type 2)
-:SkeenaSnorkel2022_001 a gcdfo:EscapementSurveyEvent ;
+ex:SkeenaSnorkel2022_001 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-001"@en ;
-    gcdfo:usesEnumerationMethod :VisualSnorkelCount ;
-    gcdfo:usesEstimateMethod :AreaUnderTheCurve ;
+    gcdfo:usesEnumerationMethod gcdfo:VisualSnorkelCount ;
+    gcdfo:usesEstimateMethod gcdfo:AreaUnderTheCurve ;
     gcdfo:measuredVisits 6 ;
     gcdfo:measuredReachCoverage 0.85 ;
     gcdfo:measuredVisibility "Good" ;
     gcdfo:measuredObserverEfficiency 0.8 ;
     gcdfo:percentRiverSwam 75.0 ;
-    gcdfo:hasDocumentation :SIL_2022_001 ;
-    gcdfo:hasQAReport :QA_2022_001 ;
+    gcdfo:hasDocumentation ex:SIL_2022_001 ;
+    gcdfo:hasQAReport ex:QA_2022_001 ;
     dwc:eventDate "2022-08-15"^^xsd:date ;
-    dwc:samplingProtocol :DFOSnorkelProtocol .
+    dwc:samplingProtocol ex:DFOSnorkelProtocol .
 
 # Sample Survey Event 2: Snorkel Survey (Type 3)
-:SkeenaSnorkel2022_002 a gcdfo:EscapementSurveyEvent ;
+ex:SkeenaSnorkel2022_002 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-002"@en ;
-    gcdfo:usesEnumerationMethod :VisualSnorkelCount ;
-    gcdfo:usesEstimateMethod :PeakCountAnalysis ;
+    gcdfo:usesEnumerationMethod gcdfo:VisualSnorkelCount ;
+    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
     gcdfo:measuredVisits 4 ;
     gcdfo:measuredReachCoverage 0.65 ;
     gcdfo:measuredVisibility "Fair" ;
     gcdfo:measuredObserverEfficiency 0.7 ;
     gcdfo:percentRiverSwam 60.0 ;
-    gcdfo:hasDocumentation :SIL_2022_002 ;
+    gcdfo:hasDocumentation ex:SIL_2022_002 ;
     dwc:eventDate "2022-08-20"^^xsd:date ;
-    dwc:samplingProtocol :DFOSnorkelProtocol .
+    dwc:samplingProtocol ex:DFOSnorkelProtocol .
 
 # Sample Survey Event 3: Aerial Survey (Type 3)
-:SkeenaAerial2022_001 a gcdfo:EscapementSurveyEvent ;
+ex:SkeenaAerial2022_001 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Aerial Survey 2022-001"@en ;
-    gcdfo:usesEnumerationMethod :AerialSurveyCount ;
-    gcdfo:usesEstimateMethod :PeakCountAnalysis ;
+    gcdfo:usesEnumerationMethod gcdfo:AerialSurveyCount ;
+    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
     gcdfo:measuredVisits 3 ;
     gcdfo:measuredReachCoverage 0.90 ;
     gcdfo:measuredVisibility "Excellent" ;
     dwc:eventDate "2022-08-25"^^xsd:date ;
-    dwc:samplingProtocol :DFOAerialProtocol .
+    dwc:samplingProtocol ex:DFOAerialProtocol .
 
 # Sample Survey Event 4: Snorkel Survey (Type 4 - low visits)
-:SkeenaSnorkel2022_003 a gcdfo:EscapementSurveyEvent ;
+ex:SkeenaSnorkel2022_003 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-003"@en ;
-    gcdfo:usesEnumerationMethod :VisualSnorkelCount ;
-    gcdfo:usesEstimateMethod :PeakCountAnalysis ;
+    gcdfo:usesEnumerationMethod gcdfo:VisualSnorkelCount ;
+    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
     gcdfo:measuredVisits 2 ;
     gcdfo:measuredReachCoverage 0.40 ;
     gcdfo:measuredVisibility "Poor" ;
     gcdfo:measuredObserverEfficiency 0.6 ;
     gcdfo:percentRiverSwam 30.0 ;
     dwc:eventDate "2022-08-30"^^xsd:date ;
-    dwc:samplingProtocol :DFOSnorkelProtocol .
+    dwc:samplingProtocol ex:DFOSnorkelProtocol .
 
 # Sample Survey Event 5: Missing documentation (should trigger DOC downgrade)
-:SkeenaSnorkel2022_004 a gcdfo:EscapementSurveyEvent ;
+ex:SkeenaSnorkel2022_004 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-004"@en ;
-    gcdfo:usesEnumerationMethod :VisualSnorkelCount ;
-    gcdfo:usesEstimateMethod :PeakCountAnalysis ;
+    gcdfo:usesEnumerationMethod gcdfo:VisualSnorkelCount ;
+    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
     gcdfo:measuredVisits 5 ;
     gcdfo:measuredReachCoverage 0.80 ;
     gcdfo:measuredVisibility "Good" ;
     gcdfo:measuredObserverEfficiency 0.8 ;
     gcdfo:percentRiverSwam 70.0 ;
     dwc:eventDate "2022-09-01"^^xsd:date ;
-    dwc:samplingProtocol :DFOSnorkelProtocol .
+    dwc:samplingProtocol ex:DFOSnorkelProtocol .
 
 # Sample Measurements
-:SkeenaCount2022_001 a gcdfo:EscapementMeasurement ;
+ex:SkeenaCount2022_001 a smn:EscapementEstimate ;
     rdfs:label "Skeena Count 2022-001"@en ;
-    gcdfo:aboutStock :SkeenaSockeyeStock ;
-    gcdfo:observedDuring :SkeenaSnorkel2022_001 ;
+    gcdfo:aboutStock ex:SkeenaSockeyeStock ;
+    gcdfo:observedDuring ex:SkeenaSnorkel2022_001 ;
     gcdfo:countValue 1250 ;
     gcdfo:countUnitIRI <http://qudt.org/vocab/unit/Each> .
 
-:SkeenaCount2022_002 a gcdfo:EscapementMeasurement ;
+ex:SkeenaCount2022_002 a smn:EscapementEstimate ;
     rdfs:label "Skeena Count 2022-002"@en ;
-    gcdfo:aboutStock :SkeenaSockeyeStock ;
-    gcdfo:observedDuring :SkeenaSnorkel2022_002 ;
+    gcdfo:aboutStock ex:SkeenaSockeyeStock ;
+    gcdfo:observedDuring ex:SkeenaSnorkel2022_002 ;
     gcdfo:countValue 980 ;
     gcdfo:countUnitIRI <http://qudt.org/vocab/unit/Each> .
 
-# Sample Documentation
-:SIL_2022_001 a dcterms:Document ;
+# Sample Documentation (iao:0000310 is "document")
+ex:SIL_2022_001 a iao:0000310 ;
     rdfs:label "SIL 2022-001"@en ;
     dcterms:title "Survey Information Log 2022-001"@en .
 
-:SIL_2022_002 a dcterms:Document ;
+ex:SIL_2022_002 a iao:0000310 ;
     rdfs:label "SIL 2022-002"@en ;
     dcterms:title "Survey Information Log 2022-002"@en .
 
-:QA_2022_001 a dcterms:Document ;
+ex:QA_2022_001 a iao:0000310 ;
     rdfs:label "QA 2022-001"@en ;
     dcterms:title "Quality Assurance Report 2022-001"@en .
 
 # Sample Protocols
-:DFOSnorkelProtocol a dcterms:Standard ;
+ex:DFOSnorkelProtocol a dcterms:Standard ;
     rdfs:label "DFO Snorkel Protocol"@en ;
     dcterms:title "DFO Standard Snorkel Survey Protocol"@en .
 
-:DFOAerialProtocol a dcterms:Standard ;
+ex:DFOAerialProtocol a dcterms:Standard ;
     rdfs:label "DFO Aerial Protocol"@en ;
     dcterms:title "DFO Standard Aerial Survey Protocol"@en .

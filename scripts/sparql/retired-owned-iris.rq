@@ -1,0 +1,14 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# Every gcdfo: or smn: term that the queried graph marks as retired.
+# scripts/check-modules.sh runs it over the core import closure.
+SELECT DISTINCT ?term
+WHERE {
+  ?term owl:deprecated true .
+
+  FILTER(
+    STRSTARTS(STR(?term), "https://w3id.org/gcdfo/salmon#") ||
+    STRSTARTS(STR(?term), "https://w3id.org/smn/")
+  )
+}
+ORDER BY ?term

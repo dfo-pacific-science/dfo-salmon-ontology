@@ -1,0 +1,13 @@
+# Deliberately holds nothing that the shapes can check.
+#
+# The one record below breaks three rules, but its class is
+# gcdfo:EscapementSurveyEvent, an address that moved to smn:. No shape targets it,
+# so a SHACL engine reports that the data conform. scripts/shacl-validate.sh must
+# refuse this file, and `make validation-selftest` proves that it does.
+# Do not fix this data.
+
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix ex: <https://example.org/gcdfo-survey-data#> .
+
+ex:OldAddress a gcdfo:EscapementSurveyEvent ;
+    gcdfo:measuredVisits 0 .

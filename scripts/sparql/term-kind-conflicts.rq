@@ -4,12 +4,15 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 # One IRI, one kind. A term is a class, a property, or a SKOS concept or scheme,
-# never two of these (docs/CONVENTIONS.md, "Punning Policy"). Earlier versions of
+# never two of these, and a property is one kind of property: object, datatype or
+# annotation (docs/CONVENTIONS.md, "Punning Policy"). Earlier versions of
 # this ontology broke the rule many times, and OWL reasoning does not report it.
 #
 # Run by scripts/check-term-kinds.sh over core and over each core+module merge.
 # A concept named in rdfs:subClassOf is reported as class-and-concept, because
-# the OWL API declares any IRI in class position as a class.
+# the OWL API declares any IRI in class position as a class. In the same way, an
+# annotation property under an object property (rdfs:subPropertyOf) is reported as
+# two-property-kinds, because the OWL API then declares it as both.
 #
 # Not reported: a concept that is an *instance* of a class, which is how the
 # PFMA Area and Subarea vocabularies are modelled.
@@ -34,6 +37,18 @@ WHERE {
     VALUES ?propertyType { owl:ObjectProperty owl:DatatypeProperty owl:AnnotationProperty rdf:Property }
     ?term a ?classType , ?propertyType .
     BIND("class-and-property" AS ?problem)
+  }
+  UNION
+  {
+    # OWL 2 DL allows one name to be a class and an individual, but never two
+    # kinds of property.
+    VALUES (?propertyType ?otherPropertyType) {
+      ( owl:ObjectProperty owl:DatatypeProperty )
+      ( owl:ObjectProperty owl:AnnotationProperty )
+      ( owl:DatatypeProperty owl:AnnotationProperty )
+    }
+    ?term a ?propertyType , ?otherPropertyType .
+    BIND("two-property-kinds" AS ?problem)
   }
   UNION
   {

@@ -5,83 +5,31 @@ Keep it short, specific, and tied to real boundary/publishing risks.
 
 ## Active Technical Debt
 
-### 2026-09-10 — The shapes, the example data and the competency queries name terms the ontology does not declare
+### 2026-09-10 — The shapes and the example data use 14 properties that the ontology does not declare
 
-**What**: now that the SHACL shapes and the competency queries actually run
-(see `CHANGELOG.md`, Unreleased), what they run *against* is visible.
-`ontology/shapes/dfo-salmon-shapes.ttl` targets two classes and eleven
-properties in the `gcdfo:` namespace that `ontology/dfo-salmon.ttl` does not
-declare: `gcdfo:EscapementSurveyEvent`, `gcdfo:EscapementMeasurement`,
-`gcdfo:usesEnumerationMethod`, `gcdfo:usesEstimateMethod`,
-`gcdfo:measuredVisits`, `gcdfo:measuredReachCoverage`,
-`gcdfo:measuredVisibility`, `gcdfo:measuredObserverEfficiency`,
-`gcdfo:percentRiverSwam`, `gcdfo:aboutStock`, `gcdfo:observedDuring`,
-`gcdfo:countValue`, `gcdfo:countUnitIRI`. `ontology/examples/sample-survey-data.ttl`
-types its instances with the same two classes (plus `gcdfo:taxonIRI`,
-`gcdfo:hasDocumentation`, `gcdfo:hasQAReport`, also undeclared). The three
-competency queries name `gcdfo:StockStatusZone`, `gcdfo:SurveyEvent`,
-`gcdfo:ManagementUnit` and `gcdfo:hasMember`, none declared, and so return
-zero rows against the example data.
+**What**: `ontology/shapes/dfo-salmon-shapes.ttl` checks eleven `gcdfo:` properties that `ontology/dfo-salmon.ttl` does not declare: `usesEnumerationMethod`, `usesEstimateMethod`, `measuredVisits`, `measuredReachCoverage`, `measuredVisibility`, `measuredObserverEfficiency`, `percentRiverSwam`, `aboutStock`, `observedDuring`, `countValue` and `countUnitIRI`. `ontology/examples/sample-survey-data.ttl` uses the same eleven and three more: `taxonIRI`, `hasDocumentation` and `hasQAReport`.
 
-**Why it happened**: the shapes, data and queries were written against an
-early draft vocabulary and never executed, so they never had to track the
-ontology. The two event classes moved to `smn:` on 2026-08-13
-(`smn:SurveyEvent`, `smn:EscapementSurveyEvent`; `smn:EscapementEstimate`
-was `gcdfo:EscapementMeasurement`); `gcdfo:StockStatusZoneScheme` is a legacy
-alias whose canonical scheme is `gcdfo:WSPBiologicalStatusZoneScheme`;
-`gcdfo:StockManagementUnit` exists where the query says
-`gcdfo:ManagementUnit`. The eleven survey/measurement properties have never
-existed in any namespace.
+**Where they come from**: all 14 have a label, a definition and a domain in `draft/dfo-salmon-draft.ttl`, the idea bank. They were in the ontology until 2025-12-04, when the publishable core was split out of it (commit `41025c7`), and no release has carried them. An earlier version of this entry said that they had never existed; that was wrong.
 
-**Impact**: the SHACL gate validates the example data against shapes whose
-vocabulary the ontology does not own, so it is a consistency check between
-two files rather than against the ontology; the competency gate proves the
-queries parse and run, and nothing more. Both are honest about this — the
-runner prints the zero row counts — but neither is yet the gate ADR-009 in
-`docs/ADR.md` describes.
+**Impact**: the SHACL rules check real classes but these field names. Data that DFO publishes with real terms would not be checked by them.
 
-**Intended fix path**: a term-by-term decision, not a bulk retarget (the
-same rule as `AGENTS.md`'s red list). For each undeclared IRI: retarget the
-shape/data/query to the term that now exists (`smn:EscapementSurveyEvent`,
-`gcdfo:StockManagementUnit`, `skos:inScheme gcdfo:WSPBiologicalStatusZoneScheme`,
-…), mint the term in `gcdfo:` if it is DFO-specific survey metadata, or
-delete the constraint/query. Then flip `scripts/run-competency-questions.sh`
-to fail on zero rows (its header says where), and widen
-`scripts/validation-selftest.sh` to assert every `sh:targetClass` and
-`sh:path` in the shapes is declared by the import closure.
+**Intended fix path**: one decision for each property, by Brett Johnson (metasalmon queue item B-134): declare it in `gcdfo:`, use a term from a standard vocabulary, or delete it with its rule.
 
-**Retires when**: every IRI the shapes, the example data and the competency
-queries use is declared by `ontology/dfo-salmon.ttl` or its import closure,
-each competency query returns at least one row against the example data, and
-the runner fails on zero rows.
+**What stops it growing**: `make declared-terms` refuses every undeclared `gcdfo:` or `smn:` name in the shapes, the example data and the queries, except the names in `scripts/config/undeclared-terms.known.tsv`, and those only in the files that the list gives. It also fails when an exception is no longer needed.
 
-### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
+**Retires when**: no line in `scripts/config/undeclared-terms.known.tsv` has the status `awaiting-decision`.
 
-**What**: `make release-snapshot` copies `docs/gcdfo.{ttl,owl,jsonld}` into
-`docs/releases/<version>/` once. Nothing re-checks the copy afterwards. A merge
-into the release branch after the snapshot is cut leaves the snapshot holding
-superseded bytes, and every gate stays green: CI's clean-tree check only
-verifies that `make ci` regenerates `docs/` reproducibly, and `make ci` does not
-write `docs/releases/` at all.
+### 2026-12-24 — Competency question 1 asks about other status zones than it was written for
 
-**Impact**: caught on this release. `docs/releases/0.0.9/` was cut before PR #77
-merged, so it carried the pre-WSP "A group of fish…" `gcdfo:ConservationUnit`
-definition while `docs/gcdfo.ttl` carried "A group of wild salmon…". Publishing
-that would have frozen a known-superseded definition into an immutable release
-snapshot — the exact outcome the decision to land #77 before 0.0.9 was meant to
-prevent. Re-cut with `FORCE=1`; the diff was one line per serialization.
+**What**: the question "Find all stock status zones" named `gcdfo:StockStatusZone`. In `draft/dfo-salmon-draft.ttl` that term is the status of a fish stock under the Precautionary Approach: Healthy, Cautious, Critical or uncertain. The ontology does not declare those zones, so the question found nothing. It now finds the Red, Amber and Green zones of the Wild Salmon Policy, the only status zones that the ontology declares.
 
-**Why it is debt rather than a fixed bug**: the re-cut fixes this release. The
-next release branch that takes a merge after snapshotting has the same hole, and
-the failure is silent, so it will be found by inspection or not at all.
+**The same change in a released term**: in release 0.0.2, `gcdfo:StockStatusZoneScheme` was the "Controlled vocabulary for stock status zones under the Precautionary Approach". Since 2026-02-18 (commit `7ead35e`) it is a legacy alias of `gcdfo:WSPBiologicalStatusZoneScheme`, with `skos:exactMatch` between them.
 
-**Intended fix path**: a CI check comparing each `docs/releases/<version>/` file
-against `docs/` **only when `<version>` equals the current `owl:versionInfo`** —
-older snapshots must keep diverging, that is what makes them snapshots. Cheap,
-and it fails exactly when a release branch has moved under its own snapshot.
+**Impact**: the two sets of zones come from different policies. A reader of the question, or of data that used the 0.0.2 meaning of the scheme, can take one for the other.
 
-**Retires when**: a gate in `make ci` fails on a `docs/releases/<current
-version>/` file that does not match its `docs/` counterpart.
+**Intended fix path**: a decision by Brett Johnson: does the ontology need the Precautionary Approach zones as well? If it does, they need their own scheme and their own question.
+
+**Retires when**: that decision is made, and the comment in `ontology/sparql/competency/cq-01-stock-status-zones.rq` states it.
 
 ### 2026-08-16 — Term definitions are authored in four places, not derived
 
@@ -191,81 +139,29 @@ because the diff is its consumer.
 vocabulary still match the current consolidation of SOR/2007-77?" without
 someone re-doing the extraction by hand.
 
-### 2026-08-25 — 604 `gcdfo:` IRIs are not retrievable from the `gcdfo:` document
+### 2026-08-25 — `docs/gcdfo.ttl` does not hold the 604 subareas, and module IRIs return 404
 
-**What**: the PFMA Subarea concepts are `gcdfo:` IRIs
-(`https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea12-14`) that live
-in `ontology/modules/vocabulary-pfma-subareas.ttl`, which
-`ontology/dfo-salmon.ttl` does not import. Dereferencing the ontology IRI
-returns a document that does not contain them. Each concept nonetheless carries
-`rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon>` — kept on purpose, so the two
-halves of one vocabulary agree about their own governance, but it is now a claim
-about who owns the term rather than about where to fetch it.
+**What**: since 2026-12-24 the module is published (`docs/modules/pfma-subarea-vocabulary.ttl` and `.html`), and a browser that opens a subarea IRI is sent to the page. A program that asks for Turtle at the same IRI still gets `docs/gcdfo.ttl`, which does not hold the concept. It can follow `rdfs:seeAlso` on `gcdfo:PacificFisheryManagementSubarea` to the published file. `https://w3id.org/gcdfo/salmon/modules/<name>` returns 404.
 
-**Why it happened**: the module cannot be imported by core, because
-`https://w3id.org/gcdfo/salmon/modules/<anything>` returns 404 — the W3ID
-`.htaccess` matches the ontology IRI and a `X.Y.Z` version pattern and nothing
-else (verified 2026-08-25 with `curl -I`). Importing an unresolvable IRI from
-the published `docs/gcdfo.ttl` would break every consumer that loads the
-ontology without this repo's ROBOT catalog, which is a worse defect than this
-one. See ADR-009 and `docs/context/w3id.md`.
+**Why it happened**: a server never sees the part of an IRI after the `#`, so no redirect can tell a subarea from another term, and core does not import the module, to stay small (ADR-009). The W3ID rule is a change to the publication contract, which `AGENTS.md` puts under explicit instruction.
 
-**Impact**: a consumer that resolves `gcdfo:` IRIs to find their definitions
-finds nothing for 604 of the 652 PFMA concepts, and has no machine-readable
-pointer to the module — `rdfs:isDefinedBy` points them back at the document that
-does not have it. The signposting is prose: a `skos:scopeNote` on
-`gcdfo:PacificFisheryManagementSubarea` names the module file.
+**Impact**: small. Only a program that reads one subarea IRI, and does not know the module, finds nothing.
 
-**Intended fix path**: a PR to `perma-id/w3id.org` adding a redirect for
-`https://w3id.org/gcdfo/salmon/modules/…`, then publishing the module under
-`docs/` and having core import it. That is a change to the W3ID publication
-contract, which `AGENTS.md` puts under explicit instruction, so it is not made
-here. Note the follow-on: importing the module puts its 604 concepts back into
-`release/tmp/dfo-salmon-docs-input.ttl` (built with
-`merge --collapse-import-closure true`) and therefore back into the WebVOWL
-graph, so that PR needs a WebVOWL exclusion step to land with it.
+**Intended fix path**: send the module rule in `docs/context/w3id.md` to `perma-id/w3id.org`. Then decide whether core should import the module; if it does, the WebVOWL export must leave the 604 concepts out.
 
-**Retires when**: `curl -I https://w3id.org/gcdfo/salmon/modules/pfma-subarea-vocabulary`
-resolves and core imports the module — or when some other mechanism makes a
-Subarea IRI dereference to a document containing it.
+**Retires when**: `curl -I https://w3id.org/gcdfo/salmon/modules/pfma-subarea-vocabulary` returns 303, and core imports the module or the maintainer decides that it never will.
+
+## Resolved Technical Debt
+
+### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
+
+**Resolved Date**: 2026-12-24
+**Resolution**: `make version-header`, in `make ci`, fails when `docs/gcdfo.{ttl,owl,jsonld}` have the version of a release and are not the same bytes as `docs/releases/<version>/`, or when that folder is missing. It covers both cases: a merge into a release branch after the snapshot was made, and a merge to `main` after the release. The second had happened: from release 0.0.9 to 2026-12-24 the published file said 0.0.9 and was not 0.0.9.
 
 ### 2026-08-25 — The published HTML does not say where the Subarea values are
 
-**What**: `gcdfo:PacificFisheryManagementSubarea` carries a `skos:scopeNote`
-naming `ontology/modules/vocabulary-pfma-subareas.ttl` and an `rdfs:seeAlso`
-linking to it on GitHub. Both reach `docs/gcdfo.ttl`, `docs/gcdfo.owl` and
-`docs/gcdfo.jsonld`. **Neither reaches `docs/index.html`.** WIDOCO renders a
-class's definition, its `iao:0000119` sources and its superclasses, and renders
-`skos:scopeNote` and `rdfs:seeAlso` for classes not at all — verified by reading
-the generated entity block. So a human on the documentation site is told the
-class exists and is given no route to its 604 values.
-
-**Why it happened**: the values moved out of `ontology/dfo-salmon.ttl` into a
-module (ADR-009), which is what keeps the docs navigable; the signpost left
-behind was written as ontology annotation on the assumption that the docs
-renderer would show it. It does not. Recording the assumption because it is the
-kind that looks satisfied — the annotation is present, correct, and published in
-three RDF serializations — while being false where it matters.
-
-**Impact**: bounded but real. It affects the two PFMA classes, which are the
-only classes in this ontology carrying `skos:scopeNote` (five statements between
-them), so this is not an ontology-wide loss of guidance. It is a dead end for
-the one vocabulary a reader is most likely to go looking for a value of.
-
-**Intended fix path**: the standalone vocabulary page designed in ADR-009 —
-`docs/vocabularies/pfma-subareas.html`, generated by extending
-`scripts/generate_skos_section.py` to take a source ontology and an output
-target, and linked from the class entry by `scripts/postprocess_widoco_html.py`.
-The link and the page are one job: linking from the entity block needs
-post-processing whether or not the page exists, so build them together. Do
-**not** solve it by moving the pointer into the class's definition — a
-definition defines a term, it does not give file paths.
-
-**Retires when**: a reader on <https://w3id.org/gcdfo/salmon> can get from
-`gcdfo:PacificFisheryManagementSubarea` to a list of its values without opening
-the repository.
-
-## Resolved Technical Debt
+**Resolved Date**: 2026-12-24
+**Resolution**: the entry for `gcdfo:PacificFisheryManagementSubarea` in `docs/index.html` links to `docs/modules/pfma-subarea-vocabulary.html`, which lists the 604 values under their areas. `scripts/generate_skos_section.py` writes both.
 
 ### 2026-08-16 — Alignment overlays restate mappings the shared layer already owns
 

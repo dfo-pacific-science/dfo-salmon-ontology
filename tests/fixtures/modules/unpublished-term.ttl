@@ -1,0 +1,14 @@
+# Deliberately broken: read only by scripts/validation-selftest.sh.
+# This module has no file under docs/modules/, and it declares a gcdfo: concept
+# that no published file holds. gcdfo:ConservationUnit is the control: it is in
+# docs/gcdfo.ttl, so the check must not name it.
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+<https://w3id.org/gcdfo/salmon/modules/unpublished-term> a owl:Ontology ;
+  owl:imports <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:FixtureUnpublishedConcept a skos:Concept ;
+  skos:prefLabel "Concept that no published file holds"@en ;
+  skos:related gcdfo:ConservationUnit .

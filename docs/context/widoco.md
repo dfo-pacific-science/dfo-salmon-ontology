@@ -34,13 +34,14 @@ This file is **repo-specific** guidance for using WIDOCO here. Upstream/referenc
    - `owl:versionInfo`
    - `owl:versionIRI` (example: `https://w3id.org/gcdfo/salmon/0.0.9`)
    - `owl:priorVersion` (previous version IRI; previous version means the immediate earlier release)
-2. Regenerate and verify:
-   - `make ci` (or `devenv shell make ci` if using nix/devenv)
-3. Create the immutable snapshot for that version (served by GitHub Pages):
+2. Create the immutable snapshot for that version (served by GitHub Pages):
    - `make release-snapshot VERSION=X.Y.Z` (or `devenv shell make release-snapshot VERSION=X.Y.Z`)
+3. Regenerate and verify; this fails if the snapshot is missing:
+   - `make ci` (or `devenv shell make ci` if using nix/devenv)
 4. Commit and push the updated artifacts under `docs/` (including `docs/releases/X.Y.Z/`).
 5. Promote `CHANGELOG.md` `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`.
 6. After the release PR merges, create an **annotated** Git tag (a tag is a Git label for a specific commit) named `X.Y.Z` — bare, no `v` prefix — on the merge commit, then publish a GitHub Release with `--prerelease` whose body is that changelog entry.
+7. Open the next development version in its own commit: set `owl:versionInfo` to the next version with `-dev` (after `0.0.10`, `"0.0.11-dev"`), set `owl:priorVersion` to the version IRI of the release, set `dcterms:modified` to the date, and remove `owl:versionIRI`. Until then, `make version-header` fails on the first change to `docs/gcdfo.*` after the release.
 
 **Manual vs automated:** These release steps are manual (manual means you must run them yourself); CI (pull requests to `main` + pushes to `main`) does **not** create release snapshots or tags.
 
@@ -52,6 +53,10 @@ After the one-time W3ID PR is merged and deployed, you should **not** need anoth
 
 - the `.htaccess` rule matches all versions (e.g., a `X.Y.Z` pattern), and
 - you keep publishing `docs/releases/X.Y.Z/` in this repo for each release.
+
+### Development versions
+
+Between releases the ontology has no `owl:versionIRI`. WIDOCO then leaves out "This version" and puts its output folder in `docs/provenance/`. `scripts/generate_skos_section.py` heads the page "Development version" and calls the previous version "Last release", and `scripts/postprocess_widoco_html.py` puts the ontology IRI in the provenance.
 
 ### WIDOCO changelog note
 

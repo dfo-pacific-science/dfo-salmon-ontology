@@ -382,8 +382,8 @@ We adopt a **minimal, annotation-centric pattern** for I-ADOPT that plays nicely
     - `gcdfo:iadoptProperty` – points from a variable concept to the property (e.g., abundance, rate).
     - `gcdfo:iadoptEntity` – points to the entity term in the ObjectOfInterest role (e.g., Stock, CU, SpawningPopulation).
     - `gcdfo:iadoptConstraint` – points to constraint concepts (life stage, origin, benchmark, spatial subset; multiple allowed).
-    - `gcdfo:usedProcedure` – **canonical (replaces `gcdfo:iadoptMethod`)** – an `owl:AnnotationProperty` subproperty of `sosa:usedProcedure` that points from a variable (SKOS) concept to the procedure/method concept or class (aligns to `sosa:Procedure`, `prov:Plan`, or `IAO:0000104` specification; NOT I-ADOPT). In instance data (observations/sampling), use `sosa:usedProcedure` directly.
-  - These are declared as `owl:AnnotationProperty` (with `gcdfo:usedProcedure` as an annotation subproperty of `sosa:usedProcedure`) so they do **not** involve SKOS concepts in OWL class axioms (keeps us within our "no SKOS as OWL class in axioms" rule) but remain fully queryable via SPARQL.
+    - `gcdfo:usedProcedure` – **canonical (replaces `gcdfo:iadoptMethod`)** – an `owl:AnnotationProperty`, with `rdfs:seeAlso sosa:usedProcedure`, that points from a variable (SKOS) concept to the procedure/method concept or class (aligns to `sosa:Procedure`, `prov:Plan`, or `IAO:0000104` specification; NOT I-ADOPT). In instance data (observations/sampling), use `sosa:usedProcedure` directly.
+  - These are declared as `owl:AnnotationProperty` so they do **not** involve SKOS concepts in OWL class axioms (keeps us within our "no SKOS as OWL class in axioms" rule) but remain fully queryable via SPARQL. None is a subproperty of an object property such as `sosa:usedProcedure`, because that would make it two kinds of property (see 2.3.9, Punning Policy).
 - **Component IRIs**:
   - The values of the annotation properties (properties, entities, constraints, procedures) are **existing OWL classes or SKOS concepts**:
     - Properties: quantity kinds or observables (potentially I-ADOPT `iop:Property` or QUDT/ENVO/other).
@@ -613,6 +613,12 @@ Synonyms are **lexical metadata**. In our OWL 2 authoring, synonyms are represen
 #### 2.3.9 Punning Policy
 
 **Default:** No punning (different IRIs for OWL classes vs SKOS concepts). This maintains OWL 2 DL profile compliance and avoids confusion.
+
+**One kind of property:** A property is an object, datatype or annotation property, never two of these. OWL 2 DL does not allow it. An annotation property under an object property (`rdfs:subPropertyOf`) becomes both when a tool loads it, so use `rdfs:seeAlso` for that link.
+
+**Members of a concept:** Use `skos:broader`, not `rdf:type`. `gcdfo:GreenZone a gcdfo:WSPBiologicalStatusZone` makes the zone concept a class too.
+
+`make term-kinds` checks these rules.
 
 **Strict separation:** Treat SKOS concept schemes as vocabulary artifacts only. Do not attach OWL structural axioms (`rdfs:subClassOf`, property domains/ranges, class expressions) to SKOS terms.
 
@@ -1133,36 +1139,51 @@ Why: Per SKOS and OWL best practices (W3C SKOS Reference) and community guidance
 
 **Note:** Estimate types are manually assigned based on the updated NuSEDS guidance, which was developed from Hyatt 1997. Automated classification is deferred to post-MVP.
 
-**SHACL Shape for Method Validation:**
+**A rule for every survey** targets the class. This one applies to each escapement survey event:
 
 ```turtle
-# SHACL Shape for Snorkel Survey Events
-:SnorkelSurveyShape a sh:NodeShape ;
-    sh:targetClass :EscapementSurveyEvent ;
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+gcdfo:SurveyEventShape a sh:NodeShape ;
+    sh:targetClass smn:EscapementSurveyEvent ;
     sh:property [
-        sh:path dfo:usesEnumerationMethod ;
-        sh:hasValue :SnorkelSurvey ;
-        sh:message "Survey must use snorkel enumeration method"
-    ] ;
-    sh:property [
-        sh:path dfo:measuredVisits ;
+        sh:path gcdfo:measuredVisits ;
         sh:datatype xsd:integer ;
         sh:minInclusive 1 ;
         sh:message "Number of visits must be a positive integer"
-    ] ;
-    sh:property [
-        sh:path dfo:measuredReachCoverage ;
-        sh:datatype xsd:decimal ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:message "Reach coverage must be between 0.0 and 1.0"
-    ] ;
-    sh:property [
-        sh:path dfo:measuredVisibility ;
-        sh:in ( :Excellent :Good :Fair :Poor ) ;
-        sh:message "Visibility must be one of: Excellent, Good, Fair, Poor"
     ] .
 ```
+
+**A rule for one method** needs a condition. SHACL has no "if", so write "not this method, or this method and its rules" with `sh:or`:
+
+```turtle
+gcdfo:SnorkelSurveyShape a sh:NodeShape ;
+    sh:targetClass smn:EscapementSurveyEvent ;
+    sh:message "Snorkel survey: observer efficiency must be a decimal between 0.0 and 1.0" ;
+    sh:or (
+        [ sh:property [
+            sh:path gcdfo:usesEnumerationMethod ;
+            sh:not [ sh:hasValue gcdfo:VisualSnorkelCount ]
+        ] ]
+        [ sh:property [
+            sh:path gcdfo:usesEnumerationMethod ;
+            sh:hasValue gcdfo:VisualSnorkelCount
+        ] ;
+          sh:property [
+            sh:path gcdfo:measuredObserverEfficiency ;
+            sh:datatype xsd:decimal ;
+            sh:minInclusive 0.0 ;
+            sh:maxInclusive 1.0
+        ] ]
+    ) .
+```
+
+Do not put `sh:hasValue gcdfo:VisualSnorkelCount` directly under the target class. That says that every survey must be a snorkel survey, and two such shapes for two methods reject all data. This guide taught that pattern until December 2026.
+
+The full shapes are in `ontology/shapes/dfo-salmon-shapes.ttl`. The `gcdfo:` properties in these examples are not declared in the ontology yet; `docs/tech-debt.md` has the list. `make declared-terms` refuses any other undeclared name in the shapes.
 
 **Implementation Pipeline:**
 
@@ -1843,8 +1864,8 @@ dfo:EscapementMeasurement a owl:Class ;
 #### 6.7.2 Versioning
 
 **Ontology versioning:**
-- Use `owl:versionInfo` for version numbers
-- Use `owl:versionIRI` for version-specific IRIs
+- Use `owl:versionInfo` for version numbers; between releases it is the next version with `-dev`, for example `"0.0.10-dev"`
+- Use `owl:versionIRI` for version-specific IRIs; only a release has one
 - Use `owl:priorVersion` for the immediate previous version (previous version means the last published release)
 - Tag releases in GitHub
 - Maintain changelog
@@ -1852,8 +1873,9 @@ dfo:EscapementMeasurement a owl:Class ;
 
 **Manual release steps (manual means you must run these yourself; CI does not publish releases):**
 1. Update `ontology/dfo-salmon.ttl` header fields: `dcterms:modified`, `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion`.
-2. Run `devenv shell make ci` (CI means automated checks on every push; it regenerates docs and must be committed).
-3. Run `devenv shell make release-snapshot VERSION=X.Y.Z` and commit `docs/releases/X.Y.Z/`.
+2. Run `devenv shell make release-snapshot VERSION=X.Y.Z` and commit `docs/releases/X.Y.Z/`.
+3. Run `devenv shell make ci` (CI means automated checks on every push; it regenerates docs and must be committed). It fails if the snapshot is missing.
+4. After the tag, open the next development version. `README.md`, "CI + Release Workflow", has the complete steps.
 
 **Example:**
 ```turtle
@@ -1862,6 +1884,19 @@ dfo:EscapementMeasurement a owl:Class ;
     owl:versionIRI <https://w3id.org/gcdfo/salmon/1.0.0> ;
     rdfs:label "DFO Salmon Ontology"@en .
 ```
+
+#### 6.7.3 Retiring a published term
+
+An address that a release published must keep giving an answer, so do not delete the term. Rules 1 to 3 are the pattern that Brett Johnson ruled for smn on 2026-12-24 (smn `CONVENTIONS.md`, section 9). Rule 4 departs from it for OWL classes only, because the ROBOT report here refuses what that pattern keeps.
+
+1. Keep the term in its file with the same IRI, kind, label, definition and parents, and mark it `owl:deprecated "true"^^xsd:boolean`.
+2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
+3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
+4. For an OWL class, remove the parents (ROBOT rule `deprecated_class_reference`). If a term in use has the same `rdfs:label`, here or in smn, start the label of the class with "obsolete" (ROBOT rule `duplicate_label`).
+
+A module must not use a term that this ontology or smn has retired; `make check-modules` fails if one does.
+
+If a term must disappear or change kind instead, add a row to `ontology/released-term-changes.csv`. `make released-terms`, in `make test`, fails until the term is back or the row is there. `scripts/verify_released_terms.py` explains the columns.
 
 ### 6.8 Spreadsheet Templates for New Terms
 

@@ -193,7 +193,9 @@ theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
   `gcdfo:IntegratedStatusFiveCategoryAlias` and
   `gcdfo:IntegratedStatusThreeCategory` lack the OBO `obsolete ` label prefix;
   an OBO convention this repo has not adopted, kept at WARN rather than
-  downgraded so the choice stays visible
+  downgraded so the choice stays visible. On 2026-12-24 there were 13, because a
+  retired term keeps its label unless a term in use has the same one
+  (`docs/CONVENTIONS.md`, section 6.7.3)
 
 ### INFO Level (54)
 

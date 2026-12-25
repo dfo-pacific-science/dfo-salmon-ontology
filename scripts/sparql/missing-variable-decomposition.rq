@@ -23,11 +23,7 @@ WHERE {
 
   FILTER(
     ?scheme IN (
-      gcdfo:VariableScheme,
-      gcdfo:ObservedVariableScheme,
-      gcdfo:MetricVariableScheme,
-      gcdfo:WSPVariableScheme,
-      gcdfo:WSPMetricVariableScheme,
+      gcdfo:WSPOutputVariableScheme,
       gcdfo:RapidStatusMetricScheme
     )
     || CONTAINS(LCASE(STR(?scheme)), "variablescheme")

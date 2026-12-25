@@ -532,7 +532,8 @@ wspview:var_IntStatus2
 :BiologicalBenchmarkAndIndicatorScheme 
   a skos:ConceptScheme ;
   skos:prefLabel "Biological Benchmark and Indicator Scheme"@en ;
-  skos:definition "Controlled vocabulary for key biological benchmarks, performance indicators, and reference points used in salmon stock assessment and management (e.g., SMSY, Sgen, spawner abundance)."@en .
+  skos:definition "Controlled vocabulary for key biological benchmarks, performance indicators, and reference points used in salmon stock assessment and management (e.g., SMSY, Sgen, spawner abundance)."@en ;
+  owl:deprecated "true"^^xsd:boolean .
 
 :IntegratedStatusOutcomeScheme 
   a skos:ConceptScheme ;
@@ -585,27 +586,30 @@ gcdfo:WSPBiologicalStatusZone
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> .
 
 gcdfo:RedZone 
-  a gcdfo:WSPBiologicalStatusZone, gcdfo:IntegratedStatusOutcome, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Red zone"@en ;
   skos:notation "R"^^xsd:string ;
   skos:definition "A Conservation Unit in the Red zone is undesirable because of the risk of extirpation, and the loss of ecological benefits and salmon production. Changes in status will trigger management actions that will vary depending on species, geographic regions, and cause of the decline."@en ;
   skos:inScheme :WSPBiologicalStatusZoneScheme, :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:WSPBiologicalStatusZone, gcdfo:IntegratedStatusOutcome ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> .
 
 gcdfo:AmberZone 
-  a gcdfo:WSPBiologicalStatusZone, gcdfo:IntegratedStatusOutcome, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Amber zone"@en ;
   skos:notation "A"^^xsd:string ;
   skos:definition "Amber status implies caution in the management of the Conservation Unit. While a CU in the Amber zone should be at a low risk of loss, there will be a degree of lost production. Decisions about the conservation of CUs in the Amber zone will involve broader consideration of biological, social, and economic issues. "@en ;
   skos:inScheme :WSPBiologicalStatusZoneScheme, :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:WSPBiologicalStatusZone, gcdfo:IntegratedStatusOutcome ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> .
 
 gcdfo:GreenZone 
-  a gcdfo:WSPBiologicalStatusZone, gcdfo:IntegratedStatusOutcome, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Green zone"@en ;
   skos:notation "G"^^xsd:string ;
   skos:definition "Social and economic considerations will tend to be the primary drivers for the management of Conservation Units in the Green zone, though ecosystem or other non-consumptive use values could also be considered."@en ;
   skos:inScheme :WSPBiologicalStatusZoneScheme, :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:WSPBiologicalStatusZone, gcdfo:IntegratedStatusOutcome ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> .
 
 gcdfo:ConfidenceCategory 
@@ -615,22 +619,25 @@ gcdfo:ConfidenceCategory
   skos:inScheme :RapidStatusConfidenceScheme .
 
 gcdfo:RapidStatusConfidenceHigh 
-  a gcdfo:ConfidenceCategory, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "High confidence"@en ;
   skos:definition "Rapid status confidence category indicating that high-quality abundance metrics support the result."@en ;
-  skos:inScheme :RapidStatusConfidenceScheme .
+  skos:inScheme :RapidStatusConfidenceScheme ;
+  skos:broader gcdfo:ConfidenceCategory .
 
 gcdfo:RapidStatusConfidenceMedium 
-  a gcdfo:ConfidenceCategory, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Medium confidence"@en ;
   skos:definition "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information."@en ;
-  skos:inScheme :RapidStatusConfidenceScheme .
+  skos:inScheme :RapidStatusConfidenceScheme ;
+  skos:broader gcdfo:ConfidenceCategory .
 
 gcdfo:RapidStatusConfidenceLow 
-  a gcdfo:ConfidenceCategory, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Low confidence"@en ;
   skos:definition "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone)."@en ;
-  skos:inScheme :RapidStatusConfidenceScheme .
+  skos:inScheme :RapidStatusConfidenceScheme ;
+  skos:broader gcdfo:ConfidenceCategory .
 
 gcdfo:RapidStatusMetric 
   a skos:Concept ;
@@ -745,46 +752,51 @@ gcdfo:IntegratedStatusOutcome
   skos:inScheme :IntegratedStatusOutcomeScheme .
 
 gcdfo:IntegratedStatusRedAmber 
-  a gcdfo:IntegratedStatusOutcome, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Red/Amber integrated status"@en ;
   skos:notation "RA"^^xsd:string ;
   skos:definition "Blended integrated status outcome between Red and Amber used when expert evidence supports an intermediate boundary outcome."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   skos:related gcdfo:RedZone, gcdfo:AmberZone ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> .
 
 gcdfo:IntegratedStatusAmberGreen 
-  a gcdfo:IntegratedStatusOutcome, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Amber/Green integrated status"@en ;
   skos:notation "AG"^^xsd:string ;
   skos:definition "Blended integrated status outcome between Amber and Green used when expert evidence supports an intermediate boundary outcome."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   skos:related gcdfo:AmberZone, gcdfo:GreenZone ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> .
 
 gcdfo:IntegratedStatusDataDeficient 
-  a gcdfo:IntegratedStatusOutcome, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Data deficient integrated status"@en ;
   skos:notation "DD"^^xsd:string ;
   skos:definition "Integrated status outcome indicating insufficient information to assign a biological zone outcome."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> .
 
 gcdfo:IntegratedStatusUndetermined 
-  a gcdfo:IntegratedStatusOutcome, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Undetermined integrated status"@en ;
   skos:altLabel "to be determined"@en ;
   skos:notation "UD"^^xsd:string ;
   skos:definition "Integrated status outcome used when an assessment is unresolved or pending completion."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> .
 
 gcdfo:IntegratedStatusNotRed 
-  a gcdfo:IntegratedStatusOutcome, skos:Concept ;
+  a skos:Concept ;
   skos:prefLabel "Not-red integrated status"@en ;
   skos:notation "NotRed"^^xsd:string ;
   skos:definition "Binary integrated-status outcome indicating the Conservation Unit is not in Red status after binary collapse of integrated outcomes."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> .
 
 gcdfo:Species 

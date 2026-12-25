@@ -11,6 +11,17 @@
 ## [Unreleased]
 
 ### Fixed
+- **The file on `main` no longer says that it is release 0.0.9.** GitHub Pages serves `docs/gcdfo.ttl` from `main`, and it had changed a lot since 0.0.9 with the same version. Between releases `owl:versionInfo` is now the next version with `-dev`, today `0.0.10-dev`, there is no `owl:versionIRI`, and `owl:priorVersion` is the last release. The web page says "Development version", and its list of changes compares with 0.0.9. Release 0.0.9 itself does not change. `make version-header`, in `make ci`, fails if a published file has the version of a release that it differs from, or of a release that `docs/releases/` does not have. The release steps in `README.md` now make the snapshot before the last `make ci`, and have a new last step: open the next development version.
+- **The 604 fishery subareas, and the other modules, are now on the website.** `make docs-refresh` copies each file in `ontology/modules/` to `docs/modules/<name>.ttl`, where `<name>` is the last part of its ontology IRI, and writes `docs/modules/pfma-subarea-vocabulary.html`, which lists the subareas under their areas. A browser that opens `https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea12-14` now arrives at that subarea; before, it got a page that did not mention it. `gcdfo:PacificFisheryManagementSubarea` links to the published file instead of to GitHub. The core ontology, its serializations and the WebVOWL diagram stay without the 604 concepts (ADR-009). The addresses `https://w3id.org/gcdfo/salmon/modules/<name>` still need the W3ID rule in `docs/context/w3id.md`. `make published-modules`, in `make ci`, fails if a module uses a `gcdfo:` term that no published file holds.
+- **The shapes, the example data and the competency questions now use terms that exist.** They named classes and properties that the ontology does not declare, so the SHACL rules matched only the repository's own example and all three questions found nothing. This entry adds, changes or removes no term.
+  - The shapes and the example data use `smn:EscapementSurveyEvent` and `smn:EscapementEstimate`, which replaced `gcdfo:EscapementSurveyEvent` and `gcdfo:EscapementMeasurement` on 2026-08-13. The questions use the members of `gcdfo:WSPBiologicalStatusZoneScheme`, `smn:SurveyEvent` and its subclasses, `gcdfo:StockManagementUnit` and `gcdfo:hasConservationUnit`. They now return 3, 5 and 1 rows, and a question that finds nothing fails.
+  - Question 1 now asks for other zones than before. `gcdfo:StockStatusZone` meant the Precautionary Approach zones (Healthy, Cautious, Critical, Status uncertain), which the ontology does not declare. The question finds the Wild Salmon Policy zones (Red, Amber, Green), the only ones that it does declare. `docs/tech-debt.md` records the open decision.
+  - `make declared-terms` (`scripts/check_declared_terms.py`, inside `make test`) refuses an undeclared or retired `gcdfo:` or `smn:` name in the shapes, the example data and the queries. It reads two known-bad files first. `scripts/config/undeclared-terms.known.tsv` lists 14 survey properties that wait for a decision (`docs/tech-debt.md`) and six old names that a query exists to refuse, each with the files that may name it. In any other file the same name is refused.
+  - `make shacl-validate` counts the records that each shape checks. It fails if a shape has none in the repository's example data, or if no shape has any in another file that a person gives it. `make validation-selftest` also proves that each of the six lint queries can report a problem.
+  - In the example data, the records are named under `example.org` and no longer under `gcdfo:`. The taxon link pointed at a GBIF page that does not exist and now points at *Oncorhynchus nerka*, and `dcterms:Document`, which Dublin Core does not have, is `iao:0000310` (document).
+  - `scripts/sparql/missing-variable-decomposition.rq` listed five variable schemes that do not exist. It now lists the two that do. Its result does not change.
+- **`docs/CONVENTIONS.md` section 2.5 showed a SHACL pattern that rejects all data.** It required every survey to be a snorkel survey. It now shows the conditional pattern that the shapes use. ADR-005 in `docs/ADR.md` no longer says that SHACL assigns estimate types.
+
 - **The validation layer was inert; it now runs, and can be shown to fail.**
   Three quality gates this repo documented (ADR-005, ADR-009, ADR-010 in
   `docs/ADR.md`) had never executed. Verified 2026-08-10 in the metasalmon
@@ -37,11 +48,9 @@
     declaring its prefixes and unchanged in what it asks;
     `make competency-questions` (`scripts/run-competency-questions.sh`)
     executes each separately against the ontology merged with the example
-    data and fails on any parse error. All three return zero rows today
-    because they name `gcdfo:StockStatusZone`, `gcdfo:SurveyEvent`,
-    `gcdfo:ManagementUnit` and `gcdfo:hasMember`, none of which the ontology
-    declares; the runner prints the count rather than failing, and
-    `docs/tech-debt.md` records the term decision that would change that.
+    data and fails on any parse error. All three returned zero rows, because
+    they named terms that the ontology does not declare; the entry above
+    corrects that.
   - **ROBOT report.** `robot report --profile` *replaces* the default
     profile, and `robot-profile.yaml` listed two INFO rules, so
     `--fail-on ERROR` had run two checks that cannot fail since 2025 and
@@ -72,6 +81,13 @@
   change.
 
 ### Added
+- **21 published terms that had left the ontology are back as retired terms.** Releases 0.0.2, 0.0.999 and 0.0.8 published them. 17 left with no note that names them, and the four object properties below left with a note that pointed to smn properties that the smn release file does not have. Each of the 21 is now `owl:deprecated`, has a notice, and points to the term to use. Nobody should use one for new data. The classes have no parent, and 13 of them have a label that starts with "obsolete", because the ROBOT report refuses what those terms had before (`docs/CONVENTIONS.md`, section 6.7.3).
+  - Eight have `dcterms:isReplacedBy`, because the replacement has the same definition word for word: `gcdfo:Escapement`, `EscapementMeasurement` (now `smn:EscapementEstimate`), `EscapementSurveyEvent`, `ObservedRateOrAbundance`, `ReportingOrManagementStratum`, `SalmonOriginScheme`, `TotalExploitationRate`, and `AlgorithmThreshold` (now `gcdfo:WSPRapidStatusAlgorithmThreshold`).
+  - Nine have only `rdfs:seeAlso` to the smn term that took their place in March 2026, because the smn definition is not the same: `gcdfo:ExploitationRate`, `IndicatorRiver`, `LimitReferencePoint`, `MetricBenchmark`, `ReferencePoint`, `Stock`, `StockAssessment`, `SurveyEvent` and `TargetOrLimitRateOrAbundance`.
+  - The four object properties that 0.0.9 removed (`gcdfo:hasFeatureOfInterest`, `hasObservationResult`, `usesObservationProcedure`, `isSampleOfStratum`) have `rdfs:seeAlso` to the SOSA property that each one is a subproperty of. The 0.0.9 notes sent readers to the smn twins, which are only in smn's research module.
+  - `gcdfo:WSPMetricScheme`, from 0.0.2 only, stays removed. It was a list with no members, and its row in `ontology/released-term-changes.csv` records that.
+- **`make released-terms`, in `make test`**, fails if a published term vanishes or changes kind with no row in `ontology/released-term-changes.csv`, or if a replacement is a `gcdfo:` or `smn:` term that is not declared or is deprecated. It also reads the module files of a release, for the releases that have them. It is the smn check of the same name, adapted, and it has to report its own known-bad fixture correctly first. The file starts with four rows: the removal above, and `gcdfo:BroodYear`, `gcdfo:CatchYear` and `gcdfo:YearBasis`, which changed from class to concept in 0.0.8. `docs/CONVENTIONS.md` section 6.7.3 says how to retire a term.
+- **`make check-modules` fails when a module uses a retired term** (check F). Core declares its retired terms again, so the check that caught them before, which looks for terms that core does not declare, no longer sees them. [ADR-008](docs/adr/008-alignment-overlays-follow-core-to-smn.md) has a note on this.
 - `gcdfo:EnumerationMethod` is declared again, with the IRI and definition it
   had in releases 0.0.2 and 0.0.999. It is a `skos:Concept` and a
   `sosa:Procedure`, the top concept of `gcdfo:EnumerationMethodScheme`, and
@@ -214,6 +230,7 @@
     granularity and still has no term in this ontology; see issue #67.
 
 ### Removed
+- **Four rows of `mappings/gcdfo-to-smn.sssom.tsv` that pointed to properties that are not in the smn release file.** Release 0.0.9 removed four `gcdfo:` properties and said to use their smn twins, but those are only in smn's exploratory research module (`https://w3id.org/smn/modules/alignment-research`), which the smn release file does not include. Use the SOSA property that was the parent of each one: `sosa:hasFeatureOfInterest` for `gcdfo:hasFeatureOfInterest`, `sosa:hasResult` for `gcdfo:hasObservationResult`, `sosa:usedProcedure` for `gcdfo:usesObservationProcedure`, and `sosa:isSampleOf` for `gcdfo:isSampleOfStratum`. `make verify-mappings` now refuses a row whose `smn:` term is not in the smn release that `SMN_PIN` names, and an `object_source_version` that names another commit.
 - `docs/webvowl/data/ontology.stamp`, the orphaned output of the pre-normalizer
   WebVOWL stabilization approach. It recorded a merged-input + WIDOCO-version
   hash so `scripts/stabilize_webvowl_output.py` could restore prior
@@ -231,6 +248,8 @@
   [ADR-007](docs/adr/007-webvowl-duplicate-node-disambiguation.md).
 
 ### Changed
+- `gcdfo:AgeNotation`, `gcdfo:AgeBasis` and `gcdfo:AgeDimension` are retired in favour of the smn concepts with the same names. The mapping set and smn both call these three an exact match. The other 25 age and year terms that smn also has stay in use: 20 concepts and one scheme are only a close match, and four schemes still hold concepts that are in use. The concepts below the three retired ones keep their `skos:broader` links. `docs/index.html` now shows the notice of a deprecated SKOS concept.
+- `mappings/gcdfo-to-smn.sssom.tsv` gains the two missing year rows, `gcdfo:BroodYear` and `gcdfo:ReturnYear`, both `skos:closeMatch`. smn already states both.
 - The DFO enumeration methods (`FixedSiteCensusManual`,
   `FixedSiteCensusElectronic`, `VisualGroundCount`, `VisualSnorkelCount`,
   `AerialSurveyCount`, `HydroacousticSonarCount`, `TrapCount`, `ReddCount`,
@@ -245,7 +264,13 @@
   reaches a `sosa:Procedure` by `skos:broader`, which fixes hub item B-148. Of
   the 45 declared `gcdfo:` targets in metasalmon's NuSEDS method crosswalks, 22
   failed that test before this change and none fail after it.
-- `make test` and `make check-modules` now check **term kinds** instead of ELK consistency: no IRI may be both a class or property and a SKOS concept or scheme. The two ELK checks could not fail, because core and smn declare no disjointness, so nothing could clash; both passed 10 of 10 planted errors. The new check (`make term-kinds`, `scripts/check-term-kinds.sh`) first has to report a known-bad file correctly (`scripts/sparql/known-bad/`). It found 4 conflicts that were already in core; they are listed in `scripts/sparql/term-kind-conflicts.known.tsv` and only new ones fail. `make reason` stays as a way to write the inferred file, and is no longer a check.
+- `make test` and `make check-modules` now check **term kinds** instead of ELK consistency: no IRI may be both a class or property and a SKOS concept or scheme. The two ELK checks could not fail, because core and smn declare no disjointness, so nothing could clash; both passed 10 of 10 planted errors. The new check (`make term-kinds`, `scripts/check-term-kinds.sh`) first has to report a known-bad file correctly (`scripts/sparql/known-bad/`). It found 4 conflicts that were already in core, and the next entry fixes them. `make reason` stays as a way to write the inferred file, and is no longer a check.
+- **Every term is now one kind of term, and `make term-kinds` has no exceptions left.** No address changes.
+  - The 3 confidence levels, the 3 Wild Salmon Policy zones and the 8 integrated-status outcomes (the zones are 3 of these 8) are now narrower than their parent concept (`skos:broader`). They were instances of it (`rdf:type`), which made `gcdfo:ConfidenceCategory`, `gcdfo:WSPBiologicalStatusZone` and `gcdfo:IntegratedStatusOutcome` both a class and a concept in the published files. **Query change:** `?x a gcdfo:ConfidenceCategory`, and the same for the other two, now returns nothing. Use `?x skos:broader gcdfo:ConfidenceCategory`, or `skos:inScheme`.
+  - `gcdfo:BiologicalBenchmarkAndIndicatorScheme` is marked `owl:deprecated`. It never had a member concept, and its only entry was the class `smn:TargetOrLimitRateOrAbundance`, which is no longer listed there. The class does not change.
+  - `gcdfo:usedProcedure` has `rdfs:seeAlso sosa:usedProcedure` instead of `rdfs:subPropertyOf`. It is an annotation property and the SOSA one is an object property, so the published files declared it as both, which OWL 2 DL does not allow. **Query change:** a query that follows `rdfs:subPropertyOf` up to `sosa:usedProcedure` no longer finds it.
+  - The web page lists the three concepts under "Deleted classes" and `gcdfo:usedProcedure` under "Deleted object properties", in "Changes from last version". They are not deleted: each one only lost its second declaration.
+  - The check now also reports a property that is two kinds of property.
 - `make check-modules` now distinguishes two kinds of module. Its first check was
   "the merge declares no `gcdfo:`/`smn:` term core does not" — right for an
   alignment overlay, and a blanket ban on vocabulary modules: run unchanged

@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""Refuse a salmon term that nobody declares in the shapes, example data and queries.
+
+Usage: check_declared_terms.py [FILE ...]
+  FILE          Turtle (.ttl) or SPARQL (.rq) files to read; the default is every
+                file in DEFAULT_GLOBS
+  ONTOLOGY_FILE default ontology/dfo-salmon.ttl
+  ROBOT_CATALOG default release/tmp/robot-catalog.xml, which `make
+                prepare-import-catalog` writes; it says where the pinned smn is
+
+A query, a target class or an example record that names a term nobody declares is
+not an error to any engine. It matches nothing, and the gate around it passes.
+Until December 2026 all three example questions, both shape targets and every
+example record had that fault.
+
+Each term is looked up where it belongs: a gcdfo: term in ontology/dfo-salmon.ttl,
+an smn: term in the pinned smn file. This ontology restates some smn terms, so an
+smn: term is never accepted because it appears here. A retired term is refused,
+and so is a salmon address under a wrong namespace. A term of a standard
+vocabulary is refused if rdflib's closed copy of that vocabulary does not have it.
+Other names (Darwin Core, units, taxa, example records) are counted and not judged.
+
+Terms that stay undeclared for a stated reason are in
+scripts/config/undeclared-terms.known.tsv, each with the files that may name it. In
+any other file the same term is refused, so an old name that a query exists to
+refuse cannot come back in the shapes. The result must equal that list: an
+exception that is no longer needed fails too.
+
+The check reads two known-bad files first, so a green result means that it can
+still fail.
+"""
+
+import csv
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from rdflib import OWL, RDF, Graph, Literal, URIRef
+from rdflib.namespace import DCTERMS, FOAF, PROV, RDFS, SH, SKOS, SOSA, XSD
+
+ROOT = Path(__file__).resolve().parents[1]
+GCDFO = "https://w3id.org/gcdfo/salmon#"
+SMN = "https://w3id.org/smn/"
+KNOWN = ROOT / "scripts/config/undeclared-terms.known.tsv"
+KNOWN_BAD = ROOT / "tests/fixtures/declared-terms"
+DEFAULT_GLOBS = [
+    "ontology/shapes/*.ttl",
+    "ontology/examples/*.ttl",
+    "ontology/sparql/**/*.rq",
+    "scripts/sparql/*.rq",
+    # Broken on purpose, but only in the ways that its comments name.
+    "tests/fixtures/shacl/invalid-survey-data.ttl",
+]
+STANDARD = [DCTERMS, FOAF, OWL, PROV, RDF, RDFS, SH, SKOS, SOSA, XSD]
+# Any address that looks like a salmon vocabulary, right or wrong.
+SALMON_LIKE = re.compile(r"^https?://(www\.)?w3id\.org/(gcdfo|smn|salmon|dfo)\b", re.I)
+
+# SPARQL tokens. The order matters: an IRI or a string can hold a '#'.
+TOKEN = re.compile(
+    r'(?P<iri><[^<>"{}|^`\\\x00-\x20]*>)'
+    r"|(?P<string>\"\"\"[\s\S]*?\"\"\"|'''[\s\S]*?'''|\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*')"
+    r"|(?P<comment>#[^\n]*)"
+    r"|(?P<pname>(?<![\w:?$@])(?P<prefix>[A-Za-z][\w-]*)?:(?P<local>\w(?:[\w.-]*[\w-])?)?)"
+)
+
+
+def smn_file(catalog):
+    for uri in ET.parse(catalog).getroot().iter():
+        if uri.get("name") == "https://w3id.org/smn":
+            return uri.get("uri")
+    raise SystemExit(f"❌ {catalog} does not say where smn is; run 'make prepare-import-catalog'.")
+
+
+def declared(graph):
+    """Every typed name in the graph, and the retired ones among them."""
+    names = {str(s) for s in graph.subjects(RDF.type) if isinstance(s, URIRef)}
+    retired = {str(s) for s, o in graph.subject_objects(OWL.deprecated) if o.toPython() is True}
+    return names, retired
+
+
+def names_in_turtle(path):
+    graph = Graph().parse(path, format="turtle")
+    # A shapes file declares its own shapes and its own document.
+    own = {s for kind in (SH.NodeShape, SH.PropertyShape, OWL.Ontology) for s in graph.subjects(RDF.type, kind)}
+    names = set()
+    for triple in graph:
+        for node in triple:
+            if isinstance(node, URIRef) and node not in own:
+                names.add(str(node))
+            elif isinstance(node, Literal) and node.datatype:
+                names.add(str(node.datatype))
+    return names
+
+
+def names_in_sparql(path):
+    tokens = [m for m in TOKEN.finditer(path.read_text(encoding="utf-8")) if m.lastgroup != "comment" and not m["comment"]]
+    prefixes, names = {}, set()
+    for token, following in zip(tokens, tokens[1:] + [None]):
+        if token["iri"]:
+            names.add(token["iri"][1:-1])
+        elif token["string"]:
+            names.update(re.findall(r"https?://[^\s\"'\\]+", token["string"]))
+        elif token["local"] is None:
+            # `gcdfo: <https://...>` declares a prefix.
+            if following is not None and following["iri"]:
+                prefixes[token["prefix"] or ""] = following["iri"][1:-1]
+        else:
+            prefix = token["prefix"] or ""
+            names.add(prefixes[prefix] + token["local"] if prefix in prefixes else token["pname"])
+    return names
+
+
+def problem(name, vocabularies):
+    """Say what is wrong with one name; None if nothing is, '' if it is not judged."""
+    if name.endswith(("#", "/")):  # a namespace, in a prefix line or a filter
+        return ""
+    for start, (names, retired, where) in vocabularies.items():
+        if name.startswith(start) or name == start.rstrip("#/"):
+            if name not in names:
+                return f"not declared in {where}"
+            return f"retired in {where}" if name in retired else None
+    if SALMON_LIKE.match(name):
+        return "not in the gcdfo or smn namespace"
+    if "://" not in name:
+        return "its prefix is not declared in the file"
+    for vocabulary in STANDARD:
+        if name.startswith(str(vocabulary)) and name != str(vocabulary):
+            return None if URIRef(name) in vocabulary else f"not a term of {vocabulary}"
+    return ""
+
+
+def check(paths, vocabularies):
+    """Map each faulty name to its problem and files, and count what was judged."""
+    faults, judged, skipped = {}, set(), set()
+    for path in paths:
+        names = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
+        if not names:
+            raise SystemExit(f"❌ {path}: no names found, so the check cannot judge it.")
+        for name in names:
+            fault = problem(name, vocabularies)
+            if fault == "":
+                skipped.add(name)
+                continue
+            judged.add(name)
+            if fault:
+                faults.setdefault(name, (fault, []))[1].append(path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path))
+    return faults, judged, skipped
+
+
+def exceptions():
+    """Map each (term, file) that the list of exceptions allows to its status."""
+    allowed = {}
+    with KNOWN.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            prefix, local = row["term"].split(":", 1)
+            for file in row["files"].split():
+                allowed[{"gcdfo": GCDFO, "smn": SMN}[prefix] + local, file] = row["status"]
+    return allowed
+
+
+def refused(faults, allowed):
+    """Keep the faults, and the files of each, that no exception covers."""
+    left = {name: (fault, [f for f in files if (name, f) not in allowed]) for name, (fault, files) in faults.items()}
+    return {name: (fault, files) for name, (fault, files) in left.items() if files}
+
+
+def known_bad_is_refused(vocabularies, allowed):
+    """Each known-bad file lists, in its `# expect:` lines, exactly what must be refused."""
+    paths = sorted(KNOWN_BAD.glob("undeclared.*"))
+    if {p.suffix for p in paths} != {".ttl", ".rq"}:
+        return f"{KNOWN_BAD} must hold undeclared.ttl and undeclared.rq"
+    for path in paths:
+        expected = dict(re.findall(r"^# expect: (\S+) \| (.+)$", path.read_text(encoding="utf-8"), re.M))
+        found = {name: fault for name, (fault, _) in refused(check([path], vocabularies)[0], allowed).items()}
+        if not expected or found != expected:
+            return f"{path}: expected {expected}, found {found}"
+    return None
+
+
+def main(arguments):
+    catalog = ROOT / os.environ.get("ROBOT_CATALOG", "release/tmp/robot-catalog.xml")
+    ontology = ROOT / os.environ.get("ONTOLOGY_FILE", "ontology/dfo-salmon.ttl")
+    if not catalog.is_file():
+        print(f"❌ {catalog} not found; run 'make prepare-import-catalog'.", file=sys.stderr)
+        return 1
+    vocabularies = {
+        GCDFO: (*declared(Graph().parse(ontology, format="turtle")), "gcdfo"),
+        SMN: (*declared(Graph().parse(smn_file(catalog), format="turtle")), "the pinned smn"),
+    }
+
+    allowed = exceptions()
+
+    broken = known_bad_is_refused(vocabularies, allowed)
+    if broken:
+        print(f"❌ Declared terms: the check does not report a known-bad file correctly, so its result cannot be trusted. {broken}", file=sys.stderr)
+        return 1
+
+    paths = [Path(a).resolve() for a in arguments]
+    if not paths:
+        for pattern in DEFAULT_GLOBS:
+            matches = sorted(ROOT.glob(pattern))
+            if not matches:
+                print(f"❌ Declared terms: {pattern} matches no file.", file=sys.stderr)
+                return 1
+            paths += matches
+    faults, judged, skipped = check(paths, vocabularies)
+
+    new = refused(faults, allowed)
+    found = {(name, file) for name, (_, files) in faults.items() for file in files}
+    # An exception is out of date only against the full set of files.
+    stale = [] if arguments else sorted(set(allowed) - found)
+    for name, (fault, files) in sorted(new.items()):
+        print(f"❌ {name}: {fault} (in {', '.join(files)})")
+    for name, file in stale:
+        print(f"❌ {name}: is now declared, or {file} does not name it. Take that file out of its line in {KNOWN.relative_to(ROOT)}, or delete the line.")
+    if new or stale:
+        print(f"❌ Declared terms: {len(new)} new fault(s), {len(stale)} exception(s) out of date in {KNOWN.relative_to(ROOT)}.")
+        return 1
+
+    waiting = len({name for name, file in found if allowed[name, file] == "awaiting-decision"})
+    print(
+        f"✅ Declared terms: read {len(paths)} files and judged {len(judged)} terms; no new undeclared or retired term. "
+        f"{waiting} still wait for a decision, {len(faults) - waiting} are named so that a query can refuse them, "
+        f"{len(skipped)} other names were not judged."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

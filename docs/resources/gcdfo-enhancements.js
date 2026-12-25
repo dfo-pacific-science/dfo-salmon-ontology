@@ -42,6 +42,18 @@
     } catch (_e) {}
   }
 
+  // A large vocabulary has a page of its own (docs/modules/), but its terms keep
+  // the address of this page: only the browser sees the part after the "#".
+  function forwardToModulePage() {
+    var id = window.location.hash.slice(1);
+    if (!id || document.getElementById(id)) return;
+    document.querySelectorAll("a[data-gcdfo-values-of]").forEach(function (link) {
+      if (id.indexOf(link.getAttribute("data-gcdfo-values-of")) === 0) {
+        window.location.replace(link.href + "#" + id);
+      }
+    });
+  }
+
   function enhanceTocPersistence() {
     var panel = document.querySelector(".gcdfo-toc-panel");
     var toc = document.getElementById("toc");
@@ -453,6 +465,9 @@
     enhanceWebVowlControls();
     collapseChangelog();
   }
+
+  forwardToModulePage();
+  window.addEventListener("hashchange", forwardToModulePage);
 
   onReady(function () {
     window.setTimeout(init, 50);

@@ -1,0 +1,22 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+# Every gcdfo: or smn: term that the queried graph names, in any position.
+# scripts/check-modules.sh runs it over one module file, without its imports.
+#
+# A statement about a term that the same file retires does not count: a retired
+# concept keeps its links (docs/CONVENTIONS.md, section 6.7.3), also a link to
+# another retired one.
+SELECT DISTINCT ?term
+WHERE {
+  { ?term ?p ?o . BIND(?term AS ?subject) }
+  UNION { ?subject ?term ?o }
+  UNION { ?subject ?p ?term }
+
+  FILTER NOT EXISTS { ?subject owl:deprecated true }
+  FILTER(isIRI(?term))
+  FILTER(
+    STRSTARTS(STR(?term), "https://w3id.org/gcdfo/salmon#") ||
+    STRSTARTS(STR(?term), "https://w3id.org/smn/")
+  )
+}
+ORDER BY ?term

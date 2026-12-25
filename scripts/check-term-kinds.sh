@@ -1,11 +1,8 @@
 #!/usr/bin/env bash
 # One IRI, one kind: fail if a term is a class or property and also a SKOS
-# concept or scheme (docs/CONVENTIONS.md, "Punning Policy").
+# concept or scheme, or if a property is two kinds of property
+# (docs/CONVENTIONS.md, "Punning Policy").
 # Usage: check-term-kinds.sh [ontology.ttl]
-#
-# Conflicts that were in core when the check arrived are listed in
-# scripts/sparql/term-kind-conflicts.known.tsv. The result must equal that list:
-# a new conflict fails, and so does a fixed one until its line is deleted.
 #
 # This replaced the ELK consistency gate. Core and smn declare no disjointness,
 # so ELK had nothing that could clash and passed every input. Add a reasoner
@@ -21,7 +18,6 @@ ROBOT_JAR="${ROBOT_JAR:-tools/robot.jar}"
 ROBOT_CATALOG="${ROBOT_CATALOG:-}"
 OUT_DIR="release/tmp"
 QUERY="scripts/sparql/term-kind-conflicts.rq"
-KNOWN="scripts/sparql/term-kind-conflicts.known.tsv"
 KNOWN_BAD="scripts/sparql/known-bad/term-kind-conflicts.ttl"
 EXPECTED="scripts/sparql/known-bad/term-kind-conflicts.expected.tsv"
 
@@ -46,13 +42,14 @@ fi
 java -jar "$ROBOT_JAR" query ${ROBOT_CATALOG_ARGS[@]+"${ROBOT_CATALOG_ARGS[@]}"} \
   --input "$ONTOLOGY_FILE" --query "$QUERY" "$out"
 
-if ! diff <(tail -n +2 "$KNOWN") <(tail -n +2 "$out"); then
-  echo "❌ Term kinds: $ONTOLOGY_FILE differs from the known conflicts (see $out)"
-  echo "     '>' is a new conflict: make the term a class or property, or a SKOS concept, not both."
-  echo "     '<' is a conflict that is now fixed: delete its line from $KNOWN."
+conflicts="$(tail -n +2 "$out")"
+if [ -n "$conflicts" ]; then
+  echo "❌ Term kinds: $ONTOLOGY_FILE has terms of two kinds (see $out)"
+  printf '%s\n' "$conflicts" | sed 's/^/     /'
+  echo "     Make each term a class, one kind of property, or a SKOS concept or scheme."
+  echo "     The members of a concept use skos:broader, not rdf:type."
   exit 1
 fi
 
 rm -rf "$run_dir"
-known_count="$(tail -n +2 "$KNOWN" | wc -l | tr -d ' ')"
-echo "✅ Term kinds: no new IRI is both a class or property and a SKOS concept or scheme in $ONTOLOGY_FILE ($known_count known conflicts still open)"
+echo "✅ Term kinds: every IRI in $ONTOLOGY_FILE is one kind of term"

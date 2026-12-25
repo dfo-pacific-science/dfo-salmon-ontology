@@ -4,6 +4,7 @@
 - Rename ontology display title to "DFO Salmon Ontology"
 - Remove "Ontology Specification Draft" badge wording
 - Expand selected collapsibles by default
+- Name the ontology in the provenance files when it has no version IRI
 """
 
 from __future__ import annotations
@@ -12,6 +13,7 @@ import re
 from pathlib import Path
 
 
+ONTOLOGY_IRI = "https://w3id.org/gcdfo/salmon"
 INTRO_MARKER_START = "<!-- BEGIN gcdfo start-here -->"
 INTRO_MARKER_END = "<!-- END gcdfo start-here -->"
 INTRO_HTML = f"""
@@ -164,12 +166,27 @@ def patch_html(path: Path) -> None:
         print(f"No changes for {path}")
 
 
+def patch_provenance(path: Path) -> None:
+    """Name the ontology in the provenance when it has no version IRI.
+
+    Between releases WIDOCO finds no owl:versionIRI, and puts its output folder
+    in the page and the invalid IRI <..\\index-en.html> in the Turtle.
+    """
+    content = path.read_text(encoding="utf-8")
+    patched = content.replace("release/tmp/widoco", ONTOLOGY_IRI).replace("<..\\index-en.html>", f"<{ONTOLOGY_IRI}>")
+    if patched != content:
+        path.write_text(patched, encoding="utf-8")
+        print(f"Patched {path}")
+
+
 def main() -> None:
     root = Path(__file__).resolve().parents[1]
     for rel in ["docs/index.html", "docs/index-en.html"]:
         p = root / rel
         if p.exists():
             patch_html(p)
+    for suffix in ["html", "ttl"]:
+        patch_provenance(root / "docs" / "provenance" / f"provenance-en.{suffix}")
 
 
 if __name__ == "__main__":
