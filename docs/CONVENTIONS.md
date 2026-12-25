@@ -663,6 +663,14 @@ dfo:StatusAssessment a owl:Class ;
   rdfs:subClassOf bfo:0000015 .  # process
 ```
 
+**Copies of smn terms:** this ontology imports smn, and it also repeats some smn terms, so that its published files describe them. smn owns these terms.
+
+- A copy may leave out statements that smn makes.
+- A copy must not make another statement than smn does, such as another label, definition, parent, domain or range.
+- A copy may add only `gcdfo:theme`, a note (`rdfs:comment` or `skos:scopeNote`), another name (`skos:altLabel`), and the label or definition of smn with the other property (`rdfs:label` for `skos:prefLabel`, `iao:0000115` for `skos:definition`).
+
+`make compare-with-smn` compares the copies with the smn release in `SMN_PIN`. A difference that must stay for a time needs a line with a reason in `scripts/config/smn-differences.known.tsv`.
+
 **DFO Salmon MIREOT Terms:**
 
 - **BFO** (4 terms): process, material entity, generically dependent continuant, specifically dependent continuant
