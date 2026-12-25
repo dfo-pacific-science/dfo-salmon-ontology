@@ -66,7 +66,7 @@ competing option worth recording.
 
 5. **A competency query that finds nothing fails.** When the gates first ran, this was only reported, because all three shipped queries named terms that the ontology does not declare. They were pointed at declared terms on 2026-12-24, each now finds an answer in the ontology or the example data, and zero rows is a failure. For the same reason a shape whose target class matches no record in the example data is a failure: an engine calls that a pass. Another file that a person gives to `scripts/shacl-validate.sh` fails only if no shape finds a record in it, because a file of surveys without estimates is correct data.
 
-6. **The shapes, the example data and the queries may name only declared terms.** `scripts/check_declared_terms.py` (`make declared-terms`, inside `make test`) looks up each `gcdfo:` name in this ontology and each `smn:` name in the pinned smn. `scripts/config/undeclared-terms.known.tsv` lists the exceptions, with the reason for each and the files that it covers.
+6. **The ontology, its modules, the shapes, the example data and the queries may name only declared terms.** `scripts/check_declared_terms.py` (`make declared-terms`, inside `make test`) looks up each `gcdfo:` name in this ontology and each `smn:` name in the pinned smn. `scripts/config/undeclared-terms.known.tsv` lists the exceptions, with the reason for each and the files that it covers.
 
 ## Consequences
 
