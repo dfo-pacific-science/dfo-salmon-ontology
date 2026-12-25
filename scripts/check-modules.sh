@@ -18,7 +18,7 @@
 #   * a VOCABULARY MODULE enumerates the members of one SKOS concept scheme, so
 #     declaring individuals is its entire job.
 #
-# Six checks per module, each of which states what would retire it:
+# Seven checks per module, each of which states what would retire it:
 #
 #   A1. Minted schema terms — the merge must not declare any gcdfo:/smn: class
 #       or property that the core closure does not already declare. This is the
@@ -51,6 +51,12 @@
 #       query `make alpha-lint` runs over core. The overlays were exempt while
 #       smn itself used that idiom; smn 0.0.4's default build does not (ADR-008). Retires if the
 #       rule in docs/CONVENTIONS.md does.
+#   F.  Retired terms — the module must not use a gcdfo:/smn: term that the core
+#       closure marks owl:deprecated. Core declares its retired terms again
+#       since December 2026 (docs/CONVENTIONS.md, section 6.7.3), so A1 no
+#       longer sees one. It reads the module file and not the merge, because
+#       core itself names them. It has to report a known-bad module correctly
+#       first. Retires if retired terms leave core again.
 
 set -euo pipefail
 
@@ -110,6 +116,28 @@ java -jar "$ROBOT_JAR" query \
 java -jar "$ROBOT_JAR" query \
   --input "$CORE_CLOSURE" \
   --query scripts/sparql/declared-owned-schema-iris.rq "$OUT_DIR/core-declared-schema.tsv"
+
+java -jar "$ROBOT_JAR" query \
+  --input "$CORE_CLOSURE" \
+  --query scripts/sparql/retired-owned-iris.rq "$OUT_DIR/core-retired.tsv"
+
+# Write to $2 the terms that the module $1 uses and core has retired.
+retired_in_use() {
+  java -jar "$ROBOT_JAR" query \
+    "${ROBOT_CATALOG_ARGS[@]}" \
+    --input "$1" \
+    --query scripts/sparql/owned-iris-in-use.rq "$OUT_DIR/$(basename "$1" .ttl)-in-use.tsv"
+  LC_ALL=C comm -12 \
+    <(tail -n +2 "$OUT_DIR/core-retired.tsv" | LC_ALL=C sort) \
+    <(tail -n +2 "$OUT_DIR/$(basename "$1" .ttl)-in-use.tsv" | LC_ALL=C sort) \
+    > "$2"
+}
+
+retired_in_use scripts/sparql/known-bad/retired-term-in-module.ttl "$OUT_DIR/known-bad-retired.txt"
+if ! diff scripts/sparql/known-bad/retired-term-in-module.expected.txt "$OUT_DIR/known-bad-retired.txt"; then
+  echo "❌ Retired terms: the check does not report the known-bad module correctly, so its result cannot be trusted" >&2
+  exit 1
+fi
 
 failures=0
 
@@ -246,6 +274,19 @@ for module in "${modules[@]}"; do
     failures=$((failures + 1))
   else
     echo "✅ Class links: no skos:*Match on an OWL class"
+  fi
+
+  # F. Retired terms.
+  retired="$OUT_DIR/$name-retired.txt"
+  retired_in_use "$module" "$retired"
+  if [ -s "$retired" ]; then
+    echo "❌ Retired terms: the module uses gcdfo:/smn: terms that core marks owl:deprecated (see $retired)"
+    sed 's/^/     /' "$retired"
+    echo "     Use the term that dcterms:isReplacedBy or rdfs:seeAlso names in"
+    echo "     ontology/dfo-salmon.ttl or smn, or delete the statement. See ADR-008."
+    failures=$((failures + 1))
+  else
+    echo "✅ Retired terms: none in use"
   fi
 done
 

@@ -30,6 +30,8 @@ LABEL_RE = re.compile(r"(?:skos:prefLabel|skos:label|rdfs:label)\s+\"([^\"]+)\"@
 IN_SCHEME_RE = re.compile(r"skos:inScheme\s+([^;]+);")
 HAS_TOP_RE = re.compile(r"skos:hasTopConcept\s+([^;]+);")
 DEF_RE = re.compile(r"skos:definition\s+\"([^\"]+)\"@en")
+DEPRECATED_RE = re.compile(r'owl:deprecated\s+(?:"true"\^\^xsd:boolean|true)')
+NOTICE_RE = re.compile(r'skos:note\s+"(Deprecated\.[^"]*)"@en')
 
 REORDER_MARKER_BEGIN = "// BEGIN gcdfo custom: reorder sections (OWL before SKOS)"
 REORDER_MARKER_END = "// END gcdfo custom: reorder sections (OWL before SKOS)"
@@ -309,6 +311,10 @@ def parse_ttl() -> Tuple[Dict[str, Dict[str, str]], Dict[str, Dict[str, str]]]:
         label_match = LABEL_RE.search(block)
         if label_match:
             labels[subject] = label_match.group(1)
+        notice = ""
+        if DEPRECATED_RE.search(block):
+            notice_match = NOTICE_RE.search(block)
+            notice = notice_match.group(1) if notice_match else "Deprecated."
         if "skos:ConceptScheme" in block:
             desc_match = DEF_RE.search(block)
             desc = desc_match.group(1) if desc_match else ""
@@ -321,6 +327,7 @@ def parse_ttl() -> Tuple[Dict[str, Dict[str, str]], Dict[str, Dict[str, str]]]:
                 "label": labels.get(subject, subject),
                 "description": desc,
                 "top": top_concepts,
+                "notice": notice,
             }
         if "skos:Concept" in block:
             in_scheme: List[str] = []
@@ -333,6 +340,7 @@ def parse_ttl() -> Tuple[Dict[str, Dict[str, str]], Dict[str, Dict[str, str]]]:
                 "label": labels.get(subject, subject),
                 "schemes": in_scheme,
                 "definition": desc,
+                "notice": notice,
             }
 
     return schemes, concepts
@@ -353,8 +361,13 @@ def build_section(
 
     ordered_schemes = sorted(
         ((sid, info) for sid, info in schemes.items()),
-        key=lambda item: item[1]["label"].lower(),
+        key=lambda item: (item[1]["label"].lower(), bool(item[1]["notice"])),
     )
+    # A retired scheme can have the same label as the one that replaces it.
+    anchors: Dict[str, str] = {}
+    for scheme_id, info in ordered_schemes:
+        anchor = "scheme-" + slugify(info["label"])
+        anchors[scheme_id] = f"{anchor}-{scheme_id.strip(':').lower()}" if anchor in anchors.values() else anchor
 
     scheme_count = len(ordered_schemes)
     scheme_word = "scheme" if scheme_count == 1 else "schemes"
@@ -372,16 +385,19 @@ def build_section(
     ]
     nav_items = []
     for scheme_id, info in ordered_schemes:
-        anchor = "scheme-" + slugify(info["label"])
-        nav_items.append(f'  <li><a href="#{anchor}">{html.escape(info["label"])}</a></li>')
+        anchor = anchors[scheme_id]
+        retired = " (deprecated)" if info["notice"] else ""
+        nav_items.append(f'  <li><a href="#{anchor}">{html.escape(info["label"])}</a>{retired}</li>')
     lines.extend(nav_items)
     lines.append("</ul>")
     lines.append("</details>")
 
     for scheme_id, info in ordered_schemes:
-        anchor = "scheme-" + slugify(info["label"])
+        anchor = anchors[scheme_id]
         lines.append(f'<div class="scheme" id="{anchor}">')
         lines.append(f'  <h3 id="{anchor}" class="list">{html.escape(info["label"])}</h3>')
+        if info["notice"]:
+            lines.append(f'  <p class="markdown"><strong>{html.escape(info["notice"])}</strong></p>')
         if info["description"]:
             lines.append(f'  <p class="markdown">{html.escape(info["description"])}</p>')
         entries = scheme_concepts.get(scheme_id, {})
@@ -401,7 +417,8 @@ def build_section(
                     else "<em>No definition provided.</em>"
                 )
                 lines.append('      <tr>')
-                lines.append(f'        <td><a href="{href}">{html.escape(lbl)}</a></td>')
+                retired = " (deprecated)" if concepts.get(subj, {}).get("notice") else ""
+                lines.append(f'        <td><a href="{href}">{html.escape(lbl)}</a>{retired}</td>')
                 lines.append(f'        <td>{definition_html}</td>')
                 lines.append('      </tr>')
             lines.append('    </tbody>')
@@ -418,7 +435,12 @@ def build_section(
     lines.append('<h3 id="skos-concepts-header" class="list">Concepts</h3>')
     lines.append("<p>This section provides details for each SKOS concept defined in the ontology.</p>")
 
-    ordered_concepts = sorted(concepts.items(), key=lambda item: item[1]["label"].lower())
+    # The anchor is the local name, so of two terms with one name, the browser goes to the first.
+    # That must be the gcdfo: one, because a gcdfo: address leads to this page.
+    ordered_concepts = sorted(
+        concepts.items(),
+        key=lambda item: (item[1]["label"].lower(), not normalize_symbol(item[0]).startswith(":")),
+    )
     # (Deliberately no big concept navigation list here; the sidebar search is faster and avoids duplication.)
 
     # Generate entity divs for each concept
@@ -432,6 +454,9 @@ def build_section(
         lines.append(f'<div class="entity" id="{html.escape(local_name)}">')
         lines.append(f'  <h3>{html.escape(label)}<sup class="type-skos" title="SKOS concept">skos</sup></h3>')
         lines.append(f'  <p><strong>IRI:</strong> {html.escape(iri)}</p>')
+
+        if data.get("notice"):
+            lines.append(f'  <p class="markdown"><strong>{html.escape(data["notice"])}</strong></p>')
 
         if definition:
             lines.append('  <div class="comment">')
@@ -453,7 +478,7 @@ def build_section(
                 else:
                     # Fallback: use the local name as the label
                     scheme_label = to_local_name(scheme_sym)
-                scheme_anchor = "scheme-" + slugify(scheme_label)
+                scheme_anchor = anchors.get(scheme_sym, "scheme-" + slugify(scheme_label))
                 lines.append(f'    <dd><a href="#{scheme_anchor}">{html.escape(scheme_label)}</a></dd>')
             lines.append("  </dl>")
 

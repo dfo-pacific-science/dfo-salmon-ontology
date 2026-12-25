@@ -21,7 +21,7 @@ SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
-.PHONY: help quality-check reason term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess prepare-import-catalog release-snapshot
+.PHONY: help quality-check reason released-terms term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess prepare-import-catalog release-snapshot
 
 # Default target
 help:
@@ -29,6 +29,7 @@ help:
 	@echo ""
 	@echo "Quality & Validation:"
 	@echo "  quality-check    Run ROBOT quality check with proper configuration"
+	@echo "  released-terms  Check that no published term vanished or changed kind without a record"
 	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
 	@echo "  observed-target Check that no class is both an observed value and a target, with smn loaded"
 	@echo "  reason          Write the ELK-inferred ontology to release/artifacts/ (an output, not a check)"
@@ -39,7 +40,7 @@ help:
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
 	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail on a parse error"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
-	@echo "  test            Run fast validation bundle: theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + shacl-validate + competency-questions + validation-selftest"
+	@echo "  test            Run fast validation bundle: released-terms + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + shacl-validate + competency-questions + validation-selftest"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
 	@echo ""
 	@echo "Format Conversion:"
@@ -170,6 +171,11 @@ observed-target: check-robot prepare-import-catalog
 verify-mappings: $(SMN_PINNED_TTL)
 	@python3 scripts/verify_mappings.py --smn $(SMN_PINNED_TTL) --smn-pin $(SMN_PIN)
 
+# Compares ontology/dfo-salmon.ttl with every file in docs/releases/. It runs its
+# own known-bad fixture first, so a green result means that it can still fail.
+released-terms: prepare-import-catalog
+	@python3 scripts/verify_released_terms.py --catalog $(ROBOT_CATALOG)
+
 # The optional overlays in ontology/modules/ are not imported by core, so every
 # other target in this file loads core without them. This one merges each overlay
 # with core the way ontology/modules/README.md tells contributors to, and checks
@@ -195,8 +201,8 @@ competency-questions: check-robot prepare-import-catalog
 validation-selftest: check-robot prepare-import-catalog
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/validation-selftest.sh
 
-test: verify-mappings theme-coverage alpha-lint term-kinds observed-target check-modules shacl-validate competency-questions validation-selftest
-	@echo "✅ Test bundle completed (mapping-set structure + theme coverage + alpha-lint + term kinds + observed and target + module overlays + SHACL + competency questions + validation self-test)."
+test: verify-mappings released-terms theme-coverage alpha-lint term-kinds observed-target check-modules shacl-validate competency-questions validation-selftest
+	@echo "✅ Test bundle completed (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + SHACL + competency questions + validation self-test)."
 
 ci:
 	@echo "🔁 Running full CI bundle (tests, quality, docs)..."

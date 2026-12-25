@@ -72,6 +72,13 @@
   change.
 
 ### Added
+- **21 published terms that had left the ontology are back as retired terms.** Releases 0.0.2, 0.0.999 and 0.0.8 published them. 17 left with no note that names them, and the four object properties below left with a note that pointed to smn properties that the smn release file does not have. Each of the 21 is now `owl:deprecated`, has a notice, and points to the term to use. Nobody should use one for new data. The classes have no parent, and 13 of them have a label that starts with "obsolete", because the ROBOT report refuses what those terms had before (`docs/CONVENTIONS.md`, section 6.7.3).
+  - Eight have `dcterms:isReplacedBy`, because the replacement has the same definition word for word: `gcdfo:Escapement`, `EscapementMeasurement` (now `smn:EscapementEstimate`), `EscapementSurveyEvent`, `ObservedRateOrAbundance`, `ReportingOrManagementStratum`, `SalmonOriginScheme`, `TotalExploitationRate`, and `AlgorithmThreshold` (now `gcdfo:WSPRapidStatusAlgorithmThreshold`).
+  - Nine have only `rdfs:seeAlso` to the smn term that took their place in March 2026, because the smn definition is not the same: `gcdfo:ExploitationRate`, `IndicatorRiver`, `LimitReferencePoint`, `MetricBenchmark`, `ReferencePoint`, `Stock`, `StockAssessment`, `SurveyEvent` and `TargetOrLimitRateOrAbundance`.
+  - The four object properties that 0.0.9 removed (`gcdfo:hasFeatureOfInterest`, `hasObservationResult`, `usesObservationProcedure`, `isSampleOfStratum`) have `rdfs:seeAlso` to the SOSA property that each one is a subproperty of. The 0.0.9 notes sent readers to the smn twins, which are only in smn's research module.
+  - `gcdfo:WSPMetricScheme`, from 0.0.2 only, stays removed. It was a list with no members, and its row in `ontology/released-term-changes.csv` records that.
+- **`make released-terms`, in `make test`**, fails if a published term vanishes or changes kind with no row in `ontology/released-term-changes.csv`, or if a replacement is a `gcdfo:` or `smn:` term that is not declared or is deprecated. It also reads the module files of a release, for the releases that have them. It is the smn check of the same name, adapted, and it has to report its own known-bad fixture correctly first. The file starts with four rows: the removal above, and `gcdfo:BroodYear`, `gcdfo:CatchYear` and `gcdfo:YearBasis`, which changed from class to concept in 0.0.8. `docs/CONVENTIONS.md` section 6.7.3 says how to retire a term.
+- **`make check-modules` fails when a module uses a retired term** (check F). Core declares its retired terms again, so the check that caught them before, which looks for terms that core does not declare, no longer sees them. [ADR-008](docs/adr/008-alignment-overlays-follow-core-to-smn.md) has a note on this.
 - `gcdfo:EnumerationMethod` is declared again, with the IRI and definition it
   had in releases 0.0.2 and 0.0.999. It is a `skos:Concept` and a
   `sosa:Procedure`, the top concept of `gcdfo:EnumerationMethodScheme`, and
@@ -232,6 +239,8 @@
   [ADR-007](docs/adr/007-webvowl-duplicate-node-disambiguation.md).
 
 ### Changed
+- `gcdfo:AgeNotation`, `gcdfo:AgeBasis` and `gcdfo:AgeDimension` are retired in favour of the smn concepts with the same names. The mapping set and smn both call these three an exact match. The other 25 age and year terms that smn also has stay in use: 20 concepts and one scheme are only a close match, and four schemes still hold concepts that are in use. The concepts below the three retired ones keep their `skos:broader` links. `docs/index.html` now shows the notice of a deprecated SKOS concept.
+- `mappings/gcdfo-to-smn.sssom.tsv` gains the two missing year rows, `gcdfo:BroodYear` and `gcdfo:ReturnYear`, both `skos:closeMatch`. smn already states both.
 - The DFO enumeration methods (`FixedSiteCensusManual`,
   `FixedSiteCensusElectronic`, `VisualGroundCount`, `VisualSnorkelCount`,
   `AerialSurveyCount`, `HydroacousticSonarCount`, `TrapCount`, `ReddCount`,

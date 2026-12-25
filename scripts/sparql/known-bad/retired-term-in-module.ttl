@@ -1,0 +1,24 @@
+# Known-bad module for check F of scripts/check-modules.sh. Not part of the
+# ontology. The check must report exactly the terms in
+# retired-term-in-module.expected.txt: the retired terms that this file uses in
+# each position, and not the last one, which only a retired concept links to.
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+<https://w3id.org/gcdfo/salmon/modules/known-bad> a owl:Ontology ;
+  owl:imports <https://w3id.org/gcdfo/salmon> .
+
+# The incident in ADR-008: a class, and a property, that core no longer uses.
+gcdfo:SurveyEvent rdfs:subClassOf sosa:Sampling .
+gcdfo:hasFeatureOfInterest rdfs:subPropertyOf prov:used .
+
+# A retired term as the target of a link from a term in use.
+gcdfo:ConservationUnit rdfs:seeAlso gcdfo:Stock .
+gcdfo:KnownBadInUse a skos:Concept ; skos:broader gcdfo:AgeNotation .
+
+# Correct: this concept is retired too, so it keeps its link.
+gcdfo:KnownBadRetired a skos:Concept ; owl:deprecated true ; skos:broader gcdfo:AgeBasis .
