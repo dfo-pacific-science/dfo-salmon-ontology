@@ -86,7 +86,7 @@ java -jar tools/robot.jar report \
 
 ### Two reports: this ontology alone, and together with smn
 
-`robot report` reads one file and leaves its imports out. A report on `ontology/dfo-salmon.ttl` therefore cannot see that smn defines the same term in other words, or uses the same label for another term. `make quality-check` first writes this ontology and the pinned smn release to one file, `release/tmp/dfo-salmon-docs-input.ttl` (target `docs-widoco-input`), and then runs the report on each of the two files. Both use the same profile and `--fail-on ERROR`.
+`robot report` reads one file and leaves its imports out. A report on `ontology/dfo-salmon.ttl` therefore cannot see that smn defines the same class or property in other words, or that another smn class or property has the same label. `make quality-check` first writes this ontology and the pinned smn release to one file, `release/tmp/dfo-salmon-docs-input.ttl` (target `docs-widoco-input`), and then runs the report on each of the two files. Both use the same profile and `--fail-on ERROR`.
 
 | File | HTML report | Log |
 |---|---|---|
@@ -94,6 +94,8 @@ java -jar tools/robot.jar report \
 | `release/tmp/dfo-salmon-docs-input.ttl` | `release/artifacts/robot-quality-report-with-smn.html` | `release/artifacts/robot-quality-check-with-smn.log` |
 
 After a failure, the failing rows are also in a `.tsv` file beside the HTML report. The second report fails if smn is not in the merged file. smn owns its terms: if a clash is in the copy of an smn term here, correct the copy.
+
+The second report does not see the labels and definitions that smn gives its concepts and concept schemes. They are in `skos:prefLabel` and `skos:definition`, which ROBOT does not read. `make repeated-smn-terms` finds another definition of a concept that this ontology repeats. No check compares a label with the `skos:prefLabel` of an smn concept: ROBOT finds a repeated label only if this ontology repeats the concept with an `rdfs:label`.
 
 ### The profile amends the default; it does not replace it
 

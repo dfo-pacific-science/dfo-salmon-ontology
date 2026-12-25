@@ -206,8 +206,9 @@ check-modules: check-robot prepare-import-catalog
 declared-terms: prepare-import-catalog
 	@ROBOT_CATALOG=$(ROBOT_CATALOG) python3 scripts/check_declared_terms.py
 
-# quality-check finds a second definition or label for an smn term. This one also
-# finds another parent, domain, range, inverse, broader concept or scheme.
+# quality-check finds a second definition or label of an smn class or property. This
+# one also reads smn concepts, and it also finds another kind, parent, domain, range,
+# inverse, broader concept or scheme. It does not compare labels.
 repeated-smn-terms: prepare-import-catalog
 	@ROBOT_CATALOG=$(ROBOT_CATALOG) python3 scripts/check_repeated_smn_terms.py
 

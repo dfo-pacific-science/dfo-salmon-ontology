@@ -17,8 +17,10 @@ skos:inScheme of each repeated term must be in the smn file that the build uses.
 Labels, themes, comments and notes are not compared, because this ontology adds
 its own on purpose. smn can say more than the copy does.
 
-`make quality-check` finds a second definition or a second label too, but not a
-different parent, domain, range, inverse, broader concept or scheme.
+`make quality-check` finds a second definition or a second label too, but only of an
+smn class or property: ROBOT does not read the skos:definition and skos:prefLabel of
+an smn concept. It does not find a different parent, domain, range, inverse, broader
+concept or scheme.
 
 The check reads a built-in wrong example first, with one fault for each property
 that it compares, so a green result means that it can still fail. Retires if this

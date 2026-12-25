@@ -6,11 +6,17 @@
 # ONTOLOGY_FILE, MERGED_FILE and REPORT_DIR name other files, for the self-test.
 #
 # Two reports. ROBOT reports on one file and leaves its imports out, so the first
-# report, on ontology/dfo-salmon.ttl, cannot see that smn defines the same term
-# in other words or has another term with the same label. The second report reads
-# this ontology and smn in one file. Until December 2026 only the first one ran,
-# and 24 clashes with smn had to be found by hand. scripts/validation-selftest.sh
-# proves that the second report can fail.
+# report, on ontology/dfo-salmon.ttl, cannot see that smn defines the same class
+# or property in other words, or has another one with the same label. The second
+# report reads this ontology and smn in one file. Until December 2026 only the
+# first one ran, and 24 clashes with smn had to be found by hand.
+# scripts/validation-selftest.sh proves that the second report can fail.
+#
+# The second report does not see the labels and definitions that smn gives its
+# concepts and concept schemes, because ROBOT does not read skos:prefLabel or
+# skos:definition. `make repeated-smn-terms` finds another definition of a
+# repeated concept. No check compares a label with the skos:prefLabel of an smn
+# concept.
 #
 # The profile. ROBOT's `--profile` REPLACES its default report profile; it
 # does not amend it. From 2025 until 2026-09-10 robot-profile.yaml held two
