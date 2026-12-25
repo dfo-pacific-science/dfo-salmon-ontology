@@ -4,7 +4,7 @@
 #   skos: "http://www.w3.org/2004/02/skos/core#"
 #   semapv: "https://w3id.org/semapv/vocab/"
 # mapping_set_id: "https://example.org/broken-mapping-set"
-# mapping_set_description: "Broken on purpose. scripts/verify_mappings.py reads this file first and must refuse the second row, because smn has no such term, the third row, because gcdfo has no such term, and object_source_version, because it names no commit. The first row is right. Do not fix this file."
+# mapping_set_description: "Broken on purpose. scripts/verify_mappings.py reads this file first, with ontology.ttl beside it, and must refuse the second row, because smn has no such term, the third row, because gcdfo has no such term, object_source_version, because it names no commit, and the file itself, because no row has a retired term. The first row is right. Do not fix this file."
 # license: "https://creativecommons.org/licenses/by/4.0/"
 # mapping_set_version: "0.1.1"
 # subject_source: "https://w3id.org/gcdfo/salmon"
@@ -14,6 +14,6 @@
 # mapping_date: "2026-12-24"
 # sssom_version: "1.1"
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_date	comment
-gcdfo:AgeBasis	Age basis	skos:exactMatch	smn:AgeBasis	Age basis	semapv:ManualMappingCuration	2026-08-13	Migrated verbatim.
-gcdfo:AgeBasis	Age basis	skos:closeMatch	smn:InventedTermXyz123	Invented term	semapv:ManualMappingCuration	2026-12-24	No such term.
+gcdfo:InUse	In use	skos:exactMatch	smn:AgeBasis	Age basis	semapv:ManualMappingCuration	2026-08-13	Migrated verbatim.
+gcdfo:InUse	In use	skos:closeMatch	smn:InventedTermXyz123	Invented term	semapv:ManualMappingCuration	2026-12-24	No such term.
 gcdfo:NoSuchSubject	No such subject	skos:closeMatch	smn:AgeBasis	Age basis	semapv:ManualMappingCuration	2026-12-25	No such term.

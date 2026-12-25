@@ -1,0 +1,25 @@
+# The gcdfo: side of the two broken mapping sets in this folder, with invented terms.
+# scripts/verify_mappings.py reads it with them. Some pointers here disagree with
+# retired-terms.sssom.tsv on purpose. Do not fix them.
+
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# These agree with the table.
+gcdfo:InUse a skos:Concept ; owl:deprecated false .
+gcdfo:SameMeaning a skos:Concept ; owl:deprecated true ; dcterms:isReplacedBy smn:AgeBasis .
+gcdfo:CloseMeaning a skos:Concept ; owl:deprecated true ; rdfs:seeAlso smn:CatchYearBasis .
+
+# These do not.
+gcdfo:PointsToClose a skos:Concept ; owl:deprecated true ; rdfs:seeAlso smn:YearBasis .
+gcdfo:PointsToSame a skos:Concept ; owl:deprecated true ; dcterms:isReplacedBy smn:AgeDimension .
+gcdfo:PointsToNothing a skos:Concept ; owl:deprecated true .
+gcdfo:PointsTwice a skos:Concept ; owl:deprecated true ;
+    dcterms:isReplacedBy smn:AgeClassValue ; rdfs:seeAlso smn:AgeClassValue .
+gcdfo:RelatedAndSame a skos:Concept ; owl:deprecated true ; dcterms:isReplacedBy smn:broodYear .
+gcdfo:SecondPointer a skos:Concept ; owl:deprecated true ;
+    rdfs:seeAlso smn:YearBasis ; dcterms:isReplacedBy smn:BroodYearBasis .
