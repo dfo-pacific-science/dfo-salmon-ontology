@@ -27,8 +27,10 @@
 #      is correct data for one of the two target classes. Retires with the
 #      shapes file.
 #   2. Queries. scripts/run-competency-questions.sh must fail over
-#      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error) and
-#      over tests/fixtures/sparql-no-rows/ (a query that finds nothing). Every
+#      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error),
+#      over tests/fixtures/sparql-no-rows/ (a query that finds nothing) and over
+#      tests/fixtures/sparql-wrong-answer/ (a row of the stored answer that the
+#      query does not find). Every
 #      query in scripts/run-sparql-lint.sh must report its own violation in
 #      tests/fixtures/robot/lint-violations.ttl. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
@@ -174,6 +176,16 @@ elif grep -q "no-answer: executed, 0 rows" "$OUT_DIR/competency-no-rows.log"; th
   echo "✅ Competency runner refused the query that finds nothing"
 else
   fail "Competency runner failed, but not because the query found nothing (see $OUT_DIR/competency-no-rows.log)"
+fi
+
+wrong_log="$OUT_DIR/competency-wrong-answer.log"
+if OUT_DIR="$OUT_DIR/competency-wrong-answer" ./scripts/run-competency-questions.sh "$FIXTURES/sparql-wrong-answer" > "$wrong_log" 2>&1; then
+  fail "Competency runner PASSED a query that does not give its stored answer (see $wrong_log)"
+elif grep -q "wrong-answer: executed, 2 row(s), but not the stored answer" "$wrong_log" \
+  && [ "$(grep '^     [<>]' "$wrong_log")" = "     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>" ]; then
+  echo "✅ Competency runner refused the query that does not give its stored answer, and named only the missing row"
+else
+  fail "Competency runner failed, but not on the one missing row of the stored answer (see $wrong_log)"
 fi
 
 lint_log="$OUT_DIR/lint-violations.log"

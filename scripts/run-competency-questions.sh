@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # Execute every competency-question query, one file at a time, and fail on
-# any query that does not parse, does not run, or finds nothing.
+# any query that does not parse, does not run, finds nothing, or does not give
+# its stored answer.
 #
 # Usage: scripts/run-competency-questions.sh [QUERY_DIR]
 #   QUERY_DIR     default ontology/sparql/competency (one SELECT per .rq file,
-#                 every prefix declared in the file)
+#                 every prefix declared in the file), each with its answer in
+#                 a .expected.tsv file of the same name
 #   ONTOLOGY_FILE default ontology/dfo-salmon.ttl
 #   DATA_FILE     default ontology/examples/sample-survey-data.ttl
 #   ROBOT_JAR, ROBOT_CATALOG as in the other ROBOT scripts
@@ -23,6 +25,12 @@
 # declares parses and runs, and matches nothing: until December 2026 that was
 # true of all three shipped queries. The example data must hold at least one
 # answer to every question here.
+#
+# The answer must be the stored one. Until 2026-12-25 any row was enough, so
+# question 1 still passed when one of its three zones left the list. The .expected.tsv
+# file holds the addresses of each row, sorted, and no labels, definitions or dates,
+# so that a text edit does not break the check. When a change to the ontology or the
+# example data should change an answer, change that file in the same commit.
 
 set -euo pipefail
 
@@ -83,6 +91,11 @@ java -jar "$ROBOT_JAR" merge \
   --collapse-import-closure true \
   --output "$MERGED"
 
+# The addresses in each row of a ROBOT result file, sorted, without the header.
+addresses() {
+  tail -n +2 "$1" | awk -F'\t' '{ row = ""; for (i = 1; i <= NF; i++) if ($i ~ /^<.*>$/) row = row (row == "" ? "" : FS) $i; print row }' | LC_ALL=C sort
+}
+
 echo "🔎 Running ${#queries[@]} competency question(s) from $QUERY_DIR"
 failures=0
 
@@ -109,17 +122,25 @@ for query in "${queries[@]}"; do
     rows=$(( $(wc -l < "$out") - 1 ))
   fi
 
-  if [ "$rows" -gt 0 ]; then
-    echo "✅ $name: executed, $rows row(s) (see $out)"
-  else
+  expected="${query%.rq}.expected.tsv"
+  if [ "$rows" -eq 0 ]; then
     echo "❌ $name: executed, 0 rows -- the query matches nothing in the ontology or the example data. Check the terms that it names, or add an example that answers it."
     failures=$((failures + 1))
+  elif [ ! -f "$expected" ]; then
+    echo "❌ $name: executed, $rows row(s), but its stored answer $expected does not exist. Read the rows in $out, and store their addresses if they are right."
+    failures=$((failures + 1))
+  elif ! diff "$expected" <(addresses "$out") > "$OUT_DIR/$name.diff"; then
+    echo "❌ $name: executed, $rows row(s), but not the stored answer in $expected ('<' is missing, '>' is new):"
+    grep '^[<>]' "$OUT_DIR/$name.diff" | sed 's/^/     /'
+    failures=$((failures + 1))
+  else
+    echo "✅ $name: executed, $rows row(s), the stored answer (see $out)"
   fi
 done
 
 if [ "$failures" -gt 0 ]; then
-  echo "❌ $failures competency question(s) failed to run or found nothing."
+  echo "❌ $failures competency question(s) failed to run, found nothing or gave another answer."
   exit 1
 fi
 
-echo "✅ All competency questions executed, and each found at least one answer."
+echo "✅ All competency questions executed, and each gave its stored answer."

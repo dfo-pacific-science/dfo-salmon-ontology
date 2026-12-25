@@ -1,0 +1,11 @@
+# Runs and finds two rows, but its stored answer in wrong-answer.expected.tsv has a
+# third. scripts/run-competency-questions.sh must refuse it and name that row, and
+# `make validation-selftest` proves that it does. Do not fix it.
+
+PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT ?unit WHERE {
+  VALUES ?unit { gcdfo:ConservationUnit gcdfo:StockManagementUnit }
+  ?unit a owl:Class .
+}
