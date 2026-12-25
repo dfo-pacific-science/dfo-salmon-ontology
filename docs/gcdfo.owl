@@ -1783,10 +1783,10 @@
     <owl:Class rdf:about="https://w3id.org/gcdfo/salmon#StockAssessment">
         <obo:IAO_0000115 xml:lang="en">The scientific process of analyzing data to estimate the abundance and productivity of fish stocks in the past, present, and future. It is the backbone of successful science-based fisheries management</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. (2024). Introduction to Stock Assessment. Available at https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/module-1/09-eng.html</obo:IAO_0000119>
-        <rdfs:comment xml:lang="en">Deprecated. For new data, use smn:StockAssessment, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data.</rdfs:comment>
+        <dcterms:isReplacedBy rdf:resource="https://w3id.org/smn/StockAssessment"/>
+        <rdfs:comment xml:lang="en">Deprecated. Use smn:StockAssessment, which has the same meaning.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">obsolete Stock assessment</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/StockAssessment"/>
         <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:Class>
@@ -3722,6 +3722,7 @@
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#WSPOutputVariable"/>
         <skos:definition xml:lang="en">Derived integrated-status field collapsed to Red, NotRed, DD, or UD categories.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#WSPOutputVariableScheme"/>
+        <skos:note xml:lang="en">Deprecated. No term replaces this one.</skos:note>
         <skos:prefLabel xml:lang="en">Integrated status (binary red/not-red)</skos:prefLabel>
         <iadoptConstraint rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicy"/>
         <iadoptEntity rdf:resource="https://w3id.org/gcdfo/salmon#ConservationUnit"/>
@@ -3779,6 +3780,7 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#IntegratedStatusFiveCategoryAlias">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <dcterms:isReplacedBy rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusRaw"/>
         <dcterms:source rdf:resource="https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved_VariableDescriptions.csv"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Integrated status (5-category legacy alias)</rdfs:label>
@@ -3788,6 +3790,7 @@
         <skos:definition xml:lang="en">Legacy alias field that duplicates IntStatusRaw in canonical WSP outputs.</skos:definition>
         <skos:exactMatch rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusRaw"/>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#WSPOutputVariableScheme"/>
+        <skos:note xml:lang="en">Deprecated. Use gcdfo:IntegratedStatusRaw, which has the same meaning.</skos:note>
         <skos:prefLabel xml:lang="en">Integrated status (5-category legacy alias)</skos:prefLabel>
         <skos:scopeNote xml:lang="en">Canonical variable descriptions mark this field as to be removed.</skos:scopeNote>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
@@ -3920,11 +3923,14 @@
         <dcterms:source rdf:resource="https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Integrated status (3-category collapsed)</rdfs:label>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusCollapsedCode"/>
         <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:altLabel xml:lang="en">IntStatus3</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#WSPOutputVariable"/>
+        <skos:closeMatch rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusCollapsedCode"/>
         <skos:definition xml:lang="en">Derived integrated-status field where RedAmber collapses to Red, AmberGreen collapses to Amber, and DD/UD are preserved.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#WSPOutputVariableScheme"/>
+        <skos:note xml:lang="en">Deprecated. For new data, use gcdfo:IntegratedStatusCollapsedCode, which gives the same five outcomes as short codes.</skos:note>
         <skos:prefLabel xml:lang="en">Integrated status (3-category collapsed)</skos:prefLabel>
         <iadoptConstraint rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicy"/>
         <iadoptEntity rdf:resource="https://w3id.org/gcdfo/salmon#ConservationUnit"/>

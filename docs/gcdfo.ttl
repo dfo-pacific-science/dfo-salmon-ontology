@@ -1365,10 +1365,10 @@ gcdfo:Stock rdf:type owl:Class ;
 gcdfo:StockAssessment rdf:type owl:Class ;
                       <http://purl.obolibrary.org/obo/IAO_0000115> "The scientific process of analyzing data to estimate the abundance and productivity of fish stocks in the past, present, and future. It is the backbone of successful science-based fisheries management"@en ;
                       <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. (2024). Introduction to Stock Assessment. Available at https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/module-1/09-eng.html"@en ;
-                      rdfs:comment "Deprecated. For new data, use smn:StockAssessment, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+                      dcterms:isReplacedBy smn:StockAssessment ;
+                      rdfs:comment "Deprecated. Use smn:StockAssessment, which has the same meaning."@en ;
                       rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                       rdfs:label "obsolete Stock assessment"@en ;
-                      rdfs:seeAlso smn:StockAssessment ;
                       owl:deprecated "true"^^xsd:boolean ;
                       gcdfo:theme gcdfo:StockAssessmentTheme .
 
@@ -2967,6 +2967,7 @@ gcdfo:IntegratedStatusBinary rdf:type owl:NamedIndividual ,
                              skos:broader gcdfo:WSPOutputVariable ;
                              skos:definition "Derived integrated-status field collapsed to Red, NotRed, DD, or UD categories."@en ;
                              skos:inScheme gcdfo:WSPOutputVariableScheme ;
+                             skos:note "Deprecated. No term replaces this one."@en ;
                              skos:prefLabel "Integrated status (binary red/not-red)"@en ;
                              gcdfo:iadoptConstraint gcdfo:WildSalmonPolicy ;
                              gcdfo:iadoptEntity gcdfo:ConservationUnit ;
@@ -3015,6 +3016,7 @@ gcdfo:IntegratedStatusDataDeficient rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#IntegratedStatusFiveCategoryAlias
 gcdfo:IntegratedStatusFiveCategoryAlias rdf:type owl:NamedIndividual ,
                                                  skos:Concept ;
+                                        dcterms:isReplacedBy gcdfo:IntegratedStatusRaw ;
                                         dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved_VariableDescriptions.csv> ;
                                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                         rdfs:label "Integrated status (5-category legacy alias)"@en ;
@@ -3024,6 +3026,7 @@ gcdfo:IntegratedStatusFiveCategoryAlias rdf:type owl:NamedIndividual ,
                                         skos:definition "Legacy alias field that duplicates IntStatusRaw in canonical WSP outputs."@en ;
                                         skos:exactMatch gcdfo:IntegratedStatusRaw ;
                                         skos:inScheme gcdfo:WSPOutputVariableScheme ;
+                                        skos:note "Deprecated. Use gcdfo:IntegratedStatusRaw, which has the same meaning."@en ;
                                         skos:prefLabel "Integrated status (5-category legacy alias)"@en ;
                                         skos:scopeNote "Canonical variable descriptions mark this field as to be removed."@en ;
                                         gcdfo:theme gcdfo:DataModelProvenanceTheme ,
@@ -3135,11 +3138,14 @@ gcdfo:IntegratedStatusThreeCategory rdf:type owl:NamedIndividual ,
                                     dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
                                     rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                     rdfs:label "Integrated status (3-category collapsed)"@en ;
+                                    rdfs:seeAlso gcdfo:IntegratedStatusCollapsedCode ;
                                     owl:deprecated "true"^^xsd:boolean ;
                                     skos:altLabel "IntStatus3"@en ;
                                     skos:broader gcdfo:WSPOutputVariable ;
+                                    skos:closeMatch gcdfo:IntegratedStatusCollapsedCode ;
                                     skos:definition "Derived integrated-status field where RedAmber collapses to Red, AmberGreen collapses to Amber, and DD/UD are preserved."@en ;
                                     skos:inScheme gcdfo:WSPOutputVariableScheme ;
+                                    skos:note "Deprecated. For new data, use gcdfo:IntegratedStatusCollapsedCode, which gives the same five outcomes as short codes."@en ;
                                     skos:prefLabel "Integrated status (3-category collapsed)"@en ;
                                     gcdfo:iadoptConstraint gcdfo:WildSalmonPolicy ;
                                     gcdfo:iadoptEntity gcdfo:ConservationUnit ;

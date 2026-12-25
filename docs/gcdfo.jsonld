@@ -6667,6 +6667,12 @@
         "@id": "https://w3id.org/gcdfo/salmon#WSPOutputVariableScheme"
       }
     ],
+    "http://www.w3.org/2004/02/skos/core#note": [
+      {
+        "@language": "en",
+        "@value": "Deprecated. No term replaces this one."
+      }
+    ],
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
       {
         "@language": "en",
@@ -6849,6 +6855,11 @@
     "@type": [
       "http://www.w3.org/2004/02/skos/core#Concept"
     ],
+    "http://purl.org/dc/terms/isReplacedBy": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusRaw"
+      }
+    ],
     "http://purl.org/dc/terms/source": [
       {
         "@id": "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved_VariableDescriptions.csv"
@@ -6896,6 +6907,12 @@
     "http://www.w3.org/2004/02/skos/core#inScheme": [
       {
         "@id": "https://w3id.org/gcdfo/salmon#WSPOutputVariableScheme"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#note": [
+      {
+        "@language": "en",
+        "@value": "Deprecated. Use gcdfo:IntegratedStatusRaw, which has the same meaning."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
@@ -7319,6 +7336,11 @@
         "@value": "Integrated status (3-category collapsed)"
       }
     ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusCollapsedCode"
+      }
+    ],
     "http://www.w3.org/2002/07/owl#deprecated": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#boolean",
@@ -7336,6 +7358,11 @@
         "@id": "https://w3id.org/gcdfo/salmon#WSPOutputVariable"
       }
     ],
+    "http://www.w3.org/2004/02/skos/core#closeMatch": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusCollapsedCode"
+      }
+    ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
@@ -7345,6 +7372,12 @@
     "http://www.w3.org/2004/02/skos/core#inScheme": [
       {
         "@id": "https://w3id.org/gcdfo/salmon#WSPOutputVariableScheme"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#note": [
+      {
+        "@language": "en",
+        "@value": "Deprecated. For new data, use gcdfo:IntegratedStatusCollapsedCode, which gives the same five outcomes as short codes."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
@@ -16043,10 +16076,15 @@
         "@value": "Fisheries and Oceans Canada. (2024). Introduction to Stock Assessment. Available at https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/module-1/09-eng.html"
       }
     ],
+    "http://purl.org/dc/terms/isReplacedBy": [
+      {
+        "@id": "https://w3id.org/smn/StockAssessment"
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Deprecated. For new data, use smn:StockAssessment, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+        "@value": "Deprecated. Use smn:StockAssessment, which has the same meaning."
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -16058,11 +16096,6 @@
       {
         "@language": "en",
         "@value": "obsolete Stock assessment"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://w3id.org/smn/StockAssessment"
       }
     ],
     "http://www.w3.org/2002/07/owl#deprecated": [
