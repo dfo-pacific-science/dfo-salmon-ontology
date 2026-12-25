@@ -349,6 +349,11 @@
   move: its definition is a ratio of two averages of plain spawner abundance. Its
   wild and hatchery subclasses are defined from relative abundance but stay under
   it, so a query for `gcdfo:SpawnerAbundanceTrend` still returns them.
+- **The seven age classes are now a close match to smn's age values, not an exact
+  one.** `mappings/gcdfo-to-smn.sssom.tsv` said `skos:exactMatch` for
+  `gcdfo:Age1YearClass` to `gcdfo:Age7YearClass`, and smn's own file said
+  `skos:closeMatch` for the same pairs. Our label says "year class", and smn says
+  that its age values do not identify a year class. No term changes.
 - `gcdfo:GenerationalAverageAbundance` has `gcdfo:iadoptProperty smn:Abundance`
   instead of `gcdfo:SpawnerAbundance`. Ruled by Brett Johnson on 2026-12-23 (hub
   question Q-09): `smn:Abundance` is the property, and `gcdfo:SpawnerAbundance` is
