@@ -2179,6 +2179,124 @@ gcdfo:BroodYear rdf:type owl:NamedIndividual ,
                             gcdfo:StockAssessmentTheme .
 
 
+###  https://w3id.org/gcdfo/salmon#COSEWICDataDeficient
+gcdfo:COSEWICDataDeficient rdf:type owl:NamedIndividual ,
+                                    skos:Concept ;
+                           <http://purl.obolibrary.org/obo/IAO_0000119> "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Data deficient (DD)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+                           dcterms:source <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ,
+                                          <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html> ;
+                           rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                           rdfs:label "Data Deficient (COSEWIC)"@en ;
+                           skos:altLabel "Data Deficient"@en ;
+                           skos:broader gcdfo:COSEWICStatusCategory ;
+                           skos:definition "A category that applies when the available information is insufficient (a) to resolve a wildlife species' eligibility for assessment or (b) to permit an assessment of the wildlife species' risk of extinction."@en ;
+                           skos:inScheme gcdfo:COSEWICStatusScheme ;
+                           skos:notation "DD" ;
+                           skos:prefLabel "Data Deficient (COSEWIC)"@en ;
+                           gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme .
+
+
+###  https://w3id.org/gcdfo/salmon#COSEWICEndangered
+gcdfo:COSEWICEndangered rdf:type owl:NamedIndividual ,
+                                 skos:Concept ;
+                        <http://purl.obolibrary.org/obo/IAO_0000119> "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Endangered (E)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+                        dcterms:source <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ,
+                                       <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html> ;
+                        rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                        rdfs:label "Endangered (COSEWIC)"@en ;
+                        skos:altLabel "Endangered"@en ;
+                        skos:broader gcdfo:COSEWICStatusCategory ;
+                        skos:definition "A wildlife species facing imminent extirpation or extinction."@en ;
+                        skos:inScheme gcdfo:COSEWICStatusScheme ;
+                        skos:notation "E" ;
+                        skos:prefLabel "Endangered (COSEWIC)"@en ;
+                        gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme .
+
+
+###  https://w3id.org/gcdfo/salmon#COSEWICExtinct
+gcdfo:COSEWICExtinct rdf:type owl:NamedIndividual ,
+                              skos:Concept ;
+                     <http://purl.obolibrary.org/obo/IAO_0000119> "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Extinct (X)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+                     dcterms:source <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ,
+                                    <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html> ;
+                     rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                     rdfs:label "Extinct (COSEWIC)"@en ;
+                     skos:altLabel "Extinct"@en ;
+                     skos:broader gcdfo:COSEWICStatusCategory ;
+                     skos:definition "A wildlife species that no longer exists."@en ;
+                     skos:inScheme gcdfo:COSEWICStatusScheme ;
+                     skos:notation "X" ;
+                     skos:prefLabel "Extinct (COSEWIC)"@en ;
+                     gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme .
+
+
+###  https://w3id.org/gcdfo/salmon#COSEWICExtirpated
+gcdfo:COSEWICExtirpated rdf:type owl:NamedIndividual ,
+                                 skos:Concept ;
+                        <http://purl.obolibrary.org/obo/IAO_0000119> "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Extirpated (XT)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+                        dcterms:source <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ,
+                                       <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html> ;
+                        rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                        rdfs:label "Extirpated (COSEWIC)"@en ;
+                        skos:altLabel "Extirpated"@en ;
+                        skos:broader gcdfo:COSEWICStatusCategory ;
+                        skos:definition "A wildlife species that no longer exists in the wild in Canada, but exists elsewhere."@en ;
+                        skos:inScheme gcdfo:COSEWICStatusScheme ;
+                        skos:notation "XT" ;
+                        skos:prefLabel "Extirpated (COSEWIC)"@en ;
+                        gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme .
+
+
+###  https://w3id.org/gcdfo/salmon#COSEWICNotAtRisk
+gcdfo:COSEWICNotAtRisk rdf:type owl:NamedIndividual ,
+                                skos:Concept ;
+                       <http://purl.obolibrary.org/obo/IAO_0000119> "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Not at Risk (NAR)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+                       dcterms:source <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ,
+                                      <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html> ;
+                       rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                       rdfs:label "Not at Risk (COSEWIC)"@en ;
+                       skos:altLabel "Not at Risk"@en ;
+                       skos:broader gcdfo:COSEWICStatusCategory ;
+                       skos:definition "A wildlife species that has been evaluated and found to be not at risk of extinction given the current circumstances."@en ;
+                       skos:inScheme gcdfo:COSEWICStatusScheme ;
+                       skos:notation "NAR" ;
+                       skos:prefLabel "Not at Risk (COSEWIC)"@en ;
+                       gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme .
+
+
+###  https://w3id.org/gcdfo/salmon#COSEWICSpecialConcern
+gcdfo:COSEWICSpecialConcern rdf:type owl:NamedIndividual ,
+                                     skos:Concept ;
+                            <http://purl.obolibrary.org/obo/IAO_0000119> "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Special Concern (SC)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+                            dcterms:source <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ,
+                                           <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html> ;
+                            rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                            rdfs:label "Special Concern (COSEWIC)"@en ;
+                            skos:altLabel "Special Concern"@en ;
+                            skos:broader gcdfo:COSEWICStatusCategory ;
+                            skos:definition "A wildlife species that may become threatened or endangered because of a combination of biological characteristics and identified threats."@en ;
+                            skos:inScheme gcdfo:COSEWICStatusScheme ;
+                            skos:notation "SC" ;
+                            skos:prefLabel "Special Concern (COSEWIC)"@en ;
+                            gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme .
+
+
+###  https://w3id.org/gcdfo/salmon#COSEWICStatusCategory
+gcdfo:COSEWICStatusCategory rdf:type owl:NamedIndividual ,
+                                     skos:Concept ;
+                            <http://purl.obolibrary.org/obo/IAO_0000119> "Composed from COSEWIC. COSEWIC Assessment Process, Categories and Guidelines, approved by COSEWIC in November 2025, page 1 and Table 5; and COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Status assessment'. Scope note: the first of these, page 1, and COSEWIC. About us."@en ;
+                            dcterms:source <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ,
+                                           <https://cosewic.ca/index.php/en/about-us.html> ,
+                                           <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html> ;
+                            rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                            rdfs:label "COSEWIC status category"@en ;
+                            skos:definition "A category that the Committee on the Status of Endangered Wildlife in Canada (COSEWIC) gives to a wildlife species when it assesses the species' risk of extinction or extirpation."@en ;
+                            skos:inScheme gcdfo:COSEWICStatusScheme ;
+                            skos:prefLabel "COSEWIC status category"@en ;
+                            skos:scopeNote "A COSEWIC status is advice to governments. It is not legal protection: the Species at Risk Act applies only to the wildlife species on the official list of the Act."@en ;
+                            gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme .
+
+
 ###  https://w3id.org/gcdfo/salmon#COSEWICStatusScheme
 gcdfo:COSEWICStatusScheme rdf:type owl:NamedIndividual ,
                                    skos:ConceptScheme ;
@@ -2189,6 +2307,23 @@ gcdfo:COSEWICStatusScheme rdf:type owl:NamedIndividual ,
                           gcdfo:theme gcdfo:PolicyGovernanceTheme ,
                                       gcdfo:SpeciesAtRiskRecoveryTheme ,
                                       gcdfo:StockAssessmentTheme .
+
+
+###  https://w3id.org/gcdfo/salmon#COSEWICThreatened
+gcdfo:COSEWICThreatened rdf:type owl:NamedIndividual ,
+                                 skos:Concept ;
+                        <http://purl.obolibrary.org/obo/IAO_0000119> "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Threatened (T)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+                        dcterms:source <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ,
+                                       <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html> ;
+                        rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                        rdfs:label "Threatened (COSEWIC)"@en ;
+                        skos:altLabel "Threatened"@en ;
+                        skos:broader gcdfo:COSEWICStatusCategory ;
+                        skos:definition "A wildlife species that is likely to become endangered if nothing is done to reverse the factors leading to its extirpation or extinction."@en ;
+                        skos:inScheme gcdfo:COSEWICStatusScheme ;
+                        skos:notation "T" ;
+                        skos:prefLabel "Threatened (COSEWIC)"@en ;
+                        gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme .
 
 
 ###  https://w3id.org/gcdfo/salmon#CalibratedTimeSeries
