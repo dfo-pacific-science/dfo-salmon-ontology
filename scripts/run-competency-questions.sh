@@ -28,9 +28,11 @@
 #
 # The answer must be the stored one. Until 2026-12-25 any row was enough, so
 # question 1 still passed when one of its three zones left the list. The .expected.tsv
-# file holds the addresses of each row, sorted, and no labels, definitions or dates,
-# so that a text edit does not break the check. When a change to the ontology or the
-# example data should change an answer, change that file in the same commit.
+# file holds the addresses of the rows, sorted, and no labels, definitions or dates,
+# so that a text edit does not break the check. Rows with the same addresses count
+# once, because a label in a second language adds a row and not an answer. When a
+# change to the ontology or the example data should change an answer, change that
+# file in the same commit.
 
 set -euo pipefail
 
@@ -91,9 +93,9 @@ java -jar "$ROBOT_JAR" merge \
   --collapse-import-closure true \
   --output "$MERGED"
 
-# The addresses in each row of a ROBOT result file, sorted, without the header.
+# The different addresses in the rows of a ROBOT result file, sorted, without the header.
 addresses() {
-  tail -n +2 "$1" | awk -F'\t' '{ row = ""; for (i = 1; i <= NF; i++) if ($i ~ /^<.*>$/) row = row (row == "" ? "" : FS) $i; print row }' | LC_ALL=C sort
+  tail -n +2 "$1" | awk -F'\t' '{ row = ""; for (i = 1; i <= NF; i++) if ($i ~ /^<.*>$/) row = row (row == "" ? "" : FS) $i; print row }' | LC_ALL=C sort -u
 }
 
 echo "🔎 Running ${#queries[@]} competency question(s) from $QUERY_DIR"

@@ -30,7 +30,7 @@
 #      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error),
 #      over tests/fixtures/sparql-no-rows/ (a query that finds nothing) and over
 #      tests/fixtures/sparql-wrong-answer/ (a row of the stored answer that the
-#      query does not find). Every
+#      query does not find, beside a unit with two labels, which is correct). Every
 #      query in scripts/run-sparql-lint.sh must report its own violation in
 #      tests/fixtures/robot/lint-violations.ttl. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
@@ -182,7 +182,7 @@ fi
 wrong_log="$OUT_DIR/competency-wrong-answer.log"
 if OUT_DIR="$OUT_DIR/competency-wrong-answer" ./scripts/run-competency-questions.sh "$FIXTURES/sparql-wrong-answer" > "$wrong_log" 2>&1; then
   fail "Competency runner PASSED a query that does not give its stored answer (see $wrong_log)"
-elif grep -q "wrong-answer: executed, 2 row(s), but not the stored answer" "$wrong_log" \
+elif grep -q "wrong-answer: executed, 3 row(s), but not the stored answer" "$wrong_log" \
   && [ "$(grep '^     [<>]' "$wrong_log")" = "     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>" ]; then
   echo "✅ Competency runner refused the query that does not give its stored answer, and named only the missing row"
 else
