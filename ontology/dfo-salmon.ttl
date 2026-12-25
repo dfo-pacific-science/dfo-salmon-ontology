@@ -523,8 +523,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
 
 :BiologicalBenchmarkAndIndicatorScheme a skos:ConceptScheme ;
   skos:prefLabel "Biological Benchmark and Indicator Scheme"@en ;
-  skos:hasTopConcept smn:TargetOrLimitRateOrAbundance ;
   skos:definition "Controlled vocabulary for key biological benchmarks, performance indicators, and reference points used in salmon stock assessment and management (e.g., SMSY, Sgen, spawner abundance)."@en ;
+  skos:note "Deprecated. This list never had a member concept: its only entry was the class smn:TargetOrLimitRateOrAbundance. For reference points and benchmarks, use the classes smn:ReferencePoint and smn:MetricBenchmark."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1676,26 +1677,6 @@ gcdfo:hasYearBasis a owl:ObjectProperty ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme .
 
-# gcdfo:hasFeatureOfInterest removed 2026-08-13 (S9 step 3): it duplicated
-# smn:hasFeatureOfInterest verbatim (label, definition, domain, range) and added no
-# semantic content. Use the smn property; see mappings/gcdfo-to-smn.sssom.tsv
-# and CHANGELOG.
-
-# gcdfo:hasObservationResult removed 2026-08-13 (S9 step 3): it duplicated
-# smn:hasObservationResult verbatim (label, definition, domain, range) and added no
-# semantic content. Use the smn property; see mappings/gcdfo-to-smn.sssom.tsv
-# and CHANGELOG.
-
-# gcdfo:usesObservationProcedure removed 2026-08-13 (S9 step 3): it duplicated
-# smn:usesObservationProcedure verbatim (label, definition, domain, range) and added no
-# semantic content. Use the smn property; see mappings/gcdfo-to-smn.sssom.tsv
-# and CHANGELOG.
-
-# gcdfo:isSampleOfStratum removed 2026-08-13 (S9 step 3): it duplicated
-# smn:isSampleOfStratum verbatim (label, definition, domain, range) and added no
-# semantic content. Use the smn property; see mappings/gcdfo-to-smn.sssom.tsv
-# and CHANGELOG.
-
 gcdfo:hasObservedVariable a owl:ObjectProperty ;
   rdfs:label "has observed variable"@en ;
   iao:0000115 "Relates a survey event to a variable compound term represented as a SKOS concept that defines what was measured or derived in SDP workflows."@en ; # definition
@@ -1787,7 +1768,7 @@ gcdfo:iadoptConstraint a owl:AnnotationProperty ;
 gcdfo:usedProcedure a owl:AnnotationProperty ;
   rdfs:label "used procedure"@en ;
   iao:0000115 "Annotation used on a variable SKOS concept to identify the procedure, protocol, or computational method used to derive the variable."@en ; # definition
-  rdfs:subPropertyOf sosa:usedProcedure ;
+  rdfs:seeAlso sosa:usedProcedure ; # not its parent: that is an object property of observations
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme .
 
@@ -1998,34 +1979,37 @@ gcdfo:WSPBiologicalStatusZone a skos:Concept ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:PolicyGovernanceTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:GreenZone a gcdfo:WSPBiologicalStatusZone , gcdfo:IntegratedStatusOutcome , skos:Concept ;
+gcdfo:GreenZone a skos:Concept ;
   skos:prefLabel "Green zone"@en ;
   rdfs:label "Green zone"@en ;
   skos:notation "G"^^xsd:string ;
   skos:definition "Social and economic considerations will tend to be the primary drivers for the management of Conservation Units in the Green zone, though ecosystem or other non-consumptive use values could also be considered."@en ;
   skos:inScheme gcdfo:WSPBiologicalStatusZoneScheme, :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:WSPBiologicalStatusZone, gcdfo:IntegratedStatusOutcome ;
   iao:0000119 "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf."@en ; # definition source
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> ;
   gcdfo:theme gcdfo:PolicyGovernanceTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:AmberZone a gcdfo:WSPBiologicalStatusZone , gcdfo:IntegratedStatusOutcome , skos:Concept ;
+gcdfo:AmberZone a skos:Concept ;
   skos:prefLabel "Amber zone"@en ;
   rdfs:label "Amber zone"@en ;
   skos:notation "A"^^xsd:string ;
   skos:definition "Amber status implies caution in the management of the Conservation Unit. While a CU in the Amber zone should be at a low risk of loss, there will be a degree of lost production. Decisions about the conservation of CUs in the Amber zone will involve broader consideration of biological, social, and economic issues. "@en ;
   skos:inScheme gcdfo:WSPBiologicalStatusZoneScheme, :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:WSPBiologicalStatusZone, gcdfo:IntegratedStatusOutcome ;
   iao:0000119 "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf."@en ; # definition source
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:RedZone a gcdfo:WSPBiologicalStatusZone , gcdfo:IntegratedStatusOutcome , skos:Concept ;
+gcdfo:RedZone a skos:Concept ;
   skos:prefLabel "Red zone"@en ;
   rdfs:label "Red zone"@en ;
   skos:notation "R"^^xsd:string ;
   skos:definition "A Conservation Unit in the Red zone is undesirable because of the risk of extirpation, and the loss of ecological benefits and salmon production. Changes in status will trigger management actions that will vary depending on species, geographic regions, and cause of the decline."@en ;
   skos:inScheme gcdfo:WSPBiologicalStatusZoneScheme, :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:WSPBiologicalStatusZone, gcdfo:IntegratedStatusOutcome ;
   iao:0000119 "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf."@en ; # definition source
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
@@ -2085,33 +2069,36 @@ gcdfo:ConfidenceCategory a skos:Concept ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-  gcdfo:RapidStatusConfidenceHigh a gcdfo:ConfidenceCategory , skos:Concept ;
+  gcdfo:RapidStatusConfidenceHigh a skos:Concept ;
   skos:prefLabel "High confidence"@en ;
     rdfs:label "High confidence"@en ;
     skos:altLabel "High rapid-status confidence"@en ;
   iao:0000115 "Rapid status confidence category indicating that high-quality abundance metrics support the result."@en ; # definition
   skos:definition "Rapid status confidence category indicating that high-quality abundance metrics support the result."@en ;
   skos:inScheme :RapidStatusConfidenceScheme ;
+  skos:broader gcdfo:ConfidenceCategory ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:RapidStatusConfidenceMedium a gcdfo:ConfidenceCategory , skos:Concept ;
+gcdfo:RapidStatusConfidenceMedium a skos:Concept ;
   skos:prefLabel "Medium confidence"@en ;
   rdfs:label "Medium confidence"@en ;
   skos:altLabel "Medium rapid-status confidence"@en , "Moderate"@en ;
   iao:0000115 "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information."@en ; # definition
   skos:definition "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information."@en ;
   skos:inScheme :RapidStatusConfidenceScheme ;
+  skos:broader gcdfo:ConfidenceCategory ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:RapidStatusConfidenceLow a gcdfo:ConfidenceCategory , skos:Concept ;
+gcdfo:RapidStatusConfidenceLow a skos:Concept ;
   skos:prefLabel "Low confidence"@en ;
   rdfs:label "Low confidence"@en ;
   skos:altLabel "Low rapid-status confidence"@en ;
   iao:0000115 "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone)."@en ; # definition
   skos:definition "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone)."@en ;
   skos:inScheme :RapidStatusConfidenceScheme ;
+  skos:broader gcdfo:ConfidenceCategory ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -2364,59 +2351,64 @@ gcdfo:IntegratedStatusOutcome a skos:Concept ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:IntegratedStatusRedAmber a gcdfo:IntegratedStatusOutcome , skos:Concept ;
+gcdfo:IntegratedStatusRedAmber a skos:Concept ;
   skos:prefLabel "Red/Amber integrated status"@en ;
   rdfs:label "Red/Amber integrated status"@en ;
   skos:notation "RA"^^xsd:string ;
   skos:definition "Blended integrated status outcome between Red and Amber used when expert evidence supports an intermediate boundary outcome."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   skos:related gcdfo:RedZone, gcdfo:AmberZone ;
   iao:0000119 "Approved WSP statuses output uses IntStatusRaw value RedAmber and IntStatusRaw_Short code RA."@en ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:IntegratedStatusAmberGreen a gcdfo:IntegratedStatusOutcome , skos:Concept ;
+gcdfo:IntegratedStatusAmberGreen a skos:Concept ;
   skos:prefLabel "Amber/Green integrated status"@en ;
   rdfs:label "Amber/Green integrated status"@en ;
   skos:notation "AG"^^xsd:string ;
   skos:definition "Blended integrated status outcome between Amber and Green used when expert evidence supports an intermediate boundary outcome."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   skos:related gcdfo:AmberZone, gcdfo:GreenZone ;
   iao:0000119 "Approved WSP statuses output uses IntStatusRaw value AmberGreen and IntStatusRaw_Short code AG."@en ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:IntegratedStatusDataDeficient a gcdfo:IntegratedStatusOutcome , skos:Concept ;
+gcdfo:IntegratedStatusDataDeficient a skos:Concept ;
   skos:prefLabel "Data deficient integrated status"@en ;
   rdfs:label "Data deficient integrated status"@en ;
   skos:notation "DD"^^xsd:string ;
   skos:definition "Integrated status outcome indicating insufficient information to assign a biological zone outcome."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   iao:0000119 "WSP integrated-status documentation defines data deficient outcomes where status cannot be assigned because information is insufficient."@en ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:IntegratedStatusUndetermined a gcdfo:IntegratedStatusOutcome , skos:Concept ;
+gcdfo:IntegratedStatusUndetermined a skos:Concept ;
   skos:prefLabel "Undetermined integrated status"@en ;
   rdfs:label "Undetermined integrated status"@en ;
   skos:altLabel "to be determined"@en ;
   skos:notation "UD"^^xsd:string ;
   skos:definition "Integrated status outcome used when an assessment is unresolved or pending completion."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   iao:0000119 "Approved WSP statuses output uses UD for undetermined integrated-status outcomes."@en ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:IntegratedStatusNotRed a gcdfo:IntegratedStatusOutcome , skos:Concept ;
+gcdfo:IntegratedStatusNotRed a skos:Concept ;
   skos:prefLabel "Not-red integrated status"@en ;
   rdfs:label "Not-red integrated status"@en ;
   skos:notation "NotRed"^^xsd:string ;
   skos:definition "Binary integrated-status outcome indicating the Conservation Unit is not in Red status after binary collapse of integrated outcomes."@en ;
   skos:inScheme :IntegratedStatusOutcomeScheme ;
+  skos:broader gcdfo:IntegratedStatusOutcome ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
