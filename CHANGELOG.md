@@ -307,7 +307,7 @@
   that found the relative metrics through `gcdfo:SpawnerAbundance` must ask for
   `gcdfo:RelativeSpawnerAbundance` as well. The wild and hatchery variants stay
   under it, and no IRI or definition changes. `make alpha-lint` now checks this.
-- **smn 0.0.4 is the pinned shared layer, and this ontology no longer describes
+- **smn 0.0.5 is the pinned shared layer, and this ontology no longer describes
   smn's terms differently from smn** (hub item B-460). `SMN_PIN` and the mapping
   set's `object_source_version` moved from 0.0.3. No mapped smn term changed its
   label or definition between the two releases.
@@ -319,20 +319,27 @@
     `smn:EscapementEstimate` no longer a `sosa:Result`; and `smn:hasPopulation`
     and `smn:populationOf` point at `smn:ReportingOrManagementStratum`, so a stock
     with a population is no longer inferred to be a Conservation Unit.
-  - **Definitions.** Eleven smn terms had a second, different `iao:0000115` here.
+  - **Definitions.** Ten smn terms had a second, different `iao:0000115` here.
     They now carry smn's definition, and each earlier DFO wording stays as an
     `rdfs:comment` that starts "DFO profile note". Two labels now match smn's
     capitals (`smn:EscapementSurveyEvent`, `smn:SalmonOriginScheme`).
   - **Earlier decisions that this replaces.** `smn:IndicatorRiver` as a stratum
     (#42); `smn:TotalExploitationRate` as an observed rate (#39, merged in #46);
     `gcdfo:ConservationUnit` as the domain of `smn:hasPopulation` and the range of
-    `smn:populationOf` (#31); the definition of `smn:TargetOrLimitRateOrAbundance`
-    without the words "or reference points" (#28); and the sentence "A stock is a
-    management unit or reporting stratum, not a biological organism" in the
-    definition of `smn:Stock` (#31), whose parent does not change.
-  - **Known gap.** smn's definition of `smn:LimitReferencePoint` does not mention
-    serious harm, although the DFO glossary that it cites does. Our earlier text
-    was the glossary's entry for "Serious harm". The correction belongs in smn.
+    `smn:populationOf` (#31); and the sentence "A stock is a management unit or
+    reporting stratum, not a biological organism" in the definition of `smn:Stock`
+    (#31), whose parent does not change.
+  - **Limit reference point.** `smn:LimitReferencePoint` is now "A reference point
+    that marks the stock status below which serious harm is occurring to the
+    stock", which follows the DFO glossary that it cites. Our earlier text was the
+    glossary's entry for "Serious harm".
+  - **Lower fishery reference point.** `gcdfo:FisheriesReferencePointLower` is now
+    a direct subclass of `smn:ReferencePoint`. It was under
+    `smn:LimitReferencePoint`, which would now say that every lower fishery
+    reference point marks serious harm. DFO's 2024/25 Southern BC salmon plan says
+    that fishery reference points "are used to trigger fisheries, in contrast to
+    biological reference points". **Query change:** a query for
+    `smn:LimitReferencePoint` no longer returns it.
   - **Query change:** a query for `smn:ReportingOrManagementStratum` no longer
     returns `smn:IndicatorRiver`, and one for `gcdfo:ObservedExploitationRate` or
     `smn:ObservedRateOrAbundance` no longer returns `smn:TotalExploitationRate`.

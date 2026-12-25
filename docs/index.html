@@ -1100,7 +1100,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
    <li>
       <a href="#http://purl.dataone.org/odo/ECSO_00002050" title="http://purl.dataone.org/odo/ECSO_00002050">year of measurement</a>
    </li>
-</ul></details><h4>Object Properties</h4><details class="gcdfo-collapsible gcdfo-overview-collapsible" open><summary>24 items (expand)</summary><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+</ul></details><h4>Object Properties</h4><details class="gcdfo-collapsible gcdfo-overview-collapsible" open><summary>28 items (expand)</summary><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     class="hlist">
    <li>
@@ -1128,10 +1128,23 @@ This section lists the formal classes, properties, and controlled vocabularies t
          title="https://w3id.org/gcdfo/salmon#hasConservationUnit">has Conservation Unit</a>
    </li>
    <li>
+      <a href="#https://w3id.org/smn/hasCycleLine" title="https://w3id.org/smn/hasCycleLine">has cycle line</a>
+   </li>
+   <li>
       <a href="#https://w3id.org/smn/hasDeme" title="https://w3id.org/smn/hasDeme">has deme</a>
    </li>
    <li>
       <a href="#https://w3id.org/smn/hasEventType" title="https://w3id.org/smn/hasEventType">has event type</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration"
+         title="https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration">has juvenile freshwater residence duration</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/smn/hasJuvenileRearingHabitat" title="https://w3id.org/smn/hasJuvenileRearingHabitat">has juvenile rearing habitat</a>
+   </li>
+   <li>
+      <a href="#https://w3id.org/smn/hasLifeHistory" title="https://w3id.org/smn/hasLifeHistory">has life history</a>
    </li>
    <li>
       <a href="#https://w3id.org/smn/hasMeasurement" title="https://w3id.org/smn/hasMeasurement">has measurement</a>
@@ -6692,7 +6705,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/LimitReferencePoint" title="https://w3id.org/smn/LimitReferencePoint">Limit reference point</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/ReferencePoint" title="https://w3id.org/smn/ReferencePoint">Reference point</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -7080,6 +7093,9 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/Life-HistoryCharacteristic">
   <h3>Life-history characteristic<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/Life-HistoryCharacteristic</p>
+  <div class="comment">
+   <span class="markdown">A characteristic that can be observed, not a controlled value. Do not use this IRI as the vocabulary identifier for a coded life-history column: the values belong to module 07's smn:LifeHistoryTypeScheme and its two axis schemes, smn:JuvenileFreshwaterResidenceDurationScheme and smn:JuvenileRearingHabitatScheme, and a code list needs a skos:ConceptScheme, not an owl:Class (CONVENTIONS sections 3 and 4).</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -7107,7 +7123,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <h3>Limit reference point<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/LimitReferencePoint</p>
   <div class="comment">
-   <span class="markdown">A lower threshold indicating stock status where stronger mitigation or rebuilding action is triggered.</span>
+   <span class="markdown">A reference point that marks the stock status below which serious harm is occurring to the stock.</span>
   </div>
   <div class="comment">
    <span class="markdown">DFO profile note: before December 2026 this ontology worded the definition as: A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan.</span>
@@ -7137,12 +7153,6 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="#https://w3id.org/smn/ReferencePoint" title="https://w3id.org/smn/ReferencePoint">Reference point</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    has sub-classes
-   </dt>
-   <dd>
-    <a href="#FisheriesReferencePointLower" title="https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower">Fisheries Reference Point - Lower</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -8218,7 +8228,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has sub-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/LimitReferencePoint" title="https://w3id.org/smn/LimitReferencePoint">Limit reference point</a> <sup class="type-c" title="class">c</sup>, <a href="#RemovalReference" title="https://w3id.org/gcdfo/salmon#RemovalReference">Removal reference</a> <sup class="type-c" title="class">c</sup>, <a href="#UpperStockReferencePoint" title="https://w3id.org/gcdfo/salmon#UpperStockReferencePoint">Upper stock reference</a> <sup class="type-c" title="class">c</sup>
+    <a href="#FisheriesReferencePointLower" title="https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower">Fisheries Reference Point - Lower</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/LimitReferencePoint" title="https://w3id.org/smn/LimitReferencePoint">Limit reference point</a> <sup class="type-c" title="class">c</sup>, <a href="#RemovalReference" title="https://w3id.org/gcdfo/salmon#RemovalReference">Removal reference</a> <sup class="type-c" title="class">c</sup>, <a href="#UpperStockReferencePoint" title="https://w3id.org/gcdfo/salmon#UpperStockReferencePoint">Upper stock reference</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
@@ -9485,10 +9495,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <h3>Target or limit rate or abundance<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/TargetOrLimitRateOrAbundance</p>
   <div class="comment">
-   <span class="markdown">A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points.</span>
-  </div>
-  <div class="comment">
-   <span class="markdown">DFO profile note: before December 2026 this ontology worded the definition as: A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY.</span>
+   <span class="markdown">A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -9849,8 +9856,12 @@ This section provides details for each class and property defined by DFO Salmon 
   <li><a href="#hasAssessmentReferencePoint" title="https://w3id.org/gcdfo/salmon#hasAssessmentReferencePoint">has assessment reference point</a></li>
   <li><a href="#hasAssessmentSubject" title="https://w3id.org/gcdfo/salmon#hasAssessmentSubject">has assessment subject</a></li>
   <li><a href="#hasConservationUnit" title="https://w3id.org/gcdfo/salmon#hasConservationUnit">has Conservation Unit</a></li>
+  <li><a href="#https://w3id.org/smn/hasCycleLine" title="https://w3id.org/smn/hasCycleLine">has cycle line</a></li>
   <li><a href="#https://w3id.org/smn/hasDeme" title="https://w3id.org/smn/hasDeme">has deme</a></li>
   <li><a href="#https://w3id.org/smn/hasEventType" title="https://w3id.org/smn/hasEventType">has event type</a></li>
+  <li><a href="#https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration" title="https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration">has juvenile freshwater residence duration</a></li>
+  <li><a href="#https://w3id.org/smn/hasJuvenileRearingHabitat" title="https://w3id.org/smn/hasJuvenileRearingHabitat">has juvenile rearing habitat</a></li>
+  <li><a href="#https://w3id.org/smn/hasLifeHistory" title="https://w3id.org/smn/hasLifeHistory">has life history</a></li>
   <li><a href="#https://w3id.org/smn/hasMeasurement" title="https://w3id.org/smn/hasMeasurement">has measurement</a></li>
   <li><a href="#hasObservedVariable" title="https://w3id.org/gcdfo/salmon#hasObservedVariable">has observed variable</a></li>
   <li><a href="#https://w3id.org/smn/hasPopulation" title="https://w3id.org/smn/hasPopulation">has population</a></li>
@@ -10125,6 +10136,34 @@ This section provides details for each class and property defined by DFO Salmon 
    </dl>
   </div>
  </div>
+ <div class="entity" id="https://w3id.org/smn/hasCycleLine">
+  <h3>has cycle line<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/smn/hasCycleLine</p>
+  <div class="comment">
+   <span class="markdown">Relates a Conservation Unit, population or stock to the one cycle line on which all, or nearly all, of its adults return, where age at return is fixed or nearly fixed.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Use it only for a unit that one line identifies, such as a DFO odd-year or even-year pink Conservation Unit. A unit that spans both lines takes no value. Rare age-1 and age-3 pink adults do not prevent use. Fraser Sockeye units take no value: their age at return varies, and their lines are named by a year.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <div class="description">
+   <dl>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="https://w3id.org/smn/hasDeme">
   <h3>has deme<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/hasDeme</p>
@@ -10203,6 +10242,90 @@ This section provides details for each class and property defined by DFO Salmon 
     </dt>
     <dd>
      <a href="#https://w3id.org/smn/EventType" title="https://w3id.org/smn/EventType">Event type</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration">
+  <h3>has juvenile freshwater residence duration<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration</p>
+  <div class="comment">
+   <span class="markdown">Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile freshwater residence duration axis: how long juveniles remain in fresh water between emergence and seaward migration.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">On a concept in smn:LifeHistoryTypeScheme, the value is part of what defines that named type. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. Domain is omitted because a concept and a group of salmon have no common superclass. The name carries "duration" because without it the property reads as whether the group has a freshwater residence at all, which is true of every anadromous salmon and therefore says nothing; it carries "juvenile" because adults also reside in fresh water, on a migration this axis does not measure.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <div class="description">
+   <dl>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="https://w3id.org/smn/hasJuvenileRearingHabitat">
+  <h3>has juvenile rearing habitat<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/smn/hasJuvenileRearingHabitat</p>
+  <div class="comment">
+   <span class="markdown">Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile rearing habitat axis: the kind of rearing environment in which juveniles grow before migrating to sea.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Takes the same subjects as smn:hasJuvenileFreshwaterResidenceDuration, with domain omitted for the same reason. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. The value is a kind of water, never a named water body: this property says lake or not lake, and the unqualified name a future property relating a population to an actual lake or river would want is deliberately left free. "Rearing" rather than "nursery" because the salmon literature applies "nursery" to freshwater lakes and to estuaries alike, so the word does not say which kind of water is meant.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <div class="description">
+   <dl>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="https://w3id.org/smn/hasLifeHistory">
+  <h3>has life history<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/smn/hasLifeHistory</p>
+  <div class="comment">
+   <span class="markdown">Relates a Conservation Unit, population, or stock to a named life-history type from smn:LifeHistoryTypeScheme.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">One of the three life-history properties (Brett Johnson, 2026-08-24): this one assigns a named type, and smn:hasJuvenileFreshwaterResidenceDuration and smn:hasJuvenileRearingHabitat give the value on one axis, for a named type or directly for a group that no named type fits. No generic axis-value property is minted. Assertion is at Conservation Unit, population, or stock level, not for an individual fish (Brett Johnson, 2026-08-17). The range is skos:Concept because the values are SKOS concepts; take them from smn:LifeHistoryTypeScheme, whose members are species-scoped.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <div class="description">
+   <dl>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2004/02/skos/core#Concept" target="_blank" title="http://www.w3.org/2004/02/skos/core#Concept">Concept</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
@@ -10924,7 +11047,7 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/LimitReferencePoint">https://w3id.org/smn/LimitReferencePoint</a>
 <ul>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A lower threshold indicating stock status where stronger mitigation or rebuilding action is triggered."@en</li>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A reference point that marks the stock status below which serious harm is occurring to the stock."@en</li>
 <li>Added: rdfs:comment "DFO profile note: before December 2026 this ontology worded the definition as: A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan."@en</li>
 </ul>
 <ul>
@@ -11004,13 +11127,8 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/TargetOrLimitRateOrAbundance">https://w3id.org/smn/TargetOrLimitRateOrAbundance</a>
 <ul>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points."@en</li>
 <li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "DFO Salmon Ontology release 0.0.2, term gcdfo:TargetOrLimitRateOrAbundance."@en</li>
 <li>Added: <http://purl.org/dc/terms/source> https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl</li>
-<li>Added: rdfs:comment "DFO profile note: before December 2026 this ontology worded the definition as: A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."@en</li>
-</ul>
-<ul>
-<li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000115> "A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."@en</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/TotalExploitationRate">https://w3id.org/smn/TotalExploitationRate</a>
@@ -11054,7 +11172,7 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#FisheriesReferencePointLower">https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/LimitReferencePoint</li>
+<li>Added: SubClass of https://w3id.org/smn/ReferencePoint</li>
 </ul>
 </li>
 <li><a href="#PacificFisheryManagementSubarea">https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea</a>
@@ -11347,10 +11465,30 @@ This section provides details for each class and property defined by DFO Salmon 
 <li>Added: domain http://www.w3.org/ns/sosa/ObservableProperty</li>
 </ul>
 </li>
+<li><a href="#https://w3id.org/smn/hasCycleLine">https://w3id.org/smn/hasCycleLine</a>
+<ul>
+<li>Added: Range http://www.w3.org/2004/02/skos/core#Concept</li>
+</ul>
+</li>
 <li><a href="#https://w3id.org/smn/hasEventType">https://w3id.org/smn/hasEventType</a>
 <ul>
 <li>Added: Range https://w3id.org/smn/EventType</li>
 <li>Added: domain https://w3id.org/smn/SamplingEvent</li>
+</ul>
+</li>
+<li><a href="#https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration">https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration</a>
+<ul>
+<li>Added: Range http://www.w3.org/2004/02/skos/core#Concept</li>
+</ul>
+</li>
+<li><a href="#https://w3id.org/smn/hasJuvenileRearingHabitat">https://w3id.org/smn/hasJuvenileRearingHabitat</a>
+<ul>
+<li>Added: Range http://www.w3.org/2004/02/skos/core#Concept</li>
+</ul>
+</li>
+<li><a href="#https://w3id.org/smn/hasLifeHistory">https://w3id.org/smn/hasLifeHistory</a>
+<ul>
+<li>Added: Range http://www.w3.org/2004/02/skos/core#Concept</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/hasMeasurement">https://w3id.org/smn/hasMeasurement</a>

@@ -241,7 +241,8 @@
     { "id" : "331", "type" : "owl:Class" },
     { "id" : "332", "type" : "owl:Thing" },
     { "id" : "333", "type" : "owl:Thing" },
-    { "id" : "342", "type" : "owl:Class" }
+    { "id" : "342", "type" : "owl:Class" },
+    { "id" : "343", "type" : "owl:Thing" }
   ],
   "classAttribute" : [
     {
@@ -1088,7 +1089,7 @@
         ]
       },
       "label" : { "IRI-based" : "ReferencePoint", "en" : "Reference point" },
-      "subClasses" : [ "51", "109", "40" ],
+      "subClasses" : [ "40", "50", "51", "109" ],
       "comment" : {
         "en" : "DFO profile note: this ontology applies `smn:ReferencePoint` in DFO fisheries-management and assessment workflows. Before December 2026 this ontology worded the definition as: Reference points are used as targets to achieve or as limits to avoid."
       },
@@ -1294,7 +1295,7 @@
         "en" : "Re-namespaced from smn:FisheriesReferencePointLower on 2026-08-13 (S9 step 3): the term was minted in the smn namespace but never declared upstream, and every sibling DFO-policy reference-point term is gcdfo-namespaced; smn's wave-1 migration dispositioned it as policy/program-specific."
       },
       "id" : "50",
-      "superClasses" : [ "51" ]
+      "superClasses" : [ "41" ]
     },
     {
       "iri" : "https://w3id.org/smn/LimitReferencePoint",
@@ -1306,7 +1307,7 @@
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
-            "value" : "A lower threshold indicating stock status where stronger mitigation or rebuilding action is triggered.",
+            "value" : "A reference point that marks the stock status below which serious harm is occurring to the stock.",
             "type" : "label"
           }
         ],
@@ -1334,7 +1335,6 @@
         ]
       },
       "label" : { "IRI-based" : "LimitReferencePoint", "en" : "Limit reference point" },
-      "subClasses" : [ "50" ],
       "comment" : {
         "en" : "DFO profile note: before December 2026 this ontology worded the definition as: A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan."
       },
@@ -1547,7 +1547,7 @@
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
-            "value" : "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points.",
+            "value" : "A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY.",
             "type" : "label"
           }
         ],
@@ -1575,9 +1575,6 @@
       },
       "label" : { "IRI-based" : "TargetOrLimitRateOrAbundance", "en" : "Target or limit rate or abundance" },
       "subClasses" : [ "43" ],
-      "comment" : {
-        "en" : "DFO profile note: before December 2026 this ontology worded the definition as: A value specification representing a policy- or model-defined target or limit, such as TAC or UMSY."
-      },
       "attributes" : [ "external" ],
       "id" : "66",
       "superClasses" : [ "55" ]
@@ -6078,6 +6075,9 @@
       "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
       "label" : { "IRI-based" : "Life-HistoryCharacteristic", "en" : "Life-history characteristic" },
       "subClasses" : [ "112" ],
+      "comment" : {
+        "en" : "A characteristic that can be observed, not a controlled value. Do not use this IRI as the vocabulary identifier for a coded life-history column: the values belong to module 07's smn:LifeHistoryTypeScheme and its two axis schemes, smn:JuvenileFreshwaterResidenceDurationScheme and smn:JuvenileRearingHabitatScheme, and a code list needs a skos:ConceptScheme, not an owl:Class (CONVENTIONS sections 3 and 4)."
+      },
       "attributes" : [ "external" ],
       "id" : "113",
       "superClasses" : [ "9" ]
@@ -7148,6 +7148,167 @@
             "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeNotationScheme", "type" : "iri" } ]
           },
           "labels" : { "IRI-based" : "AgeNotationScheme" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/CycleLineScheme",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The construct, and the condition on age at reproduction that it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1, which also gives the timing of the juvenile sea migration. That closure is nearly complete and not absolute is from Holtby and Ciruna 2007, page 23, and from Hard, J.J., Kope, R.G., Grant, W.S., Waknitz, F.W., Parker, L.T. and Waples, R.S. 1996, Status review of pink salmon from Washington, Oregon, and California, NOAA Tech. Memo. NMFS-NWFSC-25, page 18, which records 1- and 3-year-old adults.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Controlled vocabulary for cycle lines: the year series a population's returns fall into when the years are partitioned modulo the population's cycle period, under a declared year basis.",
+                "type" : "label"
+              }
+            ],
+            "hasTopConcept" : [ { "identifier" : "hasTopConcept", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLine", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Cycle line scheme", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "The construct is a year series, not a lineage. Reproductive independence is an additional claim that holds only where age at return is fixed or nearly fixed, and it is asserted with smn:hasCycleLine rather than built into these definitions. Pink Salmon almost always return at age 2, so the brood-year and return-year partitions nearly coincide and each line is nearly closed under reproduction; rare age-1 and age-3 adults show that closure is not absolute. Fraser Sockeye are the counter-case: most return at age 4 (about 80 percent in DFO Science Advisory Report 2022/003, more than 92 percent in Peterman and Dorner 2011) but real age-3 and age-5 components exist, so a fish spawned on one line can return on another, the class is not closed, and the brood-year and return-year partitions of the same fish are not equivalent. Declaring a year basis from smn:YearBasisScheme therefore selects which assertion is being made; it does not reconcile the two. The parity of a juvenile's sample year does not identify its line either: Pink Salmon fry go to sea in spring and return to spawn in the next calendar year, so use the return year.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm",
+                "type" : "iri"
+              }
+            ]
+          },
+          "labels" : { "IRI-based" : "CycleLineScheme" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The duration axis is the original scale-reading distinction of Gilbert, C.H. 1913, Age at maturity of the Pacific coast salmon of the genus Oncorhynchus, Bulletin of the United States Bureau of Fisheries 32:1-22, whose sea type and stream type separate fish by whether the scale nucleus records a freshwater winter. Its modern statement for Sockeye Salmon, in freshwater-annulus terms, is Beacham, T.D. and Withler, R.E. 2017, Population structure of sea-type and lake-type sockeye salmon and kokanee in the Fraser River and Columbia River drainages, PLOS ONE 12(9):e0183713.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Controlled vocabulary for the duration axis of juvenile salmon life history: how long juveniles remain in fresh water between emergence and seaward migration.",
+                "type" : "label"
+              }
+            ],
+            "hasTopConcept" : [
+              {
+                "identifier" : "hasTopConcept",
+                "language" : "undefined",
+                "value" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDuration",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Juvenile freshwater residence duration scheme", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "Species-neutral by construction. This is an axis a named life-history type is defined from, not a life-history type itself: a value here carries no claim about where juveniles reared, how adults behave, or what genetic structure the group has. It is also not age at maturity, which Healey (1991) treats as tactical variation within a race rather than as race-defining. The scheme is deliberately coarse — a two-valued cut at the first freshwater winter — because that cut is what a scale reader can actually determine: a fish that overwinters in fresh water lays down a freshwater annulus and one that does not, does not. Where a duration in months and the freshwater winter disagree, the winter governs. A value describes the juvenile residence of a group. It is not a hatchery release stage: release_stage in the coded wire tag exchange format (Pacific Salmon Commission 2026, PSC Format version 5.0, release field 20) codes the stage of a release group at the point of release, so a value set from it is an inference about later residence, not an observation of it.",
+                "type" : "label"
+              }
+            ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "JuvenileFreshwaterResidenceDurationScheme" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/JuvenileRearingHabitatScheme",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The lake-versus-non-lake rearing distinction in Sockeye Salmon is drawn by Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J. and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221, who group the river-type and sea-type forms together because, by definition, neither rears in lakes; Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, page 2, report that grouping. It is also the cut DFO itself makes: the glossary of Holtby, L.B. and Ciruna, K.A. 2007, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, defines the river/ocean-types of sockeye as juveniles adapted to rearing in flowing water instead of lakes.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Controlled vocabulary for the habitat axis of juvenile salmon life history: the kind of rearing environment juveniles occupy between emergence and seaward migration.",
+                "type" : "label"
+              }
+            ],
+            "hasTopConcept" : [ { "identifier" : "hasTopConcept", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitat", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Juvenile rearing habitat scheme", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "Species-neutral by construction, and independent of the duration axis: the same kind of rearing habitat is used by groups that leave in their first year and by groups that stay a year or more, which is why the two axes cross-classify rather than nest. Values are kinds of water, never named water bodies; a property relating a population to an actual lake or river is a different property and is not minted here. Do not populate this scheme with the potamodromous vocabulary of Rieman and McIntyre (1993), who divide migratory bull trout into fluvial and adfluvial (or lacustrine) forms beside the resident form, despite lacustrine resembling lake and fluvial resembling river. That vocabulary classifies migration completed within fresh water and has no anadromous category, because anadromy had not been demonstrated in bull trout, so calling an anadromous Sockeye population adfluvial is a category error. Applying it to non-anadromous Oncorhynchus nerka (kokanee) is defensible and would be a different scheme.",
+                "type" : "label"
+              }
+            ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "JuvenileRearingHabitatScheme" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/LifeHistoryTypeScheme",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Life history is one of the three primary characteristics used to delimit Pacific salmon Conservation Units, alongside ecotypology and genetics. Holtby, L.B. and Ciruna, K.A. 2007. Conservation Units for Pacific Salmon under the Wild Salmon Policy. DFO Canadian Science Advisory Secretariat Research Document 2007/070.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Controlled vocabulary of named salmon life-history types. Each concept is scoped to a single species and is defined by one or more values from the life-history axis schemes rather than as a primitive.",
+                "type" : "label"
+              }
+            ],
+            "hasTopConcept" : [ { "identifier" : "hasTopConcept", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryType", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Life-history type scheme", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "Every named type in this scheme is species-scoped, and a type from one species is never assumed to mean a type from another: sockeye river-type is not chinook stream-type despite the near-identical English. Species is carried on each concept as a dwc:scientificName literal plus an rdfs:seeAlso link to the WoRMS record, whose IRI holds the WoRMS ID, not as an smn: species concept, and no smn: species concept or class exists to point at (Brett Johnson, 2026-08-24). A flat cross-species enumeration of these names is the failure mode this scheme is shaped to prevent, because the strings are similar enough to merge automatically and wrong to merge. Assertion is at Conservation Unit, population, or stock level, never for an individual fish (Brett Johnson, 2026-08-17), using smn:hasLifeHistory. Cycle line has its own vocabulary, smn:CycleLineScheme; do not add cycle-line values here.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm",
+                "type" : "iri"
+              }
+            ]
+          },
+          "labels" : { "IRI-based" : "LifeHistoryTypeScheme" }
         },
         {
           "iri" : "https://w3id.org/smn/LifePhaseScheme",
@@ -15890,6 +16051,49 @@
           "labels" : { "IRI-based" : "CountStatisticalModifier" }
         },
         {
+          "iri" : "https://w3id.org/smn/CycleLine",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The construct, and the condition on age at reproduction that it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "One year series of a salmon population's returns, comprising the years congruent to one another modulo the population's cycle period under a declared year basis.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLineScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Cycle line", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "The term names the years, not their abundance and not the fish. DFO (1998, Stock Status Report D6-01) writes that the 1997 cycle or cycle line refers to the sequence of years 1997, 1993, 1989 and so on, and uses a separate term, dominant-year cycle line, for dominance. Broodline is not a synonym at this level: Holtby and Ciruna (2007, glossary) use it for the fish that spawn in sequential generations when age at reproduction is fixed or nearly so. It is an altLabel of the odd-year and even-year lines, where the fish and the years coincide. Cyclic dominance is a separate, deferred model and is not represented here: whether a line is dominant, subdominant, or off-cycle is a time-scoped status a line holds in one system, not the identity of the line. Its successor is named rather than left open — DFO's three Conservation Unit fields Cyclic (a boolean of the CU), Cyc_Dom, and Cyc_Dom_Year (which line, for that CU, in that period), whose values are dominant, subdominant, and off-cycle. Modelling those retires this deferral.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm",
+                "type" : "iri"
+              }
+            ],
+            "topConceptOf" : [ { "identifier" : "topConceptOf", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLineScheme", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "CycleLine" }
+        },
+        {
           "iri" : "https://w3id.org/smn/EnumerationMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
@@ -15975,6 +16179,53 @@
             ]
           },
           "labels" : { "IRI-based" : "EuropeanAgeNotation" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/EvenYearCycleLine",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The construct, and the condition on age at reproduction that it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1. The defining year is the year of maturity, as in the United States status finding on pink salmon, 60 FR 51928 (4 October 1995), pages 51928 to 51929, which names the broodlines that mature in even-numbered and odd-numbered years even-year and odd-year pink salmon.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [
+              { "identifier" : "altLabel", "language" : "en", "value" : "Even Year", "type" : "label" },
+              { "identifier" : "altLabel", "language" : "en", "value" : "Even-year broodline", "type" : "label" }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLine", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "The cycle line of a two-year-cycle population whose adults return and spawn in even-numbered years.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLineScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Even-year cycle line", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "One half of the composite DFO Conservation Unit species code PKE, Pink-Even. Minted from the source code list rather than from observed data: DFO maintains even-year Pink Conservation Units, and a dataset holding only odd-year rows is a property of that dataset, not of the vocabulary.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm",
+                "type" : "iri"
+              }
+            ]
+          },
+          "labels" : { "IRI-based" : "EvenYearCycleLine" }
         },
         {
           "iri" : "https://w3id.org/smn/FishForkLengthMeasurementMethod",
@@ -16203,6 +16454,149 @@
             "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/LifePhase", "type" : "iri" } ]
           },
           "labels" : { "IRI-based" : "InRiverPhase", "en" : "In-river phase" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDuration",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The duration axis is the original scale-reading distinction of Gilbert, C.H. 1913, Age at maturity of the Pacific coast salmon of the genus Oncorhynchus, Bulletin of the United States Bureau of Fisheries 32:1-22. Its modern statement for Sockeye Salmon, in freshwater-annulus terms, is Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "The length of time juveniles of a salmon group remain in fresh water between emergence and seaward migration, expressed as a controlled value.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Juvenile freshwater residence duration", "type" : "label" } ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ],
+            "topConceptOf" : [
+              {
+                "identifier" : "topConceptOf",
+                "language" : "undefined",
+                "value" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme",
+                "type" : "iri"
+              }
+            ]
+          },
+          "labels" : { "IRI-based" : "JuvenileFreshwaterResidenceDuration" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/JuvenileRearingHabitat",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The lake-versus-non-lake rearing distinction in Sockeye Salmon is stated by Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "The kind of rearing environment in which juveniles of a salmon group grow before migrating to sea, expressed as a controlled value.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitatScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Juvenile rearing habitat", "type" : "label" } ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ],
+            "topConceptOf" : [
+              { "identifier" : "topConceptOf", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitatScheme", "type" : "iri" }
+            ]
+          },
+          "labels" : { "IRI-based" : "JuvenileRearingHabitat" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/LakeRearingHabitat",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, page 1, whose lake-type Sockeye Salmon rear in nursery lakes. Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, section 3.1.2, page 17, for lakes as rearing habitat of Chinook, coho and sockeye salmon.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitat", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Rearing habitat in which juveniles grow in a lake, such as the nursery lake of lake-type Sockeye Salmon or a lake used for rearing by juvenile Chinook or coho salmon.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitatScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Lake rearing habitat", "type" : "label" } ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "LakeRearingHabitat" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/LifeHistoryType",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Life history is one of the three primary characteristics used to delimit Pacific salmon Conservation Units, alongside ecotypology and genetics. Holtby, L.B. and Ciruna, K.A. 2007. Conservation Units for Pacific Salmon under the Wild Salmon Policy. DFO Canadian Science Advisory Secretariat Research Document 2007/070.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A named, recurring pattern of habitat use and life-cycle timing that distinguishes one group of salmon from another within a single species.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryTypeScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Life-history type", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "An open vocabulary; the minted narrower concepts cover Sockeye Salmon only, and smn:SockeyeSeaRiverTypeLifeHistory groups the river-type and sea-type forms against lake-type. Chinook ocean-type and stream-type are deliberately not minted: the bundle they name is not stable across the species range (Waples et al. 2004 report a deep interior-Columbia division alongside within-basin run-type divergence an order of magnitude smaller, and Moran et al. 2013 find the two-race model does not hold coast-wide), and Healey (1991, p. 319) found it difficult to decide whether the Sacramento winter run, which pairs stream-type adult behaviour with ocean-type juvenile behaviour, fits either race. The axis schemes exist so that such a group can be described exactly, one axis at a time, without forcing a named type that does not fit. Kokanee, the non-anadromous form of Oncorhynchus nerka, is not minted, because both axes end at seaward migration and kokanee do not migrate to sea; Holtby and Ciruna (2007, footnote 19 and pages 61 to 62) name it as the third sockeye life-history type and leave it outside their Conservation Units. Adult run timing is outside this scheme.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm",
+                "type" : "iri"
+              }
+            ],
+            "topConceptOf" : [ { "identifier" : "topConceptOf", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryTypeScheme", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "LifeHistoryType" }
         },
         {
           "iri" : "https://w3id.org/smn/LifePhase",
@@ -16462,6 +16856,42 @@
           "labels" : { "IRI-based" : "NaturalOrigin", "en" : "Natural-origin" }
         },
         {
+          "iri" : "https://w3id.org/smn/NonLakeRearingHabitat",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, whose sea-type and river-type Sockeye Salmon both rear in river habitats, with sea-type juveniles rearing for several months in estuarine waters. The cut itself, lake or not lake, is that of Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J. and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221, who group the two forms because, by definition, neither rears in lakes.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitat", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Rearing habitat other than a lake: a river or stream, a side channel, a slough or an estuary.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitatScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Non-lake rearing habitat", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "Narrower riverine and estuarine values are added when a dataset needs them.",
+                "type" : "label"
+              }
+            ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "NonLakeRearingHabitat" }
+        },
+        {
           "iri" : "https://w3id.org/smn/OceanAgeDimension",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
@@ -16534,6 +16964,53 @@
             ]
           },
           "labels" : { "IRI-based" : "OceanPhase", "en" : "Ocean phase" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/OddYearCycleLine",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The construct, and the condition on age at reproduction that it depends on, are the broodline of Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Canadian Science Advisory Secretariat Research Document 2007/070, glossary: in a semelparous species, if the age of reproduction is fixed or nearly so, the fish spawning in sequential generations are called broodlines, and in Pink Salmon there are even-year and odd-year broodlines in most rivers. That document treats the two as separate races for establishing Conservation Units. That document says broodline. The name cycle line is the usual one for the year series: it is used for Fraser Sockeye Salmon by DFO 1998, DFO Science Stock Status Report D6-01, page 1, and by the Pacific Salmon Commission 2017, Report of the Fraser River Panel on the 2016 Fraser River Sockeye Salmon fishing season, and for Fraser River Pink Salmon by Glaser, D.M., Connors, B.M., Dionne, K. and Huang, A.M. 2025, DFO Can. Sci. Advis. Sec. Res. Doc. 2024/063, page 1. The defining year is the year of maturity, as in the United States status finding on pink salmon, 60 FR 51928 (4 October 1995), pages 51928 to 51929, which names the broodlines that mature in even-numbered and odd-numbered years even-year and odd-year pink salmon.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [
+              { "identifier" : "altLabel", "language" : "en", "value" : "Odd Year", "type" : "label" },
+              { "identifier" : "altLabel", "language" : "en", "value" : "Odd-year broodline", "type" : "label" }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLine", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "The cycle line of a two-year-cycle population whose adults return and spawn in odd-numbered years.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLineScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Odd-year cycle line", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "One half of the composite DFO Conservation Unit species code PKO, Pink-Odd, whose other half is the species. Scoped to two-year-cycle populations because that is the case in which the odd-year series is also nearly closed under reproduction; for a longer or variable cycle period the parity of a year is not a lineage.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.dfo-mpo.gc.ca/csas-sccs/publications/resdocs-docrech/2007/2007_070-eng.htm",
+                "type" : "iri"
+              }
+            ]
+          },
+          "labels" : { "IRI-based" : "OddYearCycleLine" }
         },
         {
           "iri" : "https://w3id.org/smn/PeakStatisticalModifier",
@@ -16678,6 +17155,190 @@
           "labels" : { "IRI-based" : "SalmonOrigin", "en" : "Salmon origin" }
         },
         {
+          "iri" : "https://w3id.org/smn/SockeyeLakeTypeLifeHistory",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Beacham, T.D. and Withler, R.E. 2017, Population structure of sea-type and lake-type sockeye salmon and kokanee in the Fraser River and Columbia River drainages, PLOS ONE 12(9):e0183713. Used as a Conservation Unit delimiting axis by Holtby, L.B. and Ciruna, K.A. 2007, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070. Burgner, R.L. 1991, Life history of sockeye salmon (Oncorhynchus nerka), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, pages 3-117, is the customary citation for the lake-type form specifically; it is recorded here rather than relied on, because the chapter could not be read.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Lake-type sockeye", "type" : "label" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryType", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Life-history type of Sockeye Salmon in which juveniles rear in a nursery lake for at least one year before migrating to sea: yearling-or-older freshwater residence combined with lake rearing habitat.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryTypeScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Lake-type Sockeye life history", "type" : "label" } ],
+            "scientificName" : [ { "identifier" : "scientificName", "language" : "undefined", "value" : "Oncorhynchus nerka", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "DFO's Conservation Unit code SEL pairs this concept with the species, but DFO assigns the code by a habitat test alone: a population was classed lake-type if sockeye were seen at, in or above a lake larger than about 50 ha, and river-type otherwise (Holtby and Ciruna 2007, p. 17), and no evidence about juvenile freshwater residence is consulted. Its sibling code SER pairs smn:SockeyeSeaRiverTypeLifeHistory with the species. The bare string \"Lake Type\" in DFO's LIFE_HISTORY_TYPE column is not an altLabel here, because it names no species: the glossary of Holtby and Ciruna (2007) explains lake-type with coho. Map that string to this concept only on a Sockeye Salmon row.",
+                "type" : "label"
+              }
+            ],
+            "seeAlso" : [
+              {
+                "identifier" : "seeAlso",
+                "language" : "undefined",
+                "value" : "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254569",
+                "type" : "iri"
+              }
+            ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "SockeyeLakeTypeLifeHistory" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/SockeyeRiverTypeLifeHistory",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The label river-type sockeye traces to Semko 1954, per Wood, C.C., Riddell, B.E., and Rutherford, D.T. 1987, Can. Spec. Publ. Fish. Aquat. Sci. 96:12-24, and Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J., and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221. The riverine rearing sense, at least one year and usually one or two: Wood, Riddell and Rutherford 1987, page 12 (at least one year); Gustafson, R.G. et al. 1997, Status review of sockeye salmon from Washington and Oregon, NOAA Tech. Memo. NMFS-NWFSC-33, pages 20 and 23 (one or two years); and DFO Can. Sci. Advis. Sec. Res. Doc. 2023/003, page 5 (one to two years). The breadth of DFO's SER code is from the Conservation Unit data dictionary published with the Pacific salmon Conservation Unit datasets, verified 2026-08-25. Attribution caution: Pavey et al. 2010 inverts the Semko and Gilbert credits between river-type and sea-type; Wood et al. 1987 is earlier and is followed here.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "River-type sockeye", "type" : "label" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/SockeyeSeaRiverTypeLifeHistory", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Life-history type of Sockeye Salmon in which juveniles rear in flowing water, or an associated slough, rather than in a lake, for at least one year and usually one or two, and so carry at least one freshwater annulus: yearling-or-older freshwater residence combined with non-lake rearing habitat.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryTypeScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "River-type Sockeye life history", "type" : "label" } ],
+            "scientificName" : [ { "identifier" : "scientificName", "language" : "undefined", "value" : "Oncorhynchus nerka", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "This concept is NOT the whole of the DFO Conservation Unit species code SER, and mapping SER onto it alone is wrong. DFO's Conservation Unit data dictionary glosses SER as \"River or Ocean Type Sockeye Salmon\" (French: \"saumon rouge de type riviere ou ocean\"), so the code's non-species half is a disjunction of this concept and smn:SockeyeSeaTypeLifeHistory, which take opposite values on the freshwater residence duration axis; smn:SockeyeSeaRiverTypeLifeHistory names that disjunction. DFO's Conservation Unit lookup renders the same code with the shorter label RIVER TYPE SOCKEYE SALMON and files under it both WIDGEON (SER-02) and HARRISON RIVER (SER-03), which are the two populations the Sockeye literature identifies as sea-type; DFO CSAS Science Advisory Report 2022/003 states of designatable unit DU24, Widgeon-RT, that \"it is not a true river-type population; these fish migrate to sea in their first year and do not overwinter in freshwater stream habitat\", and calls it the only ocean-type population in that assessment. The breadth is deliberate and traceable rather than a slip: Holtby and Ciruna (2007), the framework DFO cites for its Conservation Units, names the second Sockeye life-history type the \"ocean-, stream- or river-type\", says its juveniles rear in flowing water and may smolt soon after emergence, and glosses it in the document glossary as juveniles adapted to rearing in flowing water instead of lakes. DFO's category is therefore cut on the rearing habitat axis, where this concept and smn:SockeyeSeaTypeLifeHistory agree, and not on the duration axis, where they differ. The bare string \"River Type\" in DFO's LIFE_HISTORY_TYPE column is as broad as SER, so it is not an altLabel here. A SER row cannot be resolved to river-type or sea-type without population-level knowledge, so map the code to the species plus smn:SockeyeSeaRiverTypeLifeHistory, and not to this concept. This concept is also not chinook stream-type: the English is near-identical, the species differs, and the chinook term additionally carries an adult behavioural syndrome that this concept does not assert.",
+                "type" : "label"
+              }
+            ],
+            "seeAlso" : [
+              {
+                "identifier" : "seeAlso",
+                "language" : "undefined",
+                "value" : "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254569",
+                "type" : "iri"
+              }
+            ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1111/j.1752-4571.2008.00028.x", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "SockeyeRiverTypeLifeHistory" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/SockeyeSeaRiverTypeLifeHistory",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Wood, C.C., Bickham, J.W., Nelson, R.J., Foote, C.J. and Patton, J.C. 2008, Recurrent evolution of life history ecotypes in sockeye salmon, Evolutionary Applications 1:207-221, who refer to the river-type and sea-type forms collectively as the sea/river ecotype because, by definition, neither rears in lakes. The same group is the river/ocean-types of sockeye in the glossary of Holtby, L.B. and Ciruna, K.A. 2007, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, and the code SER in the Conservation Unit data dictionary published with the Pacific salmon Conservation Unit datasets, which explains it as River or Ocean Type Sockeye Salmon.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Sea/river-type sockeye", "type" : "label" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryType", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Life-history type of Sockeye Salmon in which juveniles rear in flowing water, a slough or an estuary, and not in a lake, for any length of time before they migrate to sea. It covers the river-type and sea-type forms.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryTypeScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Sea/river-type Sockeye life history", "type" : "label" } ],
+            "scientificName" : [ { "identifier" : "scientificName", "language" : "undefined", "value" : "Oncorhynchus nerka", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "DFO's Conservation Unit code SER pairs this concept with the species. Use this concept when the source does not say whether juveniles spend a winter in fresh water, and use smn:SockeyeRiverTypeLifeHistory or smn:SockeyeSeaTypeLifeHistory when it does. This concept has a rearing-habitat value and no residence-duration value, because its two narrower types take opposite values on that axis. River-type is not narrower than sea-type here: Wood et al. (2008) call river-type a special case of sea-type, but they use sea-type there in the broad sense that this concept names.",
+                "type" : "label"
+              }
+            ],
+            "seeAlso" : [
+              {
+                "identifier" : "seeAlso",
+                "language" : "undefined",
+                "value" : "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254569",
+                "type" : "iri"
+              }
+            ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1111/j.1752-4571.2008.00028.x", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "SockeyeSeaRiverTypeLifeHistory" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/SockeyeSeaTypeLifeHistory",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "The ecotype label sea-type sockeye salmon: Wood, C.C., Riddell, B.E., and Rutherford, D.T. 1987, Can. Spec. Publ. Fish. Aquat. Sci. 96:12-24. The underlying scale-reading term sea type, and the phrase itself: Gilbert, C.H. 1913, Age at maturity of the Pacific coast salmon of the genus Oncorhynchus, Bulletin of the United States Bureau of Fisheries 32:1-22, page 8, in the Sockeye section. The freshwater-annulus discriminator, and the identification of Harrison River and Widgeon Slough as the sea-type populations: Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713. The chinook rename that created the ocean-type ambiguity: Healey, M.C. 1991, Life history of chinook salmon (Oncorhynchus tshawytscha), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, page 314. Not Burgner 1991, which the 2026-08-17 draft cited here and which the citation record attaches to lake-type rather than to this concept.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Sea-type sockeye", "type" : "label" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/SockeyeSeaRiverTypeLifeHistory", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Life-history type of Sockeye Salmon in which juveniles migrate seaward during their first year, rearing for weeks to months in flowing water, sloughs, or the estuary without overwintering in fresh water, and so carry no freshwater annulus: subyearling freshwater residence combined with non-lake rearing habitat.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryTypeScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Sea-type Sockeye life history", "type" : "label" } ],
+            "scientificName" : [ { "identifier" : "scientificName", "language" : "undefined", "value" : "Oncorhynchus nerka", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "The discriminator is the freshwater annulus, not the label, so match on the definition and not on a source string. \"Ocean Type\" is not an altLabel here, because DFO uses it in two senses: DFO CSAS Res. Doc. 2017/074 declares river-type synonymous with ocean-type, which makes ocean-type the complement of lake-type and therefore broader than this concept, while DFO CSAS Res. Doc. 2023/003 uses ocean-type in exactly this concept's narrow sense and opposes it to river-type. Both are current. \"Sea-type\" is the older and more stable name: Gilbert (1913) coined sea type in his Sockeye Salmon section and applied it across five species, against a contrasting stream type, and the Sockeye sense has been continuous since. It was chinook that renamed — Healey (1991) designates the chinook form ocean-type, glossing it as Gilbert's sea-type — so a chinook ocean-type concept, if ever minted, must be a separate species-scoped IRI and is not a synonym of this one.",
+                "type" : "label"
+              }
+            ],
+            "seeAlso" : [
+              {
+                "identifier" : "seeAlso",
+                "language" : "undefined",
+                "value" : "https://www.marinespecies.org/aphia.php?p=taxdetails&id=254569",
+                "type" : "iri"
+              }
+            ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "SockeyeSeaTypeLifeHistory" }
+        },
+        {
           "iri" : "https://w3id.org/smn/SpawnerStageContext",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
@@ -16712,6 +17373,55 @@
             "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/MeasurementContext", "type" : "iri" } ]
           },
           "labels" : { "IRI-based" : "SpawnerStageContext", "en" : "Spawner stage context" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/SubyearlingFreshwaterResidence",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Beacham, T.D. and Withler, R.E. 2017, Population structure of sea-type and lake-type sockeye salmon and kokanee in the Fraser River and Columbia River drainages, PLOS ONE 12(9):e0183713, which states that sea-type juveniles do not spend a winter in fresh water and thus lack a freshwater annulus.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [
+              { "identifier" : "altLabel", "language" : "en", "value" : "Subyearling migrant", "type" : "label" },
+              { "identifier" : "altLabel", "language" : "en", "value" : "Underyearling migrant", "type" : "label" }
+            ],
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDuration", "type" : "iri" }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Juvenile freshwater residence that ends before the first winter after emergence: juveniles migrate seaward during their first year, without overwintering in fresh water, and therefore carry no freshwater annulus on the scale.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Subyearling freshwater residence", "type" : "label" } ],
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "The freshwater annulus is the operational test, and it is the reason this axis is cut here rather than at some other duration. Two boundaries are easy to get wrong. The incubation winter spent in the gravel as egg and alevin lays down no annulus and does not count against this value. And this value means no freshwater WINTER, not no freshwater rearing: a subyearling migrant may spend weeks or months in flowing water, sloughs, or the estuary first, which is why it can and does carry a value on the rearing habitat axis. A dataset that keys its equivalent category on residency duration rather than on the annulus is therefore measuring something adjacent, not the same thing, and the two usually but not always agree.",
+                "type" : "label"
+              }
+            ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "SubyearlingFreshwaterResidence" }
         },
         {
           "iri" : "https://w3id.org/smn/SurvivalOrMortalityContext",
@@ -16884,6 +17594,44 @@
           },
           "comment" : { "en" : "A fixed year basis may qualify a standalone I-ADOPT variable, while row-varying year coordinates remain Data Cube dimensions." },
           "labels" : { "IRI-based" : "YearBasis" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/YearlingFreshwaterResidence",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Beacham, T.D. and Withler, R.E. 2017, PLOS ONE 12(9):e0183713, pages 1 and 2, whose lake-type juveniles rear in nursery lakes for at least one year and whose river-type juveniles rear in the river environment for at least one year. The figure of one to two years for river-type rearing is from Gustafson, R.G., Wainwright, T.C., Winans, G.A., Waknitz, F.W., Parker, L.T. and Waples, R.S. 1997, Status review of sockeye salmon from Washington and Oregon, NOAA Tech. Memo. NMFS-NWFSC-33, page 20.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Yearling-or-older migrant", "type" : "label" } ],
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDuration", "type" : "iri" }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Juvenile freshwater residence that includes at least one winter after emergence, and usually lasts a year or more: juveniles overwinter at least once in fresh water before migrating seaward, and therefore carry at least one freshwater annulus on the scale.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Yearling or older freshwater residence", "type" : "label" } ],
+            "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ]
+          },
+          "labels" : { "IRI-based" : "YearlingFreshwaterResidence" }
         }
       ],
       "subClasses" : [ "144" ],
@@ -18940,7 +19688,8 @@
       "label" : { "IRI-based" : "NCIT_C54154", "en" : "Probability" },
       "attributes" : [ "external" ],
       "id" : "342"
-    }
+    },
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "343", "label" : { "undefined" : "Thing" } }
   ],
   "property" : [
     { "id" : "0", "type" : "rdfs:SubClassOf" },
@@ -18994,7 +19743,6 @@
     { "id" : "170", "type" : "rdfs:SubClassOf" },
     { "id" : "173", "type" : "rdfs:SubClassOf" },
     { "id" : "175", "type" : "rdfs:SubClassOf" },
-    { "id" : "177", "type" : "rdfs:SubClassOf" },
     { "id" : "178", "type" : "rdfs:SubClassOf" },
     { "id" : "179", "type" : "rdfs:SubClassOf" },
     { "id" : "180", "type" : "rdfs:SubClassOf" },
@@ -19107,7 +19855,12 @@
     { "id" : "338", "type" : "owl:objectProperty" },
     { "id" : "339", "type" : "rdfs:SubClassOf" },
     { "id" : "340", "type" : "rdfs:SubClassOf" },
-    { "id" : "341", "type" : "rdfs:SubClassOf" }
+    { "id" : "341", "type" : "rdfs:SubClassOf" },
+    { "id" : "344", "type" : "owl:objectProperty" },
+    { "id" : "345", "type" : "owl:objectProperty" },
+    { "id" : "346", "type" : "owl:objectProperty" },
+    { "id" : "347", "type" : "owl:objectProperty" },
+    { "id" : "348", "type" : "rdfs:SubClassOf" }
   ],
   "propertyAttribute" : [
     { "range" : "2", "domain" : "1", "attributes" : [ "object", "anonymous" ], "id" : "0" },
@@ -19486,7 +20239,6 @@
     { "range" : "12", "domain" : "85", "attributes" : [ "object", "anonymous" ], "id" : "170" },
     { "range" : "174", "domain" : "22", "attributes" : [ "object", "anonymous" ], "id" : "173" },
     { "range" : "174", "domain" : "176", "attributes" : [ "object", "anonymous" ], "id" : "175" },
-    { "range" : "51", "domain" : "50", "attributes" : [ "object", "anonymous" ], "id" : "177" },
     { "range" : "57", "domain" : "105", "attributes" : [ "object", "anonymous" ], "id" : "178" },
     { "range" : "29", "domain" : "174", "attributes" : [ "object", "anonymous" ], "id" : "179" },
     { "range" : "29", "domain" : "181", "attributes" : [ "object", "anonymous" ], "id" : "180" },
@@ -19605,8 +20357,8 @@
     { "range" : "79", "domain" : "81", "attributes" : [ "object", "anonymous" ], "id" : "208" },
     { "range" : "79", "domain" : "80", "attributes" : [ "object", "anonymous" ], "id" : "209" },
     { "range" : "8", "domain" : "10", "attributes" : [ "object", "anonymous" ], "id" : "215" },
-    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
     { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#hasAssessmentReferencePoint",
@@ -20000,6 +20752,110 @@
     },
     { "range" : "36", "domain" : "98", "attributes" : [ "anonymous", "object" ], "id" : "339" },
     { "range" : "36", "domain" : "153", "attributes" : [ "anonymous", "object" ], "id" : "340" },
-    { "range" : "331", "domain" : "9", "attributes" : [ "anonymous", "object" ], "id" : "341" }
+    { "range" : "331", "domain" : "9", "attributes" : [ "anonymous", "object" ], "id" : "341" },
+    {
+      "iri" : "https://w3id.org/smn/hasCycleLine",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "145",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a Conservation Unit, population or stock to the one cycle line on which all, or nearly all, of its adults return, where age at return is fixed or nearly fixed.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLineScheme", "type" : "iri" } ]
+      },
+      "label" : { "IRI-based" : "hasCycleLine", "en" : "has cycle line" },
+      "domain" : "343",
+      "comment" : {
+        "en" : "Use it only for a unit that one line identifies, such as a DFO odd-year or even-year pink Conservation Unit. A unit that spans both lines takes no value. Rare age-1 and age-3 pink adults do not prevent use. Fraser Sockeye units take no value: their age at return varies, and their lines are named by a year."
+      },
+      "attributes" : [ "external", "object" ],
+      "id" : "344"
+    },
+    {
+      "iri" : "https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "145",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile freshwater residence duration axis: how long juveniles remain in fresh water between emergence and seaward migration.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [
+          {
+            "identifier" : "seeAlso",
+            "language" : "undefined",
+            "value" : "https://w3id.org/smn/JuvenileFreshwaterResidenceDurationScheme",
+            "type" : "iri"
+          }
+        ]
+      },
+      "label" : { "IRI-based" : "hasJuvenileFreshwaterResidenceDuration", "en" : "has juvenile freshwater residence duration" },
+      "domain" : "343",
+      "comment" : {
+        "en" : "On a concept in smn:LifeHistoryTypeScheme, the value is part of what defines that named type. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. Domain is omitted because a concept and a group of salmon have no common superclass. The name carries \"duration\" because without it the property reads as whether the group has a freshwater residence at all, which is true of every anadromous salmon and therefore says nothing; it carries \"juvenile\" because adults also reside in fresh water, on a migration this axis does not measure."
+      },
+      "attributes" : [ "external", "object" ],
+      "id" : "345"
+    },
+    {
+      "iri" : "https://w3id.org/smn/hasJuvenileRearingHabitat",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "145",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile rearing habitat axis: the kind of rearing environment in which juveniles grow before migrating to sea.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitatScheme", "type" : "iri" } ]
+      },
+      "label" : { "IRI-based" : "hasJuvenileRearingHabitat", "en" : "has juvenile rearing habitat" },
+      "domain" : "343",
+      "comment" : {
+        "en" : "Takes the same subjects as smn:hasJuvenileFreshwaterResidenceDuration, with domain omitted for the same reason. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. The value is a kind of water, never a named water body: this property says lake or not lake, and the unqualified name a future property relating a population to an actual lake or river would want is deliberately left free. \"Rearing\" rather than \"nursery\" because the salmon literature applies \"nursery\" to freshwater lakes and to estuaries alike, so the word does not say which kind of water is meant."
+      },
+      "attributes" : [ "external", "object" ],
+      "id" : "346"
+    },
+    {
+      "iri" : "https://w3id.org/smn/hasLifeHistory",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "145",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a Conservation Unit, population, or stock to a named life-history type from smn:LifeHistoryTypeScheme.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryTypeScheme", "type" : "iri" } ]
+      },
+      "label" : { "IRI-based" : "hasLifeHistory", "en" : "has life history" },
+      "domain" : "343",
+      "comment" : {
+        "en" : "One of the three life-history properties (Brett Johnson, 2026-08-24): this one assigns a named type, and smn:hasJuvenileFreshwaterResidenceDuration and smn:hasJuvenileRearingHabitat give the value on one axis, for a named type or directly for a group that no named type fits. No generic axis-value property is minted. Assertion is at Conservation Unit, population, or stock level, not for an individual fish (Brett Johnson, 2026-08-17). The range is skos:Concept because the values are SKOS concepts; take them from smn:LifeHistoryTypeScheme, whose members are species-scoped."
+      },
+      "attributes" : [ "external", "object" ],
+      "id" : "347"
+    },
+    { "range" : "41", "domain" : "50", "attributes" : [ "anonymous", "object" ], "id" : "348" }
   ]
 }
