@@ -194,7 +194,7 @@ historical context too, not as a contract.
 
 ### ERROR Level (0)
 
-None, on this ontology alone and, since 2026-12-25, together with smn (0 ERROR, 15 WARN and 159 INFO with smn 0.0.5). The first run of the restored profile found two `duplicate_label` rows:
+None, on this ontology alone and, since 2026-12-25, together with smn (0 ERROR and 15 WARN with smn 0.0.5). The first run of the restored profile found two `duplicate_label` rows:
 `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme` shared a label. The
 theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
 `make quality-check`, and therefore `make ci`; fix the term, not the profile.

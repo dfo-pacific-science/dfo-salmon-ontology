@@ -9,7 +9,7 @@ Usage: check_repeated_smn_terms.py
 ontology/dfo-salmon.ttl imports smn and also repeats some smn terms, so that its
 published files describe them. smn owns those terms. When smn changes one, the
 copy here stays as it was, and a reader who loads both files gets two
-definitions or two sets of parents. In December 2026, 24 such differences were
+definitions or two sets of parents. In December 2026, 17 such differences were
 removed by hand.
 
 The kind, definition, parents, domain, range, inverse, skos:broader and
