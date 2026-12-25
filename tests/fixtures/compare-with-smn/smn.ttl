@@ -1,0 +1,25 @@
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn:   <https://w3id.org/smn/> .
+@prefix iao:   <http://purl.obolibrary.org/obo/IAO_> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# A small stand-in for smn, with invented terms. scripts/validation-selftest.sh
+# compares the other files of this folder with it, so that the test does not
+# change when the smn pin moves. Nothing here is wrong on its own.
+
+smn:Copied a owl:Class ;
+  rdfs:label "Copied term"@en ;
+  iao:0000115 "The definition in smn."@en ;
+  rdfs:subClassOf smn:Parent .
+
+smn:Agreed a skos:Concept ; skos:prefLabel "Agreed in smn"@en ; skos:closeMatch gcdfo:Agreed .
+smn:Wider a skos:Concept ; skos:prefLabel "Wider in smn"@en ; skos:narrowMatch gcdfo:Narrower .
+smn:Excused a skos:Concept ; skos:prefLabel "Excused in smn"@en ; skos:closeMatch gcdfo:Excused .
+smn:OnlyHere a skos:Concept ; skos:prefLabel "Mapped only here"@en .
+
+smn:NoRow a skos:Concept ; skos:prefLabel "same name"@en .
+smn:WithRow a skos:Concept ; skos:prefLabel "Same name, with a row"@en .
+smn:Retired a skos:Concept ; skos:prefLabel "Same name, retired"@en ; owl:deprecated "true"^^xsd:boolean .

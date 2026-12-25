@@ -58,6 +58,11 @@
 #      snapshot, a development version with a version IRI, and one that is not
 #      later than the last release.
 #      Retires with that check.
+#   8. Comparison with smn. scripts/compare_with_smn.py must report exactly the
+#      faults of different-match.sssom.tsv and of different-copy.ttl in
+#      tests/fixtures/compare-with-smn/. It must accept the correct files of that
+#      folder, with one warning for two terms that have the same label, and must
+#      refuse a file that gives it nothing to compare. Retires with that check.
 
 set -euo pipefail
 
@@ -267,6 +272,43 @@ expect_version_failure changed-after-release "differs from release 0.0.2"
 expect_version_failure release-without-snapshot "has no docs/releases/0.0.3/"
 expect_version_failure dev-with-version-iri "must have no owl:versionIRI"
 expect_version_failure dev-not-later "is not later than the last release"
+
+# ------------------------------------------------ 8. Comparison with smn
+echo ""
+echo "── Comparison with smn vs $FIXTURES/compare-with-smn/"
+# expect_comparison NAME STATUS ONTOLOGY MAPPINGS WHAT EXPECTED_LINES
+# The expected lines are all lines before the summary, in order.
+expect_comparison() {
+  local log="$OUT_DIR/compare-$1.log" status=0
+  "$PYTHON" scripts/compare_with_smn.py --smn "$FIXTURES/compare-with-smn/smn.ttl" \
+    --known "$FIXTURES/compare-with-smn/known.tsv" \
+    --ontology "$FIXTURES/$3" --mappings "$FIXTURES/compare-with-smn/$4" > "$log" 2>&1 || status=$?
+  if [ "$status" -eq "$2" ] && [ "$(sed '$d' "$log")" = "$6" ]; then
+    echo "✅ Comparison with smn $5"
+  else
+    fail "The comparison with smn gave exit status $status and not exactly the expected report for $1 (see $log)"
+  fi
+}
+same_label="⚠️  gcdfo:NoRow and smn:NoRow have the same label, 'same name', and the mapping file has no row for them."
+expect_comparison same-label 0 compare-with-smn/correct.ttl correct.sssom.tsv \
+  "accepted the correct files, and warned about the one pair with the same label and no mapping row" "$same_label"
+expect_comparison different-match 1 compare-with-smn/correct.ttl different-match.sssom.tsv \
+  "rejected three different matches and one exception that is out of date" \
+"❌ gcdfo:Agreed, match to smn:Agreed: here skos:exactMatch, in smn skos:closeMatch
+❌ gcdfo:Narrower, match to smn:Wider: here skos:narrowMatch, in smn skos:broadMatch
+❌ gcdfo:OnlyHere, match to smn:OnlyHere: here skos:closeMatch; skos:exactMatch, in smn nothing
+❌ gcdfo:Excused, match to smn:Excused: the difference 'here skos:exactMatch, in smn skos:closeMatch' is gone. Delete its line in known.tsv.
+$same_label"
+expect_comparison different-copy 1 compare-with-smn/different-copy.ttl correct.sssom.tsv \
+  "rejected another definition, label and parent in a copy of an smn term" \
+'❌ smn:Copied, obo:IAO_0000115: here "Another definition."@en, in smn "The definition in smn."@en
+❌ smn:Copied, rdfs:label: here "Another label"@en, in smn "Copied term"@en
+❌ smn:Copied, rdfs:subClassOf: here smn:AnotherParent, in smn smn:Parent'
+expect_comparison nothing-to-compare 1 robot/duplicate-label.ttl correct.sssom.tsv \
+  "refused a file with no copies of smn terms and no gcdfo labels" ""
+if ! grep -qF "found no copies of smn terms and no labels of gcdfo terms in use" "$OUT_DIR/compare-nothing-to-compare.log"; then
+  fail "The comparison with smn failed on a file with nothing to compare, but not for that reason (see $OUT_DIR/compare-nothing-to-compare.log)"
+fi
 
 echo ""
 if [ "$failures" -gt 0 ]; then

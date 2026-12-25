@@ -1,0 +1,24 @@
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn:   <https://w3id.org/smn/> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+# An ontology that scripts/compare_with_smn.py must accept, with one warning, for
+# gcdfo:NoRow. The copy of smn:Copied leaves out the definition and the parent, and
+# adds only what a copy may add.
+
+smn:Copied a owl:Class ;
+  rdfs:label "Copied term"@en ;
+  skos:prefLabel "Copied term"@en ;
+  skos:altLabel "A DFO name"@en ;
+  rdfs:comment "DFO profile note: a note of this ontology."@en ;
+  gcdfo:theme gcdfo:FixtureTheme .
+
+gcdfo:OnlyHere a skos:Concept ; skos:prefLabel "Mapped only in gcdfo"@en ; skos:exactMatch smn:OnlyHere .
+
+gcdfo:NoRow a skos:Concept ; skos:prefLabel "Same Name"@en .
+gcdfo:WithRow a skos:Concept ; skos:prefLabel "Same name, with a row"@en .
+gcdfo:Retired a skos:Concept ; skos:prefLabel "Same name, retired"@en .
+gcdfo:RetiredHere a skos:Concept ; skos:prefLabel "same name"@en ; owl:deprecated "true"^^xsd:boolean .

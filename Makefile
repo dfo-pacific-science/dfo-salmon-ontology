@@ -15,13 +15,13 @@ SMN_FLAT_TTL ?= ../salmon-domain-ontology/salmon-domain-ontology.ttl
 # Pinned to an smn RELEASE, not an intermediate commit: a downstream that
 # resolves this closure must be able to point at a tagged, immutable artifact.
 SMN_PIN ?= d2bf2f153212184744a36429e3778121fe561d9e
-# The smn release file. verify-mappings always reads this one, because a sibling
-# checkout can hold terms that no smn release has.
+# The smn release file. verify-mappings and compare-with-smn always read this one,
+# because a sibling checkout can hold terms that no smn release has.
 SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
-.PHONY: help quality-check reason released-terms term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules declared-terms shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
+.PHONY: help quality-check reason compare-with-smn released-terms term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules declared-terms shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
 
 # Default target
 help:
@@ -29,6 +29,7 @@ help:
 	@echo ""
 	@echo "Quality & Validation:"
 	@echo "  quality-check    Run ROBOT quality check with proper configuration"
+	@echo "  compare-with-smn  Compare the mappings, the copies of smn terms and the labels with the pinned smn release"
 	@echo "  released-terms  Check that no published term vanished or changed kind without a record"
 	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
 	@echo "  observed-target Check that no class is both an observed value and a target, with smn loaded"
@@ -43,7 +44,7 @@ help:
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
 	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail if one does not parse or finds nothing"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
-	@echo "  test            Run fast validation bundle: released-terms + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + declared-terms + shacl-validate + competency-questions + validation-selftest"
+	@echo "  test            Run fast validation bundle: verify-mappings + compare-with-smn + released-terms + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + declared-terms + shacl-validate + competency-questions + validation-selftest"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
 	@echo ""
 	@echo "Format Conversion:"
@@ -174,6 +175,10 @@ observed-target: check-robot prepare-import-catalog
 verify-mappings: $(SMN_PINNED_TTL)
 	@python3 scripts/verify_mappings.py --smn $(SMN_PINNED_TTL) --smn-pin $(SMN_PIN)
 
+# Like verify-mappings, this always reads the pinned smn release.
+compare-with-smn: $(SMN_PINNED_TTL)
+	@python3 scripts/compare_with_smn.py --smn $(SMN_PINNED_TTL)
+
 # Compares ontology/dfo-salmon.ttl with every file in docs/releases/. It runs its
 # own known-bad fixture first, so a green result means that it can still fail.
 released-terms: prepare-import-catalog
@@ -207,8 +212,8 @@ competency-questions: check-robot prepare-import-catalog
 validation-selftest: check-robot prepare-import-catalog
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/validation-selftest.sh
 
-test: verify-mappings released-terms theme-coverage alpha-lint term-kinds observed-target check-modules declared-terms shacl-validate competency-questions validation-selftest
-	@echo "✅ Test bundle completed (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + SHACL + competency questions + validation self-test)."
+test: verify-mappings compare-with-smn released-terms theme-coverage alpha-lint term-kinds observed-target check-modules declared-terms shacl-validate competency-questions validation-selftest
+	@echo "✅ Test bundle completed (mapping-set structure + comparison with smn + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + SHACL + competency questions + validation self-test)."
 
 ci:
 	@echo "🔁 Running full CI bundle (tests, quality, docs)..."
