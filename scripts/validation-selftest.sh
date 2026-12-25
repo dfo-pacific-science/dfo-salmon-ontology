@@ -85,6 +85,10 @@
 #      has no reason or no end. It must accept the correct files of that folder,
 #      with one warning for two terms that have the same label, and must refuse
 #      files that give it nothing to compare. Retires with that check.
+#  12. One comment in the diagram. scripts/normalize_webvowl_json.py must write
+#      the same file for two builds that took different comments of one class of
+#      tests/fixtures/webvowl/two-comments.ttl. Retires if OWL2VOWL takes the
+#      comments of a term in a fixed order.
 
 set -euo pipefail
 
@@ -469,6 +473,33 @@ expect_comparison known-no-reason 1 compare-with-smn/correct.ttl correct.sssom.t
 $same_label"
 expect_nothing no-copies robot/duplicate-label.ttl correct.sssom.tsv "copies of smn terms and no labels of gcdfo terms in use"
 expect_nothing no-rows compare-with-smn/correct.ttl no-rows.sssom.tsv "pairs in the mapping file"
+
+# ----------------------------------------------- 12. One comment in the diagram
+echo ""
+echo "── WebVOWL normalizer vs $FIXTURES/webvowl/two-comments.ttl"
+# Two builds of the same ontology, in which OWL2VOWL took another comment of ex:Two.
+# The normalizer must write the same file for both, and must not touch ex:One.
+webvowl_build() {
+  "$PYTHON" - "$OUT_DIR/webvowl-$1.json" "$1" <<'PY'
+import json, sys
+path, comment = sys.argv[1], sys.argv[2].replace("-", " ") + " comment."
+node = lambda i, name, text: {"id": i, "iri": "http://example.org/" + name, "label": {"en": name}, "comment": text}
+json.dump({"_comment": "", "header": {}, "namespace": [], "class": [{"id": i, "type": "owl:Class"} for i in "12"],
+           "classAttribute": [node("1", "One", {"en": "The only comment."}), node("2", "Two", {"en": comment, "fr": "Un commentaire."})],
+           "property": [], "propertyAttribute": []}, open(path, "w"))
+PY
+  "$PYTHON" scripts/normalize_webvowl_json.py "$OUT_DIR/webvowl-$1.json" \
+    --baseline "$OUT_DIR/webvowl-no-baseline.json" --ontology "$FIXTURES/webvowl/two-comments.ttl"
+}
+if webvowl_build A-first && webvowl_build Second \
+  && cmp -s "$OUT_DIR/webvowl-A-first.json" "$OUT_DIR/webvowl-Second.json" \
+  && [ "$(grep -cF "A first comment." "$OUT_DIR/webvowl-Second.json")" -eq 1 ] \
+  && [ "$(grep -cF "The only comment." "$OUT_DIR/webvowl-Second.json")" -eq 1 ] \
+  && [ "$(grep -cF "Un commentaire." "$OUT_DIR/webvowl-Second.json")" -eq 1 ]; then
+  echo "✅ WebVOWL normalizer wrote the same file for two builds that took different comments of one class"
+else
+  fail "The WebVOWL normalizer wrote different files for two builds of one ontology (see $OUT_DIR/webvowl-*.json)"
+fi
 
 echo ""
 if [ "$failures" -gt 0 ]; then

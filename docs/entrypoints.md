@@ -27,7 +27,7 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
   - that list is what CI's post-`make ci` clean-tree check enforces, so the two must not diverge; the CI failure message points here rather than repeating the paths
 - WIDOCO only: `make docs-widoco`
   - internally builds `release/tmp/dfo-salmon-docs-input.ttl` via `make docs-widoco-input` (collapsed import closure for deterministic docs rendering)
-  - then runs `scripts/normalize_webvowl_json.py` over `docs/webvowl/data/ontology.json` to stabilize OWL2VOWL's nondeterministic ids/ordering against the **working-tree** copy of that file — the previous local run, not necessarily the last commit; see [ADR-007](adr/007-webvowl-duplicate-node-disambiguation.md)
+  - then runs `scripts/normalize_webvowl_json.py` over `docs/webvowl/data/ontology.json` to stabilize OWL2VOWL's nondeterministic ids/ordering, and its free choice between two comments of one term, against the **working-tree** copy of that file — the previous local run, not necessarily the last commit; see [ADR-007](adr/007-webvowl-duplicate-node-disambiguation.md)
   - the recipe runs under `set -e`, so a normalizer or WIDOCO failure fails the build instead of printing success
   - and on failure a shell trap puts the pre-run bytes of `docs/webvowl/data/ontology.json` back, so a failed run cannot leave raw generator output sitting where the next run reads its baseline; see [ADR-011](adr/011-docs-widoco-restores-prerun-webvowl-baseline.md)
 - Release snapshot (immutable docs version): `make release-snapshot VERSION=X.Y.Z`

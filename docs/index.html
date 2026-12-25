@@ -644,7 +644,7 @@ $(function(){
     <div id="overview"><h2 id="overv" class="list">DFO Salmon Ontology: Overview <span class="backlink"> back to <a href="#toc">ToC</a></span></h2>
 <span class="markdown">
 This section lists the formal classes, properties, and controlled vocabularies that implement the overview above. If you are reviewing from a science or biology perspective, start with the <a href="#start-here">Start here</a> panel first.</span>
-<h4>Classes</h4><details class="gcdfo-collapsible gcdfo-overview-collapsible" open><summary>149 items (expand)</summary><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
+<h4>Classes</h4><details class="gcdfo-collapsible gcdfo-overview-collapsible" open><summary>147 items (expand)</summary><ul xmlns:widoco="https://w3id.org/widoco/vocab#"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     class="hlist">
    <li>
@@ -652,9 +652,6 @@ This section lists the formal classes, properties, and controlled vocabularies t
    </li>
    <li>
       <a href="#https://w3id.org/smn/AggregatedMeasurement" title="https://w3id.org/smn/AggregatedMeasurement">Aggregated measurement</a>
-   </li>
-   <li>
-      <a href="#https://w3id.org/smn/alevin" title="https://w3id.org/smn/alevin">Alevin</a>
    </li>
    <li>
       <a href="#http://www.w3.org/ns/oa#Annotation" title="http://www.w3.org/ns/oa#Annotation">Annotation</a>
@@ -712,6 +709,9 @@ This section lists the formal classes, properties, and controlled vocabularies t
          title="https://w3id.org/gcdfo/salmon#EscapementMeasurement">Escapement measurement</a>
    </li>
    <li>
+      <a href="#https://w3id.org/smn/EscapementMeasurement" title="https://w3id.org/smn/EscapementMeasurement">Escapement measurement</a>
+   </li>
+   <li>
       <a href="#EscapementSurveyEvent"
          title="https://w3id.org/gcdfo/salmon#EscapementSurveyEvent">Escapement Survey Event</a>
    </li>
@@ -736,7 +736,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
       <a href="#https://w3id.org/smn/FishLength" title="https://w3id.org/smn/FishLength">Fish length</a>
    </li>
    <li>
-      <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement type</a>
+      <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement</a>
    </li>
    <li>
       <a href="#http://purl.dataone.org/odo/SALMON_00000167" title="http://purl.dataone.org/odo/SALMON_00000167">Fish measurement type</a>
@@ -842,11 +842,6 @@ This section lists the formal classes, properties, and controlled vocabularies t
    <li>
       <a href="#https://w3id.org/smn/MorphologicalCharacteristic"
          title="https://w3id.org/smn/MorphologicalCharacteristic">Morphological characteristic</a>
-   </li>
-   <li>
-      <a href="#http://purl.obolibrary.org/obo/NCBITaxon_8018" title="http://purl.obolibrary.org/obo/NCBITaxon_8018">
-         <span>N C B I Taxon 8018</span>
-      </a>
    </li>
    <li>
       <a href="#http://www.w3.org/ns/sosa/Observation" title="http://www.w3.org/ns/sosa/Observation">
@@ -1027,7 +1022,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
       <a href="#http://purl.obolibrary.org/obo/ENVO_00000022" title="http://purl.obolibrary.org/obo/ENVO_00000022">river</a>
    </li>
    <li>
-      <a href="#https://w3id.org/smn/Run" title="https://w3id.org/smn/Run">Run</a>
+      <a href="#https://w3id.org/smn/Run" title="https://w3id.org/smn/Run">Run timing</a>
    </li>
    <li>
       <a href="#http://purl.dataone.org/odo/SALMON_00000479" title="http://purl.dataone.org/odo/SALMON_00000479">Salmon escapement count</a>
@@ -1059,9 +1054,6 @@ This section lists the formal classes, properties, and controlled vocabularies t
    </li>
    <li>
       <a href="#https://w3id.org/smn/SamplingEvent" title="https://w3id.org/smn/SamplingEvent">Sampling event</a>
-   </li>
-   <li>
-      <a href="#https://w3id.org/smn/seiningEvent" title="https://w3id.org/smn/seiningEvent">Seining event</a>
    </li>
    <li>
       <a href="#SpawnerAbundance" title="https://w3id.org/gcdfo/salmon#SpawnerAbundance">Spawner abundance</a>
@@ -5950,7 +5942,6 @@ This section provides details for each class and property defined by DFO Salmon 
  <ul class="hlist">
   <li><a href="#https://w3id.org/smn/Abundance" title="https://w3id.org/smn/Abundance">Abundance</a></li>
   <li><a href="#https://w3id.org/smn/AggregatedMeasurement" title="https://w3id.org/smn/AggregatedMeasurement">Aggregated measurement</a></li>
-  <li><a href="#https://w3id.org/smn/alevin" title="https://w3id.org/smn/alevin">Alevin</a></li>
   <li><a href="#http://www.w3.org/ns/oa#Annotation" title="http://www.w3.org/ns/oa#Annotation">Annotation</a></li>
   <li><a href="#http://purl.obolibrary.org/obo/ENVO_00000234" title="http://purl.obolibrary.org/obo/ENVO_00000234">bayou</a></li>
   <li><a href="#https://w3id.org/smn/BodyShape" title="https://w3id.org/smn/BodyShape">Body shape</a></li>
@@ -5968,6 +5959,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <li><a href="#https://w3id.org/smn/Escapement" title="https://w3id.org/smn/Escapement">Escapement</a></li>
   <li><a href="#https://w3id.org/smn/EscapementEstimate" title="https://w3id.org/smn/EscapementEstimate">Escapement estimate</a></li>
   <li><a href="#EscapementMeasurement" title="https://w3id.org/gcdfo/salmon#EscapementMeasurement">Escapement measurement</a></li>
+  <li><a href="#https://w3id.org/smn/EscapementMeasurement" title="https://w3id.org/smn/EscapementMeasurement">Escapement measurement</a></li>
   <li><a href="#EscapementSurveyEvent" title="https://w3id.org/gcdfo/salmon#EscapementSurveyEvent">Escapement Survey Event</a></li>
   <li><a href="#https://w3id.org/smn/EscapementSurveyEvent" title="https://w3id.org/smn/EscapementSurveyEvent">Escapement survey event</a></li>
   <li><a href="#http://rs.tdwg.org/dwc/terms/Event" title="http://rs.tdwg.org/dwc/terms/Event">Event</a></li>
@@ -5975,7 +5967,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <li><a href="#https://w3id.org/smn/ExploitationRate" title="https://w3id.org/smn/ExploitationRate">Exploitation rate</a></li>
   <li><a href="#http://www.opengis.net/ont/geosparql#Feature" title="http://www.opengis.net/ont/geosparql#Feature"> <span>Feature</span> </a></li>
   <li><a href="#https://w3id.org/smn/FishLength" title="https://w3id.org/smn/FishLength">Fish length</a></li>
-  <li><a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement type</a></li>
+  <li><a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement</a></li>
   <li><a href="#http://purl.dataone.org/odo/SALMON_00000167" title="http://purl.dataone.org/odo/SALMON_00000167">Fish measurement type</a></li>
   <li><a href="#http://purl.dataone.org/odo/SALMON_00000639" title="http://purl.dataone.org/odo/SALMON_00000639">Fish stock type</a></li>
   <li><a href="#https://w3id.org/smn/FishWeight" title="https://w3id.org/smn/FishWeight">Fish weight</a></li>
@@ -6009,7 +6001,6 @@ This section provides details for each class and property defined by DFO Salmon 
   <li><a href="#https://w3id.org/smn/MetricBenchmark" title="https://w3id.org/smn/MetricBenchmark">Metric benchmark</a></li>
   <li><a href="#https://w3id.org/smn/ModelMeasurement" title="https://w3id.org/smn/ModelMeasurement">Model measurement</a></li>
   <li><a href="#https://w3id.org/smn/MorphologicalCharacteristic" title="https://w3id.org/smn/MorphologicalCharacteristic">Morphological characteristic</a></li>
-  <li><a href="#http://purl.obolibrary.org/obo/NCBITaxon_8018" title="http://purl.obolibrary.org/obo/NCBITaxon_8018"> <span>N C B I Taxon 8018</span> </a></li>
   <li><a href="#http://www.w3.org/ns/sosa/Observation" title="http://www.w3.org/ns/sosa/Observation"> <span>Observation</span> </a></li>
   <li><a href="#https://w3id.org/smn/Observation" title="https://w3id.org/smn/Observation">Observation</a></li>
   <li><a href="#ObservedExploitationRate" title="https://w3id.org/gcdfo/salmon#ObservedExploitationRate">Observed exploitation rate</a></li>
@@ -6060,7 +6051,7 @@ This section provides details for each class and property defined by DFO Salmon 
   <li><a href="#RemovalReference" title="https://w3id.org/gcdfo/salmon#RemovalReference">Removal reference</a></li>
   <li><a href="#https://w3id.org/smn/ReportingOrManagementStratum" title="https://w3id.org/smn/ReportingOrManagementStratum">Reporting or management stratum</a></li>
   <li><a href="#http://purl.obolibrary.org/obo/ENVO_00000022" title="http://purl.obolibrary.org/obo/ENVO_00000022">river</a></li>
-  <li><a href="#https://w3id.org/smn/Run" title="https://w3id.org/smn/Run">Run</a></li>
+  <li><a href="#https://w3id.org/smn/Run" title="https://w3id.org/smn/Run">Run timing</a></li>
   <li><a href="#http://purl.dataone.org/odo/SALMON_00000479" title="http://purl.dataone.org/odo/SALMON_00000479">Salmon escapement count</a></li>
   <li><a href="#https://w3id.org/smn/SalmonGroup" title="https://w3id.org/smn/SalmonGroup">Salmon group</a></li>
   <li><a href="#https://w3id.org/smn/SalmonIndividual" title="https://w3id.org/smn/SalmonIndividual">Salmon individual</a></li>
@@ -6070,7 +6061,6 @@ This section provides details for each class and property defined by DFO Salmon 
   <li><a href="#http://www.w3.org/ns/sosa/Sample" title="http://www.w3.org/ns/sosa/Sample"> <span>Sample</span> </a></li>
   <li><a href="#http://www.w3.org/ns/sosa/Sampling" title="http://www.w3.org/ns/sosa/Sampling"> <span>Sampling</span> </a></li>
   <li><a href="#https://w3id.org/smn/SamplingEvent" title="https://w3id.org/smn/SamplingEvent">Sampling event</a></li>
-  <li><a href="#https://w3id.org/smn/seiningEvent" title="https://w3id.org/smn/seiningEvent">Seining event</a></li>
   <li><a href="#SpawnerAbundance" title="https://w3id.org/gcdfo/salmon#SpawnerAbundance">Spawner abundance</a></li>
   <li><a href="#SpawnerAbundanceChange" title="https://w3id.org/gcdfo/salmon#SpawnerAbundanceChange">Spawner abundance change</a></li>
   <li><a href="#SpawnerAbundancePercentile" title="https://w3id.org/gcdfo/salmon#SpawnerAbundancePercentile">Spawner abundance percentile</a></li>
@@ -6128,7 +6118,13 @@ This section provides details for each class and property defined by DFO Salmon 
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Characteristic" title="https://w3id.org/smn/Characteristic">Characteristic</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#https://w3id.org/smn/Escapement" title="https://w3id.org/smn/Escapement">Escapement</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -6136,7 +6132,10 @@ This section provides details for each class and property defined by DFO Salmon 
   <h3>Aggregated measurement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/AggregatedMeasurement</p>
   <div class="comment">
-   <span class="markdown">The based-on restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration. The specific constraint — values must be method concepts at or below smn:EnumerationMethod in smn:MethodScheme — is normative and lives in ontology/shapes/method-shapes.ttl (smn:AggregatedMeasurementShape), expressed as a skos:broader* path, since someValuesFrom cannot range over concept individuals.</span>
+   <span class="markdown">A measurement whose feature of interest is a group, stratum or sample of individuals, such as a release group, a catch stratum or a population, so that its result, such as a count, total, mean or proportion, summarizes that group.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">The restriction says only that some procedure was used, because someValuesFrom cannot range over the method concepts. ontology/shapes/method-shapes.ttl tests which values are methods: any value typed sosa:Procedure, or below one that is by skos:broader, in any agency's list. It need not be a counting method (Brett Johnson, 2026-12-24).</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -6144,6 +6143,20 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf">https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</a>
    </dd>
   </dl>
   <dl class="description">
@@ -6158,26 +6171,6 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="#https://w3id.org/smn/basedOn" title="https://w3id.org/smn/basedOn">based on</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-  </dl>
- </div>
- <div class="entity" id="https://w3id.org/smn/alevin">
-  <h3>Alevin<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/smn/alevin</p>
-  <dl class="definedBy">
-   <dt>
-    Is defined by
-   </dt>
-   <dd>
-    <a href="https://w3id.org/smn">https://w3id.org/smn</a>
-   </dd>
-  </dl>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd>
-    <a href="#https://w3id.org/smn/SalmonLifeStage" title="https://w3id.org/smn/SalmonLifeStage">Salmon life stage</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -6244,6 +6237,12 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/BodyShape">
   <h3>Body shape<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/BodyShape</p>
+  <div class="comment">
+   <span class="markdown">A morphological characteristic that is the overall form of an organism's body independent of its size, set by the proportions among its body features and described by categories such as fusiform or by morphometric measures.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Body shape changes as salmon mature, so a value holds for a fish at the time it was observed.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -6252,12 +6251,29 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Adapted, with the wording changed, from PATO:0000052 (shape) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and from Claverie, T. and Wainwright, P.C. 2014, A morphospace for reef fishes: elongation is the dominant axis of body shape evolution, PLoS ONE 9(11):e112732 (CC BY 4.0).
+   </dd>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/PATO_0000052">http://purl.obolibrary.org/obo/PATO_0000052</a>
+   </dd>
+   <dd>
+    <a href="https://doi.org/10.1371/journal.pone.0112732">https://doi.org/10.1371/journal.pone.0112732</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md</a>
+   </dd>
+  </dl>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Characteristic" title="https://w3id.org/smn/Characteristic">Characteristic</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/MorphologicalCharacteristic" title="https://w3id.org/smn/MorphologicalCharacteristic">Morphological characteristic</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has sub-classes
@@ -6304,6 +6320,12 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/Characteristic">
   <h3>Characteristic<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/Characteristic</p>
+  <div class="comment">
+   <span class="markdown">An observable quality (property, characteristic) of a FeatureOfInterest.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Deprecated. Use sosa:ObservableProperty, the W3C term for an observable property.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -6312,18 +6334,34 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.1, exact wording.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
+   </dd>
+  </dl>
+  <dl>
+   <dt>
+    Is deprecated
+   </dt>
+   <dd>
+    true
+   </dd>
+  </dl>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
     <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    has sub-classes
-   </dt>
-   <dd>
-    <a href="#https://w3id.org/smn/Abundance" title="https://w3id.org/smn/Abundance">Abundance</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/BodyShape" title="https://w3id.org/smn/BodyShape">Body shape</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/Life-HistoryCharacteristic" title="https://w3id.org/smn/Life-HistoryCharacteristic">Life-history characteristic</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/MorphologicalCharacteristic" title="https://w3id.org/smn/MorphologicalCharacteristic">Morphological characteristic</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/SalmonLifeStage" title="https://w3id.org/smn/SalmonLifeStage">Salmon life stage</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -6455,7 +6493,7 @@ This section provides details for each class and property defined by DFO Salmon 
     Source
    </dt>
    <dd>
-    DFO Salmon Ontology release 0.0.8, term smn:Deme.
+    Definition from DFO Salmon Ontology release 0.0.8, which gives no outside source.
    </dd>
    <dd>
     <a href="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl">https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl</a>
@@ -6466,7 +6504,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has super-classes
    </dt>
    <dd>
-    <a href="#http://rs.tdwg.org/dwc/terms/Organism" title="http://rs.tdwg.org/dwc/terms/Organism">Organism</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/Entity" title="https://w3id.org/smn/Entity">Entity</a> <sup class="type-c" title="class">c</sup>, <a href="#http://rs.tdwg.org/dwc/terms/Organism" title="http://rs.tdwg.org/dwc/terms/Organism">Organism</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
@@ -6574,12 +6612,32 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/Entity">
   <h3>Entity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/Entity</p>
+  <div class="comment">
+   <span class="markdown">A feature of interest in the salmon domain, such as an individual salmon, a group of salmon, a habitat unit, a river or other place, or a stock or other reporting or management unit, whose characteristics are observed, measured or estimated.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.1, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The examples are the kinds of entity in smn.
+   </dd>
+   <dd>
+    <a href="https://docs.ogc.org/as/20-082r4/20-082r4.html">https://docs.ogc.org/as/20-082r4/20-082r4.html</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
    </dd>
   </dl>
   <dl class="description">
@@ -6593,7 +6651,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has sub-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/HabitatUnit" title="https://w3id.org/smn/HabitatUnit">Habitat unit</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/SalmonGroup" title="https://w3id.org/smn/SalmonGroup">Salmon group</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/SalmonIndividual" title="https://w3id.org/smn/SalmonIndividual">Salmon individual</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/Deme" title="https://w3id.org/smn/Deme">Deme</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/GeographicFeature" title="https://w3id.org/smn/GeographicFeature">Geographic feature</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/Population" title="https://w3id.org/smn/Population">Population</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/ReportingOrManagementStratum" title="https://w3id.org/smn/ReportingOrManagementStratum">Reporting or management stratum</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/SalmonGroup" title="https://w3id.org/smn/SalmonGroup">Salmon group</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/SalmonIndividual" title="https://w3id.org/smn/SalmonIndividual">Salmon individual</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -6602,6 +6660,9 @@ This section provides details for each class and property defined by DFO Salmon 
   <p><strong>IRI:</strong> https://w3id.org/smn/Escapement</p>
   <div class="comment">
    <span class="markdown">The number of mature salmon that pass through (or escape) fisheries and return to fresh water to spawn.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate.</span>
   </div>
   <dl class="definedBy">
    <dt>
@@ -6627,7 +6688,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has super-classes
    </dt>
    <dd>
-    <a href="#http://purl.obolibrary.org/obo/BFO_0000015" title="http://purl.obolibrary.org/obo/BFO_0000015">process</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/Abundance" title="https://w3id.org/smn/Abundance">Abundance</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -6703,6 +6764,51 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     true
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="https://w3id.org/smn/EscapementMeasurement">
+  <h3>Escapement measurement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/smn/EscapementMeasurement</p>
+  <div class="comment">
+   <span class="markdown">A measurement or estimate of escapement tied to a stock and a survey event.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Deprecated. Use smn:EscapementEstimate.</span>
+  </div>
+  <dl class="definedBy">
+   <dt>
+    Is defined by
+   </dt>
+   <dd>
+    <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    DFO Salmon Ontology release 0.0.2, term gcdfo:EscapementMeasurement.
+   </dd>
+   <dd>
+    <a href="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl">https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl</a>
+   </dd>
+  </dl>
+  <dl>
+   <dt>
+    Is deprecated
+   </dt>
+   <dd>
+    true
+   </dd>
+  </dl>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#http://purl.obolibrary.org/obo/IAO_0000109" title="http://purl.obolibrary.org/obo/IAO_0000109">measurement datum</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -6800,6 +6906,12 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="#https://w3id.org/smn/SurveyEvent" title="https://w3id.org/smn/SurveyEvent">Survey event</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#https://w3id.org/smn/hasEventType" title="https://w3id.org/smn/hasEventType">has event type</a> <sup class="type-op" title="object property">op</sup>
    </dd>
   </dl>
  </div>
@@ -6902,12 +7014,41 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/FishLength">
   <h3>Fish length<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/FishLength</p>
+  <div class="comment">
+   <span class="markdown">A morphological characteristic that is the straight-line length of a fish's body, measured parallel to its long axis between a defined anterior landmark on the head and a defined posterior landmark on the tail or caudal skeleton; the landmarks define the kind of fish length.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">A length of the whole body, so head length and eye diameter are not included.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from PATO:0000122 (length) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), from VT:0001256 (body length) in the Vertebrate Trait Ontology, release 2026-09-09, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, pages 62 to 65.
+   </dd>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/PATO_0000122">http://purl.obolibrary.org/obo/PATO_0000122</a>
+   </dd>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/VT_0001256">http://purl.obolibrary.org/obo/VT_0001256</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</a>
+   </dd>
+   <dd>
+    <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://www.fao.org/4/F0752E/F0752E03.htm">https://www.fao.org/4/F0752E/F0752E03.htm</a>
    </dd>
   </dl>
   <dl class="description">
@@ -6926,8 +7067,11 @@ This section provides details for each class and property defined by DFO Salmon 
   </dl>
  </div>
  <div class="entity" id="https://w3id.org/smn/FishLengthMeasurementType">
-  <h3>Fish length measurement type<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <h3>Fish length measurement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/FishLengthMeasurementType</p>
+  <div class="comment">
+   <span class="markdown">A measurement whose observed property is a kind of fish length, such as fork, standard or total length, whether of one fish or summarized over a group of fish.</span>
+  </div>
   <div class="comment">
    <span class="markdown">The used-procedure restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration: the specific length-method concepts are individuals in module 07's smn:MethodScheme, and someValuesFrom needs a class.</span>
   </div>
@@ -6937,6 +7081,20 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from the parent class and the observed-property restriction of this class. The act, its procedure and the property that it observes are as in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, sections 4.3.2.2 and 4.3.2.3.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
    </dd>
   </dl>
   <dl class="description">
@@ -7003,6 +7161,12 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/FishWeight">
   <h3>Fish weight<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/FishWeight</p>
+  <div class="comment">
+   <span class="markdown">A characteristic that is the mass of a fish, or of a group of fish taken together, conventionally reported as weight.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Covers one fish, or several fish weighed together. Record beside the weight whether the fish was whole or dressed.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -7011,12 +7175,32 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. The characteristic is mass: PATO:0000125 (mass) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and VT:0001259 (body mass) in the Vertebrate Trait Ontology, release 2026-09-09. That a mass is reported as a weight in everyday use is from the NIST Guide to the SI (NIST Special Publication 811), section 8.3.
+   </dd>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/PATO_0000125">http://purl.obolibrary.org/obo/PATO_0000125</a>
+   </dd>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/VT_0001259">http://purl.obolibrary.org/obo/VT_0001259</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8">https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8</a>
+   </dd>
+  </dl>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/MorphologicalCharacteristic" title="https://w3id.org/smn/MorphologicalCharacteristic">Morphological characteristic</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -7080,12 +7264,32 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/FishingType">
   <h3>Fishing type<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/FishingType</p>
+  <div class="comment">
+   <span class="markdown">An event type used to categorize events in which fish are caught, or an attempt is made to catch them, by the fishing method or gear used, such as seining.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Applies whatever the catch is for, such as harvest, test fishing, sampling of juveniles or spawners, or broodstock collection. It is not a fishery category: the sector, area and purpose of a fishery are recorded separately.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. It follows the definition of smn:EventType and that of fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), which includes attempts and sets no purpose.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md</a>
+   </dd>
+   <dd>
+    <a href="https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html">https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html</a>
    </dd>
   </dl>
   <dl class="description">
@@ -7096,22 +7300,45 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="#https://w3id.org/smn/EventType" title="https://w3id.org/smn/EventType">Event type</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
-    has sub-classes
+    has members
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/seiningEvent" title="https://w3id.org/smn/seiningEvent">Seining event</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/seiningEvent" title="https://w3id.org/smn/seiningEvent">Seining</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="https://w3id.org/smn/forkLength">
   <h3>Fork length<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/forkLength</p>
+  <div class="comment">
+   <span class="markdown">A fish length measured in a straight line from the tip of the snout (upper jaw), with the mouth closed, to the posterior edge of the median caudal fin rays at the centre of the tail fork.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from SALMON_00000128 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0).
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</a>
+   </dd>
+   <dd>
+    <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl">https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl</a>
+   </dd>
+   <dd>
+    <a href="https://www.fao.org/4/F0752E/F0752E03.htm">https://www.fao.org/4/F0752E/F0752E03.htm</a>
    </dd>
   </dl>
   <dl class="description">
@@ -7126,12 +7353,26 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/ForkLengthMeasurement">
   <h3>Fork-length measurement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/ForkLengthMeasurement</p>
+  <div class="comment">
+   <span class="markdown">A fish length measurement whose observed property is fork length.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:forkLength.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -7139,19 +7380,47 @@ This section provides details for each class and property defined by DFO Salmon 
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement type</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="https://w3id.org/smn/fusiform">
   <h3>Fusiform<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/fusiform</p>
+  <div class="comment">
+   <span class="markdown">A body shape that is spindle-like: wide in the middle and tapering toward both ends.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Deprecated. Use obo:PATO_0002400 (fusiform), the same shape in PATO, the Phenotype And Trait Ontology.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Adapted, with the wording changed, from PATO:0002400 (fusiform) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
+   </dd>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/PATO_0002400">http://purl.obolibrary.org/obo/PATO_0002400</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md</a>
+   </dd>
+  </dl>
+  <dl>
+   <dt>
+    Is deprecated
+   </dt>
+   <dd>
+    true
    </dd>
   </dl>
   <dl class="description">
@@ -7189,6 +7458,12 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/GeographicFeature">
   <h3>Geographic feature<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/GeographicFeature</p>
+  <div class="comment">
+   <span class="markdown">A discrete spatial phenomenon associated with a location relative to the Earth, whose boundary may be physical, declared or vague, such as a river, stream, lake, estuary, ocean area, hatchery site or survey area: the place itself, as distinct from a reporting or aggregation stratum defined over places.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">One area may be both a place and a reporting unit, such as a Pacific Fishery Management Area. Give it both types; do not choose one.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -7197,24 +7472,44 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. The first part is from OGC GeoSPARQL version 1.1, OGC 22-047r1, section 8.2.2, and from ISO 19101-1:2014 as quoted in the glossary of Spatial Data on the Web Best Practices, W3C Group Draft Note 19 September 2023. The last clause, which separates the place from a stratum, is written for smn.
+   </dd>
+   <dd>
+    <a href="https://docs.ogc.org/is/22-047r1/22-047r1.html">https://docs.ogc.org/is/22-047r1/22-047r1.html</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/geographic-feature.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/geographic-feature.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/sdw-bp/">https://www.w3.org/TR/sdw-bp/</a>
+   </dd>
+  </dl>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#http://www.opengis.net/ont/geosparql#Feature" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/Entity" title="https://w3id.org/smn/Entity">Entity</a> <sup class="type-c" title="class">c</sup>, <a href="#http://www.opengis.net/ont/geosparql#Feature" title="http://www.opengis.net/ont/geosparql#Feature">Feature</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has sub-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/IndicatorRiver" title="https://w3id.org/smn/IndicatorRiver">Indicator river</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/HabitatUnit" title="https://w3id.org/smn/HabitatUnit">Habitat unit</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/IndicatorRiver" title="https://w3id.org/smn/IndicatorRiver">Indicator river</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="https://w3id.org/smn/HabitatUnit">
   <h3>Habitat unit<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/HabitatUnit</p>
+  <div class="comment">
+   <span class="markdown">A geographic feature that is a relatively homogeneous part of a stream channel, classified by bed form, flow and water-surface slope, such as a pool, riffle, glide or cascade, used as a unit of stream habitat survey.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -7223,12 +7518,29 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. Adapted from Oregon Department of Fish and Wildlife 2023, Aquatic Inventories Program: Methods for Stream Habitat and Snorkel Surveys, page 13, and from Johnston, N.T. and Slaney, P.A. 1996, Fish Habitat Assessment Procedures, Watershed Restoration Technical Circular No. 8, British Columbia, page 39.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/habitat-unit.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/habitat-unit.md</a>
+   </dd>
+   <dd>
+    <a href="https://odfw-aqi.forestry.oregonstate.edu/sites/default/files/2023-03/hmethd23_2023%20Manual.pdf">https://odfw-aqi.forestry.oregonstate.edu/sites/default/files/2023-03/hmethd23_2023%20Manual.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://www.friendsofkootenaylake.ca/wp-content/uploads/2012/12/fishHabitatassessmentprocedures_1996.pdf">https://www.friendsofkootenaylake.ca/wp-content/uploads/2012/12/fishHabitatassessmentprocedures_1996.pdf</a>
+   </dd>
+  </dl>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Entity" title="https://w3id.org/smn/Entity">Entity</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/GeographicFeature" title="https://w3id.org/smn/GeographicFeature">Geographic feature</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -7337,12 +7649,29 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/IndividualMeasurement">
   <h3>Individual measurement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/IndividualMeasurement</p>
+  <div class="comment">
+   <span class="markdown">A measurement whose feature of interest is one individual organism, such as a sampled fish, or another single object that is not a group, stratum or sample of individuals, such as one habitat unit.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. It uses the contrast between one entity and many in the individual characteristic of OBOE, the Extensible Observation Ontology, version 1.1, and between smn:SalmonIndividual and smn:SalmonGroup.
+   </dd>
+   <dd>
+    <a href="http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl">http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -7439,6 +7768,9 @@ This section provides details for each class and property defined by DFO Salmon 
   <h3>Life-history characteristic<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/Life-HistoryCharacteristic</p>
   <div class="comment">
+   <span class="markdown">A characteristic that describes how salmon grow, survive, migrate, mature and reproduce over their life cycle, such as age and timing of seaward migration, length of freshwater or estuarine residence, time of return to fresh water, age at maturity, or fecundity.</span>
+  </div>
+  <div class="comment">
    <span class="markdown">A characteristic that can be observed, not a controlled value. Do not use this IRI as the vocabulary identifier for a coded life-history column: the values belong to module 07's smn:LifeHistoryTypeScheme and its two axis schemes, smn:JuvenileFreshwaterResidenceDurationScheme and smn:JuvenileRearingHabitatScheme, and a code list needs a skos:ConceptScheme, not an owl:Class (CONVENTIONS sections 3 and 4).</span>
   </div>
   <dl class="definedBy">
@@ -7449,18 +7781,41 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from ECOCORE:00000018 (life history), from the Medical Subject Heading D000071421 (Life History Traits), from Healey, M.C. 1991, Life history of chinook salmon (Oncorhynchus tshawytscha), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, pages 311-393, Figure 1, and from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 4.2.4.
+   </dd>
+   <dd>
+    <a href="http://id.nlm.nih.gov/mesh/D000071421">http://id.nlm.nih.gov/mesh/D000071421</a>
+   </dd>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/ECOCORE_00000018">http://purl.obolibrary.org/obo/ECOCORE_00000018</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/life-history-characteristic.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/life-history-characteristic.md</a>
+   </dd>
+   <dd>
+    <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/deltaflow/docs/exhibits/nmfs/spprt_docs/nmfs_exh4_healey_1991.pdf">https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/deltaflow/docs/exhibits/nmfs/spprt_docs/nmfs_exh4_healey_1991.pdf</a>
+   </dd>
+  </dl>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Characteristic" title="https://w3id.org/smn/Characteristic">Characteristic</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has sub-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Run" title="https://w3id.org/smn/Run">Run</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/Run" title="https://w3id.org/smn/Run">Run timing</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -7720,7 +8075,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has sub-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/AggregatedMeasurement" title="https://w3id.org/smn/AggregatedMeasurement">Aggregated measurement</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement type</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/IndividualMeasurement" title="https://w3id.org/smn/IndividualMeasurement">Individual measurement</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/ModelMeasurement" title="https://w3id.org/smn/ModelMeasurement">Model measurement</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/AggregatedMeasurement" title="https://w3id.org/smn/AggregatedMeasurement">Aggregated measurement</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/IndividualMeasurement" title="https://w3id.org/smn/IndividualMeasurement">Individual measurement</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/ModelMeasurement" title="https://w3id.org/smn/ModelMeasurement">Model measurement</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in range of
@@ -7755,7 +8110,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has sub-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/EscapementEstimate" title="https://w3id.org/smn/EscapementEstimate">Escapement estimate</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/ExploitationRate" title="https://w3id.org/smn/ExploitationRate">Exploitation rate</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/ObservedRateOrAbundance" title="https://w3id.org/smn/ObservedRateOrAbundance">Observed rate or abundance</a> <sup class="type-c" title="class">c</sup>, <a href="#http://purl.dataone.org/odo/SALMON_00000479" title="http://purl.dataone.org/odo/SALMON_00000479">Salmon escapement count</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/TargetOrLimitRateOrAbundance" title="https://w3id.org/smn/TargetOrLimitRateOrAbundance">Target or limit rate or abundance</a> <sup class="type-c" title="class">c</sup>, <a href="#http://purl.dataone.org/odo/ECSO_00002050" title="http://purl.dataone.org/odo/ECSO_00002050">year of measurement</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/EscapementEstimate" title="https://w3id.org/smn/EscapementEstimate">Escapement estimate</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/EscapementMeasurement" title="https://w3id.org/smn/EscapementMeasurement">Escapement measurement</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/ExploitationRate" title="https://w3id.org/smn/ExploitationRate">Exploitation rate</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/ObservedRateOrAbundance" title="https://w3id.org/smn/ObservedRateOrAbundance">Observed rate or abundance</a> <sup class="type-c" title="class">c</sup>, <a href="#http://purl.dataone.org/odo/SALMON_00000479" title="http://purl.dataone.org/odo/SALMON_00000479">Salmon escapement count</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/TargetOrLimitRateOrAbundance" title="https://w3id.org/smn/TargetOrLimitRateOrAbundance">Target or limit rate or abundance</a> <sup class="type-c" title="class">c</sup>, <a href="#http://purl.dataone.org/odo/ECSO_00002050" title="http://purl.dataone.org/odo/ECSO_00002050">year of measurement</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
@@ -7840,12 +8195,35 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/ModelMeasurement">
   <h3>Model measurement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/ModelMeasurement</p>
+  <div class="comment">
+   <span class="markdown">A measurement whose result is inferred through a statistical or mechanistic model with assumptions or parameters beyond the arithmetic combination or summarization of its input observations, such as a regression prediction, a forecast or a simulation.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">A count raised by a supplied expansion factor is not a model measurement. If the factor or the total is itself estimated by fitting a model, as in mark-recapture or trap-efficiency analysis, it is. One measurement can be both aggregated and modelled.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), sections 3.15 and 8.2.2, allows an algorithm as the observer and counts a forecast or simulation as an observation, and it draws no line between them and other observations (Annex D.2.4), so the line is a choice made here. The comment is composed from the DFO Salmon Ontology definitions of gcdfo:ExpansionMathematicalOperations and gcdfo:CalibratedTimeSeries.
+   </dd>
+   <dd>
+    <a href="https://docs.ogc.org/as/20-082r4/20-082r4.html">https://docs.ogc.org/as/20-082r4/20-082r4.html</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl">https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</a>
    </dd>
   </dl>
   <dl class="description">
@@ -7860,6 +8238,12 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/MorphologicalCharacteristic">
   <h3>Morphological characteristic<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/MorphologicalCharacteristic</p>
+  <div class="comment">
+   <span class="markdown">A characteristic that an organism or one of its parts has by virtue of its size, shape or structure, such as the fork length or the body shape of a fish.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Size, shape and structure only. Weight is not included: smn:FishWeight is a separate characteristic.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -7868,36 +8252,32 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
-  <dl class="description">
+  <dl class="definedBy">
    <dt>
-    has super-classes
+    Source
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Characteristic" title="https://w3id.org/smn/Characteristic">Characteristic</a> <sup class="type-c" title="class">c</sup>
+    Adapted, with the wording changed, from PATO:0000051 (morphology) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).
    </dd>
-   <dt>
-    has sub-classes
-   </dt>
    <dd>
-    <a href="#https://w3id.org/smn/FishLength" title="https://w3id.org/smn/FishLength">Fish length</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/FishWeight" title="https://w3id.org/smn/FishWeight">Fish weight</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://purl.obolibrary.org/obo/PATO_0000051">http://purl.obolibrary.org/obo/PATO_0000051</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md</a>
    </dd>
   </dl>
- </div>
- <div class="entity" id="http://purl.obolibrary.org/obo/NCBITaxon_8018">
-  <h3>N C B I Taxon 8018<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> http://purl.obolibrary.org/obo/NCBITaxon_8018</p>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="http://purl.obolibrary.org/obo/NCBITaxon_8015" target="_blank" title="http://purl.obolibrary.org/obo/NCBITaxon_8015">N C B I Taxon 8015</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has sub-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/NCBITaxon_8018" title="https://w3id.org/smn/NCBITaxon_8018">Oncorhynchus keta proxy class</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/BodyShape" title="https://w3id.org/smn/BodyShape">Body shape</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/FishLength" title="https://w3id.org/smn/FishLength">Fish length</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -7922,12 +8302,32 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/Observation">
   <h3>Observation<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/Observation</p>
+  <div class="comment">
+   <span class="markdown">An act of carrying out a procedure to estimate or calculate the value of a property of a feature of interest, performed in salmon monitoring, assessment or research.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.2, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.13.
+   </dd>
+   <dd>
+    <a href="https://docs.ogc.org/as/20-082r4/20-082r4.html">https://docs.ogc.org/as/20-082r4/20-082r4.html</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
    </dd>
   </dl>
   <dl class="description">
@@ -8527,12 +8927,23 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/NCBITaxon_8018">
   <h3>Oncorhynchus keta proxy class<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/NCBITaxon_8018</p>
+  <div class="comment">
+   <span class="markdown">Deprecated. Use obo:NCBITaxon_8018 (Oncorhynchus keta, chum salmon).</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl>
+   <dt>
+    Is deprecated
+   </dt>
+   <dd>
+    true
    </dd>
   </dl>
   <dl class="description">
@@ -8540,19 +8951,30 @@ This section provides details for each class and property defined by DFO Salmon 
     has super-classes
    </dt>
    <dd>
-    <a href="#http://purl.obolibrary.org/obo/NCBITaxon_8018" title="http://purl.obolibrary.org/obo/NCBITaxon_8018">N C B I Taxon 8018</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://purl.obolibrary.org/obo/NCBITaxon_8018" target="_blank" title="http://purl.obolibrary.org/obo/NCBITaxon_8018">N C B I Taxon 8018</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="https://w3id.org/smn/orbitalLength">
   <h3>Orbital length<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/orbitalLength</p>
+  <div class="comment">
+   <span class="markdown">Deprecated. This term was published with no recorded meaning and must not be used for new data. Use the fish length that was measured, named by its two landmarks, or smn:FishLength if no specific term exists.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl>
+   <dt>
+    Is deprecated
+   </dt>
+   <dd>
+    true
    </dd>
   </dl>
   <dl class="description">
@@ -8597,7 +9019,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has sub-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Deme" title="https://w3id.org/smn/Deme">Deme</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/Population" title="https://w3id.org/smn/Population">Population</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/Deme" title="https://w3id.org/smn/Deme">Deme</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/Population" title="https://w3id.org/smn/Population">Population</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/SalmonIndividual" title="https://w3id.org/smn/SalmonIndividual">Salmon individual</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -8752,7 +9174,7 @@ This section provides details for each class and property defined by DFO Salmon 
     Source
    </dt>
    <dd>
-    DFO Salmon Ontology release 0.0.8, term smn:Population.
+    Definition from DFO Salmon Ontology release 0.0.8, which gives no outside source.
    </dd>
    <dd>
     <a href="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl">https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl</a>
@@ -8763,7 +9185,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has super-classes
    </dt>
    <dd>
-    <a href="#http://rs.tdwg.org/dwc/terms/Organism" title="http://rs.tdwg.org/dwc/terms/Organism">Organism</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/Entity" title="https://w3id.org/smn/Entity">Entity</a> <sup class="type-c" title="class">c</sup>, <a href="#http://rs.tdwg.org/dwc/terms/Organism" title="http://rs.tdwg.org/dwc/terms/Organism">Organism</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
@@ -8797,6 +9219,9 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="http://www.w3.org/ns/sosa/Procedure">
   <h3>Procedure<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> http://www.w3.org/ns/sosa/Procedure</p>
+  <div class="comment">
+   <span class="markdown">Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class.</span>
+  </div>
   <dl class="description">
    <dt>
     is in range of
@@ -8831,7 +9256,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has sub-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Escapement" title="https://w3id.org/smn/Escapement">Escapement</a> <sup class="type-c" title="class">c</sup>, <a href="#http://rs.tdwg.org/dwc/terms/Event" title="http://rs.tdwg.org/dwc/terms/Event">Event</a> <sup class="type-c" title="class">c</sup>, <a href="#http://rs.tdwg.org/dwc/terms/Identification" title="http://rs.tdwg.org/dwc/terms/Identification">Identification</a> <sup class="type-c" title="class">c</sup>, <a href="#http://rs.tdwg.org/dwc/terms/Occurrence" title="http://rs.tdwg.org/dwc/terms/Occurrence">Occurrence</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/StockAssessment" title="https://w3id.org/smn/StockAssessment">Stock assessment</a> <sup class="type-c" title="class">c</sup>
+    <a href="#http://rs.tdwg.org/dwc/terms/Event" title="http://rs.tdwg.org/dwc/terms/Event">Event</a> <sup class="type-c" title="class">c</sup>, <a href="#http://rs.tdwg.org/dwc/terms/Identification" title="http://rs.tdwg.org/dwc/terms/Identification">Identification</a> <sup class="type-c" title="class">c</sup>, <a href="#http://rs.tdwg.org/dwc/terms/Occurrence" title="http://rs.tdwg.org/dwc/terms/Occurrence">Occurrence</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/StockAssessment" title="https://w3id.org/smn/StockAssessment">Stock assessment</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -9537,7 +9962,7 @@ This section provides details for each class and property defined by DFO Salmon 
     has super-classes
    </dt>
    <dd>
-    <a href="#http://purl.obolibrary.org/obo/IAO_0000030" title="http://purl.obolibrary.org/obo/IAO_0000030">information content entity</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/Entity" title="https://w3id.org/smn/Entity">Entity</a> <sup class="type-c" title="class">c</sup>, <a href="#http://purl.obolibrary.org/obo/IAO_0000030" title="http://purl.obolibrary.org/obo/IAO_0000030">information content entity</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     has sub-classes
@@ -9583,14 +10008,40 @@ This section provides details for each class and property defined by DFO Salmon 
   </dl>
  </div>
  <div class="entity" id="https://w3id.org/smn/Run">
-  <h3>Run<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <h3>Run timing<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/Run</p>
+  <div class="comment">
+   <span class="markdown">A life-history characteristic: the time of year during which adult salmon enter fresh water on their spawning migration, conventionally named by season (spring, summer, fall or winter).</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">This term is a time of year. It is not the returning fish, not a named run group such as a spring run, and not the date when fish pass a point in the sea.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Adapted from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 8.7, page 50, from the field Run in the enhancement data dictionary of Fisheries and Oceans Canada (Salmonid Enhancement Program, IFMP Post Season Report 2024, field definitions), and from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/run.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/run.md</a>
+   </dd>
+   <dd>
+    <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm">https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm</a>
+   </dd>
+   <dd>
+    <a href="https://www.pac.dfo-mpo.gc.ca/sep-pmvs/data-donnees/SCNC-IFMP-PSR-2024-eng_files/sheet001.htm">https://www.pac.dfo-mpo.gc.ca/sep-pmvs/data-donnees/SCNC-IFMP-PSR-2024-eng_files/sheet001.htm</a>
    </dd>
   </dl>
   <dl class="description">
@@ -9628,12 +10079,35 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/SalmonGroup">
   <h3>Salmon group<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/SalmonGroup</p>
+  <div class="comment">
+   <span class="markdown">An entity that is a set of salmon considered together as one subject of observation, whatever the basis of membership, such as a release group, the juvenile salmon of one area and period, or the fish of a population or of a stock.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">A group defined by place, period or origin is still a group when the number of fish found is zero or one. A set of fish taken as a sample is also a salmon group. When it was taken to represent a larger group, type it sosa:Sample as well and link it with sosa:isSampleOf.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. One subject of observation is the feature of interest of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The species in the comment are those of release field 12 of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026); that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology.
+   </dd>
+   <dd>
+    <a href="https://docs.ogc.org/as/20-082r4/20-082r4.html">https://docs.ogc.org/as/20-082r4/20-082r4.html</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf">https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</a>
    </dd>
   </dl>
   <dl class="description">
@@ -9654,6 +10128,12 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/SalmonIndividual">
   <h3>Salmon individual<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/SalmonIndividual</p>
+  <div class="comment">
+   <span class="markdown">An entity that is a single organism, one individual member of a salmon species, at any stage from the fertilized egg onward and living or dead, such as a fish that is caught, tagged, measured, sampled or recovered, as distinct from a group of salmon or from a sample (such as a scale, tissue or snout) taken from one.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Salmon here means the species coded in the PSC coded-wire-tag format: Chinook, coho, steelhead (Oncorhynchus mykiss), sockeye, chum, pink, masu, cutthroat and Atlantic salmon. The species link for steelhead is Oncorhynchus mykiss.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -9662,24 +10142,64 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed, with dwc:Organism in the Darwin Core List of Terms (TDWG) and with the release stages and recoveries of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapters 2 and 3. No source read draws the line at the fertilized egg. The species in the comment are those of release field 12 of the same format; that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology.
+   </dd>
+   <dd>
+    <a href="https://dwc.tdwg.org/list/">https://dwc.tdwg.org/list/</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf">https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf</a>
+   </dd>
+  </dl>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Entity" title="https://w3id.org/smn/Entity">Entity</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/Entity" title="https://w3id.org/smn/Entity">Entity</a> <sup class="type-c" title="class">c</sup>, <a href="#http://rs.tdwg.org/dwc/terms/Organism" title="http://rs.tdwg.org/dwc/terms/Organism">Organism</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="https://w3id.org/smn/SalmonLifeStage">
   <h3>Salmon life stage<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/SalmonLifeStage</p>
+  <div class="comment">
+   <span class="markdown">A characteristic of a salmon or group of salmon, as observed at a given time, that assigns it to one of the conventional categories into which the salmon life cycle is divided by body form, development, reproductive potential or age, such as egg, alevin, fry, yearling or adult.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Life stage does not include maturity classes based on years at sea, such as jack. The values are SKOS concepts, such as smn:alevin, and not subclasses of this class.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG).
+   </dd>
+   <dd>
+    <a href="https://dwc.tdwg.org/list/">https://dwc.tdwg.org/list/</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/salmon-life-stage.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/salmon-life-stage.md</a>
+   </dd>
+   <dd>
+    <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf</a>
    </dd>
   </dl>
   <dl class="description">
@@ -9687,25 +10207,42 @@ This section provides details for each class and property defined by DFO Salmon 
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/Characteristic" title="https://w3id.org/smn/Characteristic">Characteristic</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    has sub-classes
-   </dt>
-   <dd>
-    <a href="#https://w3id.org/smn/alevin" title="https://w3id.org/smn/alevin">Alevin</a> <sup class="type-c" title="class">c</sup>
+    <a href="http://www.w3.org/ns/sosa/ObservableProperty" target="_blank" title="http://www.w3.org/ns/sosa/ObservableProperty">Observable Property</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
  <div class="entity" id="https://w3id.org/smn/SalmonPopulationGroup">
   <h3>Salmon population group<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/SalmonPopulationGroup</p>
+  <div class="comment">
+   <span class="markdown">A salmon group whose membership follows biological population structure, such as reproductive isolation, shared spawning place and season, or genetic and phenotypic similarity: the fish of a deme, of a population, or of an aggregate of one or more populations that an agency has delineated on biological criteria, such as a conservation unit or evolutionarily significant unit.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from Fisheries and Oceans Canada 2005, Canada's Policy for Conservation of Wild Pacific Salmon, pages 10 and 12, from McElhany, P., Ruckelshaus, M.H., Ford, M.J., Wainwright, T.C. and Bjorkstedt, E.P. 2000, Viable salmonid populations and the recovery of evolutionarily significant units, NOAA Tech. Memo. NMFS-NWFSC-42, and from National Marine Fisheries Service 1991, Policy on Applying the Definition of Species Under the Endangered Species Act to Pacific Salmon, Federal Register 56:58612.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/population-groups-and-stock-units.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/population-groups-and-stock-units.md</a>
+   </dd>
+   <dd>
+    <a href="https://media.fisheries.noaa.gov/dam-migration/02-102.pdf">https://media.fisheries.noaa.gov/dam-migration/02-102.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://repository.library.noaa.gov/view/noaa/3139">https://repository.library.noaa.gov/view/noaa/3139</a>
+   </dd>
+   <dd>
+    <a href="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf">https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf</a>
    </dd>
   </dl>
   <dl class="description">
@@ -9720,12 +10257,23 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/SalmonStockUnit">
   <h3>Salmon stock unit<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/SalmonStockUnit</p>
+  <div class="comment">
+   <span class="markdown">Deprecated. For the fish, use smn:SalmonGroup. For the assessment or management unit, use smn:Stock.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl>
+   <dt>
+    Is deprecated
+   </dt>
+   <dd>
+    true
    </dd>
   </dl>
   <dl class="description">
@@ -9776,32 +10324,6 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="#http://www.w3.org/ns/sosa/Sampling" title="http://www.w3.org/ns/sosa/Sampling">Sampling</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#https://w3id.org/smn/hasEventType" title="https://w3id.org/smn/hasEventType">has event type</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-  </dl>
- </div>
- <div class="entity" id="https://w3id.org/smn/seiningEvent">
-  <h3>Seining event<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/smn/seiningEvent</p>
-  <dl class="definedBy">
-   <dt>
-    Is defined by
-   </dt>
-   <dd>
-    <a href="https://w3id.org/smn">https://w3id.org/smn</a>
-   </dd>
-  </dl>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd>
-    <a href="#https://w3id.org/smn/FishingType" title="https://w3id.org/smn/FishingType">Fishing type</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -9980,12 +10502,35 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/standardLength">
   <h3>Standard length<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/standardLength</p>
+  <div class="comment">
+   <span class="markdown">A fish length measured in a straight line from the anterior tip of the snout to the posterior end of the vertebral column at the hypural plate, so excluding the caudal fin.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it.
+   </dd>
+   <dd>
+    <a href="http://purl.obolibrary.org/obo/UBERON_2000364">http://purl.obolibrary.org/obo/UBERON_2000364</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</a>
+   </dd>
+   <dd>
+    <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://www.fao.org/4/F0752E/F0752E03.htm">https://www.fao.org/4/F0752E/F0752E03.htm</a>
    </dd>
   </dl>
   <dl class="description">
@@ -10000,6 +10545,9 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/StandardLengthMeasurement">
   <h3>Standard length measurement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/StandardLengthMeasurement</p>
+  <div class="comment">
+   <span class="markdown">A fish length measurement whose observed property is standard length.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -10008,12 +10556,23 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</a>
+   </dd>
+  </dl>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement type</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -10402,12 +10961,41 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/totalLength">
   <h3>Total length<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/totalLength</p>
+  <div class="comment">
+   <span class="markdown">A fish length measured in a straight line from the anterior tip of the snout to the tips of the longest caudal fin rays.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Agencies handle the tail lobes in different ways: the dorsal, the ventral or the longer lobe, in a natural position or drawn to the midline. The value depends on that choice, so record it with the method.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, from SALMON_00000134 and SALMON_00000638 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), and from Pahlke, K.A. 1989, Length conversion equations for sockeye, chinook, chum, and coho salmon in Southeast Alaska, ADF&amp;G Fishery Research Bulletin 89-02.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md</a>
+   </dd>
+   <dd>
+    <a href="https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf">https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl">https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl</a>
+   </dd>
+   <dd>
+    <a href="https://www.adfg.alaska.gov/fedaidpdfs/frb.1989.02.pdf">https://www.adfg.alaska.gov/fedaidpdfs/frb.1989.02.pdf</a>
+   </dd>
+   <dd>
+    <a href="https://www.fao.org/4/F0752E/F0752E03.htm">https://www.fao.org/4/F0752E/F0752E03.htm</a>
    </dd>
   </dl>
   <dl class="description">
@@ -10422,6 +11010,9 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/TotalLengthMeasurement">
   <h3>Total length measurement<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/TotalLengthMeasurement</p>
+  <div class="comment">
+   <span class="markdown">A fish length measurement whose observed property is total length.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -10430,12 +11021,23 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:totalLength.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md</a>
+   </dd>
+  </dl>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement type</a> <sup class="type-c" title="class">c</sup>
+    <a href="#https://w3id.org/smn/FishLengthMeasurementType" title="https://w3id.org/smn/FishLengthMeasurementType">Fish length measurement</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -10706,12 +11308,40 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/basedOn">
   <h3>based on<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/basedOn</p>
+  <div class="comment">
+   <span class="markdown">Relates an aggregated measurement to the procedure used to derive its summarized value, such as an enumeration method, a method used to enumerate or count salmon in the field.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Deprecated. Use sosa:usedProcedure, the W3C term for the procedure used in making an observation.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed. It is modelled on sosa:usedProcedure in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.2, and repeats the definition of smn:EnumerationMethod, which is from DFO Salmon Ontology release 0.0.2, term gcdfo:EnumerationMethod.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
+   </dd>
+  </dl>
+  <dl>
+   <dt>
+    Is deprecated
+   </dt>
+   <dd>
+    true
    </dd>
   </dl>
   <div class="description">
@@ -10734,12 +11364,40 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/characteristicFor">
   <h3>characteristic for<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/characteristicFor</p>
+  <div class="comment">
+   <span class="markdown">Relation between a Property and the entity it belongs to.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Deprecated. Use ssn:isPropertyOf, the W3C term for the relation from a property to the entity it belongs to.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.6, exact wording.
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
+   </dd>
+  </dl>
+  <dl>
+   <dt>
+    Is deprecated
+   </dt>
+   <dd>
+    true
    </dd>
   </dl>
   <div class="description">
@@ -10815,7 +11473,7 @@ This section provides details for each class and property defined by DFO Salmon 
     Source
    </dt>
    <dd>
-    DFO Salmon Ontology release 0.0.8, term smn:demeOf.
+    Definition from DFO Salmon Ontology release 0.0.8, which gives no outside source.
    </dd>
    <dd>
     <a href="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl">https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl</a>
@@ -10978,6 +11636,14 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Definition written for the Salmon Domain Ontology; see docs/adr/0006.
+   </dd>
+  </dl>
   <div class="description">
    <dl>
     <dt>
@@ -11008,7 +11674,7 @@ This section provides details for each class and property defined by DFO Salmon 
     Source
    </dt>
    <dd>
-    DFO Salmon Ontology release 0.0.8, term smn:hasDeme.
+    Definition from DFO Salmon Ontology release 0.0.8, which gives no outside source.
    </dd>
    <dd>
     <a href="https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl">https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl</a>
@@ -11046,6 +11712,9 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/hasEventType">
   <h3>has event type<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/hasEventType</p>
+  <div class="comment">
+   <span class="markdown">Relates an event, such as a sampling, survey or fishery event, to the event type that categorizes it by operational type, for example seining.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -11054,13 +11723,27 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from the definition of smn:EventType. The pattern is that of dwciri:eventType in the Darwin Core List of Terms (TDWG).
+   </dd>
+   <dd>
+    <a href="https://dwc.tdwg.org/list/">https://dwc.tdwg.org/list/</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/sampling-event-has-event-type.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/sampling-event-has-event-type.md</a>
+   </dd>
+  </dl>
   <div class="description">
    <dl>
     <dt>
      has domain
     </dt>
     <dd>
-     <a href="#https://w3id.org/smn/SamplingEvent" title="https://w3id.org/smn/SamplingEvent">Sampling event</a> <sup class="type-c" title="class">c</sup>
+     <a href="#http://rs.tdwg.org/dwc/terms/Event" title="http://rs.tdwg.org/dwc/terms/Event">Event</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -11136,6 +11819,14 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Definition written for the Salmon Domain Ontology; see docs/adr/0004.
+   </dd>
+  </dl>
   <div class="description">
    <dl>
     <dt>
@@ -11162,6 +11853,14 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Definition written for the Salmon Domain Ontology; see docs/adr/0004.
    </dd>
   </dl>
   <div class="description">
@@ -11192,6 +11891,14 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Definition written for the Salmon Domain Ontology; see docs/adr/0005.
+   </dd>
+  </dl>
   <div class="description">
    <dl>
     <dt>
@@ -11206,6 +11913,12 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/hasMeasurement">
   <h3>has measurement<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/hasMeasurement</p>
+  <div class="comment">
+   <span class="markdown">Relates an entity that is a feature of interest, such as a fish, a group of fish or a habitat unit, to a measurement made of one of its characteristics.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">OBOE, the Extensible Observation Ontology, has a different property of the same name. Its hasMeasurement starts from an observation; this one starts from the entity that was measured.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -11214,8 +11927,31 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
    </dd>
   </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Adapted from sosa:isFeatureOfInterestOf in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.3, narrowed to measurements. The comment is about OBOE, the Extensible Observation Ontology, version 1.1.
+   </dd>
+   <dd>
+    <a href="http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl">http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
+   </dd>
+  </dl>
   <div class="description">
    <dl>
+    <dt>
+     has super-properties
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/ns/sosa/isFeatureOfInterestOf" target="_blank" title="http://www.w3.org/ns/sosa/isFeatureOfInterestOf">is Feature Of Interest Of</a> <sup class="type-op" title="object property">op</sup>
+    </dd>
     <dt>
      has domain
     </dt>
@@ -11658,12 +12394,38 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/observedTaxonFamily">
   <h3>observed taxon family<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/observedTaxonFamily</p>
+  <div class="comment">
+   <span class="markdown">Relates an observation to the family in which the taxon assigned to the observed organism or organisms is classified, given as a reference to that family in a named taxonomic authority; the value refers to the taxon and is not an instance of it.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017.
+   </dd>
+   <dd>
+    <a href="https://dwc.tdwg.org/cm/">https://dwc.tdwg.org/cm/</a>
+   </dd>
+   <dd>
+    <a href="https://dwc.tdwg.org/list/">https://dwc.tdwg.org/list/</a>
+   </dd>
+   <dd>
+    <a href="https://dwc.tdwg.org/rdf/">https://dwc.tdwg.org/rdf/</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
    </dd>
   </dl>
   <div class="description">
@@ -11680,12 +12442,41 @@ This section provides details for each class and property defined by DFO Salmon 
  <div class="entity" id="https://w3id.org/smn/observedTaxonSpecies">
   <h3>observed taxon species<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/smn/observedTaxonSpecies</p>
+  <div class="comment">
+   <span class="markdown">Relates an observation to the species-rank taxon assigned to the observed organism or organisms, given as a reference to that species in a named taxonomic authority; the value refers to the taxon and is not an instance of it.</span>
+  </div>
+  <div class="comment">
+   <span class="markdown">Records coded as steelhead refer to Oncorhynchus mykiss.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
    </dt>
    <dd>
     <a href="https://w3id.org/smn">https://w3id.org/smn</a>
+   </dd>
+  </dl>
+  <dl class="definedBy">
+   <dt>
+    Source
+   </dt>
+   <dd>
+    Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017.
+   </dd>
+   <dd>
+    <a href="https://dwc.tdwg.org/cm/">https://dwc.tdwg.org/cm/</a>
+   </dd>
+   <dd>
+    <a href="https://dwc.tdwg.org/list/">https://dwc.tdwg.org/list/</a>
+   </dd>
+   <dd>
+    <a href="https://dwc.tdwg.org/rdf/">https://dwc.tdwg.org/rdf/</a>
+   </dd>
+   <dd>
+    <a href="https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md">https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md</a>
+   </dd>
+   <dd>
+    <a href="https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/">https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/</a>
    </dd>
   </dl>
   <div class="description">
@@ -12184,7 +12975,9 @@ This section provides details for each class and property defined by DFO Salmon 
 <details><summary><u>Modified classes</u></summary>
 <ul><li><a href="#http://www.w3.org/ns/sosa/Procedure">http://www.w3.org/ns/sosa/Procedure</a>
 <ul>
-<li>Added: rdfs:seeAlso https://rs.tdwg.org/dwc/dp/terms/Protocol</li>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/samplingProtocol</li>
+<li>Added: rdfs:seeAlso http://rs.tdwg.org/dwc/terms/Protocol</li>
+<li>Added: rdfs:comment "Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class."@en</li>
 </ul>
 </li>
 <li><a href="#FisheriesReferencePointLower">https://w3id.org/gcdfo/salmon#FisheriesReferencePointLower</a>
@@ -12277,8 +13070,18 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/Deme">https://w3id.org/smn/Deme</a>
 <ul>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "DFO Salmon Ontology release 0.0.8, term smn:Deme."@en</li>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Definition from DFO Salmon Ontology release 0.0.8, which gives no outside source."@en</li>
 <li>Added: <http://purl.org/dc/terms/source> https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl</li>
+<li>Added: SubClass of https://w3id.org/smn/Entity</li>
+</ul>
+</li>
+<li><a href="#https://w3id.org/smn/Escapement">https://w3id.org/smn/Escapement</a>
+<ul>
+<li>Added: SubClass of https://w3id.org/smn/Abundance</li>
+<li>Added: rdfs:comment "The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate."@en</li>
+</ul>
+<ul>
+<li>Deleted: SubClass of http://purl.obolibrary.org/obo/BFO_0000015</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/EscapementEstimate">https://w3id.org/smn/EscapementEstimate</a>
@@ -12352,8 +13155,9 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/Population">https://w3id.org/smn/Population</a>
 <ul>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "DFO Salmon Ontology release 0.0.8, term smn:Population."@en</li>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Definition from DFO Salmon Ontology release 0.0.8, which gives no outside source."@en</li>
 <li>Added: <http://purl.org/dc/terms/source> https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl</li>
+<li>Added: SubClass of https://w3id.org/smn/Entity</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/ReferencePoint">https://w3id.org/smn/ReferencePoint</a>
@@ -12371,14 +13175,13 @@ This section provides details for each class and property defined by DFO Salmon 
 <ul>
 <li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "DFO Salmon Ontology release 0.0.2, term gcdfo:ReportingOrManagementStratum."@en</li>
 <li>Added: <http://purl.org/dc/terms/source> https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl</li>
-<li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/FeatureOfInterest</li>
+<li>Added: SubClass of https://w3id.org/smn/Entity</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/Stock">https://w3id.org/smn/Stock</a>
 <ul>
 <li>Added: <http://purl.obolibrary.org/obo/IAO_0000115> "An operationally defined grouping of salmon used for assessment and management purposes."@en</li>
 <li>Added: rdfs:comment "DFO profile note: before December 2026 this ontology worded the definition as: An operationally-defined grouping of salmon used for assessment and management purposes. A stock is a management unit or reporting stratum, not a biological organism."@en</li>
-<li>Added: rdfs:seeAlso http://www.w3.org/ns/sosa/FeatureOfInterest</li>
 </ul>
 <ul>
 <li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000115> "An operationally-defined grouping of salmon used for assessment and management purposes. A stock is a management unit or reporting stratum, not a biological organism."@en</li>
@@ -12422,12 +13225,9 @@ This section provides details for each class and property defined by DFO Salmon 
 </ul>
 </li>
 </ul></details><details><summary><u>Added classes</u></summary>
-<ul><li><a href="#http://purl.obolibrary.org/obo/NCBITaxon_8015">http://purl.obolibrary.org/obo/NCBITaxon_8015</a>
+<ul><li><a href="#http://purl.dataone.org/odo/SALMON_00000520">http://purl.dataone.org/odo/SALMON_00000520</a>
 </li>
 <li><a href="#http://purl.obolibrary.org/obo/NCBITaxon_8018">http://purl.obolibrary.org/obo/NCBITaxon_8018</a>
-<ul>
-<li>Added: SubClass of http://purl.obolibrary.org/obo/NCBITaxon_8015</li>
-</ul>
 </li>
 <li><a href="#http://purl.obolibrary.org/obo/NCIT_C54154">http://purl.obolibrary.org/obo/NCIT_C54154</a>
 </li>
@@ -12497,7 +13297,7 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/Abundance">https://w3id.org/smn/Abundance</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/Characteristic</li>
+<li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/AggregatedMeasurement">https://w3id.org/smn/AggregatedMeasurement</a>
@@ -12507,7 +13307,7 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/BodyShape">https://w3id.org/smn/BodyShape</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/Characteristic</li>
+<li>Added: SubClass of https://w3id.org/smn/MorphologicalCharacteristic</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/CatchAbundance">https://w3id.org/smn/CatchAbundance</a>
@@ -12531,6 +13331,11 @@ This section provides details for each class and property defined by DFO Salmon 
 <li>Added: SubClass of https://w3id.org/iadopt/ont/Entity</li>
 </ul>
 </li>
+<li><a href="#https://w3id.org/smn/EscapementMeasurement">https://w3id.org/smn/EscapementMeasurement</a>
+<ul>
+<li>Added: SubClass of http://purl.obolibrary.org/obo/IAO_0000109</li>
+</ul>
+</li>
 <li><a href="#https://w3id.org/smn/EventType">https://w3id.org/smn/EventType</a>
 </li>
 <li><a href="#https://w3id.org/smn/FishLength">https://w3id.org/smn/FishLength</a>
@@ -12545,7 +13350,7 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/FishWeight">https://w3id.org/smn/FishWeight</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/MorphologicalCharacteristic</li>
+<li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/FishingType">https://w3id.org/smn/FishingType</a>
@@ -12561,11 +13366,12 @@ This section provides details for each class and property defined by DFO Salmon 
 <li><a href="#https://w3id.org/smn/GeographicFeature">https://w3id.org/smn/GeographicFeature</a>
 <ul>
 <li>Added: SubClass of http://www.opengis.net/ont/geosparql#Feature</li>
+<li>Added: SubClass of https://w3id.org/smn/Entity</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/HabitatUnit">https://w3id.org/smn/HabitatUnit</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/Entity</li>
+<li>Added: SubClass of https://w3id.org/smn/GeographicFeature</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/IndividualMeasurement">https://w3id.org/smn/IndividualMeasurement</a>
@@ -12575,7 +13381,7 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/Life-HistoryCharacteristic">https://w3id.org/smn/Life-HistoryCharacteristic</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/Characteristic</li>
+<li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/Measurement">https://w3id.org/smn/Measurement</a>
@@ -12595,7 +13401,7 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/MorphologicalCharacteristic">https://w3id.org/smn/MorphologicalCharacteristic</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/Characteristic</li>
+<li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/NCBITaxon_8018">https://w3id.org/smn/NCBITaxon_8018</a>
@@ -12625,12 +13431,13 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#https://w3id.org/smn/SalmonIndividual">https://w3id.org/smn/SalmonIndividual</a>
 <ul>
+<li>Added: SubClass of http://rs.tdwg.org/dwc/terms/Organism</li>
 <li>Added: SubClass of https://w3id.org/smn/Entity</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/SalmonLifeStage">https://w3id.org/smn/SalmonLifeStage</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/Characteristic</li>
+<li>Added: SubClass of http://www.w3.org/ns/sosa/ObservableProperty</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/SalmonPopulationGroup">https://w3id.org/smn/SalmonPopulationGroup</a>
@@ -12651,16 +13458,11 @@ This section provides details for each class and property defined by DFO Salmon 
 <li><a href="#https://w3id.org/smn/StandardLengthMeasurement">https://w3id.org/smn/StandardLengthMeasurement</a>
 <ul>
 <li>Added: SubClass of https://w3id.org/smn/FishLengthMeasurementType</li>
-</ul>
+<li></ul>
 </li>
 <li><a href="#https://w3id.org/smn/TotalLengthMeasurement">https://w3id.org/smn/TotalLengthMeasurement</a>
 <ul>
-<li>Added: SubClass of https://w3id.org/smn/FishLengthMeasurementType</li>
-</ul>
-</li>
-<li><a href="#https://w3id.org/smn/alevin">https://w3id.org/smn/alevin</a>
-<ul>
-<li>Added: SubClass of https://w3id.org/smn/SalmonLifeStage</li>
+<li><li>Added: SubClass of https://w3id.org/smn/FishLengthMeasurementType</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/forkLength">https://w3id.org/smn/forkLength</a>
@@ -12676,11 +13478,6 @@ This section provides details for each class and property defined by DFO Salmon 
 <li><a href="#https://w3id.org/smn/orbitalLength">https://w3id.org/smn/orbitalLength</a>
 <ul>
 <li>Added: SubClass of https://w3id.org/smn/FishLength</li>
-</ul>
-</li>
-<li><a href="#https://w3id.org/smn/seiningEvent">https://w3id.org/smn/seiningEvent</a>
-<ul>
-<li>Added: SubClass of https://w3id.org/smn/FishingType</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/standardLength">https://w3id.org/smn/standardLength</a>
@@ -12708,13 +13505,13 @@ This section provides details for each class and property defined by DFO Salmon 
 <details><summary><u>Modified object properties</u></summary>
 <ul><li><a href="#https://w3id.org/smn/demeOf">https://w3id.org/smn/demeOf</a>
 <ul>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Definition from DFO Salmon Ontology release 0.0.8, which gives no outside source."@en</li>
 <li>Added: <http://purl.org/dc/terms/source> https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl</li>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "DFO Salmon Ontology release 0.0.8, term smn:demeOf."@en</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/hasDeme">https://w3id.org/smn/hasDeme</a>
 <ul>
-<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "DFO Salmon Ontology release 0.0.8, term smn:hasDeme."@en</li>
+<li>Added: <http://purl.obolibrary.org/obo/IAO_0000119> "Definition from DFO Salmon Ontology release 0.0.8, which gives no outside source."@en</li>
 <li>Added: <http://purl.org/dc/terms/source> https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.8/gcdfo.ttl</li>
 <li>Added: SubProperty of http://purl.obolibrary.org/obo/RO_0002351</li>
 </ul>
@@ -12755,9 +13552,9 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 <li><a href="#http://www.w3.org/ns/sosa/hasResult">http://www.w3.org/ns/sosa/hasResult</a>
 </li>
-<li><a href="#http://www.w3.org/ns/sosa/isSampleOf">http://www.w3.org/ns/sosa/isSampleOf</a>
+<li><a href="#http://www.w3.org/ns/sosa/isFeatureOfInterestOf">http://www.w3.org/ns/sosa/isFeatureOfInterestOf</a>
 </li>
-<li><a href="#http://www.w3.org/ns/sosa/resultTime">http://www.w3.org/ns/sosa/resultTime</a>
+<li><a href="#http://www.w3.org/ns/sosa/isSampleOf">http://www.w3.org/ns/sosa/isSampleOf</a>
 </li>
 <li><a href="#hasFeatureOfInterest">https://w3id.org/gcdfo/salmon#hasFeatureOfInterest</a>
 <ul>
@@ -12811,7 +13608,7 @@ This section provides details for each class and property defined by DFO Salmon 
 <li><a href="#https://w3id.org/smn/hasEventType">https://w3id.org/smn/hasEventType</a>
 <ul>
 <li>Added: Range https://w3id.org/smn/EventType</li>
-<li>Added: domain https://w3id.org/smn/SamplingEvent</li>
+<li>Added: domain http://rs.tdwg.org/dwc/terms/Event</li>
 </ul>
 </li>
 <li><a href="#https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration">https://w3id.org/smn/hasJuvenileFreshwaterResidenceDuration</a>
@@ -12832,6 +13629,7 @@ This section provides details for each class and property defined by DFO Salmon 
 <li><a href="#https://w3id.org/smn/hasMeasurement">https://w3id.org/smn/hasMeasurement</a>
 <ul>
 <li>Added: Range https://w3id.org/smn/Measurement</li>
+<li>Added: SubProperty of http://www.w3.org/ns/sosa/isFeatureOfInterestOf</li>
 <li>Added: domain http://www.w3.org/ns/sosa/FeatureOfInterest</li>
 </ul>
 </li>
@@ -12850,7 +13648,9 @@ This section provides details for each class and property defined by DFO Salmon 
 </li>
 </ul></details><h3 id="changeDataProp" class="list">Data Properties</h3>
 <details><summary><u>Added data properties</u></summary>
-<ul><li><a href="#https://w3id.org/smn/broodYear">https://w3id.org/smn/broodYear</a>
+<ul><li><a href="#http://www.w3.org/ns/sosa/resultTime">http://www.w3.org/ns/sosa/resultTime</a>
+</li>
+<li><a href="#https://w3id.org/smn/broodYear">https://w3id.org/smn/broodYear</a>
 <ul>
 <li>Added: Range http://www.w3.org/2001/XMLSchema#gYear</li>
 </ul>

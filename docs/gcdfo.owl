@@ -117,12 +117,6 @@
     
 
 
-    <!-- http://purl.org/dc/terms/isReplacedBy -->
-
-    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/isReplacedBy"/>
-    
-
-
     <!-- http://purl.org/dc/terms/isVersionOf -->
 
     <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/isVersionOf"/>
@@ -210,12 +204,6 @@
     <!-- http://www.w3.org/2004/02/skos/core#inScheme -->
 
     <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#inScheme"/>
-    
-
-
-    <!-- http://www.w3.org/2004/02/skos/core#note -->
-
-    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#note"/>
     
 
 
@@ -1983,6 +1971,7 @@
 
     <owl:Class rdf:about="https://w3id.org/smn/Deme">
         <rdfs:subClassOf rdf:resource="http://rs.tdwg.org/dwc/terms/Organism"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Entity"/>
         <obo:IAO_0000115 xml:lang="en">A local interbreeding group of organisms within a species. In salmon, a deme typically corresponds to a spawning population at a specific site. Demes are the finest biological unit and make up populations.</obo:IAO_0000115>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>
         <rdfs:label xml:lang="en">Deme</rdfs:label>
@@ -1996,7 +1985,7 @@
     <!-- https://w3id.org/smn/Escapement -->
 
     <owl:Class rdf:about="https://w3id.org/smn/Escapement">
-        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/BFO_0000015"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Abundance"/>
         <obo:IAO_0000115 xml:lang="en">The number of mature salmon that pass through (or escape) fisheries and return to fresh water to spawn.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2005. Canada&apos;s Policy for Conservation of Wild Pacific Salmon. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf"/>
@@ -2119,6 +2108,7 @@
 
     <owl:Class rdf:about="https://w3id.org/smn/Population">
         <rdfs:subClassOf rdf:resource="http://rs.tdwg.org/dwc/terms/Organism"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/smn/Entity"/>
         <obo:IAO_0000115 xml:lang="en">A group of organisms of the same species occupying a defined area that interbreed and share a gene pool. In salmon, populations are composed of one or more demes and form the biological basis for Conservation Units.</obo:IAO_0000115>
         <rdfs:comment xml:lang="en">DFO profile note: this ontology applies `smn:Population` in Wild Salmon Policy / Conservation Unit contexts.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/smn"/>

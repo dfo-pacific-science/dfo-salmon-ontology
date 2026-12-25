@@ -95,7 +95,6 @@
     { "id" : "7", "type" : "owl:Class" },
     { "id" : "8", "type" : "owl:Class" },
     { "id" : "9", "type" : "owl:Class" },
-    { "id" : "10", "type" : "owl:Class" },
     { "id" : "12", "type" : "owl:Class" },
     { "id" : "14", "type" : "owl:Class" },
     { "id" : "16", "type" : "owl:Class" },
@@ -189,7 +188,6 @@
     { "id" : "145", "type" : "owl:Class" },
     { "id" : "146", "type" : "owl:Class" },
     { "id" : "147", "type" : "owl:Class" },
-    { "id" : "148", "type" : "owl:Class" },
     { "id" : "150", "type" : "owl:Class" },
     { "id" : "152", "type" : "owl:Class" },
     { "id" : "153", "type" : "owl:Class" },
@@ -200,7 +198,6 @@
     { "id" : "164", "type" : "owl:Class" },
     { "id" : "166", "type" : "owl:Class" },
     { "id" : "167", "type" : "owl:Class" },
-    { "id" : "171", "type" : "owl:Class" },
     { "id" : "172", "type" : "owl:Class" },
     { "id" : "174", "type" : "owl:Class" },
     { "id" : "176", "type" : "owl:Class" },
@@ -255,7 +252,10 @@
     { "id" : "362", "type" : "owl:Class" },
     { "id" : "363", "type" : "owl:Class" },
     { "id" : "364", "type" : "owl:Class" },
-    { "id" : "365", "type" : "owl:Thing" }
+    { "id" : "373", "type" : "owl:Class" },
+    { "id" : "374", "type" : "owl:Class" },
+    { "id" : "375", "type" : "owl:Thing" },
+    { "id" : "376", "type" : "rdfs:Datatype" }
   ],
   "classAttribute" : [
     {
@@ -419,7 +419,7 @@
         ]
       },
       "label" : { "IRI-based" : "BFO_0000015", "en" : "process" },
-      "subClasses" : [ "6", "12", "14", "16", "19" ],
+      "subClasses" : [ "6", "12", "14", "19" ],
       "attributes" : [ "external" ],
       "id" : "7"
     },
@@ -427,33 +427,86 @@
       "iri" : "https://w3id.org/smn/SalmonLifeStage",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A characteristic of a salmon or group of salmon, as observed at a given time, that assigns it to one of the conventional categories into which the salmon life cycle is divided by body form, development, reproductive potential or age, such as egg, alevin, fry, yearling or adult.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted from Stalberg, H.C., Lauzier, R.B., MacIsaac, E.A., Porter, M. and Murray, C. 2009, Canada's Policy for Conservation of Wild Pacific Salmon: Stream, Lake, and Estuarine Habitat Indicators, Can. Manuscr. Rep. Fish. Aquat. Sci. 2859, page xi, and from dwc:lifeStage in the Darwin Core List of Terms (TDWG).",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://dwc.tdwg.org/list/", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/salmon-life-stage.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/338996.pdf",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "SalmonLifeStage", "en" : "Salmon life stage" },
-      "subClasses" : [ "10" ],
+      "comment" : {
+        "en" : "Life stage does not include maturity classes based on years at sea, such as jack. The values are SKOS concepts, such as smn:alevin, and not subclasses of this class."
+      },
       "attributes" : [ "external" ],
       "id" : "8",
-      "superClasses" : [ "9" ]
+      "superClasses" : [ "331" ]
     },
     {
       "iri" : "https://w3id.org/smn/Characteristic",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "An observable quality (property, characteristic) of a FeatureOfInterest.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.1, exact wording.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/ObservableProperty", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "Characteristic", "en" : "Characteristic" },
-      "subClasses" : [ "60", "8", "125", "113", "126" ],
-      "attributes" : [ "external" ],
+      "comment" : { "en" : "Deprecated. Use sosa:ObservableProperty, the W3C term for an observable property." },
+      "attributes" : [ "deprecated", "external" ],
       "id" : "9",
       "superClasses" : [ "331" ]
-    },
-    {
-      "iri" : "https://w3id.org/smn/alevin",
-      "baseIri" : "https://w3id.org/smn",
-      "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
-      "label" : { "IRI-based" : "alevin", "en" : "Alevin" },
-      "attributes" : [ "external" ],
-      "id" : "10",
-      "superClasses" : [ "8" ]
     },
     {
       "iri" : "http://rs.tdwg.org/dwc/terms/Event",
@@ -529,9 +582,12 @@
         ]
       },
       "label" : { "IRI-based" : "Escapement", "en" : "Escapement" },
+      "comment" : {
+        "en" : "The quantity itself. It is not an activity: the field activity is smn:EscapementSurveyEvent. It is not a recorded value: a measured or estimated value of escapement is smn:EscapementEstimate."
+      },
       "attributes" : [ "external" ],
       "id" : "16",
-      "superClasses" : [ "7" ]
+      "superClasses" : [ "126" ]
     },
     {
       "iri" : "https://w3id.org/smn/StockAssessment",
@@ -625,7 +681,7 @@
           {
             "identifier" : "IAO_0000119",
             "language" : "en",
-            "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:Population.",
+            "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
             "type" : "label"
           }
         ],
@@ -652,7 +708,7 @@
       "comment" : { "en" : "DFO profile note: this ontology applies `smn:Population` in Wild Salmon Policy / Conservation Unit contexts." },
       "attributes" : [ "external" ],
       "id" : "25",
-      "superClasses" : [ "110" ]
+      "superClasses" : [ "90", "110" ]
     },
     {
       "iri" : "https://w3id.org/smn/Deme",
@@ -668,7 +724,14 @@
             "type" : "label"
           }
         ],
-        "IAO_0000119" : [ { "identifier" : "IAO_0000119", "language" : "en", "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:Deme.", "type" : "label" } ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
+            "type" : "label"
+          }
+        ],
         "theme" : [
           { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
           {
@@ -691,7 +754,7 @@
       "label" : { "IRI-based" : "Deme", "en" : "Deme" },
       "attributes" : [ "external" ],
       "id" : "26",
-      "superClasses" : [ "110" ]
+      "superClasses" : [ "90", "110" ]
     },
     {
       "iri" : "http://purl.dataone.org/odo/SALMON_00000137",
@@ -750,7 +813,35 @@
       "iri" : "https://w3id.org/smn/Observation",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "An act of carrying out a procedure to estimate or calculate the value of a property of a feature of interest, performed in salmon monitoring, assessment or research.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.3.2.2, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.13.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://docs.ogc.org/as/20-082r4/20-082r4.html", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "Observation", "en" : "Observation" },
       "subClasses" : [ "79" ],
       "attributes" : [ "external" ],
@@ -1153,9 +1244,13 @@
       "iri" : "https://w3id.org/smn/NCBITaxon_8018",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/NCBITaxon_8018", "type" : "iri" } ]
+      },
       "label" : { "IRI-based" : "NCBITaxon_8018", "en" : "Oncorhynchus keta proxy class" },
-      "attributes" : [ "external" ],
+      "comment" : { "en" : "Deprecated. Use obo:NCBITaxon_8018 (Oncorhynchus keta, chum salmon)." },
+      "attributes" : [ "deprecated", "external" ],
       "id" : "52",
       "superClasses" : [ "53" ]
     },
@@ -1166,8 +1261,7 @@
       "label" : { "IRI-based" : "NCBITaxon_8018" },
       "subClasses" : [ "52" ],
       "attributes" : [ "external" ],
-      "id" : "53",
-      "superClasses" : [ "148" ]
+      "id" : "53"
     },
     {
       "iri" : "http://purl.obolibrary.org/obo/IAO_0000109",
@@ -1185,7 +1279,7 @@
         ]
       },
       "label" : { "IRI-based" : "IAO_0000109", "en" : "measurement datum" },
-      "subClasses" : [ "167", "36", "2", "108", "213", "66" ],
+      "subClasses" : [ "2", "36", "66", "108", "167", "213", "374" ],
       "attributes" : [ "external" ],
       "id" : "55",
       "superClasses" : [ "47" ]
@@ -1203,9 +1297,38 @@
       "iri" : "https://w3id.org/smn/fusiform",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A body shape that is spindle-like: wide in the middle and tapering toward both ends.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted, with the wording changed, from PATO:0002400 (fusiform) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/PATO_0002400", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/PATO_0002400", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "fusiform", "en" : "Fusiform" },
-      "attributes" : [ "external" ],
+      "comment" : { "en" : "Deprecated. Use obo:PATO_0002400 (fusiform), the same shape in PATO, the Phenotype And Trait Ontology." },
+      "attributes" : [ "deprecated", "external" ],
       "id" : "59",
       "superClasses" : [ "60" ]
     },
@@ -1213,18 +1336,73 @@
       "iri" : "https://w3id.org/smn/BodyShape",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A morphological characteristic that is the overall form of an organism's body independent of its size, set by the proportions among its body features and described by categories such as fusiform or by morphometric measures.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted, with the wording changed, from PATO:0000052 (shape) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and from Claverie, T. and Wainwright, P.C. 2014, A morphospace for reef fishes: elongation is the dominant axis of body shape evolution, PLoS ONE 9(11):e112732 (CC BY 4.0).",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/PATO_0000052", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0112732", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/body-shape-and-fusiform.md",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "BodyShape", "en" : "Body shape" },
       "subClasses" : [ "59" ],
+      "comment" : { "en" : "Body shape changes as salmon mature, so a value holds for a fish at the time it was observed." },
       "attributes" : [ "external" ],
       "id" : "60",
-      "superClasses" : [ "9" ]
+      "superClasses" : [ "125" ]
     },
     {
       "iri" : "https://w3id.org/smn/ForkLengthMeasurement",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A fish length measurement whose observed property is fork length.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:forkLength.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "ForkLengthMeasurement", "en" : "Fork-length measurement" },
       "attributes" : [ "external" ],
       "id" : "61",
@@ -1234,8 +1412,35 @@
       "iri" : "https://w3id.org/smn/FishLengthMeasurementType",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
-      "label" : { "IRI-based" : "FishLengthMeasurementType", "en" : "Fish length measurement type" },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A measurement whose observed property is a kind of fish length, such as fork, standard or total length, whether of one fish or summarized over a group of fish.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from the parent class and the observed-property restriction of this class. The act, its procedure and the property that it observes are as in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, sections 4.3.2.2 and 4.3.2.3.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "FishLengthMeasurementType", "en" : "Fish length measurement" },
       "subClasses" : [ "166", "61", "150" ],
       "comment" : {
         "en" : "The used-procedure restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration: the specific length-method concepts are individuals in module 07's smn:MethodScheme, and someValuesFrom needs a class."
@@ -1324,7 +1529,6 @@
           }
         ],
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -1342,7 +1546,7 @@
       "subClasses" : [ "64", "68", "74", "76", "328" ],
       "attributes" : [ "external" ],
       "id" : "65",
-      "superClasses" : [ "47" ]
+      "superClasses" : [ "47", "90" ]
     },
     {
       "iri" : "https://w3id.org/smn/TargetOrLimitRateOrAbundance",
@@ -1409,7 +1613,6 @@
         ],
         "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Fish stock", "type" : "label" } ],
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/FeatureOfInterest", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -5130,7 +5333,34 @@
       "iri" : "https://w3id.org/smn/IndividualMeasurement",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A measurement whose feature of interest is one individual organism, such as a sampled fish, or another single object that is not a group, stratum or sample of individuals, such as one habitat unit.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. It uses the contrast between one entity and many in the individual characteristic of OBOE, the Extensible Observation Ontology, version 1.1, and between smn:SalmonIndividual and smn:SalmonGroup.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "IndividualMeasurement", "en" : "Individual measurement" },
       "attributes" : [ "external" ],
       "id" : "80",
@@ -5140,10 +5370,42 @@
       "iri" : "https://w3id.org/smn/AggregatedMeasurement",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A measurement whose feature of interest is a group, stratum or sample of individuals, such as a release group, a catch stratum or a population, so that its result, such as a count, total, mean or proportion, summarizes that group.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. The usage is that of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapter 2, release fields 25 and 26, where one value gives the average weight or length of a release group.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "AggregatedMeasurement", "en" : "Aggregated measurement" },
       "comment" : {
-        "en" : "The based-on restriction targets sosa:Procedure since the 2026-08-13 methods-as-SKOS migration. The specific constraint — values must be method concepts at or below smn:EnumerationMethod in smn:MethodScheme — is normative and lives in ontology/shapes/method-shapes.ttl (smn:AggregatedMeasurementShape), expressed as a skos:broader* path, since someValuesFrom cannot range over concept individuals."
+        "en" : "The restriction says only that some procedure was used, because someValuesFrom cannot range over the method concepts. ontology/shapes/method-shapes.ttl tests which values are methods: any value typed sosa:Procedure, or below one that is by skos:broader, in any agency's list. It need not be a counting method (Brett Johnson, 2026-12-24)."
       },
       "attributes" : [ "external" ],
       "id" : "81",
@@ -5153,8 +5415,44 @@
       "iri" : "https://w3id.org/smn/ModelMeasurement",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A measurement whose result is inferred through a statistical or mechanistic model with assumptions or parameters beyond the arithmetic combination or summarization of its input observations, such as a regression prediction, a forecast or a simulation.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), sections 3.15 and 8.2.2, allows an algorithm as the observer and counts a forecast or simulation as an observation, and it draws no line between them and other observations (Annex D.2.4), so the line is a choice made here. The comment is composed from the DFO Salmon Ontology definitions of gcdfo:ExpansionMathematicalOperations and gcdfo:CalibratedTimeSeries.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://docs.ogc.org/as/20-082r4/20-082r4.html", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/4501fe2f5df62b07afcc5db5f5074f8d9bb1305c/ontology/dfo-salmon.ttl",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "ModelMeasurement", "en" : "Model measurement" },
+      "comment" : {
+        "en" : "A count raised by a supplied expansion factor is not a model measurement. If the factor or the total is itself estimated by fitting a model, as in mark-recapture or trap-efficiency analysis, it is. One measurement can be both aggregated and modelled."
+      },
       "attributes" : [ "external" ],
       "id" : "82",
       "superClasses" : [ "79" ]
@@ -5265,9 +5563,37 @@
       "iri" : "https://w3id.org/smn/Entity",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A feature of interest in the salmon domain, such as an individual salmon, a group of salmon, a habitat unit, a river or other place, or a stock or other reporting or management unit, whose characteristics are observed, measured or estimated.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. Adapted from Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.1, and from OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The examples are the kinds of entity in smn.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://docs.ogc.org/as/20-082r4/20-082r4.html", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "Entity", "en" : "Entity" },
-      "subClasses" : [ "92", "93", "94" ],
+      "subClasses" : [ "25", "26", "65", "92", "94", "101" ],
       "attributes" : [ "external" ],
       "id" : "90",
       "superClasses" : [ "91", "57" ]
@@ -5288,9 +5614,45 @@
       "iri" : "https://w3id.org/smn/SalmonGroup",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "An entity that is a set of salmon considered together as one subject of observation, whatever the basis of membership, such as a release group, the juvenile salmon of one area and period, or the fish of a population or of a stock.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. One subject of observation is the feature of interest of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 3.8. The species in the comment are those of release field 12 of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026); that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://docs.ogc.org/as/20-082r4/20-082r4.html", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "SalmonGroup", "en" : "Salmon group" },
       "subClasses" : [ "172", "205" ],
+      "comment" : {
+        "en" : "A group defined by place, period or origin is still a group when the number of fish found is zero or one. A set of fish taken as a sample is also a salmon group. When it was taken to represent a larger group, type it sosa:Sample as well and link it with sosa:isSampleOf."
+      },
       "attributes" : [ "external" ],
       "id" : "92",
       "superClasses" : [ "90" ]
@@ -5299,21 +5661,95 @@
       "iri" : "https://w3id.org/smn/HabitatUnit",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A geographic feature that is a relatively homogeneous part of a stream channel, classified by bed form, flow and water-surface slope, such as a pool, riffle, glide or cascade, used as a unit of stream habitat survey.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. Adapted from Oregon Department of Fish and Wildlife 2023, Aquatic Inventories Program: Methods for Stream Habitat and Snorkel Surveys, page 13, and from Johnston, N.T. and Slaney, P.A. 1996, Fish Habitat Assessment Procedures, Watershed Restoration Technical Circular No. 8, British Columbia, page 39.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/habitat-unit.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://odfw-aqi.forestry.oregonstate.edu/sites/default/files/2023-03/hmethd23_2023%20Manual.pdf",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.friendsofkootenaylake.ca/wp-content/uploads/2012/12/fishHabitatassessmentprocedures_1996.pdf",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "HabitatUnit", "en" : "Habitat unit" },
       "attributes" : [ "external" ],
       "id" : "93",
-      "superClasses" : [ "90" ]
+      "superClasses" : [ "101" ]
     },
     {
       "iri" : "https://w3id.org/smn/SalmonIndividual",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "An entity that is a single organism, one individual member of a salmon species, at any stage from the fertilized egg onward and living or dead, such as a fish that is caught, tagged, measured, sampled or recovered, as distinct from a group of salmon or from a sample (such as a scale, tissue or snout) taken from one.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed, with dwc:Organism in the Darwin Core List of Terms (TDWG) and with the release stages and recoveries of the PSC coded-wire-tag format, Specifications and Definitions for the Exchange of Coded Wire Tag Data for the North American Pacific Coast, PSC Format Version 5.0 (December 2026), chapters 2 and 3. No source read draws the line at the fertilized egg. The species in the comment are those of release field 12 of the same format; that steelhead is Oncorhynchus mykiss is from ADR-0005 of the Salmon Domain Ontology.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://dwc.tdwg.org/list/", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/entity-individual-and-group.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.rmpc.org/wp-content/uploads/2026/12/Specification-V5.0-20261204.pdf",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "SalmonIndividual", "en" : "Salmon individual" },
+      "comment" : {
+        "en" : "Salmon here means the species coded in the PSC coded-wire-tag format: Chinook, coho, steelhead (Oncorhynchus mykiss), sockeye, chum, pink, masu, cutthroat and Atlantic salmon. The species link for steelhead is Oncorhynchus mykiss."
+      },
       "attributes" : [ "external" ],
       "id" : "94",
-      "superClasses" : [ "90" ]
+      "superClasses" : [ "90", "110" ]
     },
     {
       "iri" : "https://w3id.org/smn/MetricBenchmark",
@@ -5556,12 +5992,43 @@
       "iri" : "https://w3id.org/smn/GeographicFeature",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A discrete spatial phenomenon associated with a location relative to the Earth, whose boundary may be physical, declared or vague, such as a river, stream, lake, estuary, ocean area, hatchery site or survey area: the place itself, as distinct from a reporting or aggregation stratum defined over places.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. The first part is from OGC GeoSPARQL version 1.1, OGC 22-047r1, section 8.2.2, and from ISO 19101-1:2014 as quoted in the glossary of Spatial Data on the Web Best Practices, W3C Group Draft Note 19 September 2023. The last clause, which separates the place from a stratum, is written for smn.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://docs.ogc.org/is/22-047r1/22-047r1.html", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/geographic-feature.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/sdw-bp/", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "GeographicFeature", "en" : "Geographic feature" },
-      "subClasses" : [ "78" ],
+      "subClasses" : [ "78", "93" ],
+      "comment" : {
+        "en" : "One area may be both a place and a reporting unit, such as a Pacific Fishery Management Area. Give it both types; do not choose one."
+      },
       "attributes" : [ "external" ],
       "id" : "101",
-      "superClasses" : [ "105" ]
+      "superClasses" : [ "90", "105" ]
     },
     {
       "iri" : "https://w3id.org/smn/DataQualityAssessment",
@@ -5677,7 +6144,7 @@
         "IAO_0000119" : [ { "identifier" : "IAO_0000119", "language" : "undefined", "value" : "https://dwc.tdwg.org/list/", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "Organism", "en" : "Organism" },
-      "subClasses" : [ "25", "26" ],
+      "subClasses" : [ "25", "26", "94" ],
       "attributes" : [ "external" ],
       "id" : "110",
       "superClasses" : [ "29" ]
@@ -5869,8 +6336,55 @@
       "iri" : "https://w3id.org/smn/Run",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
-      "label" : { "IRI-based" : "Run", "en" : "Run" },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A life-history characteristic: the time of year during which adult salmon enter fresh water on their spawning migration, conventionally named by season (spring, summer, fall or winter).",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 8.7, page 50, from the field Run in the enhancement data dictionary of Fisheries and Oceans Canada (Salmonid Enhancement Program, IFMP Post Season Report 2024, field definitions), and from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/run.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.pac.dfo-mpo.gc.ca/sep-pmvs/data-donnees/SCNC-IFMP-PSR-2024-eng_files/sheet001.htm",
+            "type" : "iri"
+          }
+        ]
+      },
+      "label" : { "IRI-based" : "Run", "en" : "Run timing" },
+      "comment" : {
+        "en" : "This term is a time of year. It is not the returning fish, not a named run group such as a spring run, and not the date when fish pass a point in the sea."
+      },
       "attributes" : [ "external" ],
       "id" : "112",
       "superClasses" : [ "113" ]
@@ -5879,7 +6393,47 @@
       "iri" : "https://w3id.org/smn/Life-HistoryCharacteristic",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A characteristic that describes how salmon grow, survive, migrate, mature and reproduce over their life cycle, such as age and timing of seaward migration, length of freshwater or estuarine residence, time of return to fresh water, age at maturity, or fecundity.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from ECOCORE:00000018 (life history), from the Medical Subject Heading D000071421 (Life History Traits), from Healey, M.C. 1991, Life history of chinook salmon (Oncorhynchus tshawytscha), in Groot, C. and Margolis, L. (eds.), Pacific Salmon Life Histories, UBC Press, pages 311-393, Figure 1, and from Holtby, L.B. and Ciruna, K.A. 2007, Conservation Units for Pacific Salmon under the Wild Salmon Policy, DFO Can. Sci. Advis. Sec. Res. Doc. 2007/070, section 4.2.4.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "http://id.nlm.nih.gov/mesh/D000071421", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/ECOCORE_00000018", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/life-history-characteristic.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/334860.pdf",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.waterboards.ca.gov/waterrights/water_issues/programs/bay_delta/deltaflow/docs/exhibits/nmfs/spprt_docs/nmfs_exh4_healey_1991.pdf",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "Life-HistoryCharacteristic", "en" : "Life-history characteristic" },
       "subClasses" : [ "112" ],
       "comment" : {
@@ -5887,7 +6441,7 @@
       },
       "attributes" : [ "external" ],
       "id" : "113",
-      "superClasses" : [ "9" ]
+      "superClasses" : [ "331" ]
     },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#MainstemMortalityRate",
@@ -6021,12 +6575,40 @@
       "iri" : "https://w3id.org/smn/MorphologicalCharacteristic",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A characteristic that an organism or one of its parts has by virtue of its size, shape or structure, such as the fork length or the body shape of a fish.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted, with the wording changed, from PATO:0000051 (morphology) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/).",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/PATO_0000051", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "MorphologicalCharacteristic", "en" : "Morphological characteristic" },
-      "subClasses" : [ "217", "135" ],
+      "subClasses" : [ "60", "135" ],
+      "comment" : { "en" : "Size, shape and structure only. Weight is not included: smn:FishWeight is a separate characteristic." },
       "attributes" : [ "external" ],
       "id" : "125",
-      "superClasses" : [ "9" ]
+      "superClasses" : [ "331" ]
     },
     {
       "iri" : "https://w3id.org/smn/Abundance",
@@ -6050,12 +6632,13 @@
         "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "http://qudt.org/vocab/quantitykind/Population", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "Abundance", "en" : "Abundance" },
+      "subClasses" : [ "16" ],
       "comment" : {
         "en" : "Use units, statistical modifiers, measurement context, and procedures to distinguish absolute counts, relative indices, estimates, expansions, and other representations. Those qualifiers do not change the reusable characteristic into a compound OWL class."
       },
       "attributes" : [ "external" ],
       "id" : "126",
-      "superClasses" : [ "9" ]
+      "superClasses" : [ "331" ]
     },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#RelativeHatcherySpawnerAbundanceTrend",
@@ -6165,9 +6748,88 @@
       "iri" : "https://w3id.org/smn/FishingType",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "An event type used to categorize events in which fish are caught, or an attempt is made to catch them, by the fishing method or gear used, such as seining.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. It follows the definition of smn:EventType and that of fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), which includes attempts and sets no purpose.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "FishingType", "en" : "Fishing type" },
-      "subClasses" : [ "171" ],
+      "individuals" : [
+        {
+          "iri" : "https://w3id.org/smn/seiningEvent",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Adapted from the definitions of seine, purse seine and drag seine in the Pacific Fishery Regulations, 1993 (SOR/93-54), section 2(1), from the entry for seine in Fisheries and Oceans Canada, Pacific Salmon Glossary, from fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), and from He, P., Chopin, F., Suuronen, P., Ferro, R.S.T. and Lansley, J. 2021, Classification and illustrated definition of fishing gears, FAO Fisheries and Aquaculture Technical Paper 672 (paraphrased).",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Seining event", "type" : "label" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A fishing type used to categorize events in which a seine, such as a purse seine or a drag seine, is set around fish to catch them or attempt to catch them, the net then being closed at the bottom or drawn ashore or aboard.",
+                "type" : "label"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Seining", "type" : "label" } ],
+            "source" : [
+              { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.4060/cb4966en", "type" : "iri" },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html", "type" : "iri" },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://laws-lois.justice.gc.ca/eng/regulations/SOR-93-54/page-1.html",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html",
+                "type" : "iri"
+              }
+            ]
+          },
+          "labels" : { "IRI-based" : "seiningEvent" }
+        }
+      ],
+      "comment" : {
+        "en" : "Applies whatever the catch is for, such as harvest, test fishing, sampling of juveniles or spawners, or broodstock collection. It is not a fishery category: the sector, area and purpose of a fishery are recorded separately."
+      },
       "attributes" : [ "external" ],
       "id" : "130",
       "superClasses" : [ "129" ]
@@ -6176,9 +6838,15 @@
       "iri" : "https://w3id.org/smn/orbitalLength",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/FishLength", "type" : "iri" } ]
+      },
       "label" : { "IRI-based" : "orbitalLength", "en" : "Orbital length" },
-      "attributes" : [ "external" ],
+      "comment" : {
+        "en" : "Deprecated. This term was published with no recorded meaning and must not be used for new data. Use the fish length that was measured, named by its two landmarks, or smn:FishLength if no specific term exists."
+      },
+      "attributes" : [ "deprecated", "external" ],
       "id" : "134",
       "superClasses" : [ "135" ]
     },
@@ -6186,9 +6854,45 @@
       "iri" : "https://w3id.org/smn/FishLength",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A morphological characteristic that is the straight-line length of a fish's body, measured parallel to its long axis between a defined anterior landmark on the head and a defined posterior landmark on the tail or caudal skeleton; the landmarks define the kind of fish length.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from PATO:0000122 (length) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), from VT:0001256 (body length) in the Vertebrate Trait Ontology, release 2026-09-09, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, pages 62 to 65.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/PATO_0000122", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/VT_0001256", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "FishLength", "en" : "Fish length" },
       "subClasses" : [ "134", "137", "139", "141" ],
+      "comment" : { "en" : "A length of the whole body, so head length and eye diameter are not included." },
       "attributes" : [ "external" ],
       "id" : "135",
       "superClasses" : [ "125" ]
@@ -6197,8 +6901,51 @@
       "iri" : "https://w3id.org/smn/totalLength",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A fish length measured in a straight line from the anterior tip of the snout to the tips of the longest caudal fin rays.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, from SALMON_00000134 and SALMON_00000638 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), and from Pahlke, K.A. 1989, Length conversion equations for sockeye, chinook, chum, and coho salmon in Southeast Alaska, ADF&G Fishery Research Bulletin 89-02.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.adfg.alaska.gov/fedaidpdfs/frb.1989.02.pdf", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "totalLength", "en" : "Total length" },
+      "comment" : {
+        "en" : "Agencies handle the tail lobes in different ways: the dorsal, the ventral or the longer lobe, in a natural position or drawn to the midline. The value depends on that choice, so record it with the method."
+      },
       "attributes" : [ "external" ],
       "id" : "137",
       "superClasses" : [ "135" ]
@@ -6207,7 +6954,41 @@
       "iri" : "https://w3id.org/smn/standardLength",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A fish length measured in a straight line from the anterior tip of the snout to the posterior end of the vertebral column at the hypural plate, so excluding the caudal fin.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, with the hypural plate as UBERON:2000364 describes it.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/UBERON_2000364", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "standardLength", "en" : "Standard length" },
       "attributes" : [ "external" ],
       "id" : "139",
@@ -6217,7 +6998,46 @@
       "iri" : "https://w3id.org/smn/forkLength",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A fish length measured in a straight line from the tip of the snout (upper jaw), with the mouth closed, to the posterior edge of the median caudal fin rays at the centre of the tail fork.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, Appendix 3.1, and from SALMON_00000128 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0).",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-landmarks.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "forkLength", "en" : "Fork length" },
       "attributes" : [ "external" ],
       "id" : "141",
@@ -7181,7 +8001,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:LifePhaseScheme.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -7216,7 +8036,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:MeasurementContextScheme.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -15628,10 +16448,6 @@
           "iri" : "https://w3id.org/smn/AgeBasis",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/AgeBasisScheme", "type" : "iri" } ],
-            "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeBasis", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age basis", "type" : "label" } ],
             "IAO_0000119" : [
               { "identifier" : "IAO_0000119", "language" : "en", "value" : "Migrated from GC DFO Salmon Ontology term gcdfo:AgeBasis.", "type" : "label" }
             ],
@@ -15643,6 +16459,11 @@
                 "type" : "label"
               }
             ],
+            "exactMatch" : [ { "identifier" : "exactMatch", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeBasis", "type" : "iri" } ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/AgeBasisScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age basis", "type" : "label" } ],
+            "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -15650,8 +16471,7 @@
                 "value" : "https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl",
                 "type" : "iri"
               }
-            ],
-            "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ]
+            ]
           },
           "labels" : { "IRI-based" : "AgeBasis" }
         },
@@ -15913,10 +16733,6 @@
           "iri" : "https://w3id.org/smn/AgeDimension",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/AgeDimensionScheme", "type" : "iri" } ],
-            "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeDimension", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age dimension", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -15926,6 +16742,11 @@
               }
             ],
             "definition" : [ { "identifier" : "definition", "language" : "en", "value" : "The component of salmon age represented by a value.", "type" : "label" } ],
+            "exactMatch" : [ { "identifier" : "exactMatch", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeDimension", "type" : "iri" } ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/AgeDimensionScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age dimension", "type" : "label" } ],
+            "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -15933,8 +16754,7 @@
                 "value" : "https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl",
                 "type" : "iri"
               }
-            ],
-            "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ]
+            ]
           },
           "labels" : { "IRI-based" : "AgeDimension" }
         },
@@ -15942,10 +16762,6 @@
           "iri" : "https://w3id.org/smn/AgeNotation",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/AgeNotationScheme", "type" : "iri" } ],
-            "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeNotation", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age notation", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -15962,6 +16778,11 @@
                 "type" : "label"
               }
             ],
+            "exactMatch" : [ { "identifier" : "exactMatch", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeNotation", "type" : "iri" } ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/AgeNotationScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age notation", "type" : "label" } ],
+            "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -15969,8 +16790,7 @@
                 "value" : "https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/f08133685563bb89deac9c290266e120f277ec68/ontology/dfo-salmon.ttl",
                 "type" : "iri"
               }
-            ],
-            "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/iadopt/ont/Constraint", "type" : "iri" } ]
+            ]
           },
           "labels" : { "IRI-based" : "AgeNotation" }
         },
@@ -15978,13 +16798,6 @@
           "iri" : "https://w3id.org/smn/BroodYearBasis",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
-            "closeMatch" : [
-              { "identifier" : "closeMatch", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#BroodYear", "type" : "iri" },
-              { "identifier" : "closeMatch", "language" : "undefined", "value" : "http://purl.dataone.org/odo/SALMON_00000520", "type" : "iri" }
-            ],
-            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/YearBasisScheme", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Brood-year basis", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -15993,6 +16806,8 @@
                 "type" : "label"
               }
             ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/YearBasis", "type" : "iri" } ],
+            "closeMatch" : [ { "identifier" : "closeMatch", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#BroodYear", "type" : "iri" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -16001,21 +16816,24 @@
                 "type" : "label"
               }
             ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/YearBasis", "type" : "iri" } ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html",
-                "type" : "iri"
-              }
-            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/YearBasisScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Brood-year basis", "type" : "label" } ],
             "scopeNote" : [
               {
                 "identifier" : "scopeNote",
                 "language" : "en",
                 "value" : "Use smn:broodYear for the xsd:gYear coordinate. The basis concept is not the coordinate value.",
                 "type" : "label"
+              }
+            ],
+            "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://purl.dataone.org/odo/SALMON_00000520", "type" : "iri" } ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html",
+                "type" : "iri"
               }
             ]
           },
@@ -16032,7 +16850,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:CatchContext.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -16301,10 +17119,47 @@
           "iri" : "https://w3id.org/smn/FishForkLengthMeasurementMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Adapted from SALMON_00000631 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishLengthMeasurementMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A fish length measurement method for determining the fork length of a fish, for example by laying the fish on its side on a measuring board with its snout against the headpiece.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fish fork-length measurement method", "type" : "label" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishLengthMeasurementMethod", "type" : "iri" } ]
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+            ]
           },
           "labels" : { "IRI-based" : "FishForkLengthMeasurementMethod" }
         },
@@ -16312,9 +17167,36 @@
           "iri" : "https://w3id.org/smn/FishLengthMeasurementMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Composed. The procedure is that of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.1, and of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 8.5.2. The position of the fish and the instrument are from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A procedure for measuring the length of a fish, specifying such matters as how the fish is positioned and the instrument used.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fish length measurement method", "type" : "label" } ],
+            "source" : [
+              { "identifier" : "source", "language" : "undefined", "value" : "https://docs.ogc.org/as/20-082r4/20-082r4.html", "type" : "iri" },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+            ],
             "topConceptOf" : [ { "identifier" : "topConceptOf", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ]
           },
           "labels" : { "IRI-based" : "FishLengthMeasurementMethod" }
@@ -16323,10 +17205,49 @@
           "iri" : "https://w3id.org/smn/ForkLengthMeasurementFieldMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Composed. No source read defines a field method for fish length as a term. Related practice, measuring live fish, is in Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A fork-length measurement method in which a fish is measured at or near where it was caught, rather than in a laboratory.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fork-length field method", "type" : "label" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/ForkLengthMeasurementMethod", "type" : "iri" } ]
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "This term says where the fish was measured and nothing about its condition. A fish can be measured fresh in a laboratory, so record separately whether it was fresh, frozen or preserved.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+            ]
           },
           "labels" : { "IRI-based" : "ForkLengthMeasurementFieldMethod" }
         },
@@ -16334,10 +17255,49 @@
           "iri" : "https://w3id.org/smn/ForkLengthMeasurementLabMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Composed. No source read defines a laboratory method for fish length as a term. The practice, fish taken away and measured later, is in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2, and in the data dictionary of the Hakai Institute Juvenile Salmon Program.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A fork-length measurement method in which a fish is measured in a laboratory rather than at or near where it was caught.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fork-length lab method", "type" : "label" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/ForkLengthMeasurementMethod", "type" : "iri" } ]
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "This term says where the fish was measured and nothing about its condition. A fish can be measured fresh in a laboratory, so record separately whether it was fresh, frozen or preserved.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+            ]
           },
           "labels" : { "IRI-based" : "ForkLengthMeasurementLabMethod" }
         },
@@ -16345,10 +17305,26 @@
           "iri" : "https://w3id.org/smn/ForkLengthMeasurementMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod", "type" : "iri" } ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fork-length measurement method", "type" : "label" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod", "type" : "iri" } ]
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "isReplacedBy" : [
+              {
+                "identifier" : "isReplacedBy",
+                "language" : "undefined",
+                "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod",
+                "type" : "iri"
+              }
+            ],
+            "note" : [
+              {
+                "identifier" : "note",
+                "language" : "en",
+                "value" : "Deprecated. This is a duplicate of smn:FishForkLengthMeasurementMethod; use that term.",
+                "type" : "label"
+              }
+            ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fork-length measurement method", "type" : "label" } ]
           },
           "labels" : { "IRI-based" : "ForkLengthMeasurementMethod" }
         },
@@ -16499,7 +17475,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:InRiverPhase.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -16676,7 +17652,12 @@
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/LifePhaseScheme", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Life phase", "type" : "label" } ],
             "IAO_0000119" : [
-              { "identifier" : "IAO_0000119", "language" : "en", "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:LifePhase.", "type" : "label" }
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
+                "type" : "label"
+              }
             ],
             "theme" : [ { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" } ],
             "definition" : [
@@ -16709,7 +17690,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:MainstemPhase.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -16799,7 +17780,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:MeasurementContext.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -17009,7 +17990,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:OceanPhase.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -17156,7 +18137,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:RunContext.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -17192,7 +18173,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:SalmonOrigin.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -17419,7 +18400,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:SpawnerStageContext.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -17504,7 +18485,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:SurvivalOrMortalityContext.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -17540,7 +18521,7 @@
               {
                 "identifier" : "IAO_0000119",
                 "language" : "en",
-                "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:TerminalPhase.",
+                "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
                 "type" : "label"
               }
             ],
@@ -17702,6 +18683,106 @@
             "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.1371/journal.pone.0183713", "type" : "iri" } ]
           },
           "labels" : { "IRI-based" : "YearlingFreshwaterResidence" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/alevin",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Adapted from the Northwest Power and Conservation Council, Fish and Wildlife Glossary and Acronyms (paraphrased; its licence was not established), from National Marine Fisheries Service 1996, Federal Register 61:41541-41561, page 41542, and from Fisheries and Oceans Canada, Pacific salmonid life cycle.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "The stage of the salmon life cycle from hatching until yolk absorption is complete or the young fish emerges from the gravel as a fry, during which it lives in the redd and depends on its yolk sac for nourishment.",
+                "type" : "label"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Alevin", "type" : "label" } ],
+            "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/SalmonLifeStage", "type" : "iri" } ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/alevin.md",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.govinfo.gov/content/pkg/FR-1996-08-09/html/96-20030.htm",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.nwcouncil.org/fish-and-wildlife/previous-programs/fish-and-wildlife-glossary-and-acronyms-0/",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.pac.dfo-mpo.gc.ca/education/docs/salmonid-cycle-salmonide-eng.html",
+                "type" : "iri"
+              }
+            ]
+          },
+          "labels" : { "IRI-based" : "alevin" }
+        },
+        {
+          "iri" : "https://w3id.org/smn/seiningEvent",
+          "baseIri" : "https://w3id.org/smn",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Adapted from the definitions of seine, purse seine and drag seine in the Pacific Fishery Regulations, 1993 (SOR/93-54), section 2(1), from the entry for seine in Fisheries and Oceans Canada, Pacific Salmon Glossary, from fishing in the Fisheries Act (R.S.C. 1985, c. F-14), section 2(1), and from He, P., Chopin, F., Suuronen, P., Ferro, R.S.T. and Lansley, J. 2021, Classification and illustrated definition of fishing gears, FAO Fisheries and Aquaculture Technical Paper 672 (paraphrased).",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Seining event", "type" : "label" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A fishing type used to categorize events in which a seine, such as a purse seine or a drag seine, is set around fish to catch them or attempt to catch them, the net then being closed at the bottom or drawn ashore or aboard.",
+                "type" : "label"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Seining", "type" : "label" } ],
+            "source" : [
+              { "identifier" : "source", "language" : "undefined", "value" : "https://doi.org/10.4060/cb4966en", "type" : "iri" },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fishing-type-and-seining-event.md",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://laws-lois.justice.gc.ca/eng/acts/f-14/page-1.html", "type" : "iri" },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://laws-lois.justice.gc.ca/eng/regulations/SOR-93-54/page-1.html",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html",
+                "type" : "iri"
+              }
+            ]
+          },
+          "labels" : { "IRI-based" : "seiningEvent" }
         }
       ],
       "subClasses" : [ "144" ],
@@ -17754,19 +18835,36 @@
       "superClasses" : [ "176" ]
     },
     {
-      "iri" : "http://purl.obolibrary.org/obo/NCBITaxon_8015",
-      "baseIri" : "http://purl.obolibrary.org/obo",
-      "instances" : 0,
-      "label" : { "IRI-based" : "NCBITaxon_8015" },
-      "subClasses" : [ "53" ],
-      "attributes" : [ "external" ],
-      "id" : "148"
-    },
-    {
       "iri" : "https://w3id.org/smn/StandardLengthMeasurement",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A fish length measurement whose observed property is standard length.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:standardLength.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "StandardLengthMeasurement", "en" : "Standard length measurement" },
       "attributes" : [ "external" ],
       "id" : "150",
@@ -18017,7 +19115,33 @@
       "iri" : "https://w3id.org/smn/TotalLengthMeasurement",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A fish length measurement whose observed property is total length.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from the parent class and the observed-property restriction of this class. The landmarks of the length are in the definition of smn:totalLength.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-types.md",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "TotalLengthMeasurement", "en" : "Total length measurement" },
       "attributes" : [ "external" ],
       "id" : "166",
@@ -18037,22 +19161,19 @@
       "superClasses" : [ "55" ]
     },
     {
-      "iri" : "https://w3id.org/smn/seiningEvent",
-      "baseIri" : "https://w3id.org/smn",
-      "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
-      "label" : { "IRI-based" : "seiningEvent", "en" : "Seining event" },
-      "attributes" : [ "external" ],
-      "id" : "171",
-      "superClasses" : [ "130" ]
-    },
-    {
       "iri" : "https://w3id.org/smn/SalmonStockUnit",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "seeAlso" : [
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/SalmonGroup", "type" : "iri" },
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/Stock", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "SalmonStockUnit", "en" : "Salmon stock unit" },
-      "attributes" : [ "external" ],
+      "comment" : { "en" : "Deprecated. For the fish, use smn:SalmonGroup. For the assessment or management unit, use smn:Stock." },
+      "attributes" : [ "deprecated", "external" ],
       "id" : "172",
       "superClasses" : [ "92" ]
     },
@@ -18323,7 +19444,41 @@
       "iri" : "https://w3id.org/smn/SalmonPopulationGroup",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A salmon group whose membership follows biological population structure, such as reproductive isolation, shared spawning place and season, or genetic and phenotypic similarity: the fish of a deme, of a population, or of an aggregate of one or more populations that an agency has delineated on biological criteria, such as a conservation unit or evolutionarily significant unit.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from Fisheries and Oceans Canada 2005, Canada's Policy for Conservation of Wild Pacific Salmon, pages 10 and 12, from McElhany, P., Ruckelshaus, M.H., Ford, M.J., Wainwright, T.C. and Bjorkstedt, E.P. 2000, Viable salmonid populations and the recovery of evolutionarily significant units, NOAA Tech. Memo. NMFS-NWFSC-42, and from National Marine Fisheries Service 1991, Policy on Applying the Definition of Species Under the Endangered Species Act to Pacific Salmon, Federal Register 56:58612.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/population-groups-and-stock-units.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://media.fisheries.noaa.gov/dam-migration/02-102.pdf", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://repository.library.noaa.gov/view/noaa/3139", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "SalmonPopulationGroup", "en" : "Salmon population group" },
       "attributes" : [ "external" ],
       "id" : "205",
@@ -18439,11 +19594,46 @@
       "iri" : "https://w3id.org/smn/FishWeight",
       "baseIri" : "https://w3id.org/smn",
       "instances" : 0,
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A characteristic that is the mass of a fish, or of a group of fish taken together, conventionally reported as weight.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. The characteristic is mass: PATO:0000125 (mass) in PATO, the Phenotype And Trait Ontology, release 2025-05-14, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/), and VT:0001259 (body mass) in the Vertebrate Trait Ontology, release 2026-09-09. That a mass is reported as a weight in everyday use is from the NIST Guide to the SI (NIST Special Publication 811), section 8.3.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/PATO_0000125", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "http://purl.obolibrary.org/obo/VT_0001259", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-weight-and-morphological-characteristics.md",
+            "type" : "iri"
+          },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.nist.gov/pml/special-publication-811/nist-guide-si-chapter-8",
+            "type" : "iri"
+          }
+        ]
+      },
       "label" : { "IRI-based" : "FishWeight", "en" : "Fish weight" },
+      "comment" : { "en" : "Covers one fish, or several fish weighed together. Record beside the weight whether the fish was whole or dressed." },
       "attributes" : [ "external" ],
       "id" : "217",
-      "superClasses" : [ "125" ]
+      "superClasses" : [ "331" ]
     },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#OceanMortalityRate",
@@ -18487,7 +19677,10 @@
       "baseIri" : "http://www.w3.org/ns/sosa",
       "instances" : 0,
       "annotations" : {
-        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://rs.tdwg.org/dwc/dp/terms/Protocol", "type" : "iri" } ]
+        "seeAlso" : [
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/Protocol", "type" : "iri" },
+          { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://rs.tdwg.org/dwc/terms/samplingProtocol", "type" : "iri" }
+        ]
       },
       "label" : { "IRI-based" : "Procedure" },
       "individuals" : [
@@ -18598,10 +19791,47 @@
           "iri" : "https://w3id.org/smn/FishForkLengthMeasurementMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Adapted from SALMON_00000631 in the NCEAS/DataONE SALMON ontology, version 0.4.0 (CC0 1.0), from Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishLengthMeasurementMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A fish length measurement method for determining the fork length of a fish, for example by laying the fish on its side on a measuring board with its snout against the headpiece.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fish fork-length measurement method", "type" : "label" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishLengthMeasurementMethod", "type" : "iri" } ]
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://raw.githubusercontent.com/DataONEorg/sem-prov-ontologies/main/salmon/SALMON.ttl",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+            ]
           },
           "labels" : { "IRI-based" : "FishForkLengthMeasurementMethod" }
         },
@@ -18609,9 +19839,36 @@
           "iri" : "https://w3id.org/smn/FishLengthMeasurementMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Composed. The procedure is that of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.1, and of OGC Abstract Specification Topic 20, Observations, measurements and samples, OGC 20-082r4 (the same text as ISO 19156:2023), section 8.5.2. The position of the fish and the instrument are from Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A procedure for measuring the length of a fish, specifying such matters as how the fish is positioned and the instrument used.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fish length measurement method", "type" : "label" } ],
+            "source" : [
+              { "identifier" : "source", "language" : "undefined", "value" : "https://docs.ogc.org/as/20-082r4/20-082r4.html", "type" : "iri" },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+            ],
             "topConceptOf" : [ { "identifier" : "topConceptOf", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ]
           },
           "labels" : { "IRI-based" : "FishLengthMeasurementMethod" }
@@ -18620,10 +19877,49 @@
           "iri" : "https://w3id.org/smn/ForkLengthMeasurementFieldMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Composed. No source read defines a field method for fish length as a term. Related practice, measuring live fish, is in Shaw, W. 1994, Biological Sampling Manual for Salmonids: A Standardized Approach for the Pacific Region, Can. Tech. Rep. Fish. Aquat. Sci. 1998, page 63, and in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A fork-length measurement method in which a fish is measured at or near where it was caught, rather than in a laboratory.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fork-length field method", "type" : "label" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/ForkLengthMeasurementMethod", "type" : "iri" } ]
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "This term says where the fish was measured and nothing about its condition. A fish can be measured fresh in a laboratory, so record separately whether it was fresh, frozen or preserved.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://publications.gc.ca/collections/collection_2014/mpo-dfo/Fs97-6-1998-eng.pdf",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+            ]
           },
           "labels" : { "IRI-based" : "ForkLengthMeasurementFieldMethod" }
         },
@@ -18631,10 +19927,49 @@
           "iri" : "https://w3id.org/smn/ForkLengthMeasurementLabMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Composed. No source read defines a laboratory method for fish length as a term. The practice, fish taken away and measured later, is in Holden, M.J. and Raitt, D.F.S. (eds.) 1974, Manual of Fisheries Science Part 2, FAO Fisheries Technical Paper 115 Rev. 1, section 3.1.2, and in the data dictionary of the Hakai Institute Juvenile Salmon Program.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A fork-length measurement method in which a fish is measured in a laboratory rather than at or near where it was caught.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fork-length lab method", "type" : "label" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/ForkLengthMeasurementMethod", "type" : "iri" } ]
+            "scopeNote" : [
+              {
+                "identifier" : "scopeNote",
+                "language" : "en",
+                "value" : "This term says where the fish was measured and nothing about its condition. A fish can be measured fresh in a laboratory, so record separately whether it was fresh, frozen or preserved.",
+                "type" : "label"
+              }
+            ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/fish-length-measurement-methods.md",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://raw.githubusercontent.com/HakaiInstitute/jsp-data/master/data_dictionary.csv",
+                "type" : "iri"
+              },
+              { "identifier" : "source", "language" : "undefined", "value" : "https://www.fao.org/4/F0752E/F0752E03.htm", "type" : "iri" }
+            ]
           },
           "labels" : { "IRI-based" : "ForkLengthMeasurementLabMethod" }
         },
@@ -18642,14 +19977,33 @@
           "iri" : "https://w3id.org/smn/ForkLengthMeasurementMethod",
           "baseIri" : "https://w3id.org/smn",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod", "type" : "iri" } ],
             "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/smn/MethodScheme", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fork-length measurement method", "type" : "label" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod", "type" : "iri" } ]
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+            "isReplacedBy" : [
+              {
+                "identifier" : "isReplacedBy",
+                "language" : "undefined",
+                "value" : "https://w3id.org/smn/FishForkLengthMeasurementMethod",
+                "type" : "iri"
+              }
+            ],
+            "note" : [
+              {
+                "identifier" : "note",
+                "language" : "en",
+                "value" : "Deprecated. This is a duplicate of smn:FishForkLengthMeasurementMethod; use that term.",
+                "type" : "label"
+              }
+            ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fork-length measurement method", "type" : "label" } ]
           },
           "labels" : { "IRI-based" : "ForkLengthMeasurementMethod" }
         }
       ],
+      "comment" : {
+        "en" : "Documentation-level bridge only: in salmon data exchange this usually points to a Darwin Core Protocol record or a sampling protocol value, not to an OWL-equivalent class."
+      },
       "attributes" : [ "external" ],
       "id" : "236"
     },
@@ -19163,7 +20517,7 @@
       "baseIri" : "http://www.w3.org/ns/sosa",
       "instances" : 0,
       "label" : { "IRI-based" : "ObservableProperty" },
-      "subClasses" : [ "9" ],
+      "subClasses" : [ "8", "9", "113", "125", "126", "217" ],
       "attributes" : [ "external" ],
       "id" : "331"
     },
@@ -19719,7 +21073,59 @@
       "attributes" : [ "deprecated" ],
       "id" : "364"
     },
-    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "365", "label" : { "undefined" : "Thing" } }
+    {
+      "iri" : "http://purl.dataone.org/odo/SALMON_00000520",
+      "baseIri" : "http://purl.dataone.org/odo",
+      "instances" : 0,
+      "label" : { "IRI-based" : "SALMON_00000520" },
+      "attributes" : [ "external" ],
+      "id" : "373"
+    },
+    {
+      "iri" : "https://w3id.org/smn/EscapementMeasurement",
+      "baseIri" : "https://w3id.org/smn",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A measurement or estimate of escapement tied to a stock and a survey event.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "GC DFO Salmon Ontology release 0.0.2, term gcdfo:EscapementMeasurement.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/EscapementEstimate", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/dfo-pacific-science/dfo-salmon-ontology/blob/c7a54251eb8f673052fed61f9ca2624e557249c7/docs/releases/0.0.2/gcdfo.ttl",
+            "type" : "iri"
+          }
+        ]
+      },
+      "label" : { "IRI-based" : "EscapementMeasurement", "en" : "Escapement measurement" },
+      "comment" : { "en" : "Deprecated. Use smn:EscapementEstimate." },
+      "attributes" : [ "deprecated", "external" ],
+      "id" : "374",
+      "superClasses" : [ "55" ]
+    },
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "375", "label" : { "undefined" : "Thing" } },
+    {
+      "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+      "baseIri" : "http://www.w3.org/2001/XMLSchema",
+      "id" : "376",
+      "label" : { "IRI-based" : "dateTime" }
+    }
   ],
   "property" : [
     { "id" : "0", "type" : "rdfs:SubClassOf" },
@@ -19727,7 +21133,6 @@
     { "id" : "5", "type" : "rdfs:SubClassOf" },
     { "id" : "11", "type" : "rdfs:SubClassOf" },
     { "id" : "13", "type" : "rdfs:SubClassOf" },
-    { "id" : "15", "type" : "rdfs:SubClassOf" },
     { "id" : "18", "type" : "rdfs:SubClassOf" },
     { "id" : "20", "type" : "rdfs:SubClassOf" },
     { "id" : "24", "type" : "owl:objectProperty" },
@@ -19793,7 +21198,6 @@
     { "id" : "207", "type" : "rdfs:SubClassOf" },
     { "id" : "208", "type" : "rdfs:SubClassOf" },
     { "id" : "209", "type" : "rdfs:SubClassOf" },
-    { "id" : "215", "type" : "rdfs:SubClassOf" },
     { "id" : "225", "type" : "owl:objectProperty" },
     { "id" : "226", "type" : "owl:objectProperty" },
     { "id" : "227", "type" : "owl:objectProperty" },
@@ -19801,21 +21205,13 @@
     { "id" : "234", "type" : "rdfs:SubClassOf" },
     { "id" : "242", "type" : "owl:objectProperty" },
     { "id" : "243", "type" : "rdfs:SubClassOf" },
-    { "id" : "244", "type" : "rdfs:SubClassOf" },
     { "id" : "245", "type" : "rdfs:SubClassOf" },
     { "id" : "246", "type" : "rdfs:SubClassOf" },
     { "id" : "247", "type" : "rdfs:SubClassOf" },
     { "id" : "248", "type" : "rdfs:SubClassOf" },
     { "id" : "249", "type" : "rdfs:SubClassOf" },
-    { "id" : "251", "type" : "rdfs:SubClassOf" },
-    { "id" : "252", "type" : "rdfs:SubClassOf" },
-    { "id" : "253", "type" : "rdfs:SubClassOf" },
-    { "id" : "254", "type" : "rdfs:SubClassOf" },
     { "id" : "256", "type" : "rdfs:SubClassOf" },
-    { "id" : "257", "type" : "rdfs:SubClassOf" },
-    { "id" : "258", "type" : "rdfs:SubClassOf" },
     { "id" : "260", "type" : "rdfs:SubClassOf" },
-    { "id" : "261", "type" : "rdfs:SubClassOf" },
     { "id" : "262", "type" : "rdfs:SubClassOf" },
     { "id" : "263", "type" : "rdfs:SubClassOf" },
     { "id" : "265", "type" : "rdfs:SubClassOf" },
@@ -19825,7 +21221,6 @@
     { "id" : "270", "type" : "rdfs:SubClassOf" },
     { "id" : "273", "type" : "rdfs:SubClassOf" },
     { "id" : "274", "type" : "rdfs:SubClassOf" },
-    { "id" : "275", "type" : "rdfs:SubClassOf" },
     { "id" : "276", "type" : "rdfs:SubClassOf" },
     { "id" : "278", "type" : "rdfs:SubClassOf" },
     { "id" : "279", "type" : "rdfs:SubClassOf" },
@@ -19843,7 +21238,6 @@
     { "id" : "293", "type" : "rdfs:SubClassOf" },
     { "id" : "294", "type" : "owl:objectProperty" },
     { "id" : "295", "type" : "rdfs:SubClassOf" },
-    { "id" : "296", "type" : "owl:objectProperty" },
     { "id" : "297", "type" : "rdfs:SubClassOf" },
     { "id" : "298", "type" : "rdfs:SubClassOf" },
     { "id" : "299", "type" : "rdfs:SubClassOf" },
@@ -19851,11 +21245,8 @@
     { "id" : "301", "type" : "owl:someValuesFrom" },
     { "id" : "302", "type" : "owl:someValuesFrom" },
     { "id" : "303", "type" : "owl:someValuesFrom" },
-    { "id" : "304", "type" : "owl:someValuesFrom" },
     { "id" : "305", "type" : "owl:someValuesFrom" },
     { "id" : "306", "type" : "owl:someValuesFrom" },
-    { "id" : "307", "type" : "owl:someValuesFrom" },
-    { "id" : "309", "type" : "owl:someValuesFrom" },
     { "id" : "310", "type" : "owl:someValuesFrom" },
     { "id" : "311", "type" : "rdfs:SubClassOf" },
     { "id" : "312", "type" : "rdfs:SubClassOf" },
@@ -19893,7 +21284,28 @@
     { "id" : "369", "type" : "owl:objectProperty" },
     { "id" : "370", "type" : "owl:objectProperty" },
     { "id" : "371", "type" : "owl:objectProperty" },
-    { "id" : "372", "type" : "owl:objectProperty" }
+    { "id" : "372", "type" : "owl:objectProperty" },
+    { "id" : "377", "type" : "owl:objectProperty" },
+    { "id" : "378", "type" : "owl:objectProperty" },
+    { "id" : "379", "type" : "owl:someValuesFrom" },
+    { "id" : "380", "type" : "owl:someValuesFrom" },
+    { "id" : "381", "type" : "owl:someValuesFrom" },
+    { "id" : "382", "type" : "owl:someValuesFrom" },
+    { "id" : "383", "type" : "owl:someValuesFrom" },
+    { "id" : "384", "type" : "rdfs:SubClassOf" },
+    { "id" : "385", "type" : "rdfs:SubClassOf" },
+    { "id" : "386", "type" : "rdfs:SubClassOf" },
+    { "id" : "387", "type" : "rdfs:SubClassOf" },
+    { "id" : "388", "type" : "rdfs:SubClassOf" },
+    { "id" : "389", "type" : "rdfs:SubClassOf" },
+    { "id" : "390", "type" : "rdfs:SubClassOf" },
+    { "id" : "391", "type" : "rdfs:SubClassOf" },
+    { "id" : "392", "type" : "rdfs:SubClassOf" },
+    { "id" : "393", "type" : "rdfs:SubClassOf" },
+    { "id" : "394", "type" : "rdfs:SubClassOf" },
+    { "id" : "395", "type" : "rdfs:SubClassOf" },
+    { "id" : "396", "type" : "rdfs:SubClassOf" },
+    { "id" : "397", "type" : "rdfs:SubClassOf" }
   ],
   "propertyAttribute" : [
     { "range" : "2", "domain" : "1", "attributes" : [ "object", "anonymous" ], "id" : "0" },
@@ -19901,7 +21313,6 @@
     { "range" : "7", "domain" : "6", "attributes" : [ "object", "anonymous" ], "id" : "5" },
     { "range" : "7", "domain" : "12", "attributes" : [ "object", "anonymous" ], "id" : "11" },
     { "range" : "7", "domain" : "14", "attributes" : [ "object", "anonymous" ], "id" : "13" },
-    { "range" : "7", "domain" : "16", "attributes" : [ "object", "anonymous" ], "id" : "15" },
     { "range" : "7", "domain" : "19", "attributes" : [ "object", "anonymous" ], "id" : "18" },
     { "range" : "22", "domain" : "21", "attributes" : [ "object", "anonymous" ], "id" : "20" },
     {
@@ -19912,7 +21323,12 @@
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "IAO_0000115" : [ { "identifier" : "IAO_0000115", "language" : "en", "value" : "Relates a population to one of its constituent demes.", "type" : "label" } ],
         "IAO_0000119" : [
-          { "identifier" : "IAO_0000119", "language" : "en", "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:hasDeme.", "type" : "label" }
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
+            "type" : "label"
+          }
         ],
         "theme" : [
           { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
@@ -19942,9 +21358,9 @@
     {
       "iri" : "http://purl.obolibrary.org/obo/RO_0002351",
       "baseIri" : "http://purl.obolibrary.org/obo",
-      "range" : "365",
+      "range" : "375",
       "label" : { "IRI-based" : "RO_0002351" },
-      "domain" : "365",
+      "domain" : "375",
       "subproperty" : [ "24", "335" ],
       "attributes" : [ "object", "external" ],
       "id" : "27"
@@ -20077,7 +21493,7 @@
         ]
       },
       "label" : { "IRI-based" : "returnYear", "en" : "return year" },
-      "domain" : "365",
+      "domain" : "375",
       "attributes" : [ "datatype", "external" ],
       "id" : "106"
     },
@@ -20188,9 +21604,9 @@
     {
       "iri" : "http://www.w3.org/ns/prov#used",
       "baseIri" : "http://www.w3.org/ns/prov",
-      "range" : "365",
+      "range" : "375",
       "label" : { "IRI-based" : "used" },
-      "domain" : "365",
+      "domain" : "375",
       "subproperty" : [ "116", "225", "369", "372" ],
       "attributes" : [ "object", "external" ],
       "id" : "120"
@@ -20198,7 +21614,7 @@
     {
       "iri" : "http://www.w3.org/ns/dqv#inDimension",
       "baseIri" : "http://www.w3.org/ns/dqv",
-      "range" : "365",
+      "range" : "375",
       "annotations" : {
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "http://www.w3.org/ns/dqv#", "type" : "iri" } ],
         "IAO_0000115" : [
@@ -20212,7 +21628,7 @@
         "IAO_0000119" : [ { "identifier" : "IAO_0000119", "language" : "undefined", "value" : "https://www.w3.org/TR/vocab-dqv/", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "inDimension", "en" : "in dimension" },
-      "domain" : "365",
+      "domain" : "375",
       "comment" : {
         "en" : "Dimensions are meant to systematically organize metrics, quality certificates and quality annotations. The Data Quality Vocabulary defines no specific cardinality constraints for dqv:inDimension, since distinct quality frameworks might have different perspectives over a metric. A metric may therefore be associated to more than one dimension. However, those who define new quality metrics should try to avoid this as much as possible and assign only one dimension to the metrics they define. More than one dimension can be indicated for each quality annotation or certificate."
       },
@@ -20259,7 +21675,7 @@
         ]
       },
       "label" : { "IRI-based" : "catchYear", "en" : "catch year" },
-      "domain" : "365",
+      "domain" : "375",
       "attributes" : [ "datatype", "external" ],
       "id" : "156"
     },
@@ -20317,7 +21733,12 @@
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "IAO_0000115" : [ { "identifier" : "IAO_0000115", "language" : "en", "value" : "Relates a deme to the population it belongs to.", "type" : "label" } ],
         "IAO_0000119" : [
-          { "identifier" : "IAO_0000119", "language" : "en", "value" : "GC DFO Salmon Ontology release 0.0.8, term smn:demeOf.", "type" : "label" }
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Definition from GC DFO Salmon Ontology release 0.0.8, which gives no outside source.",
+            "type" : "label"
+          }
         ],
         "theme" : [
           { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
@@ -20380,7 +21801,7 @@
         ]
       },
       "label" : { "IRI-based" : "broodYear", "en" : "brood year" },
-      "domain" : "365",
+      "domain" : "375",
       "attributes" : [ "datatype", "external" ],
       "id" : "202"
     },
@@ -20389,7 +21810,6 @@
     { "range" : "33", "domain" : "34", "attributes" : [ "object", "anonymous" ], "id" : "207" },
     { "range" : "79", "domain" : "81", "attributes" : [ "object", "anonymous" ], "id" : "208" },
     { "range" : "79", "domain" : "80", "attributes" : [ "object", "anonymous" ], "id" : "209" },
-    { "range" : "8", "domain" : "10", "attributes" : [ "object", "anonymous" ], "id" : "215" },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#hasAssessmentReferencePoint",
       "inverse" : "226",
@@ -20473,28 +21893,49 @@
       "iri" : "https://w3id.org/smn/basedOn",
       "baseIri" : "https://w3id.org/smn",
       "range" : "236",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates an aggregated measurement to the procedure used to derive its summarized value, such as an enumeration method, a method used to enumerate or count salmon in the field.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed. It is modelled on sosa:usedProcedure in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.8.2.2, and repeats the definition of smn:EnumerationMethod, which is from GC DFO Salmon Ontology release 0.0.2, term gcdfo:EnumerationMethod.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/usedProcedure", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/individual-aggregated-and-model-measurements.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "basedOn", "en" : "based on" },
       "domain" : "81",
-      "attributes" : [ "object", "external" ],
+      "comment" : { "en" : "Deprecated. Use sosa:usedProcedure, the W3C term for the procedure used in making an observation." },
+      "attributes" : [ "deprecated", "external", "object" ],
       "id" : "242"
     },
     { "range" : "110", "domain" : "25", "attributes" : [ "object", "anonymous" ], "id" : "243" },
-    { "range" : "130", "domain" : "171", "attributes" : [ "object", "anonymous" ], "id" : "244" },
     { "range" : "91", "domain" : "90", "attributes" : [ "object", "anonymous" ], "id" : "245" },
     { "range" : "110", "domain" : "26", "attributes" : [ "object", "anonymous" ], "id" : "246" },
     { "range" : "53", "domain" : "52", "attributes" : [ "object", "anonymous" ], "id" : "247" },
     { "range" : "129", "domain" : "130", "attributes" : [ "object", "anonymous" ], "id" : "248" },
     { "range" : "101", "domain" : "78", "attributes" : [ "object", "anonymous" ], "id" : "249" },
-    { "range" : "148", "domain" : "53", "attributes" : [ "object", "anonymous" ], "id" : "251" },
-    { "range" : "9", "domain" : "126", "attributes" : [ "object", "anonymous" ], "id" : "252" },
-    { "range" : "9", "domain" : "113", "attributes" : [ "object", "anonymous" ], "id" : "253" },
-    { "range" : "9", "domain" : "125", "attributes" : [ "object", "anonymous" ], "id" : "254" },
     { "range" : "105", "domain" : "101", "attributes" : [ "object", "anonymous" ], "id" : "256" },
-    { "range" : "9", "domain" : "8", "attributes" : [ "object", "anonymous" ], "id" : "257" },
-    { "range" : "9", "domain" : "60", "attributes" : [ "object", "anonymous" ], "id" : "258" },
     { "range" : "90", "domain" : "94", "attributes" : [ "object", "anonymous" ], "id" : "260" },
-    { "range" : "90", "domain" : "93", "attributes" : [ "object", "anonymous" ], "id" : "261" },
     { "range" : "98", "domain" : "97", "attributes" : [ "object", "anonymous" ], "id" : "262" },
     { "range" : "98", "domain" : "100", "attributes" : [ "object", "anonymous" ], "id" : "263" },
     { "range" : "36", "domain" : "200", "attributes" : [ "object", "anonymous" ], "id" : "265" },
@@ -20504,7 +21945,6 @@
     { "range" : "36", "domain" : "187", "attributes" : [ "object", "anonymous" ], "id" : "270" },
     { "range" : "36", "domain" : "99", "attributes" : [ "object", "anonymous" ], "id" : "273" },
     { "range" : "36", "domain" : "44", "attributes" : [ "object", "anonymous" ], "id" : "274" },
-    { "range" : "125", "domain" : "217", "attributes" : [ "object", "anonymous" ], "id" : "275" },
     { "range" : "122", "domain" : "121", "attributes" : [ "object", "anonymous" ], "id" : "276" },
     { "range" : "125", "domain" : "135", "attributes" : [ "object", "anonymous" ], "id" : "278" },
     { "range" : "55", "domain" : "108", "attributes" : [ "object", "anonymous" ], "id" : "279" },
@@ -20549,23 +21989,45 @@
       "iri" : "https://w3id.org/smn/hasMeasurement",
       "baseIri" : "https://w3id.org/smn",
       "range" : "79",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates an entity that is a feature of interest, such as a fish, a group of fish or a habitat unit, to a measurement made of one of its characteristics.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Adapted from sosa:isFeatureOfInterestOf in Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.3, narrowed to measurements. The comment is about OBOE, the Extensible Observation Ontology, version 1.1.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "http://ecoinformatics.org/oboe/oboe.1.1/oboe-core.owl", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observation-in-the-salmon-domain-ontology.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "hasMeasurement", "en" : "has measurement" },
+      "superproperty" : [ "377" ],
       "domain" : "57",
+      "comment" : {
+        "en" : "OBOE, the Extensible Observation Ontology, has a different property of the same name. Its hasMeasurement starts from an observation; this one starts from the entity that was measured."
+      },
       "attributes" : [ "object", "external" ],
       "id" : "294"
     },
     { "range" : "47", "domain" : "70", "attributes" : [ "object", "anonymous" ], "id" : "295" },
-    {
-      "iri" : "https://w3id.org/smn/hasEventType",
-      "baseIri" : "https://w3id.org/smn",
-      "range" : "129",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
-      "label" : { "IRI-based" : "hasEventType", "en" : "has event type" },
-      "domain" : "121",
-      "attributes" : [ "object", "external" ],
-      "id" : "296"
-    },
     { "range" : "47", "domain" : "123", "attributes" : [ "object", "anonymous" ], "id" : "297" },
     { "range" : "96", "domain" : "271", "attributes" : [ "object", "anonymous" ], "id" : "298" },
     { "range" : "47", "domain" : "216", "attributes" : [ "object", "anonymous" ], "id" : "299" },
@@ -20598,15 +22060,6 @@
       "id" : "303"
     },
     {
-      "iri" : "http://www.w3.org/ns/sosa/observedProperty",
-      "baseIri" : "http://www.w3.org/ns/sosa",
-      "range" : "9",
-      "label" : { "IRI-based" : "observedProperty" },
-      "domain" : "79",
-      "attributes" : [ "object", "external", "someValues" ],
-      "id" : "304"
-    },
-    {
       "iri" : "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
       "baseIri" : "http://www.w3.org/ns/sosa",
       "range" : "105",
@@ -20623,25 +22076,6 @@
       "domain" : "121",
       "attributes" : [ "object", "external", "someValues" ],
       "id" : "306"
-    },
-    {
-      "iri" : "http://www.w3.org/ns/sosa/resultTime",
-      "baseIri" : "http://www.w3.org/ns/sosa",
-      "range" : "308",
-      "label" : { "IRI-based" : "resultTime" },
-      "domain" : "121",
-      "attributes" : [ "object", "external", "someValues" ],
-      "id" : "307"
-    },
-    {
-      "iri" : "https://w3id.org/smn/basedOn",
-      "baseIri" : "https://w3id.org/smn",
-      "range" : "236",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
-      "label" : { "IRI-based" : "basedOn", "en" : "based on" },
-      "domain" : "81",
-      "attributes" : [ "object", "external", "someValues" ],
-      "id" : "309"
     },
     {
       "iri" : "http://www.w3.org/ns/sosa/usedProcedure",
@@ -20673,10 +22107,34 @@
       "iri" : "https://w3id.org/smn/characteristicFor",
       "baseIri" : "https://w3id.org/smn",
       "range" : "57",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          { "identifier" : "IAO_0000115", "language" : "en", "value" : "Relation between a Property and the entity it belongs to.", "type" : "label" }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017, section 4.6.2.6, exact wording.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "http://www.w3.org/ns/ssn/isPropertyOf", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/characteristic-the-observed-property.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "characteristicFor", "en" : "characteristic for" },
       "domain" : "331",
-      "attributes" : [ "external", "object" ],
+      "comment" : { "en" : "Deprecated. Use ssn:isPropertyOf, the W3C term for the relation from a property to the entity it belongs to." },
+      "attributes" : [ "deprecated", "external", "object" ],
       "id" : "334"
     },
     {
@@ -20712,7 +22170,37 @@
       "iri" : "https://w3id.org/smn/observedTaxonFamily",
       "baseIri" : "https://w3id.org/smn",
       "range" : "333",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates an observation to the family in which the taxon assigned to the observed organism or organisms is classified, given as a reference to that family in a named taxonomic authority; the value refers to the taxon and is not an instance of it.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://dwc.tdwg.org/cm/", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://dwc.tdwg.org/list/", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://dwc.tdwg.org/rdf/", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "observedTaxonFamily", "en" : "observed taxon family" },
       "domain" : "33",
       "attributes" : [ "external", "object" ],
@@ -20722,9 +22210,40 @@
       "iri" : "https://w3id.org/smn/observedTaxonSpecies",
       "baseIri" : "https://w3id.org/smn",
       "range" : "333",
-      "annotations" : { "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ] },
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates an observation to the species-rank taxon assigned to the observed organism or organisms, given as a reference to that species in a named taxonomic authority; the value refers to the taxon and is not an instance of it.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from the Darwin Core List of Terms (TDWG), the Darwin Core RDF guide and the Darwin Core Conceptual Model, and from the observation of Haller, A., Janowicz, K., Cox, S., Le Phuoc, D., Taylor, K. and Lefrançois, M. (eds.) 2017, Semantic Sensor Network Ontology, W3C Recommendation 19 October 2017.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://dwc.tdwg.org/cm/", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://dwc.tdwg.org/list/", "type" : "iri" },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://dwc.tdwg.org/rdf/", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/observed-taxon-family-and-species.md",
+            "type" : "iri"
+          },
+          { "identifier" : "source", "language" : "undefined", "value" : "https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/", "type" : "iri" }
+        ]
+      },
       "label" : { "IRI-based" : "observedTaxonSpecies", "en" : "observed taxon species" },
       "domain" : "33",
+      "comment" : { "en" : "Records coded as steelhead refer to Oncorhynchus mykiss." },
       "attributes" : [ "external", "object" ],
       "id" : "337"
     },
@@ -20772,6 +22291,14 @@
             "type" : "label"
           }
         ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Definition written for the Salmon Domain Ontology; see docs/adr/0006.",
+            "type" : "label"
+          }
+        ],
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLineScheme", "type" : "iri" } ]
       },
@@ -20793,6 +22320,14 @@
             "identifier" : "IAO_0000115",
             "language" : "en",
             "value" : "Relates a named life-history type, or a Conservation Unit, population or stock, to its value on the juvenile freshwater residence duration axis: how long juveniles remain in fresh water between emergence and seaward migration.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Definition written for the Salmon Domain Ontology; see docs/adr/0004.",
             "type" : "label"
           }
         ],
@@ -20827,6 +22362,14 @@
             "type" : "label"
           }
         ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Definition written for the Salmon Domain Ontology; see docs/adr/0004.",
+            "type" : "label"
+          }
+        ],
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitatScheme", "type" : "iri" } ]
       },
@@ -20851,6 +22394,14 @@
             "type" : "label"
           }
         ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Definition written for the Salmon Domain Ontology; see docs/adr/0005.",
+            "type" : "label"
+          }
+        ],
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
         "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryTypeScheme", "type" : "iri" } ]
       },
@@ -20866,9 +22417,9 @@
     {
       "iri" : "http://www.w3.org/ns/prov#generated",
       "baseIri" : "http://www.w3.org/ns/prov",
-      "range" : "365",
+      "range" : "375",
       "label" : { "IRI-based" : "generated" },
-      "domain" : "365",
+      "domain" : "375",
       "subproperty" : [ "370" ],
       "attributes" : [ "external", "object" ],
       "id" : "366"
@@ -20876,9 +22427,9 @@
     {
       "iri" : "http://www.w3.org/ns/prov#wasDerivedFrom",
       "baseIri" : "http://www.w3.org/ns/prov",
-      "range" : "365",
+      "range" : "375",
       "label" : { "IRI-based" : "wasDerivedFrom" },
-      "domain" : "365",
+      "domain" : "375",
       "subproperty" : [ "371" ],
       "attributes" : [ "external", "object" ],
       "id" : "367"
@@ -20886,9 +22437,9 @@
     {
       "iri" : "http://www.w3.org/ns/sosa/isSampleOf",
       "baseIri" : "http://www.w3.org/ns/sosa",
-      "range" : "365",
+      "range" : "375",
       "label" : { "IRI-based" : "isSampleOf" },
-      "domain" : "365",
+      "domain" : "375",
       "subproperty" : [ "371" ],
       "attributes" : [ "external", "object" ],
       "id" : "368"
@@ -21002,6 +22553,112 @@
       "comment" : { "en" : "Deprecated. For new data, use sosa:usedProcedure, the W3C property that this one is a narrower form of." },
       "attributes" : [ "deprecated", "object" ],
       "id" : "372"
-    }
+    },
+    {
+      "iri" : "http://www.w3.org/ns/sosa/isFeatureOfInterestOf",
+      "baseIri" : "http://www.w3.org/ns/sosa",
+      "range" : "375",
+      "label" : { "IRI-based" : "isFeatureOfInterestOf" },
+      "domain" : "375",
+      "subproperty" : [ "294" ],
+      "attributes" : [ "external", "object" ],
+      "id" : "377"
+    },
+    {
+      "iri" : "https://w3id.org/smn/hasEventType",
+      "baseIri" : "https://w3id.org/smn",
+      "range" : "129",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates an event, such as a sampling, survey or fishery event, to the event type that categorizes it by operational type, for example seining.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Composed from the definition of smn:EventType. The pattern is that of dwciri:eventType in the Darwin Core List of Terms (TDWG).",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/smn", "type" : "iri" } ],
+        "source" : [
+          { "identifier" : "source", "language" : "undefined", "value" : "https://dwc.tdwg.org/list/", "type" : "iri" },
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://github.com/salmon-data-mobilization/salmon-knowledge-commons/blob/3ffd21e98bcc70cffe4610780ae7bdbadae8b28d/concepts/sampling-event-has-event-type.md",
+            "type" : "iri"
+          }
+        ]
+      },
+      "label" : { "IRI-based" : "hasEventType", "en" : "has event type" },
+      "domain" : "12",
+      "attributes" : [ "external", "object" ],
+      "id" : "378"
+    },
+    {
+      "iri" : "http://www.w3.org/ns/sosa/observedProperty",
+      "baseIri" : "http://www.w3.org/ns/sosa",
+      "range" : "331",
+      "label" : { "IRI-based" : "observedProperty" },
+      "domain" : "79",
+      "attributes" : [ "external", "object", "someValues" ],
+      "id" : "379"
+    },
+    {
+      "iri" : "http://www.w3.org/ns/sosa/observedProperty",
+      "baseIri" : "http://www.w3.org/ns/sosa",
+      "range" : "139",
+      "label" : { "IRI-based" : "observedProperty" },
+      "domain" : "150",
+      "attributes" : [ "external", "object", "someValues" ],
+      "id" : "380"
+    },
+    {
+      "iri" : "http://www.w3.org/ns/sosa/observedProperty",
+      "baseIri" : "http://www.w3.org/ns/sosa",
+      "range" : "137",
+      "label" : { "IRI-based" : "observedProperty" },
+      "domain" : "166",
+      "attributes" : [ "external", "object", "someValues" ],
+      "id" : "381"
+    },
+    {
+      "iri" : "http://www.w3.org/ns/sosa/resultTime",
+      "baseIri" : "http://www.w3.org/ns/sosa",
+      "range" : "376",
+      "label" : { "IRI-based" : "resultTime" },
+      "domain" : "121",
+      "attributes" : [ "datatype", "external", "someValues" ],
+      "id" : "382"
+    },
+    {
+      "iri" : "http://www.w3.org/ns/sosa/usedProcedure",
+      "baseIri" : "http://www.w3.org/ns/sosa",
+      "range" : "236",
+      "label" : { "IRI-based" : "usedProcedure" },
+      "domain" : "81",
+      "attributes" : [ "external", "object", "someValues" ],
+      "id" : "383"
+    },
+    { "range" : "331", "domain" : "126", "attributes" : [ "anonymous", "object" ], "id" : "384" },
+    { "range" : "125", "domain" : "60", "attributes" : [ "anonymous", "object" ], "id" : "385" },
+    { "range" : "90", "domain" : "26", "attributes" : [ "anonymous", "object" ], "id" : "386" },
+    { "range" : "126", "domain" : "16", "attributes" : [ "anonymous", "object" ], "id" : "387" },
+    { "range" : "55", "domain" : "374", "attributes" : [ "anonymous", "object" ], "id" : "388" },
+    { "range" : "331", "domain" : "217", "attributes" : [ "anonymous", "object" ], "id" : "389" },
+    { "range" : "90", "domain" : "101", "attributes" : [ "anonymous", "object" ], "id" : "390" },
+    { "range" : "101", "domain" : "93", "attributes" : [ "anonymous", "object" ], "id" : "391" },
+    { "range" : "331", "domain" : "113", "attributes" : [ "anonymous", "object" ], "id" : "392" },
+    { "range" : "331", "domain" : "125", "attributes" : [ "anonymous", "object" ], "id" : "393" },
+    { "range" : "90", "domain" : "25", "attributes" : [ "anonymous", "object" ], "id" : "394" },
+    { "range" : "90", "domain" : "65", "attributes" : [ "anonymous", "object" ], "id" : "395" },
+    { "range" : "110", "domain" : "94", "attributes" : [ "anonymous", "object" ], "id" : "396" },
+    { "range" : "331", "domain" : "8", "attributes" : [ "anonymous", "object" ], "id" : "397" }
   ]
 }

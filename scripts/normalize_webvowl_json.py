@@ -6,15 +6,18 @@ Why this exists
 WIDOCO's bundled OWL2VOWL step emits `docs/webvowl/data/ontology.json` with
 nondeterministic internal ids and array ordering even when the ontology input is
 unchanged. That causes noisy diffs from repeated `make docs-widoco` /
-`make docs-refresh` runs.
+`make docs-refresh` runs. Where a term has two comments in one language, OWL2VOWL
+also shows any one of them.
 
 What this script does
 ---------------------
-1. If a baseline JSON is available (explicit `--baseline` or `git show HEAD:<path>`),
+1. Where the ontology file gives a term several comments in one language, take the
+   first one in sort order.
+2. If a baseline JSON is available (explicit `--baseline` or `git show HEAD:<path>`),
    compare graph semantics while ignoring transient ids and ordering.
-2. If the generated file is semantically identical to the baseline, restore the
+3. If the generated file is semantically identical to the baseline, restore the
    baseline bytes exactly. That makes no-op docs refreshes produce zero diff.
-3. Otherwise, preserve baseline ids/order where objects still match semantically,
+4. Otherwise, preserve baseline ids/order where objects still match semantically,
    allocate deterministic ids for new objects, and write a normalized JSON file.
 
 The goal is stability, not cleverness.
@@ -111,6 +114,7 @@ class OntologyHints:
         self.labels_by_iri: dict[str, str] = {}
         self.superprops_by_iri: dict[str, set[str]] = defaultdict(set)
         self.inverse_by_iri: dict[str, set[str]] = defaultdict(set)
+        self.comments_by_iri: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
         if path is None or not path.exists():
             return
 
@@ -150,8 +154,24 @@ class OntologyHints:
                     self.inverse_by_iri[subject_iri].add(str(obj))
                     self.inverse_by_iri[str(obj)].add(subject_iri)
 
+        for subject, comment in graph.subject_objects(RDFS.comment):
+            if isinstance(comment, Literal):
+                self.comments_by_iri[str(subject)][comment.language or "undefined"].add(str(comment))
+
     def preferred_label(self, iri: str) -> str | None:
         return self.labels_by_iri.get(iri)
+
+    def choose_comments(self, data: dict[str, Any]) -> None:
+        """Take the first comment in sort order where a term has several in one language.
+
+        WebVOWL shows one comment per language, and OWL2VOWL takes any of them, so
+        without this two builds of the same ontology can differ.
+        """
+        for item in [*data["classAttribute"], *data["propertyAttribute"]]:
+            choices = self.comments_by_iri.get(item.get("iri"), {})
+            for language, text in item.get("comment", {}).items():
+                if text in choices.get(language, ()):
+                    item["comment"][language] = min(choices[language])
 
 
 class WebVowlGraph:
@@ -898,6 +918,7 @@ def main() -> int:
 
     baseline_data = json.loads(baseline_text) if baseline_text else None
     ontology_hints = OntologyHints(Path(args.ontology)) if args.ontology else OntologyHints(None)
+    ontology_hints.choose_comments(current_data)
 
     normalizer = Normalizer(
         current_text=current_text,

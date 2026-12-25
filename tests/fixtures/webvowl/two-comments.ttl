@@ -1,0 +1,7 @@
+@prefix ex: <http://example.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# WebVOWL shows one comment per language, and OWL2VOWL takes any of the two of ex:Two.
+ex:One a owl:Class ; rdfs:comment "The only comment."@en .
+ex:Two a owl:Class ; rdfs:comment "A first comment."@en , "Second comment."@en , "Un commentaire."@fr .
