@@ -16,6 +16,8 @@ The conventions here are **practical starting points**, not immutable rules. As 
 - ADRs are for: why decisions were made, alternatives considered, high‑level strategy, technology/structural choices.
 - Standards compliance: We strictly adhere to OWL 2 DL, and support SKOS 1.2 and RDF 1.2.
 
+Many names in the examples are invented. Take an address from `ontology/dfo-salmon.ttl` or from smn, never from this guide.
+
 ---
 
 ## 🚀 Quick Start Cheatsheet
@@ -37,16 +39,16 @@ This checklist is canonical for “what must be on a term”; other summary sect
 
 - **Preferred label**: `skos:prefLabel "Human Name"@en`
 - **Scheme membership**: `skos:inScheme :SchemeName`
-- **Definition (recommended)**: `skos:definition "1–2 sentence definition."@en`
+- **Definition**: `skos:definition "1–2 sentence definition."@en`
 - **Defined by**: `rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon>`
 - **Code (optional)**: `skos:notation "CODE"^^ex:YourCodeSystemDatatype`
 - **Definition provenance (optional)**: `iao:0000119 "Citation text here."@en` and/or `dcterms:source <https://doi.org/...>`
 
 ### Naming Conventions
 
-- **Classes**: PascalCase (e.g., `EscapementMeasurement`)
-- **Properties**: lowerCamelCase (e.g., `aboutStock`, `usesMethod`)
-- **SKOS Concepts**: PascalCase (e.g., `SonarCounting`)
+- **Classes**: PascalCase (e.g., `ConservationUnit`)
+- **Properties**: lowerCamelCase (e.g., `hasConservationUnit`)
+- **SKOS Concepts**: PascalCase (e.g., `VisualSnorkelCount`)
 
 ### Core Patterns
 
@@ -92,7 +94,7 @@ This checklist is canonical for “what must be on a term”; other summary sect
 
    - [5.1 Pre-Submission Checklist](#51-pre-submission-checklist)
    - [5.2 Validation Steps](#52-validation-steps)
-   - [5.3 Common Mistakes](#53-common-mistakes)
+   - [5.3 Common Mistakes to Avoid](#53-common-mistakes-to-avoid)
 
 6. [Advanced Topics](#6-advanced-topics)
 
@@ -323,7 +325,7 @@ Do not use `rdfs:seeAlso` for semantic alignment: it makes no claim about meanin
 - **Type declaration:** `a skos:Concept`
 - **Label:** `skos:prefLabel "Human Name"@en` - A human-readable name (required, ≤1 per language)
 - **Scheme membership:** `skos:inScheme :SchemeName` - The concept scheme this concept belongs to (required)
-- **Definition:** `skos:definition "1–2 sentence definition."@en` - A clear explanation (recommended, 1×)
+- **Definition:** `skos:definition "1–2 sentence definition."@en` - A clear explanation (required, 1×)
 - **Source attribution:** `rdfs:isDefinedBy <owning ontology IRI>` - Required. Use the ontology that owns the concept IRI (`gcdfo:` → `https://w3id.org/gcdfo/salmon`, shared `smn:` → `https://w3id.org/smn`).
 
 **Optional elements:**
@@ -538,7 +540,7 @@ ex:DFOEscMethodCode a rdfs:Datatype .
 :SonarCounting a skos:Concept ;
   skos:inScheme :EscMethodScheme ;             # required
   skos:prefLabel "Sonar counting"@en ;         # required, ≤1 per lang
-  skos:definition "Counting fish via active acoustics …"@en ;  # recommended
+  skos:definition "Counting fish via active acoustics …"@en ;  # required
   skos:notation "ESC-001"^^ex:DFOEscMethodCode ;  # optional, typed code
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;  # required
   dcterms:source <https://doi.org/10.xxxx/zzz> ;   # optional (IRI)
@@ -1194,9 +1196,9 @@ The full shapes are in `ontology/shapes/dfo-salmon-shapes.ttl`. The `gcdfo:` pro
 
 ### 2.6 Naming Conventions
 
-**Classes:** Use PascalCase (e.g., `EscapementMeasurement`, `GeneticSample`)
-**Properties:** Use lowerCamelCase (e.g., `aboutStock`, `usesMethod`, `hasConservationUnit`)
-**SKOS Concepts:** Use PascalCase (e.g., `SonarCounting`, `MicrosatelliteAssay`)
+**Classes:** Use PascalCase (e.g., `ConservationUnit`, `StockManagementUnit`)
+**Properties:** Use lowerCamelCase (e.g., `hasConservationUnit`, `conservationUnitOf`)
+**SKOS Concepts:** Use PascalCase (e.g., `VisualSnorkelCount`, `AreaUnderTheCurve`)
 **Instances:** Use PascalCase with descriptive names (e.g., `SkeenaSockeye`, `FraserCoho`)
 
 **Why consistent naming matters:** It makes the ontology easier to read, understand, and maintain. It also helps prevent confusion when multiple people are contributing.
@@ -1275,7 +1277,7 @@ Every measurement must have:
 
 **Why integrate with Darwin Core?** Darwin Core provides a widely-adopted standard for biodiversity data that enables interoperability with GBIF, OBIS, and other international biodiversity platforms. By aligning with Darwin Core, your salmon data becomes discoverable and usable by the broader scientific community.
 
-> **📋 Complete Darwin Core Integration**: See the [README](../README.md) and [Architecture Decision Records](ADR.md) for the complete technical approach, including hybrid modeling strategy, core patterns, and Darwin Core integration details.
+> **📋 Darwin Core decisions**: [ADR-001](adr/001-hybrid-owl-skos-modeling.md) gives the hybrid modeling approach, and [ADR-005](adr/005-external-vocabulary-integration.md) says how this ontology uses Darwin Core terms. The 2025 record of why it follows Darwin Core has no newer version; it is [ADR-002 in the historical file](attic/ADR-2025.md#adr-002-darwin-core-integration-strategy).
 
 **Key Darwin Core Classes to Use:**
 
@@ -1333,15 +1335,15 @@ dfo:GeneticSample rdfs:subClassOf dwc:MaterialEntity ;
 - [ ] Does the term integrate properly with existing hierarchy?
 - [ ] Have you tested the term with sample data?
 - [ ] Is the term name consistent with naming conventions?
-- [ ] Are all relationships properly typed (domain/range)?
+- [ ] Is each domain or range always true? If not, leave it out and use a SHACL shape
 - [ ] Does the term avoid duplicating existing functionality?
 
 ### 5.2 Validation Steps
 
-**Logical Consistency:**
+**Kinds of Term and Hierarchy:**
 
-- [ ] Run reasoner to check for unsatisfiable classes
-- [ ] Verify no classes appear under `owl:Nothing`
+- [ ] Run `make term-kinds`: no IRI is two kinds of term
+- [ ] Run `make observed-target`: no class is both an observed value and a target or limit
 - [ ] Check for circular dependencies in hierarchies
 - [ ] Validate domain/range restrictions are appropriate
 
@@ -1448,6 +1450,8 @@ SELECT ?method ?stock ?event WHERE {
 
 #### 6.2.1 Logical Consistency Issues
 
+A reasoner is a tool to see inferred relationships, not a check. Today it reports success for the usual mistakes in a new term, because neither this ontology nor smn declares disjoint classes ([ROBOT_SETUP.md](ROBOT_SETUP.md#basic-quality-checks)). The first problem below can still appear, for example when the restrictions of a term conflict, or after you add or load a disjointness axiom.
+
 **Problem: Term appears under owl:Nothing**
 
 - **Cause**: Logical inconsistency (e.g., conflicting restrictions, disjoint classes)
@@ -1531,16 +1535,7 @@ SELECT ?method ?stock ?event WHERE {
   3. Test with simpler queries first
   4. Check that namespaces are properly declared
 
-#### 6.2.4 Known Tool Warnings
-
-**Problem: JFact datatype warning for EstimateType**
-
-- **Warning**: `ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for https://w3id.org/gcdfo/salmon#EstimateType cannot be found; literal will be replaced with rdfs:Literal`
-- **Root Cause**: `EstimateType` is correctly modeled as `skos:Concept` (not a datatype). JFact's datatype checking system is confused by SKOS concept usage as object property ranges.
-- **Impact**: None - all reasoners (ELK, HermiT, JFact) produce identical results (2183 lines). Ontology is logically consistent.
-- **Action**: This warning can be safely ignored.
-
-#### 6.2.5 Getting Help
+#### 6.2.4 Getting Help
 
 **When to ask for help:**
 
@@ -1797,6 +1792,7 @@ Use inverse properties where they materially improve query ergonomics.
 - **Classes**: Import external ontologies or map via `owl:equivalentClass` / `rdfs:subClassOf`
 - **SKOS concepts**: Use `skos:exactMatch`/`skos:closeMatch` only for concept-level mappings
 - **rdfs:isDefinedBy**: Point at the ontology/module that owns the term IRI (required). Do not point shared `smn:` terms at GCDFO just because they are referenced in `dfo-salmon.ttl`.
+- **Repeated `smn:` terms**: When `dfo-salmon.ttl` repeats an `smn:` term, the copy must not give the term a kind, definition, parent, domain, range, inverse, `skos:broader` or `skos:inScheme` that smn does not give it. The copy can say less than smn does. Put a DFO wording or a note about DFO use in `rdfs:comment`. `make repeated-smn-terms` checks this.
 - **rdfs:seeAlso**: Use only for helpful extra links and for candidates that are not yet reviewed, not for semantic alignment
 - Store external IRIs as literals in `…UnitIRI` properties (for units, may transition to object properties)
 - Use `dcterms:source` to reference external vocabularies
@@ -1886,6 +1882,10 @@ dfo:EscapementMeasurement a owl:Class ;
 ```
 
 #### 6.7.3 Retiring a published term
+
+An address keeps its meaning. A new meaning gets a new address, and the old term stays, marked as replaced. If a definition described the intended meaning wrongly, correct it at the same address and say in the changelog what was wrong.
+
+`make released-terms` prints the terms whose definition differs from the last release. It does not fail on them, because only a person can say if a new text is a correction or a new meaning.
 
 An address that a release published must keep giving an answer, so do not delete the term. Rules 1 to 3 are the pattern that Brett Johnson ruled for smn on 2026-12-24 (smn `CONVENTIONS.md`, section 9). Rule 4 departs from it for OWL classes only, because the ROBOT report here refuses what that pattern keeps.
 
@@ -2020,7 +2020,7 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
 
 2. **Technical validation**
 
-   - Run reasoner to check for logical consistency
+   - Run `make term-kinds` and `make observed-target` (`make test` runs both)
    - Validate that all required annotations are present
    - Test with sample data
 
@@ -2046,7 +2046,7 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
    - Include tests and examples
 
 3. **Community Review**
-   - At least two reviewers must approve
+   - The maintainer named in `GOVERNANCE.md` approves
    - Address all feedback and concerns
    - Ensure quality and consistency
 
@@ -2105,8 +2105,8 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
 
 1. **Start with competency questions** to guide design
 2. **Use ROBOT for quality control**:
-   - `robot reason` to check logical consistency
-   - `robot validate` to check for common issues
+   - `make term-kinds` and `make observed-target` to check the kinds of term and the class tree
+   - `make quality-check` for the ROBOT report on common issues
    - `robot template` for consistent term creation
 3. **Create terms following core conventions**
 4. **Test with sample data** and competency questions
@@ -2119,11 +2119,14 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
 **ROBOT Commands for DFO Salmon Ontology:**
 
 ```bash
-# Check logical consistency
-robot reason --input dfo-salmon.ttl --reasoner ELK
+# Check that no IRI is two kinds of term
+make term-kinds
 
-# Validate ontology
-robot validate --input dfo-salmon.ttl
+# Check that no class is both an observed value and a target or limit
+make observed-target
+
+# Write the ROBOT report on common issues
+make quality-check
 
 # Convert to other formats
 robot convert --input dfo-salmon.ttl --output dfo-salmon.owl

@@ -17,13 +17,15 @@ authored. This CI check keeps the byte and structure contract from decaying:
 - every CURIE prefix used is declared in the curie_map
 - predicates limited to the reviewed tier vocabulary
 
-It also keeps the smn side true:
+It also keeps the two sides true:
 
 - object_source_version names the pinned smn commit
 - every smn: object is declared in the smn release file of that commit. A term that
   is only in a module that this file leaves out, such as smn's exploratory
   alignment-research, is refused. A request to the address of a term proves
   nothing: it answers 200 for any name.
+- every gcdfo: subject is declared in ontology/dfo-salmon.ttl. A retired term is
+  declared there too, so it can keep its row.
 
 The check reads a known-bad mapping set first, so a green result means that it can
 still fail.
@@ -38,7 +40,9 @@ from rdflib import RDF, Graph, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "mappings" / "gcdfo-to-smn.sssom.tsv"
-KNOWN_BAD = ROOT / "tests" / "fixtures" / "sssom" / "unpublished-smn-term.sssom.tsv"
+ONTOLOGY = ROOT / "ontology" / "dfo-salmon.ttl"
+KNOWN_BAD = ROOT / "tests" / "fixtures" / "sssom" / "undeclared-terms.sssom.tsv"
+GCDFO = "https://w3id.org/gcdfo/salmon#"
 SMN = "https://w3id.org/smn/"
 REQUIRED_METADATA = [
     "curie_map:",
@@ -67,14 +71,14 @@ ALLOWED_PREDICATES = {"skos:exactMatch", "skos:closeMatch", "skos:relatedMatch",
                       "skos:broadMatch", "skos:narrowMatch"}
 
 
-def released_smn_terms(smn_ttl: Path) -> set[str]:
-    """CURIEs of the smn terms that the file declares, not only mentions."""
-    graph = Graph().parse(smn_ttl, format="turtle")
-    return {"smn:" + str(term)[len(SMN):] for term in graph.subjects(RDF.type, None)
-            if isinstance(term, URIRef) and str(term).startswith(SMN)}
+def declared_terms(ttl: Path, prefix: str, namespace: str) -> set[str]:
+    """CURIEs of the terms of one namespace that the file declares, not only mentions."""
+    graph = Graph().parse(ttl, format="turtle")
+    return {prefix + str(term)[len(namespace):] for term in graph.subjects(RDF.type, None)
+            if isinstance(term, URIRef) and str(term).startswith(namespace)}
 
 
-def check(path: Path, smn_terms: set[str], smn_pin: str) -> tuple[list[str], int]:
+def check(path: Path, gcdfo_terms: set[str], smn_terms: set[str], smn_pin: str) -> tuple[list[str], int]:
     """The faults in one mapping set, and its number of unique rows."""
     failures = []
     raw = path.read_bytes()
@@ -133,6 +137,8 @@ def check(path: Path, smn_terms: set[str], smn_pin: str) -> tuple[list[str], int
             prefix = value.split(":", 1)[0]
             if prefix not in prefixes:
                 failures.append(f"row {i}: prefix '{prefix}' not in curie_map ({value})")
+        if rec["subject_id"].startswith("gcdfo:") and rec["subject_id"] not in gcdfo_terms:
+            failures.append(f"row {i}: {rec['subject_id']} is not declared in ontology/dfo-salmon.ttl")
         if rec["object_id"].startswith("smn:") and rec["object_id"] not in smn_terms:
             failures.append(f"row {i}: {rec['object_id']} is not in the pinned smn release")
     return failures, len(seen)
@@ -144,25 +150,27 @@ def main() -> None:
                         help="smn Turtle file of the pinned commit")
     parser.add_argument("--smn-pin", required=True, help="the pinned smn commit")
     args = parser.parse_args()
-    smn_terms = released_smn_terms(args.smn)
+    gcdfo_terms = declared_terms(ONTOLOGY, "gcdfo:", GCDFO)
+    smn_terms = declared_terms(args.smn, "smn:", SMN)
 
     expected = [
         f"object_source_version does not name the pinned smn commit {args.smn_pin}",
         "row 3: smn:InventedTermXyz123 is not in the pinned smn release",
+        "row 4: gcdfo:NoSuchSubject is not declared in ontology/dfo-salmon.ttl",
     ]
-    reported, _ = check(KNOWN_BAD, smn_terms, args.smn_pin)
+    reported, _ = check(KNOWN_BAD, gcdfo_terms, smn_terms, args.smn_pin)
     if reported != expected:
         print(f"The check does not report {KNOWN_BAD.relative_to(ROOT)} correctly, "
               "so its result cannot be trusted. It reported:", *reported, sep="\n")
         raise SystemExit(1)
 
-    failures, row_count = check(PATH, smn_terms, args.smn_pin)
+    failures, row_count = check(PATH, gcdfo_terms, smn_terms, args.smn_pin)
     if failures:
         for failure in failures:
             print(failure)
         raise SystemExit(1)
     print(f"Mapping set verified: {row_count} unique rows, prefixes complete, "
-          "byte contract holds, every smn term is in the pinned release.")
+          "byte contract holds, every gcdfo term is in the ontology, every smn term is in the pinned release.")
 
 
 if __name__ == "__main__":

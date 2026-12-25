@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refuse a salmon term that nobody declares in the shapes, example data and queries.
+"""Refuse a salmon term that nobody declares, in the ontology, shapes, example data and queries.
 
 Usage: check_declared_terms.py [FILE ...]
   FILE          Turtle (.ttl) or SPARQL (.rq) files to read; the default is every
@@ -11,14 +11,21 @@ Usage: check_declared_terms.py [FILE ...]
 A query, a target class or an example record that names a term nobody declares is
 not an error to any engine. It matches nothing, and the gate around it passes.
 Until December 2026 all three example questions, both shape targets and every
-example record had that fault.
+example record had that fault. In the ontology itself, an invented parent, match or
+broader concept went out with the published files.
 
 Each term is looked up where it belongs: a gcdfo: term in ontology/dfo-salmon.ttl,
 an smn: term in the pinned smn file. This ontology restates some smn terms, so an
 smn: term is never accepted because it appears here. A retired term is refused,
 and so is a salmon address under a wrong namespace. A term of a standard
 vocabulary is refused if rdflib's closed copy of that vocabulary does not have it.
-Other names (Darwin Core, units, taxa, example records) are counted and not judged.
+Other names (Darwin Core, units, taxa, version addresses, URNs, example records) are
+counted and not judged.
+
+Two rules are different for the ontology and its modules. They may name a term that
+only a module declares, because core points readers to the lists in the modules. And
+the ontology may name its own retired terms, because it keeps them (docs/CONVENTIONS.md,
+section 6.7.3); a module may not.
 
 Terms that stay undeclared for a stated reason are in
 scripts/config/undeclared-terms.known.tsv, each with the files that may name it. In
@@ -26,7 +33,7 @@ any other file the same term is refused, so an old name that a query exists to
 refuse cannot come back in the shapes. The result must equal that list: an
 exception that is no longer needed fails too.
 
-The check reads two known-bad files first, so a green result means that it can
+The check reads its known-bad files first, so a green result means that it can
 still fail.
 """
 
@@ -45,7 +52,13 @@ GCDFO = "https://w3id.org/gcdfo/salmon#"
 SMN = "https://w3id.org/smn/"
 KNOWN = ROOT / "scripts/config/undeclared-terms.known.tsv"
 KNOWN_BAD = ROOT / "tests/fixtures/declared-terms"
+# These two are read as the shapes are, and the third as the ontology is.
+KNOWN_BAD_FILES = ["undeclared.rq", "undeclared.ttl", "undeclared-in-ontology.ttl"]
+ONTOLOGY = "ontology/dfo-salmon.ttl"
+MODULES = "ontology/modules/*.ttl"
 DEFAULT_GLOBS = [
+    ONTOLOGY,
+    MODULES,
     "ontology/shapes/*.ttl",
     "ontology/examples/*.ttl",
     "ontology/sparql/**/*.rq",
@@ -56,6 +69,7 @@ DEFAULT_GLOBS = [
 STANDARD = [DCTERMS, FOAF, OWL, PROV, RDF, RDFS, SH, SKOS, SOSA, XSD]
 # Any address that looks like a salmon vocabulary, right or wrong.
 SALMON_LIKE = re.compile(r"^https?://(www\.)?w3id\.org/(gcdfo|smn|salmon|dfo)\b", re.I)
+VERSION_ADDRESS = re.compile(r"https://w3id\.org/gcdfo/salmon/[0-9]+\.[0-9]+\.[0-9]+")
 
 # SPARQL tokens. The order matters: an IRI or a string can hold a '#'.
 TOKEN = re.compile(
@@ -116,6 +130,8 @@ def problem(name, vocabularies):
     """Say what is wrong with one name; None if nothing is, '' if it is not judged."""
     if name.endswith(("#", "/")):  # a namespace, in a prefix line or a filter
         return ""
+    if name.startswith("urn:") or VERSION_ADDRESS.fullmatch(name):
+        return ""
     for start, (names, retired, where) in vocabularies.items():
         if name.startswith(start) or name == start.rstrip("#/"):
             if name not in names:
@@ -131,10 +147,11 @@ def problem(name, vocabularies):
     return ""
 
 
-def check(paths, vocabularies):
+def check(paths, vocabularies_for):
     """Map each faulty name to its problem and files, and count what was judged."""
     faults, judged, skipped = {}, set(), set()
     for path in paths:
+        vocabularies = vocabularies_for(path)
         names = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
         if not names:
             raise SystemExit(f"❌ {path}: no names found, so the check cannot judge it.")
@@ -166,14 +183,13 @@ def refused(faults, allowed):
     return {name: (fault, files) for name, (fault, files) in left.items() if files}
 
 
-def known_bad_is_refused(vocabularies, allowed):
+def known_bad_is_refused(vocabularies_for, allowed):
     """Each known-bad file lists, in its `# expect:` lines, exactly what must be refused."""
-    paths = sorted(KNOWN_BAD.glob("undeclared.*"))
-    if {p.suffix for p in paths} != {".ttl", ".rq"}:
-        return f"{KNOWN_BAD} must hold undeclared.ttl and undeclared.rq"
-    for path in paths:
+    for path in (KNOWN_BAD / name for name in KNOWN_BAD_FILES):
+        if not path.is_file():
+            return f"{path} is missing"
         expected = dict(re.findall(r"^# expect: (\S+) \| (.+)$", path.read_text(encoding="utf-8"), re.M))
-        found = {name: fault for name, (fault, _) in refused(check([path], vocabularies)[0], allowed).items()}
+        found = {name: fault for name, (fault, _) in refused(check([path], vocabularies_for)[0], allowed).items()}
         if not expected or found != expected:
             return f"{path}: expected {expected}, found {found}"
     return None
@@ -181,18 +197,27 @@ def known_bad_is_refused(vocabularies, allowed):
 
 def main(arguments):
     catalog = ROOT / os.environ.get("ROBOT_CATALOG", "release/tmp/robot-catalog.xml")
-    ontology = ROOT / os.environ.get("ONTOLOGY_FILE", "ontology/dfo-salmon.ttl")
+    ontology = ROOT / os.environ.get("ONTOLOGY_FILE", ONTOLOGY)
     if not catalog.is_file():
         print(f"❌ {catalog} not found; run 'make prepare-import-catalog'.", file=sys.stderr)
         return 1
-    vocabularies = {
-        GCDFO: (*declared(Graph().parse(ontology, format="turtle")), "gcdfo"),
-        SMN: (*declared(Graph().parse(smn_file(catalog), format="turtle")), "the pinned smn"),
-    }
+    core, core_retired = declared(Graph().parse(ontology, format="turtle"))
+    smn = (*declared(Graph().parse(smn_file(catalog), format="turtle")), "the pinned smn")
+    modules = {path: declared(Graph().parse(path, format="turtle")) for path in ROOT.glob(MODULES)}
+    everything = core.union(*(names for names, _ in modules.values()))
+    retired = core_retired.union(*(names for _, names in modules.values()))
+    in_ontology = {GCDFO: (everything, set(), "gcdfo"), SMN: smn}
+    in_module = {GCDFO: (everything, retired, "gcdfo"), SMN: smn}
+    elsewhere = {GCDFO: (core, core_retired, "gcdfo"), SMN: smn}
+
+    def vocabularies_for(path):
+        if path in (ontology, KNOWN_BAD / "undeclared-in-ontology.ttl"):
+            return in_ontology
+        return in_module if path in modules else elsewhere
 
     allowed = exceptions()
 
-    broken = known_bad_is_refused(vocabularies, allowed)
+    broken = known_bad_is_refused(vocabularies_for, allowed)
     if broken:
         print(f"❌ Declared terms: the check does not report a known-bad file correctly, so its result cannot be trusted. {broken}", file=sys.stderr)
         return 1
@@ -205,7 +230,7 @@ def main(arguments):
                 print(f"❌ Declared terms: {pattern} matches no file.", file=sys.stderr)
                 return 1
             paths += matches
-    faults, judged, skipped = check(paths, vocabularies)
+    faults, judged, skipped = check(paths, vocabularies_for)
 
     new = refused(faults, allowed)
     found = {(name, file) for name, (_, files) in faults.items() for file in files}

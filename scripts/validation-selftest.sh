@@ -27,8 +27,10 @@
 #      is correct data for one of the two target classes. Retires with the
 #      shapes file.
 #   2. Queries. scripts/run-competency-questions.sh must fail over
-#      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error) and
-#      over tests/fixtures/sparql-no-rows/ (a query that finds nothing). Every
+#      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error),
+#      over tests/fixtures/sparql-no-rows/ (a query that finds nothing) and over
+#      tests/fixtures/sparql-wrong-answer/ (a row of the stored answer that the
+#      query does not find, beside a unit with two labels, which is correct). Every
 #      query in scripts/run-sparql-lint.sh must report its own violation in
 #      tests/fixtures/robot/lint-violations.ttl. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
@@ -50,14 +52,30 @@
 #   6. Published modules. scripts/verify_published_modules.py over
 #      tests/fixtures/modules/ must fail, and must name the concept that no
 #      published file holds, and the module that has no file. It must not name
-#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. Retires with that
-#      check.
+#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse the
+#      real web page with the entry of gcdfo:theme taken out, for that alone.
+#      Retires with that check.
 #   7. Version header. scripts/verify_version_header.py must reject each of
 #      four folders in tests/fixtures/version/ for its own reason: a file that
 #      changed after the release that it claims to be, a release that has no
 #      snapshot, a development version with a version IRI, and one that is not
 #      later than the last release.
 #      Retires with that check.
+#   8. ROBOT report with smn. scripts/robot-quality-check.sh over
+#      tests/fixtures/robot/clash-with-smn.ttl must pass its first report, on
+#      the file alone, and fail its second, on the file merged with smn, with
+#      exactly the two clashes of the fixture. It must also refuse a merged file
+#      that does not hold smn. Retires with that check.
+#   9. Rows of single queries. Check 2 only asks that each lint query reports
+#      something. scripts/sparql/missing-label-or-definition.rq must report the
+#      two gcdfo:Lint* terms of lint-violations.ttl that miss one of the two, and
+#      not the complete one. scripts/sparql/theme-coverage.rq must report exactly
+#      three of the nine terms of tests/fixtures/robot/theme-violations.ttl.
+#      Retires with the queries.
+#  10. Modules. scripts/check-modules.sh over tests/fixtures/check-modules/ must
+#      find exactly the three faults of its module: a class that core and smn do
+#      not declare, a pair with two match strengths, and a concept with no
+#      definition. Retires with that check.
 
 set -euo pipefail
 
@@ -162,6 +180,16 @@ else
   fail "Competency runner failed, but not because the query found nothing (see $OUT_DIR/competency-no-rows.log)"
 fi
 
+wrong_log="$OUT_DIR/competency-wrong-answer.log"
+if OUT_DIR="$OUT_DIR/competency-wrong-answer" ./scripts/run-competency-questions.sh "$FIXTURES/sparql-wrong-answer" > "$wrong_log" 2>&1; then
+  fail "Competency runner PASSED a query that does not give its stored answer (see $wrong_log)"
+elif grep -q "wrong-answer: executed, 3 row(s), but not the stored answer" "$wrong_log" \
+  && [ "$(grep '^     [<>]' "$wrong_log")" = "     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>" ]; then
+  echo "✅ Competency runner refused the query that does not give its stored answer, and named only the missing row"
+else
+  fail "Competency runner failed, but not on the one missing row of the stored answer (see $wrong_log)"
+fi
+
 lint_log="$OUT_DIR/lint-violations.log"
 lint_count="$(grep -c '^  "scripts/sparql/.*\.rq|' scripts/run-sparql-lint.sh)"
 if OUT_DIR="$OUT_DIR/lint" ./scripts/run-sparql-lint.sh "$FIXTURES/robot/lint-violations.ttl" > "$lint_log" 2>&1; then
@@ -240,14 +268,36 @@ fi
 # ------------------------------------------------ 6. Published modules
 echo ""
 echo "── Published-modules check vs $FIXTURES/modules/"
+# Both runs read a page made here, with an entry for each term of docs/gcdfo.ttl.
+# docs/index.html can be behind docs/gcdfo.ttl after a merge, and "make ci" runs
+# this script before it makes the page again.
+full_page="$OUT_DIR/page-with-all-terms.html"
+"$PYTHON" - > "$full_page" <<'PY'
+from rdflib import RDF, Graph
+base = "https://w3id.org/gcdfo/salmon#"
+for term in sorted({str(s) for s in Graph().parse("docs/gcdfo.ttl", format="turtle").subjects(RDF.type, None)}):
+    if term.startswith(base):
+        print(f'<div id="{term[len(base):]}"></div>')
+PY
 published_log="$OUT_DIR/published-modules.log"
-if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/modules" > "$published_log" 2>&1; then
+if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/modules" "$full_page" > "$published_log" 2>&1; then
   fail "The published-modules check PASSED its broken fixture (see $published_log)."
 elif [ "$(grep '^ - ' "$published_log")" = " - unpublished-term.ttl: no published file docs/modules/unpublished-term.ttl
  - unpublished-term.ttl: in no published file: gcdfo:FixtureUnpublishedConcept" ]; then
   echo "✅ Published-modules check rejected the fixture, and named only the missing file and gcdfo:FixtureUnpublishedConcept"
 else
   fail "The published-modules check failed, but not on the two faults of the fixture alone (see $published_log)"
+fi
+
+page="$OUT_DIR/page-without-theme.html"
+page_log="$OUT_DIR/page-without-theme.log"
+sed 's/ id="theme"/ id="taken-out"/' "$full_page" > "$page"
+if "$PYTHON" scripts/verify_published_modules.py ontology/modules "$page" > "$page_log" 2>&1; then
+  fail "The published-modules check PASSED a web page with no entry for gcdfo:theme (see $page_log)."
+elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme" ]; then
+  echo "✅ Published-modules check refused a web page with no entry for gcdfo:theme"
+else
+  fail "The published-modules check failed, but not on the missing entry for gcdfo:theme alone (see $page_log)"
 fi
 
 # --------------------------------------------------- 7. Version header
@@ -267,6 +317,82 @@ expect_version_failure changed-after-release "differs from release 0.0.2"
 expect_version_failure release-without-snapshot "has no docs/releases/0.0.3/"
 expect_version_failure dev-with-version-iri "must have no owl:versionIRI"
 expect_version_failure dev-not-later "is not later than the last release"
+
+# --------------------------------------------- 8. ROBOT report with smn
+echo ""
+echo "── ROBOT quality check vs $FIXTURES/robot/clash-with-smn.ttl"
+clash="$FIXTURES/robot/clash-with-smn.ttl"
+clash_merged="$OUT_DIR/clash-with-smn-merged.ttl"
+clash_log="$OUT_DIR/clash-with-smn.log"
+java -jar "$ROBOT_JAR" merge --catalog "$ROBOT_CATALOG" --input "$clash" \
+  --collapse-import-closure true --output "$clash_merged" > "$OUT_DIR/clash-with-smn-merge.log" 2>&1 \
+  || fail "ROBOT could not merge the clash fixture with smn (see $OUT_DIR/clash-with-smn-merge.log)"
+rm -f "$OUT_DIR"/robot-quality-report*
+if ONTOLOGY_FILE="$clash" MERGED_FILE="$clash_merged" REPORT_DIR="$OUT_DIR" ./scripts/robot-quality-check.sh > "$clash_log" 2>&1; then
+  fail "The quality check PASSED a file that clashes with smn (see $clash_log). It may not be reading smn."
+elif ! grep -qF "No ERROR-level violations in this ontology alone" "$clash_log"; then
+  fail "The quality check failed the clash fixture without smn, so it does not prove that smn is read (see $clash_log)"
+elif [ "$(awk -F'\t' '$1 == "ERROR" { print $2, $3 }' "$OUT_DIR/robot-quality-report-with-smn.tsv" | LC_ALL=C sort -u)" = "duplicate_label https://example.org/clash-with-smn#SecondDeme
+duplicate_label https://w3id.org/smn/Deme
+multiple_definitions https://w3id.org/smn/Stock" ]; then
+  echo "✅ Quality check passed the fixture alone and rejected it together with smn, for its second definition and its repeated label"
+else
+  fail "The quality check failed the clash fixture, but not on its two clashes alone (see $clash_log)"
+fi
+
+if ONTOLOGY_FILE="$clash" MERGED_FILE="$clash" REPORT_DIR="$OUT_DIR" ./scripts/robot-quality-check.sh > "$OUT_DIR/no-smn.log" 2>&1; then
+  fail "The quality check PASSED a merged file that does not hold smn (see $OUT_DIR/no-smn.log)"
+elif grep -qF "smn is not in the merged file" "$OUT_DIR/no-smn.log"; then
+  echo "✅ Quality check refused a merged file that does not hold smn"
+else
+  fail "The quality check failed on a merged file without smn, but for another reason (see $OUT_DIR/no-smn.log)"
+fi
+
+# --------------------------------------------- 9. Rows of single queries
+echo ""
+echo "── Rows of single queries vs $FIXTURES/robot/lint-violations.ttl"
+# Compare the rows of the file $1 that name a gcdfo:Lint* term with $2.
+expect_lint_terms() {
+  if [ "$(grep -o 'Lint[A-Za-z]*>.*' "$1")" = "$2" ]; then
+    echo "✅ $(basename "$1" .tsv): reported exactly the terms that it must"
+  else
+    fail "$(basename "$1" .tsv) did not report exactly the gcdfo:Lint* terms that it must (see $1)"
+  fi
+}
+expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintNoDefinition>	"definition"
+LintNoLabel>	"label"'
+
+themes="$OUT_DIR/theme-violations.tsv"
+rm -f "$themes"
+java -jar "$ROBOT_JAR" query --input "$FIXTURES/robot/theme-violations.ttl" \
+  --query scripts/sparql/theme-coverage.rq "$themes" > "$OUT_DIR/theme-violations.log" 2>&1 \
+  || fail "ROBOT could not run theme-coverage.rq (see $OUT_DIR/theme-violations.log)"
+if [ "$(sed -n 's/.*salmon#//p' "$themes")" = 'NoTheme>	"missing theme"	0
+FourThemes>	"more than 3 themes"	4
+OtherTheme>	"theme not in ThemeScheme"	1' ]; then
+  echo "✅ theme-coverage: reported exactly the terms that it must"
+else
+  fail "theme-coverage did not report exactly the three terms with a theme problem (see $themes)"
+fi
+
+# ------------------------------------------------------------- 10. Modules
+echo ""
+echo "── Module checks vs $FIXTURES/check-modules/"
+modules_log="$OUT_DIR/check-modules.log"
+if MODULE_DIR="$FIXTURES/check-modules" OUT_DIR="$OUT_DIR/check-modules" ROBOT_JAR="$ROBOT_JAR" ROBOT_CATALOG="$ROBOT_CATALOG" \
+  ./scripts/check-modules.sh > "$modules_log" 2>&1; then
+  fail "The module checks PASSED their broken module (see $modules_log)"
+elif [ "$(grep '^❌\|^     <' "$modules_log" | sed 's/ (see .*//')" = '❌ Minted schema terms: the merge declares gcdfo:/smn: classes or properties core does not
+     <https://w3id.org/smn/NoSuchStratum>
+❌ Mapping-strength conflicts in the merged closure
+     <https://w3id.org/gcdfo/salmon#AmberZone>	<http://www.w3.org/2004/02/skos/core#closeMatch>	<http://www.w3.org/2004/02/skos/core#exactMatch>	<https://example.org/three-faults#Amber>
+❌ Labels and definitions: the merged closure has gcdfo: terms with no label or no definition
+     <https://w3id.org/gcdfo/salmon#NoDefinition>	"definition"
+❌ Module checks found 3 problem(s).' ]; then
+  echo "✅ Module checks rejected the broken module, for its undeclared class, its two match strengths and its missing definition only"
+else
+  fail "The module checks failed the broken module, but not for its three faults alone (see $modules_log)"
+fi
 
 echo ""
 if [ "$failures" -gt 0 ]; then

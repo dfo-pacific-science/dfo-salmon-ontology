@@ -5,7 +5,7 @@
 # Usage: check-term-kinds.sh [ontology.ttl]
 #
 # This replaced the ELK consistency gate. Core and smn declare no disjointness,
-# so ELK had nothing that could clash and passed every input. Add a reasoner
+# so ELK passed the usual mistakes (10 of 10 that were planted). Add a reasoner
 # gate again only when core or smn declares disjoint classes or properties.
 #
 # The query runs on a known-bad file first, so a green result means that the

@@ -1,0 +1,29 @@
+PREFIX iao: <http://purl.obolibrary.org/obo/IAO_>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# Every gcdfo: term that has no label or no definition. The ROBOT report cannot
+# refuse such a term: it does not read skos:prefLabel and skos:definition, so its
+# two rules for this are only INFO (docs/ROBOT_SETUP.md). A retired term counts too,
+# because it keeps its label and definition (docs/CONVENTIONS.md, section 6.7.3).
+SELECT DISTINCT ?term ?missing
+WHERE {
+  VALUES ?type {
+    owl:Class
+    owl:ObjectProperty
+    owl:DatatypeProperty
+    owl:AnnotationProperty
+    skos:Concept
+    skos:ConceptScheme
+  }
+
+  ?term a ?type .
+  FILTER(STRSTARTS(STR(?term), "https://w3id.org/gcdfo/salmon#"))
+
+  BIND(EXISTS { ?term rdfs:label|skos:prefLabel ?label } AS ?labelled)
+  BIND(EXISTS { ?term iao:0000115|skos:definition ?definition } AS ?defined)
+  FILTER(!?labelled || !?defined)
+  BIND(IF(?labelled, "definition", IF(?defined, "label", "label and definition")) AS ?missing)
+}
+ORDER BY ?term
