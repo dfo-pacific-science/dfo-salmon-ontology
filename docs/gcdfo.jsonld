@@ -5,22 +5,10 @@
       {
         "@list": [
           {
-            "@id": "https://w3id.org/smn/ExploitationRate"
+            "@id": "https://w3id.org/smn/ReportingOrManagementStratum"
           },
           {
-            "@id": "https://w3id.org/gcdfo/salmon#ObservedExploitationRate"
-          },
-          {
-            "@id": "https://w3id.org/gcdfo/salmon#TargetOrLimitExploitationRate"
-          },
-          {
-            "@id": "https://w3id.org/smn/TotalExploitationRate"
-          },
-          {
-            "@id": "https://w3id.org/gcdfo/salmon#SpawnerAbundance"
-          },
-          {
-            "@id": "https://w3id.org/smn/EscapementEstimate"
+            "@id": "https://w3id.org/smn/Population"
           }
         ]
       }
@@ -43,21 +31,6 @@
   },
   {
     "@id": "_:b3",
-    "http://www.w3.org/2002/07/owl#unionOf": [
-      {
-        "@list": [
-          {
-            "@id": "https://w3id.org/smn/ReportingOrManagementStratum"
-          },
-          {
-            "@id": "https://w3id.org/smn/Population"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "@id": "_:b4",
     "http://www.w3.org/2002/07/owl#unionOf": [
       {
         "@list": [
@@ -2614,14 +2587,14 @@
     "@type": [
       "http://www.w3.org/2004/02/skos/core#ConceptScheme"
     ],
-    "http://purl.org/dc/terms/isReplacedBy": [
-      {
-        "@id": "https://w3id.org/smn/AgeClassValueScheme"
-      }
-    ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
       {
         "@id": "https://w3id.org/gcdfo/salmon"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://w3id.org/smn/AgeClassValueScheme"
       }
     ],
     "http://www.w3.org/2002/07/owl#deprecated": [
@@ -2644,7 +2617,7 @@
     "http://www.w3.org/2004/02/skos/core#note": [
       {
         "@language": "en",
-        "@value": "Deprecated. Use smn:AgeClassValueScheme, which has the same meaning."
+        "@value": "Deprecated. For new data, use smn:AgeClassValueScheme. The two definitions differ, so compare them before you change old data."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
@@ -18007,20 +17980,10 @@
         "@value": "WSP rapid status method"
       }
     ],
-    "http://www.w3.org/2004/02/skos/core#broader": [
-      {
-        "@id": "https://w3id.org/gcdfo/salmon#EstimateMethod"
-      }
-    ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
         "@value": "The analytical method used to produce rapid-status metrics under the Wild Salmon Policy rapid-status approach."
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#inScheme": [
-      {
-        "@id": "https://w3id.org/gcdfo/salmon#EstimateMethodScheme"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
@@ -18386,7 +18349,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "_:b2"
+        "@id": "_:b1"
       }
     ],
     "http://www.w3.org/2002/07/owl#inverseOf": [
@@ -18692,11 +18655,6 @@
         "@value": "Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme."
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#domain": [
-      {
-        "@id": "_:b1"
-      }
-    ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
       {
         "@id": "https://w3id.org/gcdfo/salmon"
@@ -18877,7 +18835,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#domain": [
       {
-        "@id": "_:b3"
+        "@id": "_:b2"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -19182,7 +19140,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#range": [
       {
-        "@id": "_:b4"
+        "@id": "_:b3"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [

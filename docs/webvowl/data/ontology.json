@@ -207,7 +207,6 @@
     { "id" : "181", "type" : "owl:Class" },
     { "id" : "183", "type" : "owl:Class" },
     { "id" : "187", "type" : "owl:Class" },
-    { "id" : "190", "type" : "owl:unionOf" },
     { "id" : "191", "type" : "owl:Class" },
     { "id" : "192", "type" : "owl:Class" },
     { "id" : "194", "type" : "owl:Class" },
@@ -238,7 +237,6 @@
     { "id" : "331", "type" : "owl:Class" },
     { "id" : "333", "type" : "owl:Thing" },
     { "id" : "342", "type" : "owl:Class" },
-    { "id" : "343", "type" : "owl:Thing" },
     { "id" : "349", "type" : "owl:Class" },
     { "id" : "350", "type" : "owl:Class" },
     { "id" : "351", "type" : "owl:Class" },
@@ -255,7 +253,8 @@
     { "id" : "362", "type" : "owl:Class" },
     { "id" : "363", "type" : "owl:Class" },
     { "id" : "364", "type" : "owl:Class" },
-    { "id" : "365", "type" : "owl:Thing" }
+    { "id" : "365", "type" : "owl:Thing" },
+    { "id" : "373", "type" : "owl:Thing" }
   ],
   "classAttribute" : [
     {
@@ -6269,16 +6268,16 @@
             ],
             "hasTopConcept" : [ { "identifier" : "hasTopConcept", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeClassValue", "type" : "iri" } ],
             "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/AgeClassValueScheme", "type" : "iri" } ],
             "note" : [
               {
                 "identifier" : "note",
                 "language" : "en",
-                "value" : "Deprecated. Use smn:AgeClassValueScheme, which has the same meaning.",
+                "value" : "Deprecated. For new data, use smn:AgeClassValueScheme. The two definitions differ, so compare them before you change old data.",
                 "type" : "label"
               }
             ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age class value scheme", "type" : "label" } ],
+            "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/AgeClassValueScheme", "type" : "iri" } ],
             "theme" : [ { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" } ]
           },
           "labels" : { "IRI-based" : "AgeClassValueScheme" }
@@ -16044,9 +16043,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "WSP rapid-status assessment method", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -16055,11 +16051,7 @@
                 "type" : "label"
               }
             ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "WSP rapid status method", "type" : "label" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -16068,7 +16060,8 @@
                 "type" : "label"
               }
             ],
-            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "WSP rapid status method", "type" : "label" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "WSP rapid-status assessment method", "type" : "label" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -16077,7 +16070,11 @@
                 "type" : "iri"
               }
             ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ]
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
           },
           "labels" : { "IRI-based" : "WSPRapidStatusAssessmentMethod", "en" : "WSP rapid-status assessment method" }
         },
@@ -18813,7 +18810,6 @@
       "id" : "187",
       "superClasses" : [ "36" ]
     },
-    { "instances" : 0, "union" : [ "187", "43", "1", "2", "213", "4" ], "attributes" : [ "union", "anonymous" ], "id" : "190" },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#SpawnerAbundanceTrend",
       "baseIri" : "https://w3id.org/gcdfo/salmon",
@@ -19688,7 +19684,6 @@
               }
             ],
             "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "WSP rapid status method", "type" : "label" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -19697,7 +19692,6 @@
                 "type" : "label"
               }
             ],
-            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
             "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "WSP rapid-status assessment method", "type" : "label" } ],
             "source" : [
@@ -20351,7 +20345,6 @@
       "attributes" : [ "external" ],
       "id" : "342"
     },
-    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "343", "label" : { "undefined" : "Thing" } },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#AlgorithmThreshold",
       "baseIri" : "https://w3id.org/gcdfo/salmon",
@@ -20883,7 +20876,8 @@
       "attributes" : [ "deprecated" ],
       "id" : "364"
     },
-    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "365", "label" : { "undefined" : "Thing" } }
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "365", "label" : { "undefined" : "Thing" } },
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "373", "label" : { "undefined" : "Thing" } }
   ],
   "property" : [
     { "id" : "0", "type" : "rdfs:SubClassOf" },
@@ -20944,7 +20938,6 @@
     { "id" : "184", "type" : "rdfs:SubClassOf" },
     { "id" : "185", "type" : "rdfs:SubClassOf" },
     { "id" : "188", "type" : "rdfs:SubClassOf" },
-    { "id" : "189", "type" : "owl:objectProperty" },
     { "id" : "193", "type" : "rdfs:SubClassOf" },
     { "id" : "195", "type" : "rdfs:SubClassOf" },
     { "id" : "196", "type" : "rdfs:SubClassOf" },
@@ -21057,7 +21050,8 @@
     { "id" : "369", "type" : "owl:objectProperty" },
     { "id" : "370", "type" : "owl:objectProperty" },
     { "id" : "371", "type" : "owl:objectProperty" },
-    { "id" : "372", "type" : "owl:objectProperty" }
+    { "id" : "372", "type" : "owl:objectProperty" },
+    { "id" : "374", "type" : "owl:objectProperty" }
   ],
   "propertyAttribute" : [
     { "range" : "2", "domain" : "1", "attributes" : [ "object", "anonymous" ], "id" : "0" },
@@ -21443,31 +21437,6 @@
     { "range" : "29", "domain" : "28", "attributes" : [ "object", "anonymous" ], "id" : "184" },
     { "range" : "29", "domain" : "110", "attributes" : [ "object", "anonymous" ], "id" : "185" },
     { "range" : "34", "domain" : "79", "attributes" : [ "object", "anonymous" ], "id" : "188" },
-    {
-      "iri" : "https://w3id.org/gcdfo/salmon#hasYearBasis",
-      "baseIri" : "https://w3id.org/gcdfo/salmon",
-      "range" : "145",
-      "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-        "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "Links a measurement or rate to the year basis (e.g., brood year, catch year, or return year) it is reported against.",
-            "type" : "label"
-          }
-        ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-        ]
-      },
-      "label" : { "IRI-based" : "hasYearBasis", "en" : "has year basis" },
-      "domain" : "190",
-      "comment" : { "en" : "Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme." },
-      "attributes" : [ "object" ],
-      "id" : "189"
-    },
     { "range" : "22", "domain" : "194", "attributes" : [ "object", "anonymous" ], "id" : "193" },
     { "range" : "176", "domain" : "147", "attributes" : [ "object", "anonymous" ], "id" : "195" },
     { "range" : "176", "domain" : "197", "attributes" : [ "object", "anonymous" ], "id" : "196" },
@@ -21940,7 +21909,7 @@
         "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/CycleLineScheme", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "hasCycleLine", "en" : "has cycle line" },
-      "domain" : "343",
+      "domain" : "373",
       "comment" : {
         "en" : "Use it only for a unit that one line identifies, such as a DFO odd-year or even-year pink Conservation Unit. A unit that spans both lines takes no value. Rare age-1 and age-3 pink adults do not prevent use. Fraser Sockeye units take no value: their age at return varies, and their lines are named by a year."
       },
@@ -21971,7 +21940,7 @@
         ]
       },
       "label" : { "IRI-based" : "hasJuvenileFreshwaterResidenceDuration", "en" : "has juvenile freshwater residence duration" },
-      "domain" : "343",
+      "domain" : "373",
       "comment" : {
         "en" : "On a concept in smn:LifeHistoryTypeScheme, the value is part of what defines that named type. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. Domain is omitted because a concept and a group of salmon have no common superclass. The name carries \"duration\" because without it the property reads as whether the group has a freshwater residence at all, which is true of every anadromous salmon and therefore says nothing; it carries \"juvenile\" because adults also reside in fresh water, on a migration this axis does not measure."
       },
@@ -21995,7 +21964,7 @@
         "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/JuvenileRearingHabitatScheme", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "hasJuvenileRearingHabitat", "en" : "has juvenile rearing habitat" },
-      "domain" : "343",
+      "domain" : "373",
       "comment" : {
         "en" : "Takes the same subjects as smn:hasJuvenileFreshwaterResidenceDuration, with domain omitted for the same reason. On a group, the value describes its juveniles as a group, never one fish. A group with both kinds of juvenile carries both values. An agency code does not take this property. The value is a kind of water, never a named water body: this property says lake or not lake, and the unqualified name a future property relating a population to an actual lake or river would want is deliberately left free. \"Rearing\" rather than \"nursery\" because the salmon literature applies \"nursery\" to freshwater lakes and to estuaries alike, so the word does not say which kind of water is meant."
       },
@@ -22019,7 +21988,7 @@
         "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/LifeHistoryTypeScheme", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "hasLifeHistory", "en" : "has life history" },
-      "domain" : "343",
+      "domain" : "373",
       "comment" : {
         "en" : "One of the three life-history properties (Brett Johnson, 2026-08-24): this one assigns a named type, and smn:hasJuvenileFreshwaterResidenceDuration and smn:hasJuvenileRearingHabitat give the value on one axis, for a named type or directly for a group that no named type fits. No generic axis-value property is minted. Assertion is at Conservation Unit, population, or stock level, not for an individual fish (Brett Johnson, 2026-08-17). The range is skos:Concept because the values are SKOS concepts; take them from smn:LifeHistoryTypeScheme, whose members are species-scoped."
       },
@@ -22166,6 +22135,31 @@
       "comment" : { "en" : "Deprecated. For new data, use sosa:usedProcedure, the W3C property that this one is a narrower form of." },
       "attributes" : [ "deprecated", "object" ],
       "id" : "372"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#hasYearBasis",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "range" : "145",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Links a measurement or rate to the year basis (e.g., brood year, catch year, or return year) it is reported against.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "hasYearBasis", "en" : "has year basis" },
+      "domain" : "373",
+      "comment" : { "en" : "Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme." },
+      "attributes" : [ "object" ],
+      "id" : "374"
     }
   ]
 }

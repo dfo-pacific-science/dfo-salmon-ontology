@@ -548,18 +548,6 @@
     <!-- https://w3id.org/gcdfo/salmon#hasYearBasis -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/gcdfo/salmon#hasYearBasis">
-        <rdfs:domain>
-            <owl:Class>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#ObservedExploitationRate"/>
-                    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#SpawnerAbundance"/>
-                    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#TargetOrLimitExploitationRate"/>
-                    <rdf:Description rdf:about="https://w3id.org/smn/EscapementEstimate"/>
-                    <rdf:Description rdf:about="https://w3id.org/smn/ExploitationRate"/>
-                    <rdf:Description rdf:about="https://w3id.org/smn/TotalExploitationRate"/>
-                </owl:unionOf>
-            </owl:Class>
-        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <obo:IAO_0000115 xml:lang="en">Links a measurement or rate to the year basis (e.g., brood year, catch year, or return year) it is reported against.</obo:IAO_0000115>
         <rdfs:comment xml:lang="en">Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme.</rdfs:comment>
@@ -2622,12 +2610,12 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#AgeClassValueScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-        <dcterms:isReplacedBy rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
         <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:definition xml:lang="en">Controlled vocabulary for integer-like age class values used as constraints on salmon measurements.</skos:definition>
         <skos:hasTopConcept rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
-        <skos:note xml:lang="en">Deprecated. Use smn:AgeClassValueScheme, which has the same meaning.</skos:note>
+        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValueScheme. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Age class value scheme</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -6471,9 +6459,7 @@
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">WSP rapid-status assessment method</rdfs:label>
         <skos:altLabel xml:lang="en">WSP rapid status method</skos:altLabel>
-        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateMethod"/>
         <skos:definition xml:lang="en">The analytical method used to produce rapid-status metrics under the Wild Salmon Policy rapid-status approach.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateMethodScheme"/>
         <skos:prefLabel xml:lang="en">WSP rapid-status assessment method</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>

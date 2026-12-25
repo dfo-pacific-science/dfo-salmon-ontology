@@ -395,15 +395,6 @@ gcdfo:hasTargetOrLimitExploitationRate rdf:type owl:ObjectProperty ;
 
 ###  https://w3id.org/gcdfo/salmon#hasYearBasis
 gcdfo:hasYearBasis rdf:type owl:ObjectProperty ;
-                   rdfs:domain [ rdf:type owl:Class ;
-                                 owl:unionOf ( gcdfo:ObservedExploitationRate
-                                               gcdfo:SpawnerAbundance
-                                               gcdfo:TargetOrLimitExploitationRate
-                                               smn:EscapementEstimate
-                                               smn:ExploitationRate
-                                               smn:TotalExploitationRate
-                                             )
-                               ] ;
                    rdfs:range skos:Concept ;
                    <http://purl.obolibrary.org/obo/IAO_0000115> "Links a measurement or rate to the year basis (e.g., brood year, catch year, or return year) it is reported against."@en ;
                    rdfs:comment "Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme."@en ;
@@ -2050,12 +2041,12 @@ gcdfo:AgeClassValue rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#AgeClassValueScheme
 gcdfo:AgeClassValueScheme rdf:type owl:NamedIndividual ,
                                    skos:ConceptScheme ;
-                          dcterms:isReplacedBy smn:AgeClassValueScheme ;
                           rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                          rdfs:seeAlso smn:AgeClassValueScheme ;
                           owl:deprecated "true"^^xsd:boolean ;
                           skos:definition "Controlled vocabulary for integer-like age class values used as constraints on salmon measurements."@en ;
                           skos:hasTopConcept gcdfo:AgeClassValue ;
-                          skos:note "Deprecated. Use smn:AgeClassValueScheme, which has the same meaning."@en ;
+                          skos:note "Deprecated. For new data, use smn:AgeClassValueScheme. The two definitions differ, so compare them before you change old data."@en ;
                           skos:prefLabel "Age class value scheme"@en ;
                           gcdfo:theme gcdfo:StockAssessmentTheme .
 
@@ -5320,9 +5311,7 @@ gcdfo:WSPRapidStatusAssessmentMethod rdf:type owl:NamedIndividual ,
                                      rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                      rdfs:label "WSP rapid-status assessment method"@en ;
                                      skos:altLabel "WSP rapid status method"@en ;
-                                     skos:broader gcdfo:EstimateMethod ;
                                      skos:definition "The analytical method used to produce rapid-status metrics under the Wild Salmon Policy rapid-status approach."@en ;
-                                     skos:inScheme gcdfo:EstimateMethodScheme ;
                                      skos:prefLabel "WSP rapid-status assessment method"@en ;
                                      gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                                  gcdfo:StockAssessmentTheme ,

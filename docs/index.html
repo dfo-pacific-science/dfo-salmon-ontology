@@ -1370,7 +1370,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
 </div>
 <div class="scheme" id="scheme-age-class-value-scheme">
   <h3 id="scheme-age-class-value-scheme" class="list">Age class value scheme</h3>
-  <p class="markdown"><strong>Deprecated. Use smn:AgeClassValueScheme, which has the same meaning.</strong></p>
+  <p class="markdown"><strong>Deprecated. For new data, use smn:AgeClassValueScheme. The two definitions differ, so compare them before you change old data.</strong></p>
   <p class="markdown">Controlled vocabulary for integer-like age class values used as constraints on salmon measurements.</p>
   <table class="gcdfo-scheme-table">
     <thead>
@@ -1768,10 +1768,6 @@ This section lists the formal classes, properties, and controlled vocabularies t
       <tr>
         <td><a href="#TrapModelAnalysis">Trap Model Analysis</a></td>
         <td>Trap-based counts adjusted with efficiency/coverage models to estimate total passage.</td>
-      </tr>
-      <tr>
-        <td><a href="#WSPRapidStatusAssessmentMethod">WSP rapid-status assessment method</a></td>
-        <td>The analytical method used to produce rapid-status metrics under the Wild Salmon Policy rapid-status approach.</td>
       </tr>
     </tbody>
   </table>
@@ -2778,7 +2774,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
 <div class="entity" id="AgeClassValueScheme">
   <h3>Age class value scheme<sup class="type-skos" title="SKOS concept">skos</sup></h3>
   <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#AgeClassValueScheme</p>
-  <p class="markdown"><strong>Deprecated. Use smn:AgeClassValueScheme, which has the same meaning.</strong></p>
+  <p class="markdown"><strong>Deprecated. For new data, use smn:AgeClassValueScheme. The two definitions differ, so compare them before you change old data.</strong></p>
   <div class="comment">
     <span class="markdown">Controlled vocabulary for integer-like age class values used as constraints on salmon measurements.</span>
   </div>
@@ -5914,10 +5910,6 @@ This section lists the formal classes, properties, and controlled vocabularies t
     <dt>Is defined by</dt>
     <dd><a href="https://w3id.org/gcdfo/salmon">https://w3id.org/gcdfo/salmon</a></dd>
   </dl>
-  <dl class="description">
-    <dt>In scheme</dt>
-    <dd><a href="#scheme-escapement-estimate-method-scheme">Escapement Estimate Method Scheme</a></dd>
-  </dl>
 </div>
 <div class="entity" id="YearBasis">
   <h3>Year basis<sup class="type-skos" title="SKOS concept">skos</sup></h3>
@@ -6674,12 +6666,6 @@ This section provides details for each class and property defined by DFO Salmon 
     <a href="#http://purl.obolibrary.org/obo/IAO_0000109" title="http://purl.obolibrary.org/obo/IAO_0000109">measurement datum</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#hasYearBasis" title="https://w3id.org/gcdfo/salmon#hasYearBasis">has year basis</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-   <dt>
     is in range of
    </dt>
    <dd>
@@ -6879,12 +6865,6 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="#ObservedExploitationRate" title="https://w3id.org/gcdfo/salmon#ObservedExploitationRate">Observed exploitation rate</a> <sup class="type-c" title="class">c</sup>, <a href="#TargetOrLimitExploitationRate" title="https://w3id.org/gcdfo/salmon#TargetOrLimitExploitationRate">Target or limit exploitation rate</a> <sup class="type-c" title="class">c</sup>, <a href="#https://w3id.org/smn/TotalExploitationRate" title="https://w3id.org/smn/TotalExploitationRate">Total exploitation rate</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#hasYearBasis" title="https://w3id.org/gcdfo/salmon#hasYearBasis">has year basis</a> <sup class="type-op" title="object property">op</sup>
    </dd>
   </dl>
  </div>
@@ -7988,7 +7968,7 @@ This section provides details for each class and property defined by DFO Salmon 
     is in domain of
    </dt>
    <dd>
-    <a href="#hasTargetOrLimitExploitationRate" title="https://w3id.org/gcdfo/salmon#hasTargetOrLimitExploitationRate">has target or limit exploitation rate</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasYearBasis" title="https://w3id.org/gcdfo/salmon#hasYearBasis">has year basis</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasTargetOrLimitExploitationRate" title="https://w3id.org/gcdfo/salmon#hasTargetOrLimitExploitationRate">has target or limit exploitation rate</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is in range of
@@ -9844,12 +9824,6 @@ This section provides details for each class and property defined by DFO Salmon 
    <dd>
     <a href="#https://w3id.org/smn/ObservedRateOrAbundance" title="https://w3id.org/smn/ObservedRateOrAbundance">Observed rate or abundance</a> <sup class="type-c" title="class">c</sup>
    </dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#hasYearBasis" title="https://w3id.org/gcdfo/salmon#hasYearBasis">has year basis</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
   </dl>
  </div>
  <div class="entity" id="SpawnerAbundanceChange">
@@ -10270,7 +10244,7 @@ This section provides details for each class and property defined by DFO Salmon 
     is in domain of
    </dt>
    <dd>
-    <a href="#hasYearBasis" title="https://w3id.org/gcdfo/salmon#hasYearBasis">has year basis</a> <sup class="type-op" title="object property">op</sup>, <a href="#isTargetOrLimitForObservedExploitationRate" title="https://w3id.org/gcdfo/salmon#isTargetOrLimitForObservedExploitationRate">is target or limit for observed exploitation rate</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#isTargetOrLimitForObservedExploitationRate" title="https://w3id.org/gcdfo/salmon#isTargetOrLimitForObservedExploitationRate">is target or limit for observed exploitation rate</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is in range of
@@ -10394,12 +10368,6 @@ This section provides details for each class and property defined by DFO Salmon 
    </dt>
    <dd>
     <a href="#https://w3id.org/smn/ExploitationRate" title="https://w3id.org/smn/ExploitationRate">Exploitation rate</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#hasYearBasis" title="https://w3id.org/gcdfo/salmon#hasYearBasis">has year basis</a> <sup class="type-op" title="object property">op</sup>
    </dd>
   </dl>
  </div>
@@ -11423,12 +11391,6 @@ This section provides details for each class and property defined by DFO Salmon 
   <div class="description">
    <dl>
     <dt>
-     has domain
-    </dt>
-    <dd>
-     <a href="#ObservedExploitationRate" title="https://w3id.org/gcdfo/salmon#ObservedExploitationRate">Observed exploitation rate</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#SpawnerAbundance" title="https://w3id.org/gcdfo/salmon#SpawnerAbundance">Spawner abundance</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#TargetOrLimitExploitationRate" title="https://w3id.org/gcdfo/salmon#TargetOrLimitExploitationRate">Target or limit exploitation rate</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#https://w3id.org/smn/EscapementEstimate" title="https://w3id.org/smn/EscapementEstimate">Escapement estimate</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#https://w3id.org/smn/ExploitationRate" title="https://w3id.org/smn/ExploitationRate">Exploitation rate</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#https://w3id.org/smn/TotalExploitationRate" title="https://w3id.org/smn/TotalExploitationRate">Total exploitation rate</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-    <dt>
      has range
     </dt>
     <dd>
@@ -12444,6 +12406,7 @@ This section provides details for each class and property defined by DFO Salmon 
 <li>Added: rdfs:comment "Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme."@en</li>
 </ul>
 <ul>
+<li>Deleted: domain Union of (https://w3id.org/gcdfo/salmon#ObservedExploitationRate, https://w3id.org/gcdfo/salmon#SpawnerAbundance, https://w3id.org/gcdfo/salmon#TargetOrLimitExploitationRate, https://w3id.org/smn/EscapementEstimate, https://w3id.org/smn/ExploitationRate, https://w3id.org/smn/TotalExploitationRate)</li>
 <li>Deleted: rdfs:comment "Expected values are concepts in :YearBasisScheme (for example, gcdfo:BroodYear, gcdfo:CatchYear, and gcdfo:ReturnYear)."@en</li>
 </ul>
 </li>
