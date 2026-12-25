@@ -1,0 +1,15 @@
+# Correct data for some of the shapes: one survey event and no escapement estimate.
+#
+# scripts/shacl-validate.sh must pass this file, because a person can have surveys
+# without estimates. `make validation-selftest` proves that it does.
+
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix ex: <https://example.org/gcdfo-survey-data#> .
+
+ex:AerialSurvey a smn:EscapementSurveyEvent ;
+    gcdfo:usesEnumerationMethod gcdfo:AerialSurveyCount ;
+    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
+    gcdfo:measuredVisits 3 ;
+    gcdfo:measuredReachCoverage 0.9 ;
+    gcdfo:measuredVisibility "Good" .

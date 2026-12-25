@@ -15,9 +15,21 @@ Keep it short, specific, and tied to real boundary/publishing risks.
 
 **Intended fix path**: one decision for each property, by Brett Johnson (metasalmon queue item B-134): declare it in `gcdfo:`, use a term from a standard vocabulary, or delete it with its rule.
 
-**What stops it growing**: `make declared-terms` refuses every undeclared `gcdfo:` or `smn:` name in the shapes, the example data and the queries, except the names in `scripts/config/undeclared-terms.known.tsv`. It also fails when a line in that file is no longer needed.
+**What stops it growing**: `make declared-terms` refuses every undeclared `gcdfo:` or `smn:` name in the shapes, the example data and the queries, except the names in `scripts/config/undeclared-terms.known.tsv`, and those only in the files that the list gives. It also fails when an exception is no longer needed.
 
 **Retires when**: no line in `scripts/config/undeclared-terms.known.tsv` has the status `awaiting-decision`.
+
+### 2026-12-24 — Competency question 1 asks about other status zones than it was written for
+
+**What**: the question "Find all stock status zones" named `gcdfo:StockStatusZone`. In `draft/dfo-salmon-draft.ttl` that term is the status of a fish stock under the Precautionary Approach: Healthy, Cautious, Critical or uncertain. The ontology does not declare those zones, so the question found nothing. It now finds the Red, Amber and Green zones of the Wild Salmon Policy, the only status zones that the ontology declares.
+
+**The same change in a released term**: in release 0.0.2, `gcdfo:StockStatusZoneScheme` was the "Controlled vocabulary for stock status zones under the Precautionary Approach". Since 2026-02-18 (commit `7ead35e`) it is a legacy alias of `gcdfo:WSPBiologicalStatusZoneScheme`, with `skos:exactMatch` between them.
+
+**Impact**: the two sets of zones come from different policies. A reader of the question, or of data that used the 0.0.2 meaning of the scheme, can take one for the other.
+
+**Intended fix path**: a decision by Brett Johnson: does the ontology need the Precautionary Approach zones as well? If it does, they need their own scheme and their own question.
+
+**Retires when**: that decision is made, and the comment in `ontology/sparql/competency/cq-01-stock-status-zones.rq` states it.
 
 ### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
 

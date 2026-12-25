@@ -22,7 +22,10 @@
 #      violation is snorkel-specific but whose method is aerial. That last
 #      assertion is what proves the conditional shapes are conditional and
 #      not merely non-contradictory. It must also refuse nothing-to-check.ttl,
-#      whose one record no shape targets. Retires with the shapes file.
+#      whose one record no shape targets, and the example data when a shape
+#      targets a class that no record has. It must pass surveys-only.ttl, which
+#      is correct data for one of the two target classes. Retires with the
+#      shapes file.
 #   2. Queries. scripts/run-competency-questions.sh must fail over
 #      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error) and
 #      over tests/fixtures/sparql-no-rows/ (a query that finds nothing). Every
@@ -104,10 +107,27 @@ fi
 
 if REPORT_FILE="$OUT_DIR/shacl-nothing-report.txt" ./scripts/shacl-validate.sh "$FIXTURES/shacl/nothing-to-check.ttl" > "$OUT_DIR/shacl-nothing.log" 2>&1; then
   fail "SHACL gate PASSED a file in which no shape has a record to check (see $OUT_DIR/shacl-nothing.log)"
-elif grep -qF "a shape has no record to check" "$OUT_DIR/shacl-nothing.log"; then
+elif grep -qF "no shape has a record to check" "$OUT_DIR/shacl-nothing.log"; then
   echo "✅ SHACL gate refused a file in which no shape has a record to check"
 else
   fail "SHACL gate failed on nothing-to-check.ttl, but not because the shapes had nothing to check (see $OUT_DIR/shacl-nothing.log)"
+fi
+
+# The real shapes with one target class misnamed, over the real example data.
+misnamed_shapes="$OUT_DIR/misnamed-target-shapes.ttl"
+sed 's/sh:targetClass smn:EscapementEstimate /sh:targetClass smn:NoSuchEstimate /' ontology/shapes/dfo-salmon-shapes.ttl > "$misnamed_shapes"
+if SHAPES_FILE="$misnamed_shapes" REPORT_FILE="$OUT_DIR/shacl-misnamed-report.txt" ./scripts/shacl-validate.sh > "$OUT_DIR/shacl-misnamed.log" 2>&1; then
+  fail "SHACL gate PASSED the example data although one shape has no record to check (see $OUT_DIR/shacl-misnamed.log)"
+elif grep -qF "a shape has no record to check in the example data" "$OUT_DIR/shacl-misnamed.log"; then
+  echo "✅ SHACL gate refused the example data when one shape has no record to check"
+else
+  fail "SHACL gate failed on the misnamed target class, but not because a shape had nothing to check (see $OUT_DIR/shacl-misnamed.log)"
+fi
+
+if REPORT_FILE="$OUT_DIR/shacl-surveys-only-report.txt" ./scripts/shacl-validate.sh "$FIXTURES/shacl/surveys-only.ttl" > "$OUT_DIR/shacl-surveys-only.log" 2>&1; then
+  echo "✅ SHACL gate passed a correct file that holds surveys and no estimates"
+else
+  fail "SHACL gate refused a correct file because it holds surveys and no estimates (see $OUT_DIR/shacl-surveys-only.log)"
 fi
 
 # --------------------------------------------------- 2. Queries

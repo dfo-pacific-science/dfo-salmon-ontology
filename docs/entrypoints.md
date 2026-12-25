@@ -43,8 +43,9 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 
 - Test command(s): `make test` (mapping-set structure + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + SHACL + competency questions + validation self-test)
 - Fast smoke: `make theme-coverage` or `make alpha-lint`
-- Declared terms: `make declared-terms` — `scripts/check_declared_terms.py` refuses a `gcdfo:` or `smn:` name in the shapes, the example data or the queries that nobody declares or that is retired. `scripts/config/undeclared-terms.known.tsv` lists the names that stay undeclared for a stated reason, and a line there that is no longer needed fails too.
+- Declared terms: `make declared-terms` — `scripts/check_declared_terms.py` refuses a `gcdfo:` or `smn:` name in the shapes, the example data or the queries that nobody declares or that is retired. `scripts/config/undeclared-terms.known.tsv` lists the names that stay undeclared for a stated reason and the files that may name them, and an exception that is no longer needed fails too.
 - SHACL: `make shacl-validate` — `scripts/shacl-validate.sh` runs `ontology/shapes/dfo-salmon-shapes.ttl` over `ontology/examples/sample-survey-data.ttl` with pyshacl (pinned in `scripts/requirements.txt`; ROBOT bundles no SHACL engine, see [ADR-012](adr/012-validation-gates.md))
+  - every shape must find a record in that example file; for another file, give its path to the script, and one shape that finds a record is enough
   - the shapes are SHACL core only, on purpose: a SHACL-AF construct is ignored silently by an engine that lacks it, and a silently vacuous shape is what this gate replaced
 - Competency questions: `make competency-questions` — `scripts/run-competency-questions.sh` merges the ontology with the example data and executes each `ontology/sparql/competency/*.rq` **separately**, failing on any parse error (an undeclared prefix is one); one `SELECT` per file, every prefix declared in the file
   - it prints a row count per query, and a query that finds nothing fails, so the example data must hold an answer to every question

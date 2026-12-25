@@ -21,8 +21,10 @@ vocabulary is refused if rdflib's closed copy of that vocabulary does not have i
 Other names (Darwin Core, units, taxa, example records) are counted and not judged.
 
 Terms that stay undeclared for a stated reason are in
-scripts/config/undeclared-terms.known.tsv. The result must equal that list: a new
-undeclared term fails, and so does a line that is no longer needed.
+scripts/config/undeclared-terms.known.tsv, each with the files that may name it. In
+any other file the same term is refused, so an old name that a query exists to
+refuse cannot come back in the shapes. The result must equal that list: an
+exception that is no longer needed fails too.
 
 The check reads two known-bad files first, so a green result means that it can
 still fail.
@@ -147,14 +149,31 @@ def check(paths, vocabularies):
     return faults, judged, skipped
 
 
-def known_bad_is_refused(vocabularies):
+def exceptions():
+    """Map each (term, file) that the list of exceptions allows to its status."""
+    allowed = {}
+    with KNOWN.open(encoding="utf-8", newline="") as handle:
+        for row in csv.DictReader(handle, delimiter="\t"):
+            prefix, local = row["term"].split(":", 1)
+            for file in row["files"].split():
+                allowed[{"gcdfo": GCDFO, "smn": SMN}[prefix] + local, file] = row["status"]
+    return allowed
+
+
+def refused(faults, allowed):
+    """Keep the faults, and the files of each, that no exception covers."""
+    left = {name: (fault, [f for f in files if (name, f) not in allowed]) for name, (fault, files) in faults.items()}
+    return {name: (fault, files) for name, (fault, files) in left.items() if files}
+
+
+def known_bad_is_refused(vocabularies, allowed):
     """Each known-bad file lists, in its `# expect:` lines, exactly what must be refused."""
     paths = sorted(KNOWN_BAD.glob("undeclared.*"))
     if {p.suffix for p in paths} != {".ttl", ".rq"}:
         return f"{KNOWN_BAD} must hold undeclared.ttl and undeclared.rq"
     for path in paths:
         expected = dict(re.findall(r"^# expect: (\S+) \| (.+)$", path.read_text(encoding="utf-8"), re.M))
-        found = {name: fault for name, (fault, _) in check([path], vocabularies)[0].items()}
+        found = {name: fault for name, (fault, _) in refused(check([path], vocabularies)[0], allowed).items()}
         if not expected or found != expected:
             return f"{path}: expected {expected}, found {found}"
     return None
@@ -171,7 +190,9 @@ def main(arguments):
         SMN: (*declared(Graph().parse(smn_file(catalog), format="turtle")), "the pinned smn"),
     }
 
-    broken = known_bad_is_refused(vocabularies)
+    allowed = exceptions()
+
+    broken = known_bad_is_refused(vocabularies, allowed)
     if broken:
         print(f"❌ Declared terms: the check does not report a known-bad file correctly, so its result cannot be trusted. {broken}", file=sys.stderr)
         return 1
@@ -186,24 +207,19 @@ def main(arguments):
             paths += matches
     faults, judged, skipped = check(paths, vocabularies)
 
-    with KNOWN.open(encoding="utf-8", newline="") as handle:
-        known = {}
-        for row in csv.DictReader(handle, delimiter="\t"):
-            prefix, local = row["term"].split(":", 1)
-            known[{"gcdfo": GCDFO, "smn": SMN}[prefix] + local] = row["status"]
-
-    new = {name: fault for name, fault in faults.items() if name not in known}
-    # A line is out of date only against the full set of files.
-    stale = [] if arguments else sorted(set(known) - set(faults))
+    new = refused(faults, allowed)
+    found = {(name, file) for name, (_, files) in faults.items() for file in files}
+    # An exception is out of date only against the full set of files.
+    stale = [] if arguments else sorted(set(allowed) - found)
     for name, (fault, files) in sorted(new.items()):
         print(f"❌ {name}: {fault} (in {', '.join(files)})")
-    for name in stale:
-        print(f"❌ {name}: is now declared, or no file names it. Delete its line from {KNOWN.relative_to(ROOT)}.")
+    for name, file in stale:
+        print(f"❌ {name}: is now declared, or {file} does not name it. Take that file out of its line in {KNOWN.relative_to(ROOT)}, or delete the line.")
     if new or stale:
-        print(f"❌ Declared terms: {len(new)} new fault(s), {len(stale)} line(s) out of date in {KNOWN.relative_to(ROOT)}.")
+        print(f"❌ Declared terms: {len(new)} new fault(s), {len(stale)} exception(s) out of date in {KNOWN.relative_to(ROOT)}.")
         return 1
 
-    waiting = sum(1 for name in faults if known[name] == "awaiting-decision")
+    waiting = len({name for name, file in found if allowed[name, file] == "awaiting-decision"})
     print(
         f"✅ Declared terms: read {len(paths)} files and judged {len(judged)} terms; no new undeclared or retired term. "
         f"{waiting} still wait for a decision, {len(faults) - waiting} are named so that a query can refuse them, "

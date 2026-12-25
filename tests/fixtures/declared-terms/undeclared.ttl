@@ -9,6 +9,8 @@
 # expect: https://w3id.org/gcdfo/salmon#IntegratedStatusBinary | retired in gcdfo
 # A salmon address in a wrong namespace:
 # expect: https://w3id.org/dfo/salmon#ConservationUnit | not in the gcdfo or smn namespace
+# A name that the list of exceptions allows, but only in the query that refuses it:
+# expect: https://w3id.org/gcdfo/salmon#variableHasProperty | not declared in gcdfo
 # A name that the standard vocabulary does not have:
 # expect: http://purl.org/dc/terms/Document | not a term of http://purl.org/dc/terms/
 
@@ -24,6 +26,7 @@ ex:Estimate a smn:NoSuchEstimate .
 ex:Status a gcdfo:IntegratedStatusBinary .
 ex:Unit a dfo:ConservationUnit .
 ex:Report a dcterms:Document .
+ex:Variable gcdfo:variableHasProperty ex:Abundance .
 
 # Controls: declared terms, and a shape that this file declares, must pass.
 ex:Good a smn:EscapementSurveyEvent , gcdfo:ConservationUnit ;
