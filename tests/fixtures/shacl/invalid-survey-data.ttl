@@ -39,6 +39,12 @@ ex:FactorAsMethod a smn:EscapementSurveyEvent ;
     rdfs:label "Survey with an expansion factor as its estimate method"@en ;
     sosa:usedProcedure gcdfo:VisualGroundCount, gcdfo:ExpansionFactor .
 
+# One violation: the rapid-status method makes status metrics from abundance. It does
+# not estimate abundance from a count, so it is not in the list of estimate methods.
+ex:StatusMethodAsEstimate a smn:EscapementSurveyEvent ;
+    rdfs:label "Survey with the rapid-status method as its estimate method"@en ;
+    sosa:usedProcedure gcdfo:VisualGroundCount, gcdfo:WSPRapidStatusAssessmentMethod .
+
 # Control: correct, so the report must not name it.
 ex:ControlAerial a smn:EscapementSurveyEvent ;
     rdfs:label "Control aerial survey"@en ;

@@ -97,6 +97,7 @@ else
     "ex:NoMethod | Survey must specify an enumeration method" \
     "ex:NoMethod | Survey must specify an estimate method" \
     "ex:OnlyEstimateMethod | Survey must specify an enumeration method" \
+    "ex:StatusMethodAsEstimate | Survey must specify an estimate method" \
     "ex:TwoEnumerationMethods | Survey must specify an estimate method" | LC_ALL=C sort)"
   if [ "$reported" = "$expected" ]; then
     echo "✅ SHACL report holds exactly the $(printf '%s\n' "$expected" | wc -l | tr -d ' ') documented violations, and does not name ControlAerial"
