@@ -311,6 +311,10 @@ def parse_ttl() -> Tuple[Dict[str, Dict[str, str]], Dict[str, Dict[str, str]]]:
         label_match = LABEL_RE.search(block)
         if label_match:
             labels[subject] = label_match.group(1)
+        notice = ""
+        if DEPRECATED_RE.search(block):
+            notice_match = NOTICE_RE.search(block)
+            notice = notice_match.group(1) if notice_match else "Deprecated."
         if "skos:ConceptScheme" in block:
             desc_match = DEF_RE.search(block)
             desc = desc_match.group(1) if desc_match else ""
@@ -323,6 +327,7 @@ def parse_ttl() -> Tuple[Dict[str, Dict[str, str]], Dict[str, Dict[str, str]]]:
                 "label": labels.get(subject, subject),
                 "description": desc,
                 "top": top_concepts,
+                "notice": notice,
             }
         if "skos:Concept" in block:
             in_scheme: List[str] = []
@@ -335,10 +340,8 @@ def parse_ttl() -> Tuple[Dict[str, Dict[str, str]], Dict[str, Dict[str, str]]]:
                 "label": labels.get(subject, subject),
                 "schemes": in_scheme,
                 "definition": desc,
+                "notice": notice,
             }
-            if DEPRECATED_RE.search(block):
-                notice_match = NOTICE_RE.search(block)
-                concepts[subject]["notice"] = notice_match.group(1) if notice_match else "Deprecated."
 
     return schemes, concepts
 
@@ -378,7 +381,8 @@ def build_section(
     nav_items = []
     for scheme_id, info in ordered_schemes:
         anchor = "scheme-" + slugify(info["label"])
-        nav_items.append(f'  <li><a href="#{anchor}">{html.escape(info["label"])}</a></li>')
+        retired = " (deprecated)" if info["notice"] else ""
+        nav_items.append(f'  <li><a href="#{anchor}">{html.escape(info["label"])}</a>{retired}</li>')
     lines.extend(nav_items)
     lines.append("</ul>")
     lines.append("</details>")
@@ -387,6 +391,8 @@ def build_section(
         anchor = "scheme-" + slugify(info["label"])
         lines.append(f'<div class="scheme" id="{anchor}">')
         lines.append(f'  <h3 id="{anchor}" class="list">{html.escape(info["label"])}</h3>')
+        if info["notice"]:
+            lines.append(f'  <p class="markdown"><strong>{html.escape(info["notice"])}</strong></p>')
         if info["description"]:
             lines.append(f'  <p class="markdown">{html.escape(info["description"])}</p>')
         entries = scheme_concepts.get(scheme_id, {})

@@ -9,6 +9,8 @@ belongs in smn. The overlays now hold `rdfs:seeAlso` links from `gcdfo:` classes
 property link to RO, and the SOSA to PROV links, and `make check-modules` runs the class lint. The
 counts below describe the smn commits that the table names.
 
+**Amended on 2026-12-24: core declares seven of the retired `gcdfo:` twins again, as retired terms.** They are `SurveyEvent`, `EscapementSurveyEvent`, `EscapementMeasurement`, `IndicatorRiver`, `ReferencePoint`, `ReportingOrManagementStratum` and `Stock`. "Declares none of their `gcdfo:` twins" below describes August 2026. The first rejected alternative, to declare the twins again, stays rejected for terms in use, because two live terms for one meaning are the duplication that this ADR removes. These seven are marked `owl:deprecated`, have no parent, and point to the smn term. Releases 0.0.2 and 0.0.999 published them, and without the declaration their addresses gave no answer (`docs/CONVENTIONS.md`, section 6.7.3). Check A1 of `make check-modules` reports only terms that core does not declare, so it no longer sees these. Check F takes over: it fails when a module uses a term that core or smn has retired, also in a position where A1 never saw one, such as the target of an annotation.
+
 ## Context
 
 [ADR-006](006-shared-layer-boundary-and-conservative-smn-alignment.md) set a conservative

@@ -153,6 +153,7 @@ What it checks, per module — each with the condition that would retire it:
 | **C** No IRI in the merged closure is newly both a class or property and a SKOS concept or scheme | the punning policy in `docs/CONVENTIONS.md` changes |
 | **D** The merged closure passes the same `gcdfo:theme` coverage query `make theme-coverage` runs over core | `gcdfo:theme` stops being required |
 | **E** No `skos:*Match` on an OWL class in the merged closure | the rule in `docs/CONVENTIONS.md` changes |
+| **F** The module uses no `gcdfo:`/`smn:` term that core or smn marks `owl:deprecated` | core stops keeping retired terms |
 
 A1 and A2 were one check until the first vocabulary module arrived. The old rule was
 "the merge declares nothing core does not", which is right for an alignment overlay and
@@ -167,7 +168,12 @@ D, moving a concept out of `ontology/dfo-salmon.ttl` silently removed it from th
 check that enforces the theme rule — 605 terms would have left core and left that rule
 behind in the same commit, and nothing would have said so.
 
-All three new behaviours were demonstrated failing before being trusted green: a module
+F exists because core keeps its retired terms since December 2026 (`docs/CONVENTIONS.md`, section
+6.7.3). A1 reports only what core does not declare, so it cannot see them any more. F reads the
+module file itself, and it has to report a known-bad module correctly first. The links of a concept
+that the module itself retires do not count.
+
+The three behaviours of A1, A2 and D were demonstrated failing before being trusted green: a module
 declaring `gcdfo:ReMintedClass` fails A1; one declaring a stray individual, or a concept
 in an undeclared scheme, fails A2; one whose concept omits `gcdfo:theme` fails D.
 
