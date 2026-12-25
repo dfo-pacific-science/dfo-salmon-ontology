@@ -10,10 +10,10 @@ This document describes ROBOT configuration for the DFO Salmon Ontology and docu
 # Check logical consistency (canonical)
 make reason
 
-# Generate quality report (canonical)
+# Generate both quality reports: this ontology alone, and together with smn (canonical)
 make quality-check
 
-# If you need raw ROBOT CLI, use the pinned jar from tools/
+# If you need raw ROBOT CLI, use the pinned jar from tools/ (this ontology alone)
 java -jar tools/robot.jar report \
   --catalog release/tmp/robot-catalog.xml \
   --input ontology/dfo-salmon.ttl \
@@ -66,8 +66,8 @@ Output files are written to `release/tmp/*.tsv`; non-empty output fails the lint
 **Solution:** Use the provided configuration to prevent false failures:
 
 ```bash
-# Use the provided quality check script (recommended)
-./scripts/robot-quality-check.sh
+# Use the canonical target, which builds the file with smn and runs the quality check script (recommended)
+make quality-check
 
 # Or run ROBOT directly with appropriate settings
 java -jar tools/robot.jar report \
@@ -83,6 +83,17 @@ java -jar tools/robot.jar report \
 1. **Custom Profile (`robot-profile.yaml`):** ROBOT's default report profile with two rules downgraded — see the next section for why it has to carry the whole default and not only the two lines
 2. **`--fail-on ERROR`:** Still fails on genuine ERROR-level issues, but expected violations are downgraded to INFO level
 3. **Quality Check Script:** Handles all configuration automatically
+
+### Two reports: this ontology alone, and together with smn
+
+`robot report` reads one file and leaves its imports out. A report on `ontology/dfo-salmon.ttl` therefore cannot see that smn defines the same term in other words, or uses the same label for another term. `make quality-check` first writes this ontology and the pinned smn release to one file, `release/tmp/dfo-salmon-docs-input.ttl` (target `docs-widoco-input`), and then runs the report on each of the two files. Both use the same profile and `--fail-on ERROR`.
+
+| File | HTML report | Log |
+|---|---|---|
+| `ontology/dfo-salmon.ttl` | `release/artifacts/robot-quality-report.html` | `release/artifacts/robot-quality-check.log` |
+| `release/tmp/dfo-salmon-docs-input.ttl` | `release/artifacts/robot-quality-report-with-smn.html` | `release/artifacts/robot-quality-check-with-smn.log` |
+
+After a failure, the failing rows are also in a `.tsv` file beside the HTML report. The second report fails if smn is not in the merged file. smn owns its terms: if a clash is in the copy of an smn term here, correct the copy.
 
 ### The profile amends the default; it does not replace it
 
@@ -130,6 +141,7 @@ python3 -c 'import zipfile; print(zipfile.ZipFile("tools/robot.jar").read("repor
 
 The self-test also proves the gate can fail: `tests/fixtures/robot/duplicate-label.ttl`
 must exit 1 under this profile with `duplicate_label` as its only ERROR rule.
+`tests/fixtures/robot/clash-with-smn.ttl` must pass the report alone and fail it together with smn.
 
 ### Multi-Reasoner Analysis
 
@@ -180,7 +192,7 @@ historical context too, not as a contract.
 
 ### ERROR Level (0)
 
-None. The first run of the restored profile found two `duplicate_label` rows:
+None, on this ontology alone and, since 2026-12-25, together with smn (0 ERROR, 15 WARN and 159 INFO with smn 0.0.5). The first run of the restored profile found two `duplicate_label` rows:
 `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme` shared a label. The
 theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
 `make quality-check`, and therefore `make ci`; fix the term, not the profile.

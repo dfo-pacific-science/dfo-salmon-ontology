@@ -30,7 +30,7 @@ help:
 	@echo "DFO Salmon Ontology - Available Commands:"
 	@echo ""
 	@echo "Quality & Validation:"
-	@echo "  quality-check    Run ROBOT quality check with proper configuration"
+	@echo "  quality-check    Run the ROBOT report on this ontology, alone and together with smn"
 	@echo "  released-terms  Check that no published term vanished or changed kind without a record"
 	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
 	@echo "  observed-target Check that no class is both an observed value and a target, with smn loaded"
@@ -101,8 +101,9 @@ prepare-import-catalog: $(if $(wildcard $(SMN_FLAT_TTL)),,$(SMN_PINNED_TTL))
 		echo "✅ ROBOT catalog maps smn import to pinned commit $(SMN_PIN)"; \
 	fi
 
-# Quality checking with proper ROBOT configuration
-quality-check: prepare-import-catalog
+# Quality checking with proper ROBOT configuration. docs-widoco-input writes this
+# ontology and smn to one file, which the second of the two reports reads.
+quality-check: docs-widoco-input
 	@echo "🔍 Running ROBOT quality check..."
 	@ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/robot-quality-check.sh
 

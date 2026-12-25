@@ -95,7 +95,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 3. **Read the [Competency Questions](docs/COMPETENCY_QUESTIONS.md)** to understand scope and goals.
 4. **Check the boundary policy above** before minting a new `gcdfo:` term.
 5. **Use Protégé Desktop** to edit `ontology/dfo-salmon.ttl` with OntoGraf for visualization.
-6. **Use project targets for quality control**: `make term-kinds` (or `make quality-check` for the full ROBOT report).
+6. **Use project targets for quality control**: `make term-kinds` (or `make quality-check` for the full ROBOT report, on this ontology alone and together with smn).
 7. **Discuss changes** in GitHub Issues before creating PRs.
 8. **Run validations**: run `make theme-coverage` (smoke), `make alpha-lint` (alpha migration lints), or `make test` (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms in the shapes, example data and queries + SHACL shapes over the example data + competency questions + a self-test that proves each gate can fail); use `make quality-check` for the full ROBOT report. Note: if using `devenv`/`nix` (optional), prefix commands with `devenv shell`.
 9. **Single local+CI entrypoint**: `make ci` (runs tests, ROBOT quality-check, and `make docs-refresh` so that ontology + docs + serializations stay in sync).
@@ -118,7 +118,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 - **Release paths**: root-level `release/` is for transient local/CI build outputs; canonical published artifacts and immutable version snapshots live under `docs/` and `docs/releases/X.Y.Z/`.
 - **OBO-style workflow**: use ROBOT for quality control and release management.
 - **Pre-commit validation**: install pre-commit hooks (`pre-commit install`) to validate ontology before commit.
-- **CI validation**: pull requests to `main` and pushes to `main` run `make ci` — the `make test` bundle (including SHACL validation of the example data, the competency queries, and the validation self-test), ROBOT report with `robot-profile.yaml` (ROBOT's default profile amended, not replaced), and `make docs-refresh` — and fail if it produces uncommitted diffs.
+- **CI validation**: pull requests to `main` and pushes to `main` run `make ci` — the `make test` bundle (including SHACL validation of the example data, the competency queries, and the validation self-test), ROBOT report with `robot-profile.yaml` (ROBOT's default profile amended, not replaced) on this ontology alone and together with smn, and `make docs-refresh` — and fail if it produces uncommitted diffs.
 - **Windows**: use WSL2 + `nix`/`direnv` (optional) or Git Bash; `make install-robot` fetches the pinned ROBOT jar used by CI/pre-commit.
 - **GitHub-based collaboration**: all changes via Pull Requests with Issues for discussion.
 - **Quality first**: use competency questions and design patterns to guide development.
