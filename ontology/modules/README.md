@@ -5,6 +5,12 @@ never imported by `ontology/dfo-salmon.ttl`; each one imports *it*.
 
 The non-normative salmon metamodel view previously housed here now lives in the shared SMN repo under `ontology/views/`.
 
+Each module is published as `docs/modules/<name>.ttl`, where `<name>` is the last part of its
+ontology IRI, for example
+<https://dfo-pacific-science.github.io/dfo-salmon-ontology/modules/pfma-subarea-vocabulary.ttl>.
+A vocabulary module also gets a page, `docs/modules/<name>.html`. `make docs-refresh` writes both,
+and `make published-modules` checks them.
+
 ## Two kinds of module
 
 Both kinds live here, and the distinction decides what `make check-modules` will let a

@@ -167,6 +167,7 @@ This section is project-specific to the GC DFO Salmon Ontology.
 
 - W3ID redirects are **configured and verified** (verified means the redirects return the expected HTTP 303 responses).
 - No additional W3ID PRs are required per release unless the hosting base URL changes.
+- **One rule is missing.** The module IRIs, `https://w3id.org/gcdfo/salmon/modules/<name>`, return 404 (checked 2026-12-24). The files are published; see "Module rule" below.
 
 ### Goal
 
@@ -200,6 +201,22 @@ This section is project-specific to the GC DFO Salmon Ontology.
   - content negotiation redirects (303) for Turtle / RDF/XML / JSON-LD
   - version-path redirects (303) for `/X.Y.Z` (SemVer)
 
+### Module rule (not sent to W3ID yet)
+
+`make docs-refresh` publishes each file in `ontology/modules/` as `docs/modules/<name>.ttl`, where `<name>` is the last part of the module's ontology IRI. Add this at the end of `ids/gcdfo/salmon/.htaccess` in `perma-id/w3id.org`:
+
+```apache
+# Optional modules: Turtle, and a page for people where the module is a vocabulary
+# ---------------------------
+RewriteCond %{HTTP_ACCEPT} text/html [NC]
+RewriteCond %{HTTP_ACCEPT} !text/turtle [NC]
+RewriteRule ^modules/(pfma-subarea-vocabulary)/?$ https://dfo-pacific-science.github.io/dfo-salmon-ontology/modules/$1.html [R=303,L]
+
+RewriteRule ^modules/([A-Za-z0-9._-]+)/?$ https://dfo-pacific-science.github.io/dfo-salmon-ontology/modules/$1.ttl [R=303,L]
+```
+
+A module that is added later needs no new rule for its Turtle file. A new vocabulary module needs its name in the first rule, for example `(pfma-subarea-vocabulary|other-name)`.
+
 ### How to verify after merge/deploy
 
 Run these from any machine:
@@ -213,6 +230,11 @@ Run these from any machine:
 - Version path:
   - `curl -I https://w3id.org/gcdfo/salmon/0.0.8`
   - `curl -I -H 'Accept: text/turtle' https://w3id.org/gcdfo/salmon/0.0.8`
+
+- Modules, after the module rule is live:
+  - `curl -I https://w3id.org/gcdfo/salmon/modules/pfma-subarea-vocabulary`
+  - `curl -I -H 'Accept: text/html' https://w3id.org/gcdfo/salmon/modules/pfma-subarea-vocabulary`
+  - `curl -I https://w3id.org/gcdfo/salmon/modules/alignment-main`
 
 ### When you do (and do not) need another W3ID PR
 

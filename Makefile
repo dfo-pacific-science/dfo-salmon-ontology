@@ -21,7 +21,7 @@ SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
-.PHONY: help quality-check reason released-terms term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess prepare-import-catalog release-snapshot
+.PHONY: help quality-check reason released-terms term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
 
 # Default target
 help:
@@ -37,6 +37,8 @@ help:
 	@echo "  theme-coverage  Run gcdfo:theme coverage SPARQL check (writes release/tmp/theme-coverage.tsv)"
 	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint)"
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
+	@echo "  published-modules  Check that every gcdfo: term a module uses is in a published file"
+	@echo "  version-header  Check that docs/gcdfo.ttl does not claim to be a release that it differs from"
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
 	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail on a parse error"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
@@ -209,6 +211,8 @@ ci:
 	@$(MAKE) test
 	@$(MAKE) quality-check
 	@$(MAKE) docs-refresh
+	@$(MAKE) published-modules
+	@$(MAKE) version-header
 	@echo "✅ CI bundle completed."
 
 # Every tracked path `make ci` regenerates. This is the single list of that
@@ -226,7 +230,7 @@ ci:
 CI_ARTIFACT_PATHS := \
 	docs/gcdfo.ttl docs/gcdfo.owl docs/gcdfo.jsonld \
 	docs/index.html docs/index-en.html \
-	docs/provenance docs/resources docs/webvowl
+	docs/modules docs/provenance docs/resources docs/webvowl
 
 # No `|| true` here: a `git add` that fails must not print a success mark over
 # the failure, which is the same fault this target's own `make ci` dependency
@@ -362,9 +366,9 @@ docs-serializations: check-robot prepare-import-catalog
 	@echo "✅ Wrote docs/gcdfo.ttl, docs/gcdfo.owl, docs/gcdfo.jsonld"
 
 docs-skos:
-	@echo "🧾 Refreshing SKOS sections in docs/index.html..."
+	@echo "🧾 Refreshing SKOS sections in docs/index.html, and docs/modules/..."
 	@python3 scripts/generate_skos_section.py
-	@echo "✅ Updated docs/index.html SKOS section (and enforced OWL-before-SKOS ordering)"
+	@echo "✅ Updated docs/index.html SKOS section (and enforced OWL-before-SKOS ordering) and docs/modules/"
 
 docs-postprocess:
 	@echo "🧩 Applying project-specific WIDOCO post-processing..."
@@ -373,6 +377,15 @@ docs-postprocess:
 
 docs-refresh: docs-widoco docs-serializations docs-skos docs-postprocess
 	@echo "✅ Docs refresh complete."
+
+# Runs last in `make ci` and not in `make test`, because it reads what
+# docs-refresh has just written: before that, a new module has no published file.
+published-modules:
+	@python3 scripts/verify_published_modules.py
+
+# Also after docs-refresh, because it compares docs/gcdfo.* with the release.
+version-header:
+	@python3 scripts/verify_version_header.py
 
 # Create an immutable snapshot of the current published artifacts under docs/releases/<version>/.
 #
@@ -397,6 +410,9 @@ release-snapshot: docs-refresh
 		cp docs/gcdfo.ttl "$$DEST/gcdfo.ttl"; \
 		cp docs/gcdfo.owl "$$DEST/gcdfo.owl"; \
 		cp docs/gcdfo.jsonld "$$DEST/gcdfo.jsonld"; \
+		mkdir -p "$$DEST/modules"; \
+		cp docs/modules/*.ttl "$$DEST/modules/"; \
+		MODULE_LINKS="$$(cd docs/modules && for f in *.ttl; do printf '      <li><a href="modules/%s">Module %s (TTL)</a></li>\n' "$$f" "$${f%.ttl}"; done)"; \
 		printf '%s\n' \
 			'<!DOCTYPE html>' \
 			'<html lang="en">' \
@@ -415,6 +431,7 @@ release-snapshot: docs-refresh
 			'      <li><a href="gcdfo.ttl">Turtle (TTL)</a></li>' \
 			'      <li><a href="gcdfo.owl">RDF/XML (OWL)</a></li>' \
 			'      <li><a href="gcdfo.jsonld">JSON-LD</a></li>' \
+			"$$MODULE_LINKS" \
 			'    </ul>' \
 			'    <h2>Links</h2>' \
 			'    <ul>' \
@@ -425,7 +442,7 @@ release-snapshot: docs-refresh
 			'</body>' \
 			'</html>' \
 			> "$$DEST/index.html"
-	@echo "✅ Wrote snapshot: docs/releases/$(VERSION)/ (index.html + gcdfo.{ttl,owl,jsonld})"
+	@echo "✅ Wrote snapshot: docs/releases/$(VERSION)/ (index.html + gcdfo.{ttl,owl,jsonld} + modules/*.ttl)"
 
 # Check if ROBOT is installed
 check-robot:

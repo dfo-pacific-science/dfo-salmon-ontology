@@ -10,6 +10,11 @@ Also post-processes `docs/index.html` to ensure the OWL cross-reference section
 renders before the SKOS sections (OWL Classes first) by injecting a small,
 idempotent JavaScript snippet. This is necessary because Widoco regeneration
 may overwrite manual edits to `docs/index.html`.
+
+Also publishes the optional modules in `ontology/modules/`, which no other docs
+step reads: each one is copied to `docs/modules/<name>.ttl`, where <name> is the
+last part of its ontology IRI, and a module that declares a SKOS vocabulary gets
+a page, `docs/modules/<name>.html`, that `docs/index.html` links to.
 """
 
 from __future__ import annotations
@@ -18,13 +23,19 @@ import html
 import json
 import pathlib
 import re
+import shutil
 from collections import defaultdict
 from dataclasses import dataclass
 from typing import Dict, List, Tuple
 
+from rdflib import Graph, URIRef
+from rdflib.namespace import OWL, RDF, SKOS
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ONTOLOGY_PATH = ROOT / "ontology" / "dfo-salmon.ttl"
 INDEX_PATH = ROOT / "docs" / "index.html"
+MODULE_SOURCE_DIR = ROOT / "ontology" / "modules"
+MODULE_DOCS_DIR = ROOT / "docs" / "modules"
 
 LABEL_RE = re.compile(r"(?:skos:prefLabel|skos:label|rdfs:label)\s+\"([^\"]+)\"@en")
 IN_SCHEME_RE = re.compile(r"skos:inScheme\s+([^;]+);")
@@ -41,6 +52,8 @@ OLD_UI_MARKER_BEGIN = "// BEGIN gcdfo custom: ui enhancements (TOC + IRI copy)"
 OLD_UI_MARKER_END = "// END gcdfo custom: ui enhancements (TOC + IRI copy)"
 HEAD_MARKER_BEGIN = "<!-- BEGIN gcdfo custom: head assets -->"
 HEAD_MARKER_END = "<!-- END gcdfo custom: head assets -->"
+MODULE_LINK_BEGIN = "<!-- BEGIN gcdfo custom: values on a module page -->"
+MODULE_LINK_END = "<!-- END gcdfo custom: values on a module page -->"
 
 CREATED_RE = re.compile(r'dcterms:created\s+"([^"]+)"\^\^xsd:date\s*;')
 MODIFIED_RE = re.compile(r'dcterms:modified\s+"([^"]+)"\^\^xsd:date\s*;')
@@ -88,7 +101,7 @@ class OntologyMetadata:
     created: str
     modified: str
     version_info: str
-    version_iri: str
+    version_iri: str  # empty between releases
     code_repository: str
 
 
@@ -99,7 +112,7 @@ def extract_ontology_metadata() -> OntologyMetadata:
     version_match = VERSION_INFO_RE.search(text)
     version_iri_match = VERSION_IRI_RE.search(text)
     code_repo_match = CODE_REPO_RE.search(text)
-    if not (created_match and modified_match and version_match and version_iri_match and code_repo_match):
+    if not (created_match and modified_match and version_match and code_repo_match):
         raise RuntimeError(
             "Could not extract required metadata (dates/version/code repository) from ontology header"
         )
@@ -107,7 +120,7 @@ def extract_ontology_metadata() -> OntologyMetadata:
         created=created_match.group(1),
         modified=modified_match.group(1),
         version_info=version_match.group(1),
-        version_iri=version_iri_match.group(1),
+        version_iri=version_iri_match.group(1) if version_iri_match else "",
         code_repository=code_repo_match.group(1),
     )
 
@@ -123,10 +136,15 @@ def update_index_metadata(metadata: OntologyMetadata) -> None:
     # Normalize them so the regex-based replacements work and the output is valid HTML.
     content = content.replace('\\"', '"')
 
-    # Release / modified dates.
+    # Release / modified dates. Between releases the page must not say "Release", and the
+    # heading has no date, because no merge has to change dcterms:modified.
+    if metadata.version_iri:
+        heading = f"Release: {metadata.modified}"
+    else:
+        heading = f"Development version: {html.escape(metadata.version_info)}"
     content, release_subs = re.subn(
-        r"(<h2>Release:\s*)(\d{4}-\d{2}-\d{2})(</h2>)",
-        rf"\g<1>{metadata.modified}\g<3>",
+        r"<h2>(?:Release|Development version):[^<]*</h2>",
+        f"<h2>{heading}</h2>",
         content,
         count=1,
     )
@@ -149,15 +167,20 @@ def update_index_metadata(metadata: OntologyMetadata) -> None:
     if revision_subs == 0:
         raise RuntimeError("Could not update Revision in docs/index.html")
 
-    # This version link: keep it aligned with owl:versionIRI.
-    content, this_version_subs = re.subn(
-        r"(<dt>This version:</dt>\s*<dd><a href=\")([^\"]+)(\">)([^<]*)(</a></dd>)",
-        rf"\g<1>{html.escape(metadata.version_iri)}\g<3>{html.escape(metadata.version_iri)}\g<5>",
-        content,
-        count=1,
-    )
-    if this_version_subs == 0:
-        raise RuntimeError("Could not update This version link in docs/index.html")
+    # This version link: keep it aligned with owl:versionIRI. Between releases there is none,
+    # so remove a link from an earlier build, and say that the previous version is the release.
+    if metadata.version_iri:
+        content, this_version_subs = re.subn(
+            r"(<dt>This version:</dt>\s*<dd><a href=\")([^\"]+)(\">)([^<]*)(</a></dd>)",
+            rf"\g<1>{html.escape(metadata.version_iri)}\g<3>{html.escape(metadata.version_iri)}\g<5>",
+            content,
+            count=1,
+        )
+        if this_version_subs == 0:
+            raise RuntimeError("Could not update This version link in docs/index.html")
+    else:
+        content = re.sub(r"<dt>This version:</dt>\s*<dd>.*?</dd>\n?", "", content, count=1)
+        content = content.replace("<dt>Previous version:</dt>", "<dt>Last release:</dt>", 1)
 
     # Latest version link: point at the stable w3id IRI (insert if missing).
     content, latest_version_subs = re.subn(
@@ -168,7 +191,7 @@ def update_index_metadata(metadata: OntologyMetadata) -> None:
     )
     if latest_version_subs == 0:
         content, insert_subs = re.subn(
-            r"(<dt>This version:</dt>\s*<dd><a href=\"[^\"]+\">[^<]*</a></dd>)",
+            r"(<dt>Modified on:[^<]*</dt>(?:\s*<dt>This version:</dt>\s*<dd><a href=\"[^\"]+\">[^<]*</a></dd>)?)",
             rf'\g<1>\n<dt>Latest version:</dt>\n<dd><a href="{DOCS_LATEST_URL}">{DOCS_LATEST_URL}</a></dd>',
             content,
             count=1,
@@ -1284,6 +1307,162 @@ def ensure_custom_ui_enhancements() -> None:
     INDEX_PATH.write_text(content, encoding="utf-8")
 
 
+@dataclass(frozen=True)
+class ModulePage:
+    """A published page that lists the members of one module's vocabulary."""
+
+    href: str  # relative to docs/
+    scheme_label: str
+    class_name: str  # local name of the class in core that the members are values of
+    count: int
+
+
+def module_name(graph: Graph, source: pathlib.Path) -> str:
+    """The name a module is published under: the last part of its ontology IRI.
+
+    The W3ID rule for `/gcdfo/salmon/modules/<name>` (docs/context/w3id.md)
+    depends on this, so one rule serves every module.
+    """
+    base = f"{DOCS_LATEST_URL}/modules/"
+    iris = [str(iri).rstrip("#") for iri in graph.subjects(RDF.type, OWL.Ontology)]
+    if len(iris) != 1 or not re.fullmatch(re.escape(base) + r"[A-Za-z0-9._-]+", iris[0]):
+        raise RuntimeError(f"{source} must declare one ontology with an IRI under {base}, not {iris}")
+    return iris[0][len(base):]
+
+
+def _one_value(graph: Graph, subject: URIRef, predicate: URIRef) -> str:
+    values = sorted(str(value) for value in graph.objects(subject, predicate))
+    if len(values) != 1:
+        raise RuntimeError(f"{subject} must have one {predicate}, not {values}")
+    return values[0]
+
+
+def _natural_key(value: str) -> List[Tuple[int, int, str]]:
+    """Sort 2-10 after 2-9."""
+    return [(0, int(part), "") if part.isdigit() else (1, 0, part) for part in re.split(r"(\d+)", value) if part]
+
+
+def build_module_page(module: Graph, core: Graph, name: str) -> Tuple[str, ModulePage]:
+    """The page for a vocabulary module: its members in a table, under their broader concept.
+
+    Every concept, and the scheme, is an anchor with its local name, so
+    `docs/index.html#<name>` can forward to it.
+    """
+    gcdfo = PREFIX_IRI_MAP["gcdfo"]
+    schemes = sorted(module.subjects(RDF.type, SKOS.ConceptScheme))
+    if len(schemes) != 1:
+        raise RuntimeError(f"Module {name} must declare one concept scheme, not {len(schemes)}")
+    scheme = schemes[0]
+    concepts = sorted(module.subjects(RDF.type, SKOS.Concept))
+    classes = {
+        str(kind)[len(gcdfo):]
+        for concept in concepts
+        for kind in module.objects(concept, RDF.type)
+        if str(kind).startswith(gcdfo)
+    }
+    if len(classes) != 1:
+        raise RuntimeError(f"The concepts of module {name} must be values of one gcdfo: class, not {sorted(classes)}")
+    class_name = classes.pop()
+
+    groups: Dict[URIRef, List[URIRef]] = defaultdict(list)
+    for concept in concepts:
+        groups[URIRef(_one_value(module, concept, SKOS.broader))].append(concept)
+
+    def notation(graph: Graph, concept: URIRef) -> str:
+        return _one_value(graph, concept, SKOS.notation)
+
+    scheme_label = _one_value(module, scheme, SKOS.prefLabel)
+    lines = [
+        "<!DOCTYPE html>",
+        '<html lang="en">',
+        "<head>",
+        '<meta charset="UTF-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<meta name="color-scheme" content="light dark">',
+        f"<title>{html.escape(scheme_label)} — DFO Salmon Ontology</title>",
+        "<style>",
+        "body { font: 1rem/1.5 system-ui, sans-serif; max-width: 70rem; margin: 0 auto; padding: 1rem; }",
+        "table { width: 100%; border-collapse: collapse; }",
+        "th, td { border: 1px solid GrayText; padding: 0.4rem; text-align: left; vertical-align: top; }",
+        "td:first-child { white-space: nowrap; }",
+        "tr:target { outline: 3px solid Highlight; }",
+        "</style>",
+        "</head>",
+        "<body>",
+        f'<p><a href="../index.html#{class_name}">DFO Salmon Ontology</a></p>',
+        f'<h1 id="{html.escape(str(scheme)[len(gcdfo):])}">{html.escape(scheme_label)}</h1>',
+        f"<p>{html.escape(_one_value(module, scheme, SKOS.definition))}</p>",
+        f'<p>Download: <a href="{name}.ttl">this vocabulary</a> or <a href="../gcdfo.ttl">the ontology that it extends</a> (Turtle). '
+        "Use your browser's search to find a value.</p>",
+    ]
+    lines.append("<details><summary>Notes on this vocabulary</summary>")
+    lines.extend(f"<p>{html.escape(str(note))}</p>" for note in sorted(module.objects(scheme, SKOS.scopeNote)))
+    lines.append("</details>")
+    for parent in sorted(groups, key=lambda iri: _natural_key(notation(core, iri))):
+        parent_label = html.escape(_one_value(core, parent, SKOS.prefLabel))
+        lines += [
+            f'<h2><a href="../index.html#{html.escape(str(parent)[len(gcdfo):])}">{parent_label}</a></h2>',
+            "<table>",
+            '<thead><tr><th scope="col">Term</th><th scope="col">Definition</th></tr></thead>',
+            "<tbody>",
+        ]
+        for concept in sorted(groups[parent], key=lambda iri: _natural_key(notation(module, iri))):
+            local = html.escape(str(concept)[len(gcdfo):])
+            lines.append(
+                f'<tr id="{local}"><td><a href="{html.escape(str(concept))}">{html.escape(notation(module, concept))}</a></td>'
+                f"<td>{html.escape(_one_value(module, concept, SKOS.definition))}</td></tr>"
+            )
+        lines += ["</tbody>", "</table>"]
+    lines += ["</body>", "</html>", ""]
+    return "\n".join(lines), ModulePage(f"modules/{name}.html", scheme_label, class_name, len(concepts))
+
+
+def publish_modules() -> List[ModulePage]:
+    """Rebuild docs/modules/ from ontology/modules/ and return the pages it holds."""
+    core = Graph().parse(ONTOLOGY_PATH, format="turtle")
+    # Rebuilt from nothing, so a module that is renamed or removed leaves no stale file.
+    shutil.rmtree(MODULE_DOCS_DIR, ignore_errors=True)
+    MODULE_DOCS_DIR.mkdir(parents=True)
+    pages: List[ModulePage] = []
+    for source in sorted(MODULE_SOURCE_DIR.glob("*.ttl")):
+        module = Graph().parse(source, format="turtle")
+        name = module_name(module, source)
+        target = MODULE_DOCS_DIR / f"{name}.ttl"
+        if target.exists():
+            raise RuntimeError(f"Two modules are published as {target}")
+        shutil.copyfile(source, target)
+        if (None, RDF.type, SKOS.ConceptScheme) in module:
+            text, page = build_module_page(module, core, name)
+            (MODULE_DOCS_DIR / f"{name}.html").write_text(text, encoding="utf-8")
+            pages.append(page)
+    return pages
+
+
+def link_module_pages(pages: List[ModulePage]) -> None:
+    """Point each class whose values are in a module at the page that lists them.
+
+    `docs/resources/gcdfo-enhancements.js` reads data-gcdfo-values-of to forward
+    an address such as `#PacificFisheryManagementSubarea12-14`, which this page
+    does not hold, to the page that does.
+    """
+    content = INDEX_PATH.read_text(encoding="utf-8")
+    content = re.sub(
+        rf"{re.escape(MODULE_LINK_BEGIN)}.*?{re.escape(MODULE_LINK_END)}\n", "", content, flags=re.DOTALL
+    )
+    for page in pages:
+        iri_line = f"<p><strong>IRI:</strong> {PREFIX_IRI_MAP['gcdfo']}{page.class_name}</p>\n"
+        if content.count(iri_line) != 1:
+            raise RuntimeError(f"Could not find one entry for {page.class_name} in docs/index.html")
+        link = (
+            f"{MODULE_LINK_BEGIN}\n"
+            f'<p>The {page.count} values are on <a href="{page.href}" data-gcdfo-values-of="{page.class_name}">a page of their own</a>, '
+            f"because they would swamp this one: {html.escape(page.scheme_label)}.</p>\n"
+            f"{MODULE_LINK_END}\n"
+        )
+        content = content.replace(iri_line, iri_line + link)
+    INDEX_PATH.write_text(content, encoding="utf-8")
+
+
 def main() -> None:
     schemes, concepts = parse_ttl()
     section = build_section(schemes, concepts)
@@ -1292,6 +1471,9 @@ def main() -> None:
     ensure_owl_before_skos_ordering()
     ensure_custom_ui_enhancements()
     print("✅ Updated docs/index.html SKOS section with every scheme/concept.")
+    pages = publish_modules()
+    link_module_pages(pages)
+    print(f"✅ Published ontology/modules/ to docs/modules/, with {len(pages)} vocabulary page(s).")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 **Namespace:** `https://w3id.org/gcdfo/salmon#` (prefix: `gcdfo:`)  
 **License:** CC-BY 4.0  
-**Status:** Version 0.0.9 (pre-1.0)
+**Status:** last release 0.0.9 (pre-1.0); `main`, which the website serves, is the development version 0.0.10-dev
 
 This README is the **technical runbook** for maintaining, building, and publishing the DFO-specific ontology repo.
 
@@ -61,7 +61,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 
 - **One file**: `ontology/dfo-salmon.ttl` (OWL/Turtle) — plus optional modules under `ontology/modules/`, which import it and are never imported by it
 - **Hybrid approach**: OWL for formal relationships, SKOS for controlled vocabularies
-- **Large controlled vocabularies live in modules**: `ontology/modules/vocabulary-pfma-subareas.ttl` holds the 604 PFMA Subarea concepts; the class they are values of stays in the core file. Load the module when you need to resolve a Subarea code. See [`ontology/modules/README.md`](ontology/modules/README.md)
+- **Large controlled vocabularies live in modules**: `ontology/modules/vocabulary-pfma-subareas.ttl` holds the 604 PFMA Subarea concepts; the class they are values of stays in the core file. Load the module when you need to resolve a Subarea code. It is published as [a file](https://dfo-pacific-science.github.io/dfo-salmon-ontology/modules/pfma-subarea-vocabulary.ttl) and [a page](https://dfo-pacific-science.github.io/dfo-salmon-ontology/modules/pfma-subarea-vocabulary.html). See [`ontology/modules/README.md`](ontology/modules/README.md)
 - **Darwin Core aligned**: Uses DwC classes as top-level framework for interoperability; **implements Darwin Core Conceptual Model (DwC-CM) patterns**
 - **OBO Foundry principles**: Open, interoperable, logically well-formed, scientifically accurate
 - **Pragmatic imports**: imports shared `smn` plus MIREOT for BFO/IAO/DQV (~12 terms); prefix-only for PROV-O/RO/SKOS
@@ -140,12 +140,12 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 
 1. Update ontology header fields in `ontology/dfo-salmon.ttl`:
    - `dcterms:modified`
-   - `owl:versionInfo`
-   - `owl:versionIRI` (example: `https://w3id.org/gcdfo/salmon/0.0.9`)
+   - `owl:versionInfo` (without `-dev`)
+   - `owl:versionIRI` (example: `https://w3id.org/gcdfo/salmon/0.0.9`; a development version has none, so add it back)
    - `owl:priorVersion` (previous version IRI)
 2. Promote the `## [Unreleased]` section of `CHANGELOG.md` to `## [X.Y.Z] - YYYY-MM-DD` and leave a fresh empty `## [Unreleased]` above it. Promote **everything** that will be inside the tag, including entries other PRs left under `## [Unreleased]` — the 0.0.7 backfill in `CHANGELOG.md` records what happens when that step is skipped.
-3. Run `make ci-sync-artifacts` (or `devenv shell make ci-sync-artifacts`) and commit everything it stages. It prints the staged paths and covers the full regenerated set — the serializations, the WIDOCO HTML, and the `docs/webvowl/`, `docs/resources/`, and `docs/provenance/` trees — which is what CI's post-`make ci` clean-tree check enforces.
-4. Run `make release-snapshot VERSION=X.Y.Z` (or `devenv shell make release-snapshot VERSION=X.Y.Z`) to create a release snapshot (an immutable copy under `docs/releases/X.Y.Z/`). Snapshots are immutable: never re-cut one with `FORCE=1` as routine workflow.
+3. Run `make test quality-check`, then `make release-snapshot VERSION=X.Y.Z` (each also works after `devenv shell`), to create a release snapshot (an immutable copy under `docs/releases/X.Y.Z/`). Snapshots are immutable: never re-cut one with `FORCE=1` as routine workflow. The one exception is before you commit it, when step 4 made you change a source.
+4. Run `make ci-sync-artifacts` (or `devenv shell make ci-sync-artifacts`) and commit everything it stages. It needs the snapshot from step 3: `make version-header` fails while the header names a release that `docs/releases/` does not have. It prints the staged paths and covers the full regenerated set — the serializations, the WIDOCO HTML, and the `docs/webvowl/`, `docs/resources/`, and `docs/provenance/` trees — which is what CI's post-`make ci` clean-tree check enforces.
 5. Commit and push `docs/releases/X.Y.Z/` so GitHub Pages serves the versioned files.
 6. **Tag and publish.** After the release PR merges, cut an **annotated** tag on the merge commit that made the version current (a tag is a Git label for a specific commit), then create a GitHub Release whose body is the `CHANGELOG.md` entry. Ontology repos in this ecosystem use **bare `X.Y.Z` tags** (no `v` prefix — that prefix is reserved for the R package `metasalmon`) and mark pre-1.0 releases as pre-releases:
 
@@ -155,6 +155,9 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
    git push origin X.Y.Z
    gh release create X.Y.Z --prerelease --title "X.Y.Z — <summary>" --notes-file <changelog-entry.md>
    ```
+7. Open the next development version in its own commit: set `owl:versionInfo` to the next version with `-dev` (after `0.0.10`, `"0.0.11-dev"`), set `owl:priorVersion` to the version IRI of the release, set `dcterms:modified` to the date, and remove `owl:versionIRI`. Until then, `make version-header` fails on the first change to `docs/gcdfo.*` after the release.
+
+**Between releases:** GitHub Pages serves `docs/` from `main`, so `docs/gcdfo.ttl` changes with each merge. It therefore says `X.Y.Z-dev`, where `X.Y.Z` is the next release, and has no `owl:versionIRI`, because a version IRI names an immutable release. `make version-header`, in `make ci`, checks this. It also fails if a file that says `X.Y.Z` has no `docs/releases/X.Y.Z/` or differs from it. No check looks at `dcterms:modified`: between releases it is the day when the development version was opened, and `CHANGELOG.md` has the later changes. Cite a release, not a development version.
 
 **Versioning:** the version line is strictly increasing: `0.0.7 → 0.0.8 → 0.0.9 → …`. The `0.0.999` entry in `CHANGELOG.md` and the `docs/releases/0.0.999/` snapshot are a **documented anomaly** from an abandoned pre-1.0 "beta" numbering experiment; the sequence does not need to exceed it and `0.0.99x` numbering must not be re-adopted.
 
