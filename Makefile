@@ -14,7 +14,7 @@ SMN_FLAT_TTL ?= ../salmon-domain-ontology/salmon-domain-ontology.ttl
 # deliberately; the SSSOM mapping set's object_source_version cites it.
 # Pinned to an smn RELEASE, not an intermediate commit: a downstream that
 # resolves this closure must be able to point at a tagged, immutable artifact.
-SMN_PIN ?= c5eb727940357e4710202aa09d64c4fb0955d34b
+SMN_PIN ?= d2bf2f153212184744a36429e3778121fe561d9e
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
