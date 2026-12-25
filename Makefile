@@ -21,7 +21,7 @@ SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
-.PHONY: help quality-check reason released-terms term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
+.PHONY: help quality-check reason released-terms term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules declared-terms shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
 
 # Default target
 help:
@@ -37,12 +37,13 @@ help:
 	@echo "  theme-coverage  Run gcdfo:theme coverage SPARQL check (writes release/tmp/theme-coverage.tsv)"
 	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint)"
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
+	@echo "  declared-terms  Check that the shapes, example data and queries name only declared gcdfo: and smn: terms"
 	@echo "  published-modules  Check that every gcdfo: term a module uses is in a published file"
 	@echo "  version-header  Check that docs/gcdfo.ttl does not claim to be a release that it differs from"
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
-	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail on a parse error"
+	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail if one does not parse or finds nothing"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
-	@echo "  test            Run fast validation bundle: released-terms + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + shacl-validate + competency-questions + validation-selftest"
+	@echo "  test            Run fast validation bundle: released-terms + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + declared-terms + shacl-validate + competency-questions + validation-selftest"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
 	@echo ""
 	@echo "Format Conversion:"
@@ -194,6 +195,9 @@ check-modules: check-robot prepare-import-catalog
 # .rq so no engine could parse it, and robot-profile.yaml replaced ROBOT's
 # default profile with two INFO rules. They are part of `test` on purpose;
 # a gate outside `make ci` is a gate nothing runs.
+declared-terms: prepare-import-catalog
+	@ROBOT_CATALOG=$(ROBOT_CATALOG) python3 scripts/check_declared_terms.py
+
 shacl-validate:
 	@./scripts/shacl-validate.sh
 
@@ -203,8 +207,8 @@ competency-questions: check-robot prepare-import-catalog
 validation-selftest: check-robot prepare-import-catalog
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/validation-selftest.sh
 
-test: verify-mappings released-terms theme-coverage alpha-lint term-kinds observed-target check-modules shacl-validate competency-questions validation-selftest
-	@echo "✅ Test bundle completed (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + SHACL + competency questions + validation self-test)."
+test: verify-mappings released-terms theme-coverage alpha-lint term-kinds observed-target check-modules declared-terms shacl-validate competency-questions validation-selftest
+	@echo "✅ Test bundle completed (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + SHACL + competency questions + validation self-test)."
 
 ci:
 	@echo "🔁 Running full CI bundle (tests, quality, docs)..."

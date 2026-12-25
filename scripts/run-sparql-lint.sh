@@ -6,7 +6,7 @@ set -euo pipefail
 ONTOLOGY_FILE="${1:-ontology/dfo-salmon.ttl}"
 ROBOT_JAR="${ROBOT_JAR:-tools/robot.jar}"
 ROBOT_CATALOG="${ROBOT_CATALOG:-}"
-OUT_DIR="release/tmp"
+OUT_DIR="${OUT_DIR:-release/tmp}"
 
 if ! command -v java >/dev/null 2>&1; then
   echo "❌ Java is required to run ROBOT SPARQL checks." >&2

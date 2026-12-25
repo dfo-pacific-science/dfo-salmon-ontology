@@ -13,6 +13,15 @@
 ### Fixed
 - **The file on `main` no longer says that it is release 0.0.9.** GitHub Pages serves `docs/gcdfo.ttl` from `main`, and it had changed a lot since 0.0.9 with the same version. Between releases `owl:versionInfo` is now the next version with `-dev`, today `0.0.10-dev`, there is no `owl:versionIRI`, and `owl:priorVersion` is the last release. The web page says "Development version", and its list of changes compares with 0.0.9. Release 0.0.9 itself does not change. `make version-header`, in `make ci`, fails if a published file has the version of a release that it differs from, or of a release that `docs/releases/` does not have. The release steps in `README.md` now make the snapshot before the last `make ci`, and have a new last step: open the next development version.
 - **The 604 fishery subareas, and the other modules, are now on the website.** `make docs-refresh` copies each file in `ontology/modules/` to `docs/modules/<name>.ttl`, where `<name>` is the last part of its ontology IRI, and writes `docs/modules/pfma-subarea-vocabulary.html`, which lists the subareas under their areas. A browser that opens `https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea12-14` now arrives at that subarea; before, it got a page that did not mention it. `gcdfo:PacificFisheryManagementSubarea` links to the published file instead of to GitHub. The core ontology, its serializations and the WebVOWL diagram stay without the 604 concepts (ADR-009). The addresses `https://w3id.org/gcdfo/salmon/modules/<name>` still need the W3ID rule in `docs/context/w3id.md`. `make published-modules`, in `make ci`, fails if a module uses a `gcdfo:` term that no published file holds.
+- **The shapes, the example data and the competency questions now use terms that exist.** They named classes and properties that the ontology does not declare, so the SHACL rules matched only the repository's own example and all three questions found nothing. This entry adds, changes or removes no term.
+  - The shapes and the example data use `smn:EscapementSurveyEvent` and `smn:EscapementEstimate`, which replaced `gcdfo:EscapementSurveyEvent` and `gcdfo:EscapementMeasurement` on 2026-08-13. The questions use the members of `gcdfo:WSPBiologicalStatusZoneScheme`, `smn:SurveyEvent` and its subclasses, `gcdfo:StockManagementUnit` and `gcdfo:hasConservationUnit`. They now return 3, 5 and 1 rows, and a question that finds nothing fails.
+  - Question 1 now asks for other zones than before. `gcdfo:StockStatusZone` meant the Precautionary Approach zones (Healthy, Cautious, Critical, Status uncertain), which the ontology does not declare. The question finds the Wild Salmon Policy zones (Red, Amber, Green), the only ones that it does declare. `docs/tech-debt.md` records the open decision.
+  - `make declared-terms` (`scripts/check_declared_terms.py`, inside `make test`) refuses an undeclared or retired `gcdfo:` or `smn:` name in the shapes, the example data and the queries. It reads two known-bad files first. `scripts/config/undeclared-terms.known.tsv` lists 14 survey properties that wait for a decision (`docs/tech-debt.md`) and six old names that a query exists to refuse, each with the files that may name it. In any other file the same name is refused.
+  - `make shacl-validate` counts the records that each shape checks. It fails if a shape has none in the repository's example data, or if no shape has any in another file that a person gives it. `make validation-selftest` also proves that each of the six lint queries can report a problem.
+  - In the example data, the records are named under `example.org` and no longer under `gcdfo:`. The taxon link pointed at a GBIF page that does not exist and now points at *Oncorhynchus nerka*, and `dcterms:Document`, which Dublin Core does not have, is `iao:0000310` (document).
+  - `scripts/sparql/missing-variable-decomposition.rq` listed five variable schemes that do not exist. It now lists the two that do. Its result does not change.
+- **`docs/CONVENTIONS.md` section 2.5 showed a SHACL pattern that rejects all data.** It required every survey to be a snorkel survey. It now shows the conditional pattern that the shapes use. ADR-005 in `docs/ADR.md` no longer says that SHACL assigns estimate types.
+
 - **The validation layer was inert; it now runs, and can be shown to fail.**
   Three quality gates this repo documented (ADR-005, ADR-009, ADR-010 in
   `docs/ADR.md`) had never executed. Verified 2026-08-10 in the metasalmon
@@ -39,11 +48,9 @@
     declaring its prefixes and unchanged in what it asks;
     `make competency-questions` (`scripts/run-competency-questions.sh`)
     executes each separately against the ontology merged with the example
-    data and fails on any parse error. All three return zero rows today
-    because they name `gcdfo:StockStatusZone`, `gcdfo:SurveyEvent`,
-    `gcdfo:ManagementUnit` and `gcdfo:hasMember`, none of which the ontology
-    declares; the runner prints the count rather than failing, and
-    `docs/tech-debt.md` records the term decision that would change that.
+    data and fails on any parse error. All three returned zero rows, because
+    they named terms that the ontology does not declare; the entry above
+    corrects that.
   - **ROBOT report.** `robot report --profile` *replaces* the default
     profile, and `robot-profile.yaml` listed two INFO rules, so
     `--fail-on ERROR` had run two checks that cannot fail since 2025 and

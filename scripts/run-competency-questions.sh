@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Execute every competency-question query, one file at a time, and fail on
-# any query that does not parse or does not run.
+# any query that does not parse, does not run, or finds nothing.
 #
 # Usage: scripts/run-competency-questions.sh [QUERY_DIR]
 #   QUERY_DIR     default ontology/sparql/competency (one SELECT per .rq file,
@@ -19,14 +19,10 @@
 # run. `make validation-selftest` proves that by pointing this script at
 # tests/fixtures/sparql/.
 #
-# Deliberately NOT a failure: a query that returns zero rows. Three of the
-# three shipped queries do today, because they name gcdfo:StockStatusZone,
-# gcdfo:SurveyEvent, gcdfo:ManagementUnit and gcdfo:hasMember, none of which
-# ontology/dfo-salmon.ttl declares. Deciding what each query should name is
-# a term decision, recorded in docs/tech-debt.md; this runner prints the
-# count so the emptiness is visible rather than hidden. Retires when: every
-# query in QUERY_DIR returns at least one row against the example data, at
-# which point `rows == 0` should become a failure here.
+# A query that returns no rows fails too. A query that names a term nobody
+# declares parses and runs, and matches nothing: until December 2026 that was
+# true of all three shipped queries. The example data must hold at least one
+# answer to every question here.
 
 set -euo pipefail
 
@@ -116,13 +112,14 @@ for query in "${queries[@]}"; do
   if [ "$rows" -gt 0 ]; then
     echo "✅ $name: executed, $rows row(s) (see $out)"
   else
-    echo "✅ $name: executed, 0 rows -- the query parses and runs but matches nothing in the example data; see the header of this script"
+    echo "❌ $name: executed, 0 rows -- the query matches nothing in the ontology or the example data. Check the terms that it names, or add an example that answers it."
+    failures=$((failures + 1))
   fi
 done
 
 if [ "$failures" -gt 0 ]; then
-  echo "❌ $failures competency question(s) failed to execute."
+  echo "❌ $failures competency question(s) failed to run or found nothing."
   exit 1
 fi
 
-echo "✅ All competency questions executed."
+echo "✅ All competency questions executed, and each found at least one answer."

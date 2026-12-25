@@ -8,7 +8,7 @@ This document records the key architectural decisions made for the DFO Salmon On
 - [ADR-002: Darwin Core Integration Strategy](#adr-002-darwin-core-integration-strategy)
 - [ADR-003: Single File vs Modular Ontology Structure](#adr-003-single-file-vs-modular-ontology-structure)
 - [ADR-004: Schema vs Data Separation](#adr-004-schema-vs-data-separation)
-- [ADR-005: SHACL for Automated Classification](#adr-005-shacl-for-automated-classification)
+- [ADR-005: SHACL for Data Validation](#adr-005-shacl-for-data-validation)
 - [ADR-006: IRI and Versioning Policy](#adr-006-iri-and-versioning-policy)
 - [ADR-007: External Vocabulary Alignment Strategy](#adr-007-external-vocabulary-alignment-strategy)
 - [ADR-008: ROBOT Toolchain Selection](#adr-008-robot-toolchain-selection)
@@ -219,32 +219,31 @@ We will strictly separate schema and data:
 
 ---
 
-## ADR-005: SHACL for Automated Classification
+## ADR-005: SHACL for Data Validation
 
 **Date:** 2025-01-07  
-**Status:** Accepted  
-**Context:** Need for automated estimate type assignment based on survey metadata.
+**Status:** Accepted; amended 2026-12-24. The first version was named "SHACL for Automated Classification" and said that SHACL would assign estimate types. The shapes have never done that, and `docs/CONVENTIONS.md` section 2.5 says that they do not.  
+**Context:** Need to check survey metadata before people assign estimate types from it.
 
 ### Decision
 
-We will use SHACL (Shapes Constraint Language) for:
+We use SHACL (Shapes Constraint Language) to validate data and for nothing else:
 
-- Data validation and quality control
-- Manual estimate type assignment (Hyatt 1997 framework) - automated classification deferred to post-MVP
-- Method-specific threshold enforcement
+- Required fields, value types and value ranges
+- Rules that apply only to one method, written as conditions on that method
+
+People assign estimate types from the NuSEDS guidance. SHACL does not infer or assign a type.
 
 ### Rationale
 
-1. **Automated Classification**: Enables rule-based estimate type assignment
-2. **Data Quality**: Validates survey metadata against method requirements
-3. **Separation of Concerns**: Keeps validation logic separate from ontology schema
-4. **Industry Standard**: SHACL is a W3C standard for data validation
+1. **Data Quality**: Validates survey metadata against method requirements
+2. **Separation of Concerns**: Keeps validation logic separate from ontology schema
+3. **Industry Standard**: SHACL is a W3C standard for data validation
 
 ### Consequences
 
 **Positive:**
 
-- Enables automated quality assessment
 - Supports method-specific validation rules
 - Separates validation logic from schema definition
 - Provides clear error messages for data quality issues
@@ -253,14 +252,12 @@ We will use SHACL (Shapes Constraint Language) for:
 
 - Additional complexity in ontology development
 - Requires understanding of SHACL syntax and patterns
-- May need specialized tooling for SHACL validation
+- Needs a SHACL engine (pyshacl; see [ADR-012](adr/012-validation-gates.md))
 
 ### Implementation
 
-- SHACL shapes in `ontology/shapes/dfo-salmon-shapes.ttl`
-- Validation rules for survey events and measurements
-- Automated type assignment rules based on method-specific thresholds
-- Integration with data entry systems for real-time validation
+- SHACL shapes in `ontology/shapes/dfo-salmon-shapes.ttl`, run by `make shacl-validate`
+- Validation rules for escapement survey events and escapement estimates
 
 ---
 

@@ -1139,36 +1139,51 @@ Why: Per SKOS and OWL best practices (W3C SKOS Reference) and community guidance
 
 **Note:** Estimate types are manually assigned based on the updated NuSEDS guidance, which was developed from Hyatt 1997. Automated classification is deferred to post-MVP.
 
-**SHACL Shape for Method Validation:**
+**A rule for every survey** targets the class. This one applies to each escapement survey event:
 
 ```turtle
-# SHACL Shape for Snorkel Survey Events
-:SnorkelSurveyShape a sh:NodeShape ;
-    sh:targetClass :EscapementSurveyEvent ;
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+gcdfo:SurveyEventShape a sh:NodeShape ;
+    sh:targetClass smn:EscapementSurveyEvent ;
     sh:property [
-        sh:path dfo:usesEnumerationMethod ;
-        sh:hasValue :SnorkelSurvey ;
-        sh:message "Survey must use snorkel enumeration method"
-    ] ;
-    sh:property [
-        sh:path dfo:measuredVisits ;
+        sh:path gcdfo:measuredVisits ;
         sh:datatype xsd:integer ;
         sh:minInclusive 1 ;
         sh:message "Number of visits must be a positive integer"
-    ] ;
-    sh:property [
-        sh:path dfo:measuredReachCoverage ;
-        sh:datatype xsd:decimal ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:message "Reach coverage must be between 0.0 and 1.0"
-    ] ;
-    sh:property [
-        sh:path dfo:measuredVisibility ;
-        sh:in ( :Excellent :Good :Fair :Poor ) ;
-        sh:message "Visibility must be one of: Excellent, Good, Fair, Poor"
     ] .
 ```
+
+**A rule for one method** needs a condition. SHACL has no "if", so write "not this method, or this method and its rules" with `sh:or`:
+
+```turtle
+gcdfo:SnorkelSurveyShape a sh:NodeShape ;
+    sh:targetClass smn:EscapementSurveyEvent ;
+    sh:message "Snorkel survey: observer efficiency must be a decimal between 0.0 and 1.0" ;
+    sh:or (
+        [ sh:property [
+            sh:path gcdfo:usesEnumerationMethod ;
+            sh:not [ sh:hasValue gcdfo:VisualSnorkelCount ]
+        ] ]
+        [ sh:property [
+            sh:path gcdfo:usesEnumerationMethod ;
+            sh:hasValue gcdfo:VisualSnorkelCount
+        ] ;
+          sh:property [
+            sh:path gcdfo:measuredObserverEfficiency ;
+            sh:datatype xsd:decimal ;
+            sh:minInclusive 0.0 ;
+            sh:maxInclusive 1.0
+        ] ]
+    ) .
+```
+
+Do not put `sh:hasValue gcdfo:VisualSnorkelCount` directly under the target class. That says that every survey must be a snorkel survey, and two such shapes for two methods reject all data. This guide taught that pattern until December 2026.
+
+The full shapes are in `ontology/shapes/dfo-salmon-shapes.ttl`. The `gcdfo:` properties in these examples are not declared in the ontology yet; `docs/tech-debt.md` has the list. `make declared-terms` refuses any other undeclared name in the shapes.
 
 **Implementation Pipeline:**
 
