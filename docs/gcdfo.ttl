@@ -1741,7 +1741,7 @@ gcdfo:AbsoluteAbundanceDataType rdf:type owl:NamedIndividual ,
                                 rdfs:label "Absolute abundance data type"@en ;
                                 skos:broader gcdfo:AbundanceDataType ;
                                 skos:definition "An abundance data type value indicating that an abundance series is recorded as absolute abundance rather than as a relative index."@en ;
-                                skos:inScheme smn:MeasurementContextScheme ;
+                                skos:inScheme gcdfo:MeasurementContextExtensionScheme ;
                                 skos:prefLabel "Absolute abundance data type"@en ;
                                 gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                             gcdfo:StockAssessmentTheme ,
@@ -1779,7 +1779,7 @@ gcdfo:AbundanceDataType rdf:type owl:NamedIndividual ,
                         rdfs:label "Abundance data type"@en ;
                         skos:broader smn:MeasurementContext ;
                         skos:definition "A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows)."@en ;
-                        skos:inScheme smn:MeasurementContextScheme ;
+                        skos:inScheme gcdfo:MeasurementContextExtensionScheme ;
                         skos:prefLabel "Abundance data type"@en ;
                         skos:scopeNote "In SPSR rapid-status workflows, this field distinguishes absolute abundance vs relative index inputs (often abbreviated in code as 'Abs_Abd' and 'RelIdx')."@en ;
                         gcdfo:theme gcdfo:DataModelProvenanceTheme ,
@@ -2295,7 +2295,7 @@ gcdfo:DataQualityRatingContext rdf:type owl:NamedIndividual ,
                                rdfs:label "Data quality rating context"@en ;
                                skos:broader smn:MeasurementContext ;
                                skos:definition "Measurement context indicating categorical or ordinal quality ratings."@en ;
-                               skos:inScheme smn:MeasurementContextScheme ;
+                               skos:inScheme gcdfo:MeasurementContextExtensionScheme ;
                                skos:prefLabel "Data quality rating context"@en ;
                                gcdfo:theme gcdfo:DataModelProvenanceTheme .
 
@@ -3029,7 +3029,7 @@ gcdfo:ManagementReferenceContext rdf:type owl:NamedIndividual ,
                                  rdfs:label "Management reference context"@en ;
                                  skos:broader smn:MeasurementContext ;
                                  skos:definition "Measurement context indicating values are management benchmarks or reference-oriented metrics."@en ;
-                                 skos:inScheme smn:MeasurementContextScheme ;
+                                 skos:inScheme gcdfo:MeasurementContextExtensionScheme ;
                                  skos:prefLabel "Management reference context"@en ;
                                  gcdfo:theme gcdfo:PolicyGovernanceTheme ,
                                              gcdfo:StockAssessmentTheme .
@@ -3075,6 +3075,17 @@ gcdfo:MarkRecaptureFieldProgram rdf:type owl:NamedIndividual ,
                                 skos:prefLabel "Mark-Recapture Field Program"@en ;
                                 gcdfo:theme gcdfo:MonitoringFieldWorkTheme ,
                                             gcdfo:StockAssessmentTheme .
+
+
+###  https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme
+gcdfo:MeasurementContextExtensionScheme rdf:type owl:NamedIndividual ,
+                                                 skos:ConceptScheme ;
+                                        rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                                        rdfs:seeAlso smn:MeasurementContextScheme ;
+                                        skos:definition "Controlled vocabulary for the measurement context qualifiers that this ontology adds to those in smn:MeasurementContextScheme (for example, recruit stage context, data quality rating context)."@en ;
+                                        skos:prefLabel "DFO measurement context scheme"@en ;
+                                        gcdfo:theme gcdfo:DataModelProvenanceTheme ,
+                                                    gcdfo:StockAssessmentTheme .
 
 
 ###  https://w3id.org/gcdfo/salmon#MethodUnknown
@@ -4546,7 +4557,7 @@ gcdfo:RecruitStageContext rdf:type owl:NamedIndividual ,
                           rdfs:label "Recruit stage context"@en ;
                           skos:broader smn:MeasurementContext ;
                           skos:definition "Measurement context indicating values refer to recruits."@en ;
-                          skos:inScheme smn:MeasurementContextScheme ;
+                          skos:inScheme gcdfo:MeasurementContextExtensionScheme ;
                           skos:prefLabel "Recruit stage context"@en ;
                           gcdfo:theme gcdfo:StockAssessmentTheme .
 
@@ -4627,7 +4638,7 @@ gcdfo:RelativeIndexDataType rdf:type owl:NamedIndividual ,
                             rdfs:label "Relative index data type"@en ;
                             skos:broader gcdfo:AbundanceDataType ;
                             skos:definition "An abundance data type value indicating that an abundance series is recorded as a relative index rather than as absolute abundance."@en ;
-                            skos:inScheme smn:MeasurementContextScheme ;
+                            skos:inScheme gcdfo:MeasurementContextExtensionScheme ;
                             skos:prefLabel "Relative index data type"@en ;
                             gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                         gcdfo:StockAssessmentTheme ,

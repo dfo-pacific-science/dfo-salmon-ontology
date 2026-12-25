@@ -1309,7 +1309,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
 <p class="markdown">Use the in-page search in the right-hand navigation to find a specific concept quickly.</p>
 <h3 id="skos-schemes" class="list">Concept schemes</h3>
 <details class="gcdfo-collapsible" open>
-<summary>26 schemes (expand)</summary>
+<summary>27 schemes (expand)</summary>
 <ul class="hlist">
   <li><a href="#scheme-age-basis-scheme">Age basis scheme</a></li>
   <li><a href="#scheme-age-class-value-scheme">Age class value scheme</a></li>
@@ -1318,6 +1318,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <li><a href="#scheme-benchmark-level-scheme">Benchmark Level Scheme</a></li>
   <li><a href="#scheme-biological-benchmark-and-indicator-scheme">Biological Benchmark and Indicator Scheme</a> (deprecated)</li>
   <li><a href="#scheme-cosewic-status-scheme">COSEWIC Status Scheme</a></li>
+  <li><a href="#scheme-dfo-measurement-context-scheme">DFO measurement context scheme</a></li>
   <li><a href="#scheme-downgrade-criteria-scheme">Downgrade Criteria Scheme</a></li>
   <li><a href="#scheme-escapement-enumeration-method-scheme">Escapement Enumeration Method Scheme</a></li>
   <li><a href="#scheme-escapement-estimate-method-scheme">Escapement Estimate Method Scheme</a></li>
@@ -1495,6 +1496,41 @@ This section lists the formal classes, properties, and controlled vocabularies t
       <tr>
         <td><a href="#COSEWICStatusCategory">:COSEWICStatusCategory</a></td>
         <td><em>No definition provided.</em></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<div class="scheme" id="scheme-dfo-measurement-context-scheme">
+  <h3 id="scheme-dfo-measurement-context-scheme" class="list">DFO measurement context scheme</h3>
+  <p class="markdown">Controlled vocabulary for the measurement context qualifiers that this ontology adds to those in smn:MeasurementContextScheme (for example, recruit stage context, data quality rating context).</p>
+  <table class="gcdfo-scheme-table">
+    <thead>
+      <tr><th scope="col">Term</th><th scope="col">Definition</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a href="#AbsoluteAbundanceDataType">Absolute abundance data type</a></td>
+        <td>An abundance data type value indicating that an abundance series is recorded as absolute abundance rather than as a relative index.</td>
+      </tr>
+      <tr>
+        <td><a href="####">Abundance data type</a></td>
+        <td>A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows).</td>
+      </tr>
+      <tr>
+        <td><a href="#DataQualityRatingContext">Data quality rating context</a></td>
+        <td>Measurement context indicating categorical or ordinal quality ratings.</td>
+      </tr>
+      <tr>
+        <td><a href="#ManagementReferenceContext">Management reference context</a></td>
+        <td>Measurement context indicating values are management benchmarks or reference-oriented metrics.</td>
+      </tr>
+      <tr>
+        <td><a href="#RecruitStageContext">Recruit stage context</a></td>
+        <td>Measurement context indicating values refer to recruits.</td>
+      </tr>
+      <tr>
+        <td><a href="#RelativeIndexDataType">Relative index data type</a></td>
+        <td>An abundance data type value indicating that an abundance series is recorded as a relative index rather than as absolute abundance.</td>
       </tr>
     </tbody>
   </table>
@@ -1838,36 +1874,12 @@ This section lists the formal classes, properties, and controlled vocabularies t
     </thead>
     <tbody>
       <tr>
-        <td><a href="#AbsoluteAbundanceDataType">Absolute abundance data type</a></td>
-        <td>An abundance data type value indicating that an abundance series is recorded as absolute abundance rather than as a relative index.</td>
-      </tr>
-      <tr>
-        <td><a href="####">Abundance data type</a></td>
-        <td>A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows).</td>
-      </tr>
-      <tr>
         <td><a href="https://w3id.org/smn/CatchContext">Catch context</a></td>
         <td>Measurement context indicating values refer to fishery catch.</td>
       </tr>
       <tr>
-        <td><a href="#DataQualityRatingContext">Data quality rating context</a></td>
-        <td>Measurement context indicating categorical or ordinal quality ratings.</td>
-      </tr>
-      <tr>
-        <td><a href="#ManagementReferenceContext">Management reference context</a></td>
-        <td>Measurement context indicating values are management benchmarks or reference-oriented metrics.</td>
-      </tr>
-      <tr>
         <td><a href="https://w3id.org/smn/MeasurementContext">Measurement context</a></td>
         <td>A context qualifier used to disambiguate the interpretation of a measurement column.</td>
-      </tr>
-      <tr>
-        <td><a href="#RecruitStageContext">Recruit stage context</a></td>
-        <td>Measurement context indicating values refer to recruits.</td>
-      </tr>
-      <tr>
-        <td><a href="#RelativeIndexDataType">Relative index data type</a></td>
-        <td>An abundance data type value indicating that an abundance series is recorded as a relative index rather than as absolute abundance.</td>
       </tr>
       <tr>
         <td><a href="https://w3id.org/smn/RunContext">Run context</a></td>
@@ -2448,7 +2460,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   </dl>
   <dl class="description">
     <dt>In scheme</dt>
-    <dd><a href="#scheme-measurement-context-scheme">Measurement context scheme</a></dd>
+    <dd><a href="#scheme-dfo-measurement-context-scheme">DFO measurement context scheme</a></dd>
   </dl>
 </div>
 <div class="entity" id="AbsoluteAbundanceMetricStatus">
@@ -2478,7 +2490,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   </dl>
   <dl class="description">
     <dt>In scheme</dt>
-    <dd><a href="#scheme-measurement-context-scheme">Measurement context scheme</a></dd>
+    <dd><a href="#scheme-dfo-measurement-context-scheme">DFO measurement context scheme</a></dd>
   </dl>
 </div>
 <div class="entity" id="AbundancePercentileMetric">
@@ -3055,7 +3067,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   </dl>
   <dl class="description">
     <dt>In scheme</dt>
-    <dd><a href="#scheme-measurement-context-scheme">Measurement context scheme</a></dd>
+    <dd><a href="#scheme-dfo-measurement-context-scheme">DFO measurement context scheme</a></dd>
   </dl>
 </div>
 <div class="entity" id="DataModelProvenanceTheme">
@@ -3101,6 +3113,17 @@ This section lists the formal classes, properties, and controlled vocabularies t
   <dl class="description">
     <dt>In scheme</dt>
     <dd><a href="#scheme-downgrade-criteria-scheme">Downgrade Criteria Scheme</a></dd>
+  </dl>
+</div>
+<div class="entity" id="MeasurementContextExtensionScheme">
+  <h3>DFO measurement context scheme<sup class="type-skos" title="SKOS concept">skos</sup></h3>
+  <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme</p>
+  <div class="comment">
+    <span class="markdown">Controlled vocabulary for the measurement context qualifiers that this ontology adds to those in smn:MeasurementContextScheme (for example, recruit stage context, data quality rating context).</span>
+  </div>
+  <dl class="definedBy">
+    <dt>Is defined by</dt>
+    <dd><a href="https://w3id.org/gcdfo/salmon">https://w3id.org/gcdfo/salmon</a></dd>
   </dl>
 </div>
 <div class="entity" id="Dimension">
@@ -3824,7 +3847,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   </dl>
   <dl class="description">
     <dt>In scheme</dt>
-    <dd><a href="#scheme-measurement-context-scheme">Measurement context scheme</a></dd>
+    <dd><a href="#scheme-dfo-measurement-context-scheme">DFO measurement context scheme</a></dd>
   </dl>
 </div>
 <div class="entity" id="MarkRecaptureAnalysis">
@@ -5038,7 +5061,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   </dl>
   <dl class="description">
     <dt>In scheme</dt>
-    <dd><a href="#scheme-measurement-context-scheme">Measurement context scheme</a></dd>
+    <dd><a href="#scheme-dfo-measurement-context-scheme">DFO measurement context scheme</a></dd>
   </dl>
 </div>
 <div class="entity" id="RedZone">
@@ -5129,7 +5152,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
   </dl>
   <dl class="description">
     <dt>In scheme</dt>
-    <dd><a href="#scheme-measurement-context-scheme">Measurement context scheme</a></dd>
+    <dd><a href="#scheme-dfo-measurement-context-scheme">DFO measurement context scheme</a></dd>
   </dl>
 </div>
 <div class="entity" id="ReturnYear">
