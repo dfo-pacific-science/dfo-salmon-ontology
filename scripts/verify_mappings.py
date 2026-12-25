@@ -20,12 +20,14 @@ authored. This CI check keeps the byte and structure contract from decaying:
 It also keeps the two sides true:
 
 - object_source_version names the pinned smn commit
-- every smn: object is declared in the smn release file of that commit. A term that
-  is only in a module that this file leaves out, such as smn's exploratory
-  alignment-research, is refused. A request to the address of a term proves
-  nothing: it answers 200 for any name.
-- every gcdfo: subject is declared in ontology/dfo-salmon.ttl. A retired term is
-  declared there too, so it can keep its row.
+- every object is an smn: term that the smn release file of that commit declares.
+  A term that is only in a module that this file leaves out, such as smn's
+  exploratory alignment-research, is refused. A request to the address of a term
+  proves nothing: it answers 200 for any name.
+- every subject is a gcdfo: term that ontology/dfo-salmon.ttl declares. A retired
+  term is declared there too, so it can keep its row.
+- a row with another prefix than these two is refused, also if that prefix stands
+  for the same namespace
 - the row of a retired gcdfo: term agrees with the pointer of the term in the
   ontology: dcterms:isReplacedBy only when the meaning is the same, otherwise
   rdfs:seeAlso (docs/CONVENTIONS.md, section 6.7.3). If a retired term has a row,
@@ -162,10 +164,10 @@ def check(path: Path, gcdfo_terms: set[str], retired: dict[str, set[tuple[str, s
             prefix = value.split(":", 1)[0]
             if prefix not in prefixes:
                 failures.append(f"row {i}: prefix '{prefix}' not in curie_map ({value})")
-        if rec["subject_id"].startswith("gcdfo:") and rec["subject_id"] not in gcdfo_terms:
-            failures.append(f"row {i}: {rec['subject_id']} is not declared in ontology/dfo-salmon.ttl")
-        if rec["object_id"].startswith("smn:") and rec["object_id"] not in smn_terms:
-            failures.append(f"row {i}: {rec['object_id']} is not in the pinned smn release")
+        if subject not in gcdfo_terms:
+            failures.append(f"row {i}: {subject} is not declared in ontology/dfo-salmon.ttl")
+        if target not in smn_terms:
+            failures.append(f"row {i}: {target} is not in the pinned smn release")
         if subject in retired and target in smn_terms:
             compared += 1
             said = {name for name, term in retired[subject] if term == target}
@@ -201,6 +203,8 @@ def main() -> None:
             no_commit,
             "row 3: smn:InventedTermXyz123 is not in the pinned smn release",
             "row 4: gcdfo:NoSuchSubject is not declared in ontology/dfo-salmon.ttl",
+            "row 5: dfo:InUse is not declared in ontology/dfo-salmon.ttl",
+            "row 5: salmon:AgeDimension is not in the pinned smn release",
             "no row of a retired term was compared with the ontology",
         ],
         "retired-terms.sssom.tsv": [
