@@ -51,7 +51,7 @@ ORDER BY ?variable ?property ?entity ?constraint ?procedure
 
 ## Process ↔ Assessment Bridge (Issue #40)
 
-The five queries in this section need assessment data, which this repository does not hold, so they find nothing here. The questions that have an answer here are in [`ontology/sparql/competency/`](../ontology/sparql/competency/), and `make competency-questions` checks each answer.
+The five queries in this section need assessment data, which this repository does not hold, so they find nothing here. The three questions with a stored answer are in [`ontology/sparql/competency/`](../ontology/sparql/competency/), and `make competency-questions` checks each one.
 
 - **CQ-Process-1:** Which assessment processes evaluate which stocks/CUs/SMUs/populations?
 
