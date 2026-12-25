@@ -1333,7 +1333,7 @@ dfo:GeneticSample rdfs:subClassOf dwc:MaterialEntity ;
 - [ ] Does the term integrate properly with existing hierarchy?
 - [ ] Have you tested the term with sample data?
 - [ ] Is the term name consistent with naming conventions?
-- [ ] Are all relationships properly typed (domain/range)?
+- [ ] Is each domain or range always true? If not, leave it out and use a SHACL shape
 - [ ] Does the term avoid duplicating existing functionality?
 
 ### 5.2 Validation Steps

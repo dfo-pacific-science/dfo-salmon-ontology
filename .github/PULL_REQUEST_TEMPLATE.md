@@ -23,7 +23,7 @@ Fixes #(issue number)
 ## Ontology-Specific Checklist
 - [ ] All new terms have labels and definitions
 - [ ] All terms follow naming conventions (PascalCase for classes, lowerCamelCase for properties)
-- [ ] Domain and range are set for new properties (when known)
+- [ ] A new property has a domain or range only if it is always true, also outside DFO (`docs/CONVENTIONS.md`, 2.3.2)
 - [ ] Terms fit existing patterns (Measurement, Hierarchy, Event)
 - [ ] No instance data added to `dfo-salmon.ttl`
 - [ ] External alignments use valid IRIs
