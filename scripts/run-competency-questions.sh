@@ -12,7 +12,7 @@
 # Why one file per query: a .rq file is a single SPARQL request. The shipped
 # ontology/sparql/example-competency-questions.rq held three SELECTs, so
 # ROBOT (and every other engine) rejected it with a parse error, and the
-# competency questions that docs/ADR.md presents as a quality gate had never
+# competency questions that docs/attic/ADR-2025.md presents as a quality gate had never
 # once been executed. This runner executes each query separately against
 # the ontology merged with the example data and reports a row count per
 # query. A parse error, an undeclared prefix or a ROBOT failure fails the

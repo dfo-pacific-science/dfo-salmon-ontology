@@ -1842,7 +1842,7 @@ This section lists the formal classes, properties, and controlled vocabularies t
         <td>An abundance data type value indicating that an abundance series is recorded as absolute abundance rather than as a relative index.</td>
       </tr>
       <tr>
-        <td><a href="####">Abundance data type</a></td>
+        <td><a href="#AbundanceDataType">Abundance data type</a></td>
         <td>A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows).</td>
       </tr>
       <tr>
@@ -2466,9 +2466,9 @@ This section lists the formal classes, properties, and controlled vocabularies t
     <dd><a href="#scheme-wsp-output-variable-scheme">WSP output variable scheme</a></dd>
   </dl>
 </div>
-<div class="entity" id="###">
+<div class="entity" id="AbundanceDataType">
   <h3>Abundance data type<sup class="type-skos" title="SKOS concept">skos</sup></h3>
-  <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon####</p>
+  <p><strong>IRI:</strong> https://w3id.org/gcdfo/salmon#AbundanceDataType</p>
   <div class="comment">
     <span class="markdown">A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows).</span>
   </div>
@@ -9621,6 +9621,9 @@ This section provides details for each class and property defined by DFO Salmon 
   <div class="comment">
    <span class="markdown">The abundance (count) of adult salmon that reach spawning grounds in a given system and time period (often operationalized as escapement/spawning escapement).</span>
   </div>
+  <div class="comment">
+   <span class="markdown">This term is a whole measured variable, and smn:Abundance is its property, the thing that is measured. The two are separate on purpose, so a search for the kinds of smn:Abundance does not find this term. In a Salmon Data Package, a column of spawner counts has this term as its term_iri and smn:Abundance as its property_iri.</span>
+  </div>
   <dl class="definedBy">
    <dt>
     Is defined by
@@ -11798,6 +11801,12 @@ This section provides details for each class and property defined by DFO Salmon 
 <ul>
 <li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000115> "A change metric (delta or percent change, as defined by the workflow) computed from relative natural-origin spawner abundance values over time; in rapid-status workflows, percent change is defined over the most recent three generations using log-transformed abundance series."@en</li>
 <li>Deleted: <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (definition and computation notes for percent change over the most recent three generations)."@en</li>
+</ul>
+</li>
+<li><a href="#SpawnerAbundance">https://w3id.org/gcdfo/salmon#SpawnerAbundance</a>
+<ul>
+<li>Added: rdfs:comment "This term is a whole measured variable, and smn:Abundance is its property, the thing that is measured. The two are separate on purpose, so a search for the kinds of smn:Abundance does not find this term. In a Salmon Data Package, a column of spawner counts has this term as its term_iri and smn:Abundance as its property_iri."@en</li>
+<li>Added: rdfs:seeAlso https://w3id.org/smn/Abundance</li>
 </ul>
 </li>
 <li><a href="#SpawnerAbundanceChange">https://w3id.org/gcdfo/salmon#SpawnerAbundanceChange</a>

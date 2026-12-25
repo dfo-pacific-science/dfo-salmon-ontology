@@ -92,7 +92,7 @@ This checklist is canonical for “what must be on a term”; other summary sect
 
    - [5.1 Pre-Submission Checklist](#51-pre-submission-checklist)
    - [5.2 Validation Steps](#52-validation-steps)
-   - [5.3 Common Mistakes](#53-common-mistakes)
+   - [5.3 Common Mistakes to Avoid](#53-common-mistakes-to-avoid)
 
 6. [Advanced Topics](#6-advanced-topics)
 
@@ -1275,7 +1275,7 @@ Every measurement must have:
 
 **Why integrate with Darwin Core?** Darwin Core provides a widely-adopted standard for biodiversity data that enables interoperability with GBIF, OBIS, and other international biodiversity platforms. By aligning with Darwin Core, your salmon data becomes discoverable and usable by the broader scientific community.
 
-> **📋 Complete Darwin Core Integration**: See the [README](../README.md) and [Architecture Decision Records](ADR.md) for the complete technical approach, including hybrid modeling strategy, core patterns, and Darwin Core integration details.
+> **📋 Darwin Core decisions**: [ADR-001](adr/001-hybrid-owl-skos-modeling.md) gives the hybrid modeling approach, and [ADR-005](adr/005-external-vocabulary-integration.md) says how this ontology uses Darwin Core terms. The 2025 record of why it follows Darwin Core has no newer version; it is [ADR-002 in the historical file](attic/ADR-2025.md#adr-002-darwin-core-integration-strategy).
 
 **Key Darwin Core Classes to Use:**
 
@@ -1338,10 +1338,10 @@ dfo:GeneticSample rdfs:subClassOf dwc:MaterialEntity ;
 
 ### 5.2 Validation Steps
 
-**Logical Consistency:**
+**Kinds of Term and Hierarchy:**
 
-- [ ] Run reasoner to check for unsatisfiable classes
-- [ ] Verify no classes appear under `owl:Nothing`
+- [ ] Run `make term-kinds`: no IRI is two kinds of term
+- [ ] Run `make observed-target`: no class is both an observed value and a target or limit
 - [ ] Check for circular dependencies in hierarchies
 - [ ] Validate domain/range restrictions are appropriate
 
@@ -1448,6 +1448,8 @@ SELECT ?method ?stock ?event WHERE {
 
 #### 6.2.1 Logical Consistency Issues
 
+A reasoner is a tool to see inferred relationships, not a check. Today it reports success for the usual mistakes in a new term, because neither this ontology nor smn declares disjoint classes ([ROBOT_SETUP.md](ROBOT_SETUP.md#basic-quality-checks)). The first problem below can still appear, for example when the restrictions of a term conflict, or after you add or load a disjointness axiom.
+
 **Problem: Term appears under owl:Nothing**
 
 - **Cause**: Logical inconsistency (e.g., conflicting restrictions, disjoint classes)
@@ -1531,16 +1533,7 @@ SELECT ?method ?stock ?event WHERE {
   3. Test with simpler queries first
   4. Check that namespaces are properly declared
 
-#### 6.2.4 Known Tool Warnings
-
-**Problem: JFact datatype warning for EstimateType**
-
-- **Warning**: `ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for https://w3id.org/gcdfo/salmon#EstimateType cannot be found; literal will be replaced with rdfs:Literal`
-- **Root Cause**: `EstimateType` is correctly modeled as `skos:Concept` (not a datatype). JFact's datatype checking system is confused by SKOS concept usage as object property ranges.
-- **Impact**: None - all reasoners (ELK, HermiT, JFact) produce identical results (2183 lines). Ontology is logically consistent.
-- **Action**: This warning can be safely ignored.
-
-#### 6.2.5 Getting Help
+#### 6.2.4 Getting Help
 
 **When to ask for help:**
 
@@ -1797,6 +1790,7 @@ Use inverse properties where they materially improve query ergonomics.
 - **Classes**: Import external ontologies or map via `owl:equivalentClass` / `rdfs:subClassOf`
 - **SKOS concepts**: Use `skos:exactMatch`/`skos:closeMatch` only for concept-level mappings
 - **rdfs:isDefinedBy**: Point at the ontology/module that owns the term IRI (required). Do not point shared `smn:` terms at GCDFO just because they are referenced in `dfo-salmon.ttl`.
+- **Repeated `smn:` terms**: When `dfo-salmon.ttl` repeats an `smn:` term, the copy must not give the term a kind, definition, parent, domain, range, inverse, `skos:broader`, `skos:inScheme`, `skos:hasTopConcept` or `rdfs:isDefinedBy` that smn does not give it. The copy can say less than smn does. Put a DFO wording or a note about DFO use in `rdfs:comment`. `make repeated-smn-terms` checks this.
 - **rdfs:seeAlso**: Use only for helpful extra links and for candidates that are not yet reviewed, not for semantic alignment
 - Store external IRIs as literals in `…UnitIRI` properties (for units, may transition to object properties)
 - Use `dcterms:source` to reference external vocabularies
@@ -2020,7 +2014,7 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
 
 2. **Technical validation**
 
-   - Run reasoner to check for logical consistency
+   - Run `make term-kinds` and `make observed-target` (`make test` runs both)
    - Validate that all required annotations are present
    - Test with sample data
 
@@ -2105,8 +2099,8 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
 
 1. **Start with competency questions** to guide design
 2. **Use ROBOT for quality control**:
-   - `robot reason` to check logical consistency
-   - `robot validate` to check for common issues
+   - `make term-kinds` and `make observed-target` to check the kinds of term and the class tree
+   - `make quality-check` for the ROBOT report on common issues
    - `robot template` for consistent term creation
 3. **Create terms following core conventions**
 4. **Test with sample data** and competency questions
@@ -2119,11 +2113,14 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
 **ROBOT Commands for DFO Salmon Ontology:**
 
 ```bash
-# Check logical consistency
-robot reason --input dfo-salmon.ttl --reasoner ELK
+# Check that no IRI is two kinds of term
+make term-kinds
 
-# Validate ontology
-robot validate --input dfo-salmon.ttl
+# Check that no class is both an observed value and a target or limit
+make observed-target
+
+# Write the ROBOT report on common issues
+make quality-check
 
 # Convert to other formats
 robot convert --input dfo-salmon.ttl --output dfo-salmon.owl

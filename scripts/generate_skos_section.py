@@ -327,7 +327,8 @@ def parse_ttl() -> Tuple[Dict[str, Dict[str, str]], Dict[str, Dict[str, str]]]:
     labels: Dict[str, str] = {}
 
     for block in blocks:
-        lines = [line.strip() for line in block.splitlines() if line.strip()]
+        # A comment line above a term is not the name of the term.
+        lines = [line.strip() for line in block.splitlines() if line.strip() and not line.strip().startswith("#")]
         if not lines:
             continue
         subject = lines[0].split()[0]
