@@ -50,9 +50,9 @@
 #   6. Published modules. scripts/verify_published_modules.py over
 #      tests/fixtures/modules/ must fail, and must name the concept that no
 #      published file holds, and the module that has no file. It must not name
-#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse the
-#      real web page with the entry of gcdfo:theme taken out, for that alone.
-#      Retires with that check.
+#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse a
+#      page that this script makes, with an entry for each term of docs/gcdfo.ttl
+#      except gcdfo:theme, for that alone. Retires with that check.
 #   7. Version header. scripts/verify_version_header.py must reject each of
 #      five folders in tests/fixtures/version/ for its own reason: a file that
 #      changed after the release that it claims to be, a release that has no
