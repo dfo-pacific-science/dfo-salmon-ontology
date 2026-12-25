@@ -1448,7 +1448,7 @@ SELECT ?method ?stock ?event WHERE {
 
 #### 6.2.1 Logical Consistency Issues
 
-A reasoner is a tool to see inferred relationships, not a check. Today it reports success even when a new term is wrong, because neither this ontology nor smn declares disjoint classes ([ROBOT_SETUP.md](ROBOT_SETUP.md#basic-quality-checks)). The first problem below can only appear after you add a disjointness axiom or load another ontology that has one.
+A reasoner is a tool to see inferred relationships, not a check. Today it reports success for the usual mistakes in a new term, because neither this ontology nor smn declares disjoint classes ([ROBOT_SETUP.md](ROBOT_SETUP.md#basic-quality-checks)). The first problem below can still appear, for example when the restrictions of a term conflict, or after you add or load a disjointness axiom.
 
 **Problem: Term appears under owl:Nothing**
 
