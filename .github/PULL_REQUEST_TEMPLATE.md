@@ -31,6 +31,7 @@ Fixes #(issue number)
 - [ ] SHACL validation passes
 - [ ] SPARQL tests updated (if applicable)
 - [ ] Changelog updated
+- [ ] The description names each changed check and each new exception, and no agent approves a term, a mapping or a check that it wrote (`AGENTS.md`, "Pull requests")
 
 ## Testing
 Describe the tests you ran to verify your changes:

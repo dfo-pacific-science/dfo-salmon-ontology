@@ -2044,7 +2044,7 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
    - Include tests and examples
 
 3. **Community Review**
-   - At least two reviewers must approve
+   - The maintainer named in `GOVERNANCE.md` approves
    - Address all feedback and concerns
    - Ensure quality and consistency
 
