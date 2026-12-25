@@ -214,6 +214,7 @@ expect_version_failure() {
   fi
 }
 expect_version_failure changed-after-release "differs from release 0.0.2"
+expect_version_failure release-without-snapshot "has no docs/releases/0.0.3/"
 expect_version_failure dev-with-version-iri "must have no owl:versionIRI"
 expect_version_failure dev-not-later "is not later than the last release"
 

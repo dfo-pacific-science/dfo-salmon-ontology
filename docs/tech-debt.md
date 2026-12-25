@@ -180,7 +180,7 @@ someone re-doing the extraction by hand.
 ### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
 
 **Resolved Date**: 2026-12-24
-**Resolution**: `make version-header`, in `make ci`, fails when `docs/gcdfo.{ttl,owl,jsonld}` have the version of a release and are not the same bytes as `docs/releases/<version>/`. It covers both cases: a merge into a release branch after the snapshot was made, and a merge to `main` after the release. The second had happened: from release 0.0.9 to 2026-12-24 the published file said 0.0.9 and was not 0.0.9.
+**Resolution**: `make version-header`, in `make ci`, fails when `docs/gcdfo.{ttl,owl,jsonld}` have the version of a release and are not the same bytes as `docs/releases/<version>/`, or when that folder is missing. It covers both cases: a merge into a release branch after the snapshot was made, and a merge to `main` after the release. The second had happened: from release 0.0.9 to 2026-12-24 the published file said 0.0.9 and was not 0.0.9.
 
 ### 2026-08-25 — The published HTML does not say where the Subarea values are
 

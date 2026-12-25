@@ -1852,8 +1852,8 @@ dfo:EscapementMeasurement a owl:Class ;
 
 **Manual release steps (manual means you must run these yourself; CI does not publish releases):**
 1. Update `ontology/dfo-salmon.ttl` header fields: `dcterms:modified`, `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion`.
-2. Run `devenv shell make ci` (CI means automated checks on every push; it regenerates docs and must be committed).
-3. Run `devenv shell make release-snapshot VERSION=X.Y.Z` and commit `docs/releases/X.Y.Z/`.
+2. Run `devenv shell make release-snapshot VERSION=X.Y.Z` and commit `docs/releases/X.Y.Z/`.
+3. Run `devenv shell make ci` (CI means automated checks on every push; it regenerates docs and must be committed). It fails if the snapshot is missing.
 4. After the tag, open the next development version. `README.md`, "CI + Release Workflow", has the complete steps.
 
 **Example:**

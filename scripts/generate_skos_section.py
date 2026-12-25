@@ -134,11 +134,15 @@ def update_index_metadata(metadata: OntologyMetadata) -> None:
     # Normalize them so the regex-based replacements work and the output is valid HTML.
     content = content.replace('\\"', '"')
 
-    # Release / modified dates. Between releases the page must not say "Release".
-    kind = "Release" if metadata.version_iri else "Development version"
+    # Release / modified dates. Between releases the page must not say "Release", and the
+    # heading has no date, because no merge has to change dcterms:modified.
+    if metadata.version_iri:
+        heading = f"Release: {metadata.modified}"
+    else:
+        heading = f"Development version: {html.escape(metadata.version_info)}"
     content, release_subs = re.subn(
-        r"<h2>(?:Release|Development version):\s*\d{4}-\d{2}-\d{2}</h2>",
-        f"<h2>{kind}: {metadata.modified}</h2>",
+        r"<h2>(?:Release|Development version):[^<]*</h2>",
+        f"<h2>{heading}</h2>",
         content,
         count=1,
     )

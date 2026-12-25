@@ -8,8 +8,9 @@ GitHub Pages serves docs/gcdfo.ttl from main, so each merge changes it. From
 - Between releases, owl:versionInfo is the next version with "-dev", for example
   "0.0.10-dev", and there is no owl:versionIRI, because a version IRI names an
   immutable release.
-- For a release, owl:versionInfo is X.Y.Z and owl:versionIRI ends with it. When
-  docs/releases/X.Y.Z/ exists, docs/gcdfo.{ttl,owl,jsonld} are the same bytes.
+- For a release, owl:versionInfo is X.Y.Z and owl:versionIRI ends with it.
+  docs/releases/X.Y.Z/ exists, and its gcdfo.{ttl,owl,jsonld} are the same bytes
+  as those in docs/.
 - owl:priorVersion is the release before.
 
 Usage: verify_version_header.py [docs directory]
@@ -59,16 +60,20 @@ def check(docs: Path) -> list[str]:
         problems.append(f"release {version} must have owl:versionIRI {ONTOLOGY}/{version}, not {version_iri}")
 
     if not dev and version in releases:
+        snapshot = docs / "releases" / version
         changed = [
-            f"gcdfo.{suffix}"
-            for suffix in ("ttl", "owl", "jsonld")
-            if (docs / "releases" / version / f"gcdfo.{suffix}").exists()
-            and (docs / "releases" / version / f"gcdfo.{suffix}").read_bytes() != (docs / f"gcdfo.{suffix}").read_bytes()
+            name
+            for name in ("gcdfo.ttl", "gcdfo.owl", "gcdfo.jsonld")
+            if (docs / name).exists()  # the fixtures have only the Turtle file
+            and not ((snapshot / name).exists() and (snapshot / name).read_bytes() == (docs / name).read_bytes())
         ]
         if changed:
             problems.append(f"{', '.join(changed)} differs from release {version} but has its version")
-    elif releases and key(version) <= key(releases[-1]):
-        problems.append(f"{info} is not later than the last release, {releases[-1]}")
+    else:
+        if not dev:
+            problems.append(f"release {version} has no docs/releases/{version}/; run make release-snapshot VERSION={version}")
+        if releases and key(version) <= key(releases[-1]):
+            problems.append(f"{info} is not later than the last release, {releases[-1]}")
 
     earlier = [release for release in releases if key(release) < key(version)]
     if earlier and str(prior_iri) != f"{ONTOLOGY}/{earlier[-1]}":
@@ -83,10 +88,10 @@ def main() -> int:
         print(f"❌ Version header of {docs / 'gcdfo.ttl'}:")
         for problem in problems:
             print(f" - {problem}")
-        print('   After a release, set owl:versionInfo in ontology/dfo-salmon.ttl to the next version with "-dev",')
-        print("   set owl:priorVersion to the release and remove owl:versionIRI. See README.md, CI + Release Workflow.")
+        print('   README.md, "CI + Release Workflow", says what to set in ontology/dfo-salmon.ttl. After a release,')
+        print('   that is the next version with "-dev", owl:priorVersion for the release, and no owl:versionIRI.')
         return 1
-    print("✅ Version header: docs/gcdfo.ttl is a release that it matches, or a development version")
+    print("✅ Version header: docs/gcdfo.ttl is a development version, or the same as the release that it names")
     return 0
 
 

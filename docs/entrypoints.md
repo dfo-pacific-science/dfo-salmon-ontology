@@ -61,7 +61,7 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 - Published modules: `make published-modules` — `scripts/verify_published_modules.py` fails if a module has no file in `docs/modules/`, uses a `gcdfo:` term that neither `docs/gcdfo.ttl` nor `docs/modules/` declares, or has a concept that is not an anchor on its page
   - runs last in `make ci` and not in `make test`, because it reads what `make docs-refresh` writes; `make validation-selftest` proves that it fails on `tests/fixtures/modules/`
 
-- Version header: `make version-header` — `scripts/verify_version_header.py` fails if `docs/gcdfo.ttl` has the version of a release that it differs from, or if a development version (`X.Y.Z-dev`) has an `owl:versionIRI` or is not later than the last release
+- Version header: `make version-header` — `scripts/verify_version_header.py` fails if `docs/gcdfo.ttl` has the version of a release that it differs from or that `docs/releases/` does not have, or if a development version (`X.Y.Z-dev`) has an `owl:versionIRI` or is not later than the last release
   - runs last in `make ci`, for the same reason as `make published-modules`; `make validation-selftest` proves that it fails on `tests/fixtures/version/`
 
 ## App Entry Points / Wiring
@@ -92,11 +92,11 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 
 1. Update ontology header metadata (`dcterms:modified`, `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion`)
 2. Promote `CHANGELOG.md` `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`
-3. Run `make ci` (or `make ci-sync-artifacts`) and commit generated docs artifacts
-4. Run `make release-snapshot VERSION=X.Y.Z`
+3. Run `make release-snapshot VERSION=X.Y.Z`
+4. Run `make ci` (or `make ci-sync-artifacts`), which fails if the snapshot is missing, and commit generated docs artifacts
 5. Commit/push `docs/` + `docs/releases/X.Y.Z/`
 6. After merge: annotated bare tag `X.Y.Z` on the merge commit, then `gh release create X.Y.Z --prerelease` with the changelog entry as the body
-7. Open the next development version: `owl:versionInfo "X.Y.Z-dev"`, `owl:priorVersion` the release, no `owl:versionIRI`
+7. Open the next development version: `owl:versionInfo "X.Y.Z-dev"`, `owl:priorVersion` the release, `dcterms:modified` the date, no `owl:versionIRI`
 
 Version numbers are strictly increasing (`0.0.8 → 0.0.9 → …`). `0.0.999` is a
 documented anomaly from an abandoned beta scheme, not a version to exceed.
