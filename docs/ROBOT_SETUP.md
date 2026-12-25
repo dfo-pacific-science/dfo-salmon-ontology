@@ -191,7 +191,7 @@ historical context too, not as a contract.
 
 ### ERROR Level (0)
 
-None, on this ontology alone and, since 2026-12-25, together with smn (0 ERROR, 15 WARN and 159 INFO with smn 0.0.5). The first run of the restored profile found two `duplicate_label` rows:
+None, on this ontology alone and, since 2026-12-25, together with smn (0 ERROR, 35 WARN and 154 INFO with smn 0.0.5). The first run of the restored profile found two `duplicate_label` rows:
 `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme` shared a label. The
 theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
 `make quality-check`, and therefore `make ci`; fix the term, not the profile.
@@ -204,7 +204,7 @@ theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
   `gcdfo:IntegratedStatusFiveCategoryAlias` and
   `gcdfo:IntegratedStatusThreeCategory` lack the OBO `obsolete ` label prefix;
   an OBO convention this repo has not adopted, kept at WARN rather than
-  downgraded so the choice stays visible. On 2026-12-24 there were 13, because a
+  downgraded so the choice stays visible. On 2026-12-25 there were 33, because a
   retired term keeps its label unless a term in use has the same one
   (`docs/CONVENTIONS.md`, section 6.7.3)
 
