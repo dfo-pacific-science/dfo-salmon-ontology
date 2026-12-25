@@ -18480,6 +18480,108 @@
       "label" : { "IRI-based" : "Procedure" },
       "individuals" : [
         {
+          "iri" : "https://w3id.org/gcdfo/salmon#AerialSurveyCount",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Overflights (helicopter, fixed wing, or drone) with documented flight lines, coverage, visibility, and sensor settings. Imagery may be reviewed post-flight.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Aerial Survey Count", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Helicopter, Fixed Wing Aircraft, Aerial, Drone, UAS, UAV" },
+          "labels" : { "IRI-based" : "AerialSurveyCount", "en" : "Aerial Survey Count" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#AreaUnderTheCurve",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "AUC", "type" : "label" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Integrates serial counts over time using a survey-life parameter; may apply observer efficiency.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Area Under the Curve", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "labels" : { "IRI-based" : "AreaUnderTheCurve", "en" : "Area Under the Curve" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#CalibratedTimeSeries",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Regression/state-space model calibrated to a Type-1/2 series converts a lower-precision index to abundance.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Calibrated Time Series", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : {
+            "en" : "Document calibration source years, transferability, diagnostics and revision history. Calibration is an analysis layer, not a new estimate type, so the type of a recalibrated or revised value should generally stay the same."
+          },
+          "labels" : { "IRI-based" : "CalibratedTimeSeries", "en" : "Calibrated Time Series" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#ElectrofishingCount",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Effort-standardized electrofishing passes used to generate catch-per-unit-effort (CPUE) indices.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Electrofishing Count", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Electrofishing, Electroshocking" },
+          "labels" : { "IRI-based" : "ElectrofishingCount", "en" : "Electrofishing Count" }
+        },
+        {
           "iri" : "https://w3id.org/gcdfo/salmon#EnumerationMethod",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
@@ -18539,6 +18641,430 @@
             ]
           },
           "labels" : { "IRI-based" : "EstimateMethod", "en" : "Estimate Method" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#ExpansionMathematicalOperations",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Applies expansion factors or arithmetic transforms to a base count/index.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Expansion/Mathematical Operations", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : {
+            "en" : "Legacy methods: Lake Expansion, Redd Expansion, Peak×Factor, (Peak+CumDead)×Factor, Addition/Subtraction, Multiplication/Division. Inherits base method's Type; weak provenance = downgrade one Type."
+          },
+          "labels" : { "IRI-based" : "ExpansionMathematicalOperations", "en" : "Expansion/Mathematical Operations" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#FixedSiteCensusElectronic",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Automated counting at a constrained opening using electronic/optical counters, resistivity counters, or video/camera systems. QA review of automated events, cross-section coverage, and uptime/coverage are documented.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fixed Site Census (Electronic)", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Electronic/Optical counter, Electronic Counters, Resistivity Counter, Video/Camera counter" },
+          "labels" : { "IRI-based" : "FixedSiteCensusElectronic", "en" : "Fixed Site Census (Electronic)" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#FixedSiteCensusManual",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Salmon are guided through a controlled opening in a fence/weir where trained observers visually tally each passage event on a continuous or daily schedule. Counting chambers/windows and SIL/SEN daily logs document coverage; bypass routes are monitored and closed where possible.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fixed Site Census (Manual)", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Fence, Weir, Fixed Site Census (manual), Enumeration by Hatchery, Broodstock Removal" },
+          "labels" : { "IRI-based" : "FixedSiteCensusManual", "en" : "Fixed Site Census (Manual)" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#FixedStationTally",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Seasonal total = roll‑up of daily/continuous counts from a fixed (non‑sonar) station; simple arithmetic with documented coverage.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Fixed‑Station Tally", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "labels" : { "IRI-based" : "FixedStationTally", "en" : "Fixed‑Station Tally" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#HydroacousticModelling",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Model pipeline converts sonar detections to passage totals; sets range/angle/blind zones; species/size attribution rules documented.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Hydroacoustic Modelling", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : {
+            "en" : "Legacy methods: Hydroacoustics, Sonar (ARIS/DIDSON). Type 2 at best under the updated NuSEDS guidance; interpolation and classification error are central downgrades."
+          },
+          "labels" : { "IRI-based" : "HydroacousticModelling", "en" : "Hydroacoustic Modelling" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#HydroacousticSonarCount",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Sonar detections (ARIS, DIDSON, or other hydroacoustic systems) with documented coverage, visibility/noise conditions, and uptime. Raw detections require processing through a modelling/classification pipeline.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Hydroacoustic Sonar Count", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Sonar-ARIS, Sonar-DIDSON, Hydroacoustic, Hydroacoustic Station" },
+          "labels" : { "IRI-based" : "HydroacousticSonarCount", "en" : "Hydroacoustic Sonar Count" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#MarkRecaptureAnalysis",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Capture-recapture estimators (Petersen, Jolly-Seber, open/Bayesian models) applied to field marks/recoveries.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Mark-Recapture Analysis", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : {
+            "en" : "Legacy methods: Petersen, Jolly-Seber, Open model, Bayesian MR. Store uncertainty (e.g., CV) when available; note tag loss/recovery protocols."
+          },
+          "labels" : { "IRI-based" : "MarkRecaptureAnalysis", "en" : "Mark-Recapture Analysis" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#MarkRecaptureFieldProgram",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Field program involving marking and subsequent recapture/recovery of tagged fish with documented assumptions and recovery coverage.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Mark-Recapture Field Program", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Tag Recovery" },
+          "labels" : { "IRI-based" : "MarkRecaptureFieldProgram", "en" : "Mark-Recapture Field Program" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#PeakCountAnalysis",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Uses the peak survey (live ± dead variants) as the season estimate/index.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Peak Count Analysis", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Peak Live, Peak Live + Dead, Peak + Cumulative Dead, Cumulative New" },
+          "labels" : { "IRI-based" : "PeakCountAnalysis", "en" : "Peak Count Analysis" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#ReddCount",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Redd counts with documentation of detectability, timing, and reach coverage. Conversion to spawner estimates requires spawners-per-redd factors handled in analysis.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Redd Count", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Redd Counts" },
+          "labels" : { "IRI-based" : "ReddCount", "en" : "Redd Count" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#ReddExpansionAnalysis",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Converts redd counts to spawner estimates using spawners-per-redd expansion factors.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Redd Expansion Analysis", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Requires validated spawners-per-redd factor and documentation of detectability assumptions." },
+          "labels" : { "IRI-based" : "ReddExpansionAnalysis", "en" : "Redd Expansion Analysis" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#TrapCount",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Trap-based counts from non-spanning traps with documented emptying schedule, efficiency measurements, and coverage information.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Trap Count", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Trap, Hatchery Passage Counting" },
+          "labels" : { "IRI-based" : "TrapCount", "en" : "Trap Count" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#TrapModelAnalysis",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Trap-based counts adjusted with efficiency/coverage models to estimate total passage.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Trap Model Analysis", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Requires documented trap efficiency measurements and cross-section coverage factors." },
+          "labels" : { "IRI-based" : "TrapModelAnalysis", "en" : "Trap Model Analysis" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#VisualGroundCount",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Visual surveys conducted by stream or bank walk, boat or float, with documented visit schedule, reach coverage, timing, and visibility conditions.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Visual Ground Count", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : {
+            "en" : "Legacy methods: Stream Walk, Ground count, Bank Walk, Walk, Boat, Float, Strip Counts, Spot Checks, Dead Pitch, Peak Live and Dead Count"
+          },
+          "labels" : { "IRI-based" : "VisualGroundCount", "en" : "Visual Ground Count" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#VisualSnorkelCount",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Two or more trained snorkelers conduct standardized passes within defined segments, tallying live/dead by species. Field forms capture visibility class, segment boundaries, and repeat-visit schedule; counts are aggregated across observers/passes.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EnumerationMethodScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Visual Snorkel Count", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "comment" : { "en" : "Legacy methods: Snorkel, Snorkel Swim" },
+          "labels" : { "IRI-based" : "VisualSnorkelCount", "en" : "Visual Snorkel Count" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Pestal, G., MacDonald, B.L., Grant, S.C.H., and Holt, C.A. 2023. State of the salmon: rapid status assessment approach for Pacific salmon under Canada's Wild Salmon Policy. Canadian Technical Report of Fisheries and Aquatic Sciences 3570.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "WSP rapid status method", "type" : "label" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethod", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "The analytical method used to produce rapid-status metrics under the Wild Salmon Policy rapid-status approach.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#EstimateMethodScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "WSP rapid-status assessment method", "type" : "label" } ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://publications.gc.ca/site/eng/9.928944/publication.html",
+                "type" : "iri"
+              }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
+            ]
+          },
+          "labels" : { "IRI-based" : "WSPRapidStatusAssessmentMethod", "en" : "WSP rapid-status assessment method" }
         },
         {
           "iri" : "https://w3id.org/smn/EnumerationMethod",

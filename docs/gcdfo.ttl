@@ -1830,7 +1830,8 @@ gcdfo:AbundancePercentileMetricStatus rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#AerialSurveyCount
 gcdfo:AerialSurveyCount rdf:type owl:NamedIndividual ,
-                                 skos:Concept ;
+                                 skos:Concept ,
+                                 sosa:Procedure ;
                         rdfs:comment "Legacy methods: Helicopter, Fixed Wing Aircraft, Aerial, Drone, UAS, UAV"@en ;
                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                         rdfs:label "Aerial Survey Count"@en ;
@@ -2092,7 +2093,8 @@ gcdfo:AmberZone rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#AreaUnderTheCurve
 gcdfo:AreaUnderTheCurve rdf:type owl:NamedIndividual ,
-                                 skos:Concept ;
+                                 skos:Concept ,
+                                 sosa:Procedure ;
                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                         rdfs:label "Area Under the Curve"@en ;
                         skos:altLabel "AUC"@en ;
@@ -2193,7 +2195,8 @@ gcdfo:COSEWICStatusScheme rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#CalibratedTimeSeries
 gcdfo:CalibratedTimeSeries rdf:type owl:NamedIndividual ,
-                                    skos:Concept ;
+                                    skos:Concept ,
+                                    sosa:Procedure ;
                            rdfs:comment "Document calibration source years, transferability, diagnostics and revision history. Calibration is an analysis layer, not a new estimate type, so the type of a recalibrated or revised value should generally stay the same."@en ;
                            rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                            rdfs:label "Calibrated Time Series"@en ;
@@ -2380,7 +2383,8 @@ gcdfo:EffortStandardization rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#ElectrofishingCount
 gcdfo:ElectrofishingCount rdf:type owl:NamedIndividual ,
-                                   skos:Concept ;
+                                   skos:Concept ,
+                                   sosa:Procedure ;
                           rdfs:comment "Legacy methods: Electrofishing, Electroshocking"@en ;
                           rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                           rdfs:label "Electrofishing Count"@en ;
@@ -2528,7 +2532,8 @@ gcdfo:ExpansionFactor rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#ExpansionMathematicalOperations
 gcdfo:ExpansionMathematicalOperations rdf:type owl:NamedIndividual ,
-                                               skos:Concept ;
+                                               skos:Concept ,
+                                               sosa:Procedure ;
                                       rdfs:comment "Legacy methods: Lake Expansion, Redd Expansion, Peak×Factor, (Peak+CumDead)×Factor, Addition/Subtraction, Multiplication/Division. Inherits base method's Type; weak provenance = downgrade one Type."@en ;
                                       rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                       rdfs:label "Expansion/Mathematical Operations"@en ;
@@ -2568,7 +2573,8 @@ gcdfo:FisheriesManagementTheme rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#FixedSiteCensusElectronic
 gcdfo:FixedSiteCensusElectronic rdf:type owl:NamedIndividual ,
-                                         skos:Concept ;
+                                         skos:Concept ,
+                                         sosa:Procedure ;
                                 rdfs:comment "Legacy methods: Electronic/Optical counter, Electronic Counters, Resistivity Counter, Video/Camera counter"@en ;
                                 rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                 rdfs:label "Fixed Site Census (Electronic)"@en ;
@@ -2582,7 +2588,8 @@ gcdfo:FixedSiteCensusElectronic rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#FixedSiteCensusManual
 gcdfo:FixedSiteCensusManual rdf:type owl:NamedIndividual ,
-                                     skos:Concept ;
+                                     skos:Concept ,
+                                     sosa:Procedure ;
                             rdfs:comment "Legacy methods: Fence, Weir, Fixed Site Census (manual), Enumeration by Hatchery, Broodstock Removal"@en ;
                             rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                             rdfs:label "Fixed Site Census (Manual)"@en ;
@@ -2596,7 +2603,8 @@ gcdfo:FixedSiteCensusManual rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#FixedStationTally
 gcdfo:FixedStationTally rdf:type owl:NamedIndividual ,
-                                 skos:Concept ;
+                                 skos:Concept ,
+                                 sosa:Procedure ;
                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                         rdfs:label "Fixed‑Station Tally"@en ;
                         skos:broader gcdfo:EstimateMethod ;
@@ -2699,7 +2707,8 @@ gcdfo:HabitatEcosystemClimateTheme rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#HydroacousticModelling
 gcdfo:HydroacousticModelling rdf:type owl:NamedIndividual ,
-                                      skos:Concept ;
+                                      skos:Concept ,
+                                      sosa:Procedure ;
                              rdfs:comment "Legacy methods: Hydroacoustics, Sonar (ARIS/DIDSON). Type 2 at best under the updated NuSEDS guidance; interpolation and classification error are central downgrades."@en ;
                              rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                              rdfs:label "Hydroacoustic Modelling"@en ;
@@ -2713,7 +2722,8 @@ gcdfo:HydroacousticModelling rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#HydroacousticSonarCount
 gcdfo:HydroacousticSonarCount rdf:type owl:NamedIndividual ,
-                                       skos:Concept ;
+                                       skos:Concept ,
+                                       sosa:Procedure ;
                               rdfs:comment "Legacy methods: Sonar-ARIS, Sonar-DIDSON, Hydroacoustic, Hydroacoustic Station"@en ;
                               rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                               rdfs:label "Hydroacoustic Sonar Count"@en ;
@@ -3037,7 +3047,8 @@ gcdfo:ManagementReferenceContext rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#MarkRecaptureAnalysis
 gcdfo:MarkRecaptureAnalysis rdf:type owl:NamedIndividual ,
-                                     skos:Concept ;
+                                     skos:Concept ,
+                                     sosa:Procedure ;
                             rdfs:comment "Legacy methods: Petersen, Jolly-Seber, Open model, Bayesian MR. Store uncertainty (e.g., CV) when available; note tag loss/recovery protocols."@en ;
                             rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                             rdfs:label "Mark-Recapture Analysis"@en ;
@@ -3065,7 +3076,8 @@ gcdfo:MarkRecaptureAssumptions rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#MarkRecaptureFieldProgram
 gcdfo:MarkRecaptureFieldProgram rdf:type owl:NamedIndividual ,
-                                         skos:Concept ;
+                                         skos:Concept ,
+                                         sosa:Procedure ;
                                 rdfs:comment "Legacy methods: Tag Recovery"@en ;
                                 rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                 rdfs:label "Mark-Recapture Field Program"@en ;
@@ -4223,7 +4235,8 @@ gcdfo:PacificFisheryManagementAreaScheme rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#PeakCountAnalysis
 gcdfo:PeakCountAnalysis rdf:type owl:NamedIndividual ,
-                                 skos:Concept ;
+                                 skos:Concept ,
+                                 sosa:Procedure ;
                         rdfs:comment "Legacy methods: Peak Live, Peak Live + Dead, Peak + Cumulative Dead, Cumulative New"@en ;
                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                         rdfs:label "Peak Count Analysis"@en ;
@@ -4571,7 +4584,8 @@ gcdfo:RedZone rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#ReddCount
 gcdfo:ReddCount rdf:type owl:NamedIndividual ,
-                         skos:Concept ;
+                         skos:Concept ,
+                         sosa:Procedure ;
                 rdfs:comment "Legacy methods: Redd Counts"@en ;
                 rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                 rdfs:label "Redd Count"@en ;
@@ -4585,7 +4599,8 @@ gcdfo:ReddCount rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#ReddExpansionAnalysis
 gcdfo:ReddExpansionAnalysis rdf:type owl:NamedIndividual ,
-                                     skos:Concept ;
+                                     skos:Concept ,
+                                     sosa:Procedure ;
                             rdfs:comment "Requires validated spawners-per-redd factor and documentation of detectability assumptions."@en ;
                             rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                             rdfs:label "Redd Expansion Analysis"@en ;
@@ -4794,7 +4809,8 @@ gcdfo:TotalAgeDimension rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#TrapCount
 gcdfo:TrapCount rdf:type owl:NamedIndividual ,
-                         skos:Concept ;
+                         skos:Concept ,
+                         sosa:Procedure ;
                 rdfs:comment "Legacy methods: Trap, Hatchery Passage Counting"@en ;
                 rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                 rdfs:label "Trap Count"@en ;
@@ -4822,7 +4838,8 @@ gcdfo:TrapEfficiency rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#TrapModelAnalysis
 gcdfo:TrapModelAnalysis rdf:type owl:NamedIndividual ,
-                                 skos:Concept ;
+                                 skos:Concept ,
+                                 sosa:Procedure ;
                         rdfs:comment "Requires documented trap efficiency measurements and cross-section coverage factors."@en ;
                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                         rdfs:label "Trap Model Analysis"@en ;
@@ -5000,7 +5017,8 @@ gcdfo:Visibility rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#VisualGroundCount
 gcdfo:VisualGroundCount rdf:type owl:NamedIndividual ,
-                                 skos:Concept ;
+                                 skos:Concept ,
+                                 sosa:Procedure ;
                         rdfs:comment "Legacy methods: Stream Walk, Ground count, Bank Walk, Walk, Boat, Float, Strip Counts, Spot Checks, Dead Pitch, Peak Live and Dead Count"@en ;
                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                         rdfs:label "Visual Ground Count"@en ;
@@ -5014,7 +5032,8 @@ gcdfo:VisualGroundCount rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#VisualSnorkelCount
 gcdfo:VisualSnorkelCount rdf:type owl:NamedIndividual ,
-                                  skos:Concept ;
+                                  skos:Concept ,
+                                  sosa:Procedure ;
                          rdfs:comment "Legacy methods: Snorkel, Snorkel Swim"@en ;
                          rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                          rdfs:label "Visual Snorkel Count"@en ;
@@ -5080,7 +5099,8 @@ gcdfo:WSPOutputVariableScheme rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod
 gcdfo:WSPRapidStatusAssessmentMethod rdf:type owl:NamedIndividual ,
-                                              skos:Concept ;
+                                              skos:Concept ,
+                                              sosa:Procedure ;
                                      <http://purl.obolibrary.org/obo/IAO_0000119> "Pestal, G., MacDonald, B.L., Grant, S.C.H., and Holt, C.A. 2023. State of the salmon: rapid status assessment approach for Pacific salmon under Canada's Wild Salmon Policy. Canadian Technical Report of Fisheries and Aquatic Sciences 3570."@en ;
                                      dcterms:source <https://publications.gc.ca/site/eng/9.928944/publication.html> ;
                                      rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
