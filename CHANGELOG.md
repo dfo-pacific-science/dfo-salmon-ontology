@@ -289,6 +289,7 @@
   moved them out of the only check that enforces the theme rule, in the same
   commit, silently. All three new behaviours were demonstrated failing before
   being trusted green.
+- **Each of the 20 enumeration and estimate methods is now typed `sosa:Procedure`**, not only `gcdfo:EnumerationMethod` and `gcdfo:EstimateMethod`. A plain query for `sosa:Procedure` found those two headings and no real method. smn types each of its methods in the same way. `gcdfo:ExpansionFactor` does not get the type, because it is a number. See [ADR-010](docs/adr/010-gcdfo-method-scheme-top-concepts.md).
 - `gcdfo:PacificFisheryManagementAreaScheme`'s completeness `skos:scopeNote` no
   longer says Subareas "are deliberately out of scope here and are not minted".
   That sentence became false the moment the Subarea scheme landed, and it is the
