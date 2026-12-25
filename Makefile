@@ -231,6 +231,9 @@ ci:
 # it. `docs/resources/gcdfo-*.{css,js}` are repo-authored overrides that live
 # inside a generated tree; they are staged too when edited, which is intended,
 # since they ship as part of the same docs build.
+#
+# `.gitattributes` marks these paths as generated, except docs/resources, so that
+# GitHub folds them in a review. A new path here needs a line there too.
 CI_ARTIFACT_PATHS := \
 	docs/gcdfo.ttl docs/gcdfo.owl docs/gcdfo.jsonld \
 	docs/index.html docs/index-en.html \
