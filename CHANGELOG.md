@@ -261,6 +261,7 @@
   - **For users:** old data keeps working. metasalmon, the R package, warns about the old terms after it takes in the next release.
   - `docs/index.html` now shows the notice of a deprecated SKOS concept.
 - `mappings/gcdfo-to-smn.sssom.tsv` gains the two missing year rows, `gcdfo:BroodYear` and `gcdfo:ReturnYear`, both `skos:closeMatch`. smn already states both.
+- **`gcdfo:hasYearBasis` has no `rdfs:domain` any more.** Its definition says "a measurement or rate", but the domain named only six classes: four exploitation rates, spawner abundance and escapement. Catch, recruits and marine survival are reported by year too, and a reasoner that read a year basis on one of them concluded that it is one of those six. The definition, the values and the lint query do not change.
 - The DFO enumeration methods (`FixedSiteCensusManual`,
   `FixedSiteCensusElectronic`, `VisualGroundCount`, `VisualSnorkelCount`,
   `AerialSurveyCount`, `HydroacousticSonarCount`, `TrapCount`, `ReddCount`,

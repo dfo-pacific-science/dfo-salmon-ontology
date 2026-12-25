@@ -1753,7 +1753,6 @@ gcdfo:isTargetOrLimitForObservedExploitationRate a owl:ObjectProperty ;
 gcdfo:hasYearBasis a owl:ObjectProperty ;
   rdfs:label "has year basis"@en ;
   iao:0000115 "Links a measurement or rate to the year basis (e.g., brood year, catch year, or return year) it is reported against."@en ; # definition
-  rdfs:domain [ owl:unionOf ( smn:ExploitationRate gcdfo:ObservedExploitationRate gcdfo:TargetOrLimitExploitationRate smn:TotalExploitationRate gcdfo:SpawnerAbundance smn:EscapementEstimate ) ] ;
   rdfs:range skos:Concept ;
   rdfs:comment "Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme."@en ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
