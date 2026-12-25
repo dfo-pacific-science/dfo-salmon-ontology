@@ -16,6 +16,8 @@ The conventions here are **practical starting points**, not immutable rules. As 
 - ADRs are for: why decisions were made, alternatives considered, high‑level strategy, technology/structural choices.
 - Standards compliance: We strictly adhere to OWL 2 DL, and support SKOS 1.2 and RDF 1.2.
 
+Many names in the examples are invented. Take an address from `ontology/dfo-salmon.ttl` or from smn, never from this guide.
+
 ---
 
 ## 🚀 Quick Start Cheatsheet
@@ -44,9 +46,9 @@ This checklist is canonical for “what must be on a term”; other summary sect
 
 ### Naming Conventions
 
-- **Classes**: PascalCase (e.g., `EscapementMeasurement`)
-- **Properties**: lowerCamelCase (e.g., `aboutStock`, `usesMethod`)
-- **SKOS Concepts**: PascalCase (e.g., `SonarCounting`)
+- **Classes**: PascalCase (e.g., `ConservationUnit`)
+- **Properties**: lowerCamelCase (e.g., `hasConservationUnit`)
+- **SKOS Concepts**: PascalCase (e.g., `VisualSnorkelCount`)
 
 ### Core Patterns
 
@@ -1194,9 +1196,9 @@ The full shapes are in `ontology/shapes/dfo-salmon-shapes.ttl`. The `gcdfo:` pro
 
 ### 2.6 Naming Conventions
 
-**Classes:** Use PascalCase (e.g., `EscapementMeasurement`, `GeneticSample`)
-**Properties:** Use lowerCamelCase (e.g., `aboutStock`, `usesMethod`, `hasConservationUnit`)
-**SKOS Concepts:** Use PascalCase (e.g., `SonarCounting`, `MicrosatelliteAssay`)
+**Classes:** Use PascalCase (e.g., `ConservationUnit`, `StockManagementUnit`)
+**Properties:** Use lowerCamelCase (e.g., `hasConservationUnit`, `conservationUnitOf`)
+**SKOS Concepts:** Use PascalCase (e.g., `VisualSnorkelCount`, `AreaUnderTheCurve`)
 **Instances:** Use PascalCase with descriptive names (e.g., `SkeenaSockeye`, `FraserCoho`)
 
 **Why consistent naming matters:** It makes the ontology easier to read, understand, and maintain. It also helps prevent confusion when multiple people are contributing.
