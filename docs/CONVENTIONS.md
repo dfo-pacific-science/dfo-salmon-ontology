@@ -1797,6 +1797,7 @@ Use inverse properties where they materially improve query ergonomics.
 - **Classes**: Import external ontologies or map via `owl:equivalentClass` / `rdfs:subClassOf`
 - **SKOS concepts**: Use `skos:exactMatch`/`skos:closeMatch` only for concept-level mappings
 - **rdfs:isDefinedBy**: Point at the ontology/module that owns the term IRI (required). Do not point shared `smn:` terms at GCDFO just because they are referenced in `dfo-salmon.ttl`.
+- **Repeated `smn:` terms**: When `dfo-salmon.ttl` repeats an `smn:` term, its kind, definition, parents, domain, range, inverse, `skos:broader` and `skos:inScheme` must be the same as in smn. Put a DFO wording or a note about DFO use in `rdfs:comment`. `make repeated-smn-terms` checks this.
 - **rdfs:seeAlso**: Use only for helpful extra links and for candidates that are not yet reviewed, not for semantic alignment
 - Store external IRIs as literals in `…UnitIRI` properties (for units, may transition to object properties)
 - Use `dcterms:source` to reference external vocabularies

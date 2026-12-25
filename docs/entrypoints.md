@@ -42,9 +42,10 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 
 ## Test
 
-- Test command(s): `make test` (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + SHACL + competency questions + validation self-test)
+- Test command(s): `make test` (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + repeated smn terms + SHACL + competency questions + validation self-test)
 - Fast smoke: `make theme-coverage` or `make alpha-lint`
 - Declared terms: `make declared-terms` — `scripts/check_declared_terms.py` refuses a `gcdfo:` or `smn:` name in the shapes, the example data or the queries that nobody declares or that is retired. `scripts/config/undeclared-terms.known.tsv` lists the names that stay undeclared for a stated reason and the files that may name them, and an exception that is no longer needed fails too.
+- Repeated smn terms: `make repeated-smn-terms` — `scripts/check_repeated_smn_terms.py` compares each smn term that `ontology/dfo-salmon.ttl` repeats with the smn file that the build uses, and fails if the kind, definition, parents, domain, range, inverse, `skos:broader` or `skos:inScheme` here is not in smn. It does not compare labels, themes, comments and notes, because this ontology adds its own. It has to report its built-in wrong example correctly first
 - SHACL: `make shacl-validate` — `scripts/shacl-validate.sh` runs `ontology/shapes/dfo-salmon-shapes.ttl` over `ontology/examples/sample-survey-data.ttl` with pyshacl (pinned in `scripts/requirements.txt`; ROBOT bundles no SHACL engine, see [ADR-012](adr/012-validation-gates.md))
   - every shape must find a record in that example file; for another file, give its path to the script, and one shape that finds a record is enough
   - the shapes are SHACL core only, on purpose: a SHACL-AF construct is ignored silently by an engine that lacks it, and a silently vacuous shape is what this gate replaced
