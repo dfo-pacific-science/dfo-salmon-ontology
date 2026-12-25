@@ -7,13 +7,16 @@ This document describes ROBOT configuration for the DFO Salmon Ontology and docu
 ### Basic Quality Checks
 
 ```bash
-# Check logical consistency (canonical)
-make reason
+# Check that no IRI is two kinds of term (canonical)
+make term-kinds
 
-# Generate quality report (canonical)
+# Check that no class is both an observed value and a target, with smn loaded (canonical)
+make observed-target
+
+# Generate both quality reports: this ontology alone, and together with smn (canonical)
 make quality-check
 
-# If you need raw ROBOT CLI, use the pinned jar from tools/
+# If you need raw ROBOT CLI, use the pinned jar from tools/ (this ontology alone)
 java -jar tools/robot.jar report \
   --catalog release/tmp/robot-catalog.xml \
   --input ontology/dfo-salmon.ttl \
@@ -22,7 +25,9 @@ java -jar tools/robot.jar report \
   --output release/artifacts/robot-quality-report.html
 ```
 
-**Import-resolution note:** local make targets call `make prepare-import-catalog` first, which writes `release/tmp/robot-catalog.xml` and maps `https://w3id.org/smn` to the flat root file `../salmon-domain-ontology/salmon-domain-ontology.ttl` when present.
+**A reasoner is not a check here.** A reasoner is a program that adds the facts that follow from the ontology and reports statements that contradict each other. Neither this ontology nor smn declares disjoint classes or properties, so a reasoner reports success for the usual mistakes in a new term. On 2026-12-25 it passed a class that was also a SKOS concept, and a class that was both an observed value and a target; the two checks above refused them. The two checks do not see restrictions that conflict, such as at least 2 and at most 1 value of the same property. `make reason-all` reports that conflict, and `make reason` alone does not. `make reason` and `make reason-all` write the inferred ontology to `release/artifacts/` for people who want to read it. Add a reasoner check only when this ontology or smn declares disjoint classes or properties (see `scripts/check-term-kinds.sh`).
+
+**Import-resolution note:** local make targets call `make prepare-import-catalog` first, which writes `release/tmp/robot-catalog.xml` and maps `https://w3id.org/smn` to the smn release pinned as `SMN_PIN` in the Makefile. A neighbouring smn checkout is used only if `SMN_FLAT_TTL` names its file.
 
 ### Theme coverage (gcdfo:theme) check
 
@@ -56,6 +61,7 @@ The lint runner (`scripts/run-sparql-lint.sh`) executes:
 - `scripts/sparql/no-legacy-variablehas.rq` (blocks reintroduction of legacy `gcdfo:variableHas*` properties)
 - `scripts/sparql/skos-match-on-owl-properties.rq` (blocks `skos:*Match` on OWL/RDF properties)
 - `scripts/sparql/skos-match-on-owl-classes.rq` (blocks `skos:*Match` on OWL/RDFS classes)
+- `scripts/sparql/missing-label-or-definition.rq` (refuses a `gcdfo:` term with no label or no definition, which the ROBOT report only gives as INFO; `make check-modules` runs it on the modules)
 
 Output files are written to `release/tmp/*.tsv`; non-empty output fails the lint step.
 
@@ -66,8 +72,8 @@ Output files are written to `release/tmp/*.tsv`; non-empty output fails the lint
 **Solution:** Use the provided configuration to prevent false failures:
 
 ```bash
-# Use the provided quality check script (recommended)
-./scripts/robot-quality-check.sh
+# Use the canonical target, which builds the file with smn and runs the quality check script (recommended)
+make quality-check
 
 # Or run ROBOT directly with appropriate settings
 java -jar tools/robot.jar report \
@@ -83,6 +89,19 @@ java -jar tools/robot.jar report \
 1. **Custom Profile (`robot-profile.yaml`):** ROBOT's default report profile with two rules downgraded — see the next section for why it has to carry the whole default and not only the two lines
 2. **`--fail-on ERROR`:** Still fails on genuine ERROR-level issues, but expected violations are downgraded to INFO level
 3. **Quality Check Script:** Handles all configuration automatically
+
+### Two reports: this ontology alone, and together with smn
+
+`robot report` reads one file and leaves its imports out. A report on `ontology/dfo-salmon.ttl` therefore cannot see that smn defines the same class or property in other words, or that another smn class or property has the same label. `make quality-check` first writes this ontology and the pinned smn release to one file, `release/tmp/dfo-salmon-docs-input.ttl` (target `docs-widoco-input`), and then runs the report on each of the two files. Both use the same profile and `--fail-on ERROR`.
+
+| File | HTML report | Log |
+|---|---|---|
+| `ontology/dfo-salmon.ttl` | `release/artifacts/robot-quality-report.html` | `release/artifacts/robot-quality-check.log` |
+| `release/tmp/dfo-salmon-docs-input.ttl` | `release/artifacts/robot-quality-report-with-smn.html` | `release/artifacts/robot-quality-check-with-smn.log` |
+
+After a failure, the failing rows are also in a `.tsv` file beside the HTML report. The second report fails if smn is not in the merged file. smn owns its terms: if a clash is in the copy of an smn term here, correct the copy.
+
+The second report does not see the labels and definitions that smn gives its concepts and concept schemes. They are in `skos:prefLabel` and `skos:definition`, which ROBOT does not read. `make repeated-smn-terms` finds another definition of a concept that this ontology repeats. No check compares a label with the `skos:prefLabel` of an smn concept: ROBOT finds a repeated label only if this ontology repeats the concept with an `rdfs:label`.
 
 ### The profile amends the default; it does not replace it
 
@@ -130,15 +149,7 @@ python3 -c 'import zipfile; print(zipfile.ZipFile("tools/robot.jar").read("repor
 
 The self-test also proves the gate can fail: `tests/fixtures/robot/duplicate-label.ttl`
 must exit 1 under this profile with `duplicate_label` as its only ERROR rule.
-
-### Multi-Reasoner Analysis
-
-```bash
-# Test with multiple reasoners
-robot reason --input ontology/dfo-salmon.ttl --reasoner ELK --output release/artifacts/elk-inferred.ttl
-robot reason --input ontology/dfo-salmon.ttl --reasoner HermiT --output release/artifacts/hermit-inferred.ttl
-robot reason --input ontology/dfo-salmon.ttl --reasoner JFact --output release/artifacts/jfact-inferred.ttl
-```
+`tests/fixtures/robot/clash-with-smn.ttl` must pass the report alone and fail it together with smn.
 
 ## Known ROBOT Limitations with SKOS
 
@@ -163,11 +174,11 @@ robot reason --input ontology/dfo-salmon.ttl --reasoner JFact --output release/a
 
 ### JFact Datatype Warning
 
-**Issue:** JFact may report datatype-related warnings involving `gcdfo:EstimateType` when SKOS concept ranges are interpreted as datatypes by strict datatype checks.
+**Issue:** `make reason-all` prints `A known datatype for http://www.w3.org/2001/XMLSchema#gYear cannot be found; literal will be replaced with rdfs:Literal`.
 
-**Root Cause:** `EstimateType` is correctly modeled as `skos:Concept` (not a datatype). JFact's datatype checking system is confused by SKOS concept usage as object property ranges.
+**Root Cause:** JFact does not know the datatype `xsd:gYear` and reads such a value as plain text.
 
-**Impact:** None - all reasoners (ELK, HermiT, JFact) produce identical results (2183 lines). Ontology is logically consistent.
+**Impact:** None. No check runs JFact.
 
 **Action:** This warning can be safely ignored.
 
@@ -180,7 +191,7 @@ historical context too, not as a contract.
 
 ### ERROR Level (0)
 
-None. The first run of the restored profile found two `duplicate_label` rows:
+None, on this ontology alone and, since 2026-12-25, together with smn (0 ERROR, 15 WARN and 159 INFO with smn 0.0.5). The first run of the restored profile found two `duplicate_label` rows:
 `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme` shared a label. The
 theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
 `make quality-check`, and therefore `make ci`; fix the term, not the profile.
@@ -234,7 +245,7 @@ theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
 
 ### Automated Checks
 
-Use canonical project targets (`make quality-check`, `make reason`, `make test`) for consistent quality checking.
+Use canonical project targets (`make test`, which runs `make term-kinds` and `make observed-target`, and `make quality-check`) for consistent quality checking.
 
 ### Regression Detection
 
@@ -249,10 +260,9 @@ When adding new terms:
 
 Before submitting changes:
 
-1. Run ROBOT reasoner to ensure logical consistency
+1. Run `make term-kinds` and `make observed-target` (`make test` runs both)
 2. Check that new violations are documented as acceptable
 3. Update ROBOT_SETUP.md if new expected violations are introduced
-4. Ensure all three reasoners (ELK, HermiT, JFact) produce consistent results
 
 ## Troubleshooting
 
@@ -262,12 +272,6 @@ Before submitting changes:
 - Check that `tools/robot.jar` exists
 - Verify file paths in commands are correct
 
-### Inconsistent Reasoner Results
-
-- All three reasoners should produce identical line counts
-- If results differ, there may be a logical inconsistency
-- Check for unsatisfiable classes or contradictory axioms
-
 ### Unexpected Violations
 
 - Compare against baseline expected violations in this document
@@ -276,5 +280,5 @@ Before submitting changes:
 
 ---
 
-_Last updated: 2026-09-10_
+_Last updated: 2026-12-25_
 _ROBOT version: 1.9.8_

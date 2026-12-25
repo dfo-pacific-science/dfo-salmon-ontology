@@ -160,6 +160,7 @@ What it checks, per module — each with the condition that would retire it:
 | **D** The merged closure passes the same `gcdfo:theme` coverage query `make theme-coverage` runs over core | `gcdfo:theme` stops being required |
 | **E** No `skos:*Match` on an OWL class in the merged closure | the rule in `docs/CONVENTIONS.md` changes |
 | **F** The module uses no `gcdfo:`/`smn:` term that core or smn marks `owl:deprecated` | core stops keeping retired terms |
+| **G** Every `gcdfo:` term in the merged closure has a label and a definition, by the same query `make alpha-lint` runs over core | a term may have no label or no definition |
 
 A1 and A2 were one check until the first vocabulary module arrived. The old rule was
 "the merge declares nothing core does not", which is right for an alignment overlay and

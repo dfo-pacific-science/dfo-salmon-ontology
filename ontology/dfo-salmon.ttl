@@ -1116,6 +1116,7 @@ gcdfo:FishStockProvisions a skos:Concept ;
 # SKOS Enumeration Methods
 #################################################################
 
+# Keep the capital M: the duplicate_label rule compares this label with smn:EnumerationMethod.
 :EnumerationMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Enumeration Method"@en ;
   rdfs:label "Enumeration Method"@en ;
@@ -2838,6 +2839,8 @@ gcdfo:SpawnerAbundance a owl:Class ;
   skos:altLabel "Escapement (count)"@en ;
   iao:0000115 "The abundance (count) of adult salmon that reach spawning grounds in a given system and time period (often operationalized as escapement/spawning escapement)."@en ;
   rdfs:subClassOf smn:ObservedRateOrAbundance ;
+  rdfs:seeAlso smn:Abundance ;
+  rdfs:comment "This term is a whole measured variable, and smn:Abundance is its property, the thing that is measured. The two are separate on purpose, so a search for the kinds of smn:Abundance does not find this term. In a Salmon Data Package, a column of spawner counts has this term as its term_iri and smn:Abundance as its property_iri."@en ;
   iao:0000119 "Fisheries and Oceans Canada. Pacific Salmon Glossary (defines escapement/spawning escapement as the number of salmon returning to the spawning grounds)."@en ;
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;

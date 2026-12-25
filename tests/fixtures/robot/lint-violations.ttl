@@ -4,6 +4,7 @@
 
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix smn: <https://w3id.org/smn/> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
@@ -37,3 +38,8 @@ ex:Class a owl:Class ; skos:exactMatch sosa:Observation .
 
 # spawner-abundance-hierarchy: gcdfo:SpawnerAbundance has no parent here.
 gcdfo:SpawnerAbundance a owl:Class .
+
+# missing-label-or-definition: it must name the first two, and not the third.
+gcdfo:LintNoLabel a skos:Concept ; skos:definition "A concept with no label."@en .
+gcdfo:LintNoDefinition a owl:Class ; rdfs:label "Class with no definition"@en .
+gcdfo:LintComplete a skos:Concept ; skos:prefLabel "Complete"@en ; skos:definition "A concept with both."@en .

@@ -13,11 +13,11 @@ This file is **repo-specific** guidance for using WIDOCO here. Upstream/referenc
 
 - Canonical ontology source: `ontology/dfo-salmon.ttl`
 - Published site/artifacts (GitHub Pages): everything under `docs/`
-- Immutable version snapshots (per release): `docs/releases/<version>/` (GitHub Pages serves from `/docs`)
+- Immutable version snapshots (per release): `docs/releases/<version>/` (GitHub Pages serves from `/docs`), each with a `MANIFEST.sha256` of its ontology files
 - `make docs-refresh` regenerates:
-  - `docs/` HTML via WIDOCO (`make docs-widoco`, uses `tools/widoco.jar`; runs with `-ignoreIndividuals` so SKOS concepts are not duplicated as “Named Individuals”, and `-webVowl` so a WebVOWL diagram is published under `docs/webvowl/`)
+  - `docs/` HTML via WIDOCO (`make docs-widoco`, uses `tools/widoco.jar`; runs with `-ignoreIndividuals` so SKOS concepts are not duplicated as “Named Individuals”, `-includeAnnotationProperties` so annotation properties such as `gcdfo:theme` have an entry, and `-webVowl` so a WebVOWL diagram is published under `docs/webvowl/`)
     - `make docs-widoco` first builds `release/tmp/dfo-salmon-docs-input.ttl` via ROBOT `merge --collapse-import-closure true`
-    - import resolution is driven by `release/tmp/robot-catalog.xml`, which maps `https://w3id.org/smn` to `SMN_FLAT_TTL` (default: `../salmon-domain-ontology/salmon-domain-ontology.ttl`) when present
+    - import resolution is driven by `release/tmp/robot-catalog.xml`, which maps `https://w3id.org/smn` to the smn release pinned as `SMN_PIN` in the Makefile, or to the file in `SMN_FLAT_TTL` if you set that variable (it is empty by default)
     - after export, `scripts/normalize_webvowl_json.py` — the one thing that touches `docs/webvowl/data/ontology.json` after WIDOCO writes it — compares the generated file semantically against the baseline the recipe passes it, which is the **working-tree** copy of that same file taken before WIDOCO ran (so a local refresh compares against the previous local run, not against the last commit); if nothing meaningful changed it restores the exact baseline bytes, otherwise it normalizes ids/order to keep the diff deterministic and reviewer-friendly. See [ADR-007](../adr/007-webvowl-duplicate-node-disambiguation.md) for how it keys nodes, and `docs/entrypoints.md` for where it sits in the recipe
     - the recipe runs under `set -e`, so a normalizer failure fails the build; CI's post-`make ci` clean-tree check covers `docs/webvowl/`, so a run that leaves the artifact changed fails the PR
     - and because that one file is both the baseline source and the `rsync` target, the recipe arms a shell trap that restores its pre-run bytes on failure — otherwise a failed run leaves raw generator output exactly where the next run reads its baseline, and that next run goes green over it. See [ADR-011](../adr/011-docs-widoco-restores-prerun-webvowl-baseline.md)

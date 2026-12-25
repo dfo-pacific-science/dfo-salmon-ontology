@@ -43,10 +43,15 @@ itself. That holds for the replacement in a row, for every dcterms:isReplacedBy
 of a gcdfo: term, and for every rdfs:seeAlso of a deprecated one. The check has
 no file for other vocabularies, such as SOSA, so it cannot judge their terms.
 
+The check also prints the number and the names of the terms whose definition
+differs from the last release. It does not fail on them, because only a person can
+say if a new text is a correction or a new meaning, which needs a new address
+(docs/CONVENTIONS.md, section 6.7.3).
+
 Before it reads the ontology, the check runs against a built-in fixture in which
 terms vanish from the main file and from a module, a term moves to a module, a
-term changes kind, replacements do not exist and several rows are wrong, and it
-must report exactly those.
+term changes kind, replacements do not exist, several rows are wrong and
+definitions change, and it must report exactly those.
 
 This is the gcdfo form of scripts/verify_released_terms.py in
 salmon-domain-ontology.
@@ -85,6 +90,7 @@ KINDS = {
     SKOS.Concept: "concept",
     SKOS.ConceptScheme: "scheme",
 }
+DEFINITIONS = (URIRef("http://purl.obolibrary.org/obo/IAO_0000115"), SKOS.definition)
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 # Stands for the release that will publish the ontology as it is now.
 NEXT = "next"
@@ -237,8 +243,23 @@ def check_links(build: Graph, smn: Graph) -> list[str]:
     return problems
 
 
+def changed_definitions(release: Graph, now: Graph) -> tuple[list[str], int]:
+    """The gcdfo: terms whose definition is not the text of the release, and how many were compared."""
+    texts: list[dict[URIRef, set[str]]] = [{}, {}]
+    for graph, found in zip((release, now), texts):
+        for predicate in DEFINITIONS:
+            for term, text in graph.subject_objects(predicate):
+                if str(term).startswith(GCDFO):
+                    found.setdefault(term, set()).add(str(text))
+    before, after = texts
+    # A term that is gone is a removal, which the rest of this check reports.
+    compared = [term for term in before if (term, RDF.type, None) in now]
+    return sorted(curie(term) for term in compared if before[term] != after.get(term)), len(compared)
+
+
 PREFIXES = """
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix iao: <http://purl.obolibrary.org/obo/IAO_> .
 @prefix smn: <https://w3id.org/smn/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -284,6 +305,18 @@ FIXTURE_BAD_LINKS = [
     "gcdfo:BadTwo is replaced by smn:Old, which is deprecated",
     "gcdfo:BadFive sends readers to smn:Invented, which is not declared",
 ]
+# The definitions of the last release and of now: one is the same, one moved to the
+# other property, two changed, one is gone from a term that stays, and one term is gone.
+FIXTURE_DEFINITIONS = ("""
+    gcdfo:Same skos:definition "A river."@en . gcdfo:OtherProperty skos:definition "A lake."@en .
+    gcdfo:ChangedClass iao:0000115 "A group of units."@en . gcdfo:ChangedConcept skos:definition "A risk."@en .
+    gcdfo:Undefined skos:definition "A count."@en . gcdfo:Vanished skos:definition "A boat."@en .""", """
+    gcdfo:Same a skos:Concept ; skos:definition "A river."@en .
+    gcdfo:OtherProperty a owl:Class ; iao:0000115 "A lake."@en .
+    gcdfo:ChangedClass a owl:Class ; iao:0000115 "A fishing vessel."@en .
+    gcdfo:ChangedConcept a skos:Concept ; skos:definition "A probability."@en .
+    gcdfo:Undefined a skos:Concept . gcdfo:New a skos:Concept ; skos:definition "A net."@en .""")
+FIXTURE_CHANGED_DEFINITIONS = (["gcdfo:ChangedClass", "gcdfo:ChangedConcept", "gcdfo:Undefined"], 5)
 FIXTURE_ROWS = """term,change,release,replacement
 gcdfo:RecordedRemoval,removed,0.0.999,none
 gcdfo:RecordedRetype,class to concept,0.0.10,gcdfo:RecordedRetype"""
@@ -354,6 +387,10 @@ def self_test() -> list[str]:
     problems = check_links(build, smn)
     if problems != FIXTURE_BAD_LINKS:
         errors.append(f"reported {problems} for the links, expected {FIXTURE_BAD_LINKS}")
+
+    definitions = changed_definitions(*map(graph, FIXTURE_DEFINITIONS))
+    if definitions != FIXTURE_CHANGED_DEFINITIONS:
+        errors.append(f"reported {definitions} for the definitions, expected {FIXTURE_CHANGED_DEFINITIONS}")
     return errors
 
 
@@ -410,6 +447,16 @@ def main() -> int:
         print(f"Found {len(published)} terms in {len(releases)} releases and {len(main_now)} in "
               "the ontology. The check is not reading what it thinks it is, so it cannot pass.")
         return 1
+
+    last = max(releases, key=version_key)
+    redefined, compared = changed_definitions(
+        read(RELEASES / last / "gcdfo.ttl", *sorted((RELEASES / last / "modules").glob("*.ttl"))), build)
+    if not compared:
+        print(f"Found no definition in release {last} to compare, so the check cannot pass.")
+        return 1
+    print(f"Definitions: compared {compared} with release {last}; {len(redefined)} differ"
+          + (f": {', '.join(redefined)}. A person decides for each one: a correction keeps the address and is in "
+             "CHANGELOG.md; a new meaning needs a new address (docs/CONVENTIONS.md, section 6.7.3)." if redefined else "."))
 
     changes = find_all_changes(releases, everything, main_now, current)
     recorded_path = RECORDED.relative_to(ROOT).as_posix()
