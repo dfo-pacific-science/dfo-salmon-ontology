@@ -258,8 +258,20 @@ dqv:inDimension rdf:type owl:ObjectProperty ;
                 rdfs:label "in dimension"@en .
 
 
+###  http://www.w3.org/ns/prov#generated
+prov:generated rdf:type owl:ObjectProperty .
+
+
 ###  http://www.w3.org/ns/prov#used
 prov:used rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/prov#wasDerivedFrom
+prov:wasDerivedFrom rdf:type owl:ObjectProperty .
+
+
+###  http://www.w3.org/ns/sosa/isSampleOf
+sosa:isSampleOf rdf:type owl:ObjectProperty .
 
 
 ###  https://w3id.org/gcdfo/salmon#conservationUnitOf
@@ -320,10 +332,14 @@ gcdfo:hasConservationUnit rdf:type owl:ObjectProperty ;
 
 ###  https://w3id.org/gcdfo/salmon#hasFeatureOfInterest
 gcdfo:hasFeatureOfInterest rdf:type owl:ObjectProperty ;
+                           rdfs:subPropertyOf prov:used ,
+                                              sosa:hasFeatureOfInterest ;
+                           rdfs:domain smn:SurveyEvent ;
+                           rdfs:range smn:ReportingOrManagementStratum ;
                            <http://purl.obolibrary.org/obo/IAO_0000115> "Relates a survey event to the reporting or management stratum that the event targets for inference or status interpretation."@en ;
-                           rdfs:comment "Deprecated. For new data, use sosa:hasFeatureOfInterest, the W3C property that this one was a narrower form of."@en ;
+                           rdfs:comment "Deprecated. For new data, use sosa:hasFeatureOfInterest, the W3C property that this one is a narrower form of."@en ;
                            rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                           rdfs:label "obsolete has feature of interest"@en ;
+                           rdfs:label "has feature of interest"@en ;
                            rdfs:seeAlso sosa:hasFeatureOfInterest ;
                            owl:deprecated "true"^^xsd:boolean ;
                            gcdfo:theme gcdfo:DataModelProvenanceTheme ,
@@ -333,10 +349,14 @@ gcdfo:hasFeatureOfInterest rdf:type owl:ObjectProperty ;
 
 ###  https://w3id.org/gcdfo/salmon#hasObservationResult
 gcdfo:hasObservationResult rdf:type owl:ObjectProperty ;
+                           rdfs:subPropertyOf prov:generated ,
+                                              sosa:hasResult ;
+                           rdfs:domain smn:SurveyEvent ;
+                           rdfs:range smn:EscapementEstimate ;
                            <http://purl.obolibrary.org/obo/IAO_0000115> "Relates a survey event to a measurement datum/result it produces for salmon assessment workflows."@en ;
-                           rdfs:comment "Deprecated. For new data, use sosa:hasResult, the W3C property that this one was a narrower form of."@en ;
+                           rdfs:comment "Deprecated. For new data, use sosa:hasResult, the W3C property that this one is a narrower form of."@en ;
                            rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                           rdfs:label "obsolete has observation result"@en ;
+                           rdfs:label "has observation result"@en ;
                            rdfs:seeAlso sosa:hasResult ;
                            owl:deprecated "true"^^xsd:boolean ;
                            gcdfo:theme gcdfo:DataModelProvenanceTheme ,
@@ -430,10 +450,14 @@ gcdfo:isDatumUsedInAssessment rdf:type owl:ObjectProperty ;
 
 ###  https://w3id.org/gcdfo/salmon#isSampleOfStratum
 gcdfo:isSampleOfStratum rdf:type owl:ObjectProperty ;
+                        rdfs:subPropertyOf prov:wasDerivedFrom ,
+                                           sosa:isSampleOf ;
+                        rdfs:domain dwc:MaterialEntity ;
+                        rdfs:range smn:ReportingOrManagementStratum ;
                         <http://purl.obolibrary.org/obo/IAO_0000115> "Relates a material sample to the reporting or management stratum it is taken to represent in analysis."@en ;
-                        rdfs:comment "Deprecated. For new data, use sosa:isSampleOf, the W3C property that this one was a narrower form of."@en ;
+                        rdfs:comment "Deprecated. For new data, use sosa:isSampleOf, the W3C property that this one is a narrower form of."@en ;
                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                        rdfs:label "obsolete is sample of stratum"@en ;
+                        rdfs:label "is sample of stratum"@en ;
                         rdfs:seeAlso sosa:isSampleOf ;
                         owl:deprecated "true"^^xsd:boolean ;
                         gcdfo:theme gcdfo:DataModelProvenanceTheme ,
@@ -478,10 +502,14 @@ gcdfo:usesAssessmentDatum rdf:type owl:ObjectProperty ;
 
 ###  https://w3id.org/gcdfo/salmon#usesObservationProcedure
 gcdfo:usesObservationProcedure rdf:type owl:ObjectProperty ;
+                               rdfs:subPropertyOf prov:used ,
+                                                  sosa:usedProcedure ;
+                               rdfs:domain smn:SurveyEvent ;
+                               rdfs:range <http://purl.obolibrary.org/obo/IAO_0000104> ;
                                <http://purl.obolibrary.org/obo/IAO_0000115> "Relates a survey event to the procedure/protocol used to execute it."@en ;
-                               rdfs:comment "Deprecated. For new data, use sosa:usedProcedure, the W3C property that this one was a narrower form of."@en ;
+                               rdfs:comment "Deprecated. For new data, use sosa:usedProcedure, the W3C property that this one is a narrower form of."@en ;
                                rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                               rdfs:label "obsolete uses observation procedure"@en ;
+                               rdfs:label "uses observation procedure"@en ;
                                rdfs:seeAlso sosa:usedProcedure ;
                                owl:deprecated "true"^^xsd:boolean ;
                                gcdfo:theme gcdfo:DataModelProvenanceTheme ,
@@ -802,7 +830,7 @@ gcdfo:AlgorithmThreshold rdf:type owl:Class ;
                          dcterms:source <https://www.dfo-mpo.gc.ca/csas-sccs/Publications/ScR-RS/2024/2024_004-eng.pdf> ;
                          rdfs:comment "Deprecated. Use gcdfo:WSPRapidStatusAlgorithmThreshold, the new name of this term since January 2026, with the same definition."@en ;
                          rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                         rdfs:label "obsolete WSP Algorithm threshold"@en ;
+                         rdfs:label "WSP Algorithm threshold"@en ;
                          owl:deprecated "true"^^xsd:boolean ;
                          gcdfo:theme gcdfo:StockAssessmentTheme ,
                                      gcdfo:WildSalmonPolicyTheme .
@@ -861,7 +889,7 @@ gcdfo:EscapementMeasurement rdf:type owl:Class ;
                             dcterms:isReplacedBy smn:EscapementEstimate ;
                             rdfs:comment "Deprecated. Use smn:EscapementEstimate, which has the same definition."@en ;
                             rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                            rdfs:label "obsolete Escapement measurement"@en ;
+                            rdfs:label "Escapement measurement"@en ;
                             owl:deprecated "true"^^xsd:boolean ;
                             gcdfo:theme gcdfo:MonitoringFieldWorkTheme ,
                                         gcdfo:StockAssessmentTheme .
@@ -873,7 +901,7 @@ gcdfo:EscapementSurveyEvent rdf:type owl:Class ;
                             dcterms:isReplacedBy smn:EscapementSurveyEvent ;
                             rdfs:comment "Deprecated. Use smn:EscapementSurveyEvent, which has the same definition."@en ;
                             rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                            rdfs:label "obsolete Escapement Survey Event"@en ;
+                            rdfs:label "Escapement Survey Event"@en ;
                             owl:deprecated "true"^^xsd:boolean ;
                             gcdfo:theme gcdfo:MonitoringFieldWorkTheme ,
                                         gcdfo:StockAssessmentTheme .
@@ -927,6 +955,7 @@ gcdfo:IndicatorRiver rdf:type owl:Class ;
                      rdfs:label "obsolete Indicator river"@en ;
                      rdfs:seeAlso smn:IndicatorRiver ;
                      owl:deprecated "true"^^xsd:boolean ;
+                     skos:altLabel "Indicator stream"@en ;
                      gcdfo:theme gcdfo:MonitoringFieldWorkTheme ,
                                  gcdfo:StockAssessmentTheme .
 
@@ -944,6 +973,7 @@ gcdfo:LimitReferencePoint rdf:type owl:Class ;
                           rdfs:label "obsolete Limit reference point"@en ;
                           rdfs:seeAlso smn:LimitReferencePoint ;
                           owl:deprecated "true"^^xsd:boolean ;
+                          skos:altLabel "LRP"@en ;
                           gcdfo:theme gcdfo:FisheriesManagementTheme ,
                                       gcdfo:PolicyGovernanceTheme ,
                                       gcdfo:StockAssessmentTheme .
@@ -1340,6 +1370,7 @@ gcdfo:Stock rdf:type owl:Class ;
             rdfs:label "obsolete Stock"@en ;
             rdfs:seeAlso smn:Stock ;
             owl:deprecated "true"^^xsd:boolean ;
+            skos:altLabel "Fish stock"@en ;
             gcdfo:theme gcdfo:PolicyGovernanceTheme ,
                         gcdfo:StockAssessmentTheme .
 
@@ -4664,7 +4695,7 @@ gcdfo:SalmonOriginScheme rdf:type owl:NamedIndividual ,
                          owl:deprecated "true"^^xsd:boolean ;
                          skos:definition "Controlled vocabulary for describing the origin of individual salmon (e.g., natural-origin, hatchery-origin, mixed-origin)."@en ;
                          skos:note "Deprecated. Use smn:SalmonOriginScheme, which has the same definition."@en ;
-                         skos:prefLabel "obsolete Salmon Origin Scheme"@en ;
+                         skos:prefLabel "Salmon Origin Scheme"@en ;
                          gcdfo:theme gcdfo:GeneticsStockCompositionTheme ,
                                      gcdfo:SalmonEnhancementHatcheriesTheme ,
                                      gcdfo:StockAssessmentTheme .

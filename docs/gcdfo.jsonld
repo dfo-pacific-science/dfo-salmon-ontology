@@ -2677,7 +2677,7 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "obsolete WSP Algorithm threshold"
+        "@value": "WSP Algorithm threshold"
       }
     ],
     "http://www.w3.org/2002/07/owl#deprecated": [
@@ -4299,7 +4299,7 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "obsolete Escapement measurement"
+        "@value": "Escapement measurement"
       }
     ],
     "http://www.w3.org/2002/07/owl#deprecated": [
@@ -4347,7 +4347,7 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "obsolete Escapement Survey Event"
+        "@value": "Escapement Survey Event"
       }
     ],
     "http://www.w3.org/2002/07/owl#deprecated": [
@@ -5593,6 +5593,12 @@
         "@value": true
       }
     ],
+    "http://www.w3.org/2004/02/skos/core#altLabel": [
+      {
+        "@language": "en",
+        "@value": "Indicator stream"
+      }
+    ],
     "https://w3id.org/gcdfo/salmon#theme": [
       {
         "@id": "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme"
@@ -6588,6 +6594,12 @@
       {
         "@type": "http://www.w3.org/2001/XMLSchema#boolean",
         "@value": true
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#altLabel": [
+      {
+        "@language": "en",
+        "@value": "LRP"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -14613,7 +14625,7 @@
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
       {
         "@language": "en",
-        "@value": "obsolete Salmon Origin Scheme"
+        "@value": "Salmon Origin Scheme"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -14981,6 +14993,12 @@
       {
         "@type": "http://www.w3.org/2001/XMLSchema#boolean",
         "@value": true
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#altLabel": [
+      {
+        "@language": "en",
+        "@value": "Fish stock"
       }
     ],
     "https://w3id.org/gcdfo/salmon#theme": [
@@ -17366,7 +17384,12 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Deprecated. For new data, use sosa:hasFeatureOfInterest, the W3C property that this one was a narrower form of."
+        "@value": "Deprecated. For new data, use sosa:hasFeatureOfInterest, the W3C property that this one is a narrower form of."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/smn/SurveyEvent"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -17377,10 +17400,23 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "obsolete has feature of interest"
+        "@value": "has feature of interest"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/smn/ReportingOrManagementStratum"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "http://www.w3.org/ns/sosa/hasFeatureOfInterest"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://www.w3.org/ns/prov#used"
+      },
       {
         "@id": "http://www.w3.org/ns/sosa/hasFeatureOfInterest"
       }
@@ -17417,7 +17453,12 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Deprecated. For new data, use sosa:hasResult, the W3C property that this one was a narrower form of."
+        "@value": "Deprecated. For new data, use sosa:hasResult, the W3C property that this one is a narrower form of."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/smn/SurveyEvent"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -17428,10 +17469,23 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "obsolete has observation result"
+        "@value": "has observation result"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/smn/EscapementEstimate"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "http://www.w3.org/ns/sosa/hasResult"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://www.w3.org/ns/prov#generated"
+      },
       {
         "@id": "http://www.w3.org/ns/sosa/hasResult"
       }
@@ -17839,7 +17893,12 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Deprecated. For new data, use sosa:isSampleOf, the W3C property that this one was a narrower form of."
+        "@value": "Deprecated. For new data, use sosa:isSampleOf, the W3C property that this one is a narrower form of."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "http://rs.tdwg.org/dwc/terms/MaterialEntity"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -17850,10 +17909,23 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "obsolete is sample of stratum"
+        "@value": "is sample of stratum"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "https://w3id.org/smn/ReportingOrManagementStratum"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "http://www.w3.org/ns/sosa/isSampleOf"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://www.w3.org/ns/prov#wasDerivedFrom"
+      },
       {
         "@id": "http://www.w3.org/ns/sosa/isSampleOf"
       }
@@ -18066,7 +18138,12 @@
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
-        "@value": "Deprecated. For new data, use sosa:usedProcedure, the W3C property that this one was a narrower form of."
+        "@value": "Deprecated. For new data, use sosa:usedProcedure, the W3C property that this one is a narrower form of."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#domain": [
+      {
+        "@id": "https://w3id.org/smn/SurveyEvent"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#isDefinedBy": [
@@ -18077,10 +18154,23 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "obsolete uses observation procedure"
+        "@value": "uses observation procedure"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#range": [
+      {
+        "@id": "http://purl.obolibrary.org/obo/IAO_0000104"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "http://www.w3.org/ns/sosa/usedProcedure"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+      {
+        "@id": "http://www.w3.org/ns/prov#used"
+      },
       {
         "@id": "http://www.w3.org/ns/sosa/usedProcedure"
       }
