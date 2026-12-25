@@ -38,7 +38,7 @@ help:
 	@echo "  reason          Write the ELK-inferred ontology to release/artifacts/ (an output, not a check)"
 	@echo "  reason-all      Run all available reasoners (ELK, HermiT, JFact)"
 	@echo "  theme-coverage  Run gcdfo:theme coverage SPARQL check (writes release/tmp/theme-coverage.tsv)"
-	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint)"
+	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint) and check that every term has a label and a definition"
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
 	@echo "  declared-terms  Check that the ontology, modules, shapes, example data and queries name only declared gcdfo: and smn: terms"
 	@echo "  repeated-smn-terms  Check that smn says everything that this ontology repeats about smn terms"

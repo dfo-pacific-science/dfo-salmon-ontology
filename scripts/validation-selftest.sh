@@ -63,6 +63,10 @@
 #      the file alone, and fail its second, on the file merged with smn, with
 #      exactly the two clashes of the fixture. It must also refuse a merged file
 #      that does not hold smn. Retires with that check.
+#   9. Rows of single queries. Check 2 only asks that each lint query reports
+#      something. scripts/sparql/missing-label-or-definition.rq must report the
+#      two gcdfo:Lint* terms of lint-violations.ttl that miss one of the two, and
+#      not the complete one. Retires with the query.
 
 set -euo pipefail
 
@@ -302,6 +306,20 @@ elif grep -qF "smn is not in the merged file" "$OUT_DIR/no-smn.log"; then
 else
   fail "The quality check failed on a merged file without smn, but for another reason (see $OUT_DIR/no-smn.log)"
 fi
+
+# --------------------------------------------- 9. Rows of single queries
+echo ""
+echo "── Rows of single queries vs $FIXTURES/robot/lint-violations.ttl"
+# Compare the rows of the file $1 that name a gcdfo:Lint* term with $2.
+expect_lint_terms() {
+  if [ "$(grep -o 'Lint[A-Za-z]*>.*' "$1")" = "$2" ]; then
+    echo "✅ $(basename "$1" .tsv): reported exactly the terms that it must"
+  else
+    fail "$(basename "$1" .tsv) did not report exactly the gcdfo:Lint* terms that it must (see $1)"
+  fi
+}
+expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintNoDefinition>	"definition"
+LintNoLabel>	"label"'
 
 echo ""
 if [ "$failures" -gt 0 ]; then

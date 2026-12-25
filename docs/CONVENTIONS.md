@@ -37,7 +37,7 @@ This checklist is canonical for “what must be on a term”; other summary sect
 
 - **Preferred label**: `skos:prefLabel "Human Name"@en`
 - **Scheme membership**: `skos:inScheme :SchemeName`
-- **Definition (recommended)**: `skos:definition "1–2 sentence definition."@en`
+- **Definition**: `skos:definition "1–2 sentence definition."@en`
 - **Defined by**: `rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon>`
 - **Code (optional)**: `skos:notation "CODE"^^ex:YourCodeSystemDatatype`
 - **Definition provenance (optional)**: `iao:0000119 "Citation text here."@en` and/or `dcterms:source <https://doi.org/...>`
@@ -323,7 +323,7 @@ Do not use `rdfs:seeAlso` for semantic alignment: it makes no claim about meanin
 - **Type declaration:** `a skos:Concept`
 - **Label:** `skos:prefLabel "Human Name"@en` - A human-readable name (required, ≤1 per language)
 - **Scheme membership:** `skos:inScheme :SchemeName` - The concept scheme this concept belongs to (required)
-- **Definition:** `skos:definition "1–2 sentence definition."@en` - A clear explanation (recommended, 1×)
+- **Definition:** `skos:definition "1–2 sentence definition."@en` - A clear explanation (required, 1×)
 - **Source attribution:** `rdfs:isDefinedBy <owning ontology IRI>` - Required. Use the ontology that owns the concept IRI (`gcdfo:` → `https://w3id.org/gcdfo/salmon`, shared `smn:` → `https://w3id.org/smn`).
 
 **Optional elements:**
@@ -538,7 +538,7 @@ ex:DFOEscMethodCode a rdfs:Datatype .
 :SonarCounting a skos:Concept ;
   skos:inScheme :EscMethodScheme ;             # required
   skos:prefLabel "Sonar counting"@en ;         # required, ≤1 per lang
-  skos:definition "Counting fish via active acoustics …"@en ;  # recommended
+  skos:definition "Counting fish via active acoustics …"@en ;  # required
   skos:notation "ESC-001"^^ex:DFOEscMethodCode ;  # optional, typed code
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;  # required
   dcterms:source <https://doi.org/10.xxxx/zzz> ;   # optional (IRI)

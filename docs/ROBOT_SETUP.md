@@ -61,6 +61,7 @@ The lint runner (`scripts/run-sparql-lint.sh`) executes:
 - `scripts/sparql/no-legacy-variablehas.rq` (blocks reintroduction of legacy `gcdfo:variableHas*` properties)
 - `scripts/sparql/skos-match-on-owl-properties.rq` (blocks `skos:*Match` on OWL/RDF properties)
 - `scripts/sparql/skos-match-on-owl-classes.rq` (blocks `skos:*Match` on OWL/RDFS classes)
+- `scripts/sparql/missing-label-or-definition.rq` (refuses a `gcdfo:` term with no label or no definition, which the ROBOT report only gives as INFO)
 
 Output files are written to `release/tmp/*.tsv`; non-empty output fails the lint step.
 
