@@ -31,7 +31,7 @@ help:
 	@echo ""
 	@echo "Quality & Validation:"
 	@echo "  quality-check    Run the ROBOT report on this ontology, alone and together with smn"
-	@echo "  released-terms  Check that no published term vanished or changed kind without a record"
+	@echo "  released-terms  Check that no published term vanished or changed kind without a record, and list the changed definitions"
 	@echo "  release-checksums  Check that each release in docs/releases/ agrees with its MANIFEST.sha256"
 	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
 	@echo "  observed-target Check that no class is both an observed value and a target, with smn loaded"

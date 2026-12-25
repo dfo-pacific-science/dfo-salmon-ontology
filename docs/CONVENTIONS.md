@@ -1881,6 +1881,10 @@ dfo:EscapementMeasurement a owl:Class ;
 
 #### 6.7.3 Retiring a published term
 
+An address keeps its meaning. A new meaning gets a new address, and the old term stays, marked as replaced. If a definition described the intended meaning wrongly, correct it at the same address and say in the changelog what was wrong.
+
+`make released-terms` prints the terms whose definition differs from the last release. It does not fail on them, because only a person can say if a new text is a correction or a new meaning.
+
 An address that a release published must keep giving an answer, so do not delete the term. Rules 1 to 3 are the pattern that Brett Johnson ruled for smn on 2026-12-24 (smn `CONVENTIONS.md`, section 9). Rule 4 departs from it for OWL classes only, because the ROBOT report here refuses what that pattern keeps.
 
 1. Keep the term in its file with the same IRI, kind, label, definition and parents, and mark it `owl:deprecated "true"^^xsd:boolean`.
