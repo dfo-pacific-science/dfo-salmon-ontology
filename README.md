@@ -128,7 +128,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 
 **For detailed modeling conventions, see [GC DFO Salmon Ontology Conventions Guide](docs/CONVENTIONS.md).**
 
-**For Darwin Core Conceptual Model (DwC-CM) implementation guidance, see [Conventions Guide - DwC-CM Section](docs/CONVENTIONS.md#44-darwin-core-conceptual-model-dwc-cm-alignment).**
+**For the Darwin Core classes that we use, see [section 4 of the Conventions Guide](docs/CONVENTIONS.md#4-darwin-core-integration). For the place of the Darwin Core Conceptual Model (DwC-CM), see [section 6.9](docs/CONVENTIONS.md#69-upper-level-alignment-dwc-vs-oboe-vs-sosassn).**
 
 ---
 

@@ -92,7 +92,7 @@ This checklist is canonical for “what must be on a term”; other summary sect
 
    - [5.1 Pre-Submission Checklist](#51-pre-submission-checklist)
    - [5.2 Validation Steps](#52-validation-steps)
-   - [5.3 Common Mistakes](#53-common-mistakes)
+   - [5.3 Common Mistakes to Avoid](#53-common-mistakes-to-avoid)
 
 6. [Advanced Topics](#6-advanced-topics)
 
