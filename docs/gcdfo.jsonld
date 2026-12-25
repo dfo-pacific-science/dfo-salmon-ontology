@@ -3063,14 +3063,14 @@
         "@value": "Brood year"
       }
     ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "http://purl.dataone.org/odo/SALMON_00000520"
+      }
+    ],
     "http://www.w3.org/2004/02/skos/core#broader": [
       {
         "@id": "https://w3id.org/gcdfo/salmon#YearBasis"
-      }
-    ],
-    "http://www.w3.org/2004/02/skos/core#closeMatch": [
-      {
-        "@id": "http://purl.dataone.org/odo/SALMON_00000520"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -15229,6 +15229,17 @@
         "@id": "https://w3id.org/gcdfo/salmon"
       }
     ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#deprecated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
     "http://www.w3.org/2004/02/skos/core#altLabel": [
       {
         "@language": "en",
@@ -15241,14 +15252,15 @@
         "@value": "Legacy alias scheme for stock status zones. Use :WSPBiologicalStatusZoneScheme as the canonical scheme for Red/Amber/Green Wild Salmon Policy biological status zones."
       }
     ],
-    "http://www.w3.org/2004/02/skos/core#exactMatch": [
-      {
-        "@id": "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"
-      }
-    ],
     "http://www.w3.org/2004/02/skos/core#hasTopConcept": [
       {
         "@id": "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#note": [
+      {
+        "@language": "en",
+        "@value": "Deprecated. For the status zones of the Wild Salmon Policy (Red, Amber, Green), use gcdfo:WSPBiologicalStatusZoneScheme. In releases 0.0.2 and 0.0.999 this list was for the status zones of the Precautionary Approach, which is another policy, and no term replaces it for those zones. Find out which zones old data uses before you change it."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
