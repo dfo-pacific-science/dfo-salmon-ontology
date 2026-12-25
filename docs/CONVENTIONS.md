@@ -1275,7 +1275,7 @@ Every measurement must have:
 
 **Why integrate with Darwin Core?** Darwin Core provides a widely-adopted standard for biodiversity data that enables interoperability with GBIF, OBIS, and other international biodiversity platforms. By aligning with Darwin Core, your salmon data becomes discoverable and usable by the broader scientific community.
 
-> **📋 Complete Darwin Core Integration**: See the [README](../README.md) and [Architecture Decision Records](ADR.md) for the complete technical approach, including hybrid modeling strategy, core patterns, and Darwin Core integration details.
+> **📋 Darwin Core decisions**: [ADR-001](adr/001-hybrid-owl-skos-modeling.md) gives the hybrid modeling approach, and [ADR-005](adr/005-external-vocabulary-integration.md) says how this ontology uses Darwin Core terms. The 2025 record of why it follows Darwin Core has no newer version; it is [ADR-002 in the historical file](attic/ADR-2025.md#adr-002-darwin-core-integration-strategy).
 
 **Key Darwin Core Classes to Use:**
 

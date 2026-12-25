@@ -22,6 +22,7 @@
   - `scripts/sparql/missing-variable-decomposition.rq` listed five variable schemes that do not exist. It now lists the two that do. Its result does not change.
 - **`docs/CONVENTIONS.md` section 2.5 showed a SHACL pattern that rejects all data.** It required every survey to be a snorkel survey. It now shows the conditional pattern that the shapes use. ADR-005 in `docs/ADR.md` no longer says that SHACL assigns estimate types.
 - **The contributor documents no longer ask for a reasoner check.** `docs/ROBOT_SETUP.md`, `docs/CONVENTIONS.md` and the pull request template sent people to a reasoner, which reports success even when a new term is wrong. They now ask for `make term-kinds` and `make observed-target`. They also named `robot validate`, a command that ROBOT does not have, and a JFact warning about `gcdfo:EstimateType` that JFact no longer prints.
+- **There is one set of decision records, `docs/adr/`.** `docs/ADR.md` gave the same numbers to other decisions. It is now `docs/attic/ADR-2025.md`, marked historical, and the links go to `docs/adr/`. Entries in this file that name `docs/ADR.md` mean that file. `README.md` no longer names a `work/` folder that this repository does not have.
 
 - **The validation layer was inert; it now runs, and can be shown to fail.**
   Three quality gates this repo documented (ADR-005, ADR-009, ADR-010 in

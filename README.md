@@ -39,7 +39,7 @@ The GC DFO Salmon Ontology is a **data stewardship and operational process ontol
 - [Conventions Guide](docs/CONVENTIONS.md) - detailed modeling conventions and patterns
 
 **Technical references:**
-- [Architecture Decision Records](docs/ADR.md) - key architectural decisions
+- [Architecture Decision Records](docs/adr/) - key architectural decisions
 - [Entrypoints](docs/entrypoints.md) - canonical build/publish/test entrypoints
 - [ROBOT Setup Guide](docs/ROBOT_SETUP.md) - tool setup and usage
 - Published ontology docs: <https://dfo-pacific-science.github.io/dfo-salmon-ontology/>
@@ -110,7 +110,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 ## Development Workflow
 
 - **Single source of truth**: edit and review `ontology/dfo-salmon.ttl` on a development branch; the draft file is only an idea bank and is not read by tests or canonical docs publishing.
-- **SPSR mapping source boundary**: canonical SPSR assessment/mapping artifacts live in `Br-Johnson/smn-data-gpt/assessments/spsr`; this repo's `work/` folder is an integration snapshot/working cache for ontology work (see `work/README.md`).
+- **SPSR mapping source boundary**: canonical SPSR assessment/mapping artifacts live in `Br-Johnson/smn-data-gpt/assessments/spsr`.
 - **Theme navigation**: tag every term with 1–3 `gcdfo:theme` values from `gcdfo:ThemeScheme` directly in the canonical file; `gcdfo:ThemeScheme` and its member theme concepts are excluded from the missing-theme check.
 - **Deprecated term-table extraction flow**: generated term tables and generated term-table SPARQL queries from `scripts/extract-term-tables.py` are local ad hoc artifacts only; they are not canonical docs artifacts and are not used for DSU/FADS sync.
 - **Docs publishing**: `make docs-refresh` regenerates `docs/gcdfo.{ttl,owl}` via ROBOT and `docs/gcdfo.jsonld` via `rdflib` (JSON-LD is a JSON-based RDF serialization) from `ontology/dfo-salmon.ttl`, then refreshes the SKOS sections inside `docs/index.html` (it also enforces OWL Classes appearing before the SKOS sections on the rendered page).
