@@ -187,6 +187,7 @@
     WIDOCO renders neither annotation for a class — a gap recorded in
     `docs/tech-debt.md` along with the standalone vocabulary page that would
     close it, designed in ADR-009 and deliberately not built here.
+- **The COSEWIC status list has its values.** `gcdfo:COSEWICStatusScheme` was published without an entry, and its top concept, `gcdfo:COSEWICStatusCategory`, did not exist. That concept and the seven categories are now declared: `gcdfo:COSEWICExtinct`, `COSEWICExtirpated`, `COSEWICEndangered`, `COSEWICThreatened`, `COSEWICSpecialConcern`, `COSEWICDataDeficient` and `COSEWICNotAtRisk`. The definitions are the text of COSEWIC, word for word, and the codes (X, XT, E, T, SC, DD, NAR) are in `skos:notation`. The names in `draft/dfo-salmon-draft.ttl` have no `COSEWIC` in them. They have it here, because the Species at Risk Act uses the words extirpated, endangered, threatened and special concern for legal statuses, and this ontology has another "data deficient", `gcdfo:IntegratedStatusDataDeficient`.
 - `gcdfo:PacificFisheryManagementAreaScheme`, a SKOS controlled vocabulary of the
   **48** Pacific fishery management areas, plus one `skos:Concept` per area
   (`gcdfo:PacificFisheryManagementArea1` … `gcdfo:PacificFisheryManagementArea142`).
