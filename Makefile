@@ -18,7 +18,7 @@ SMN_PIN ?= d2bf2f153212184744a36429e3778121fe561d9e
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
-.PHONY: help quality-check reason term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules prepare-import-catalog release-snapshot
+.PHONY: help quality-check reason term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
 
 # Default target
 help:
@@ -34,6 +34,7 @@ help:
 	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint)"
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
 	@echo "  published-modules  Check that every gcdfo: term a module uses is in a published file"
+	@echo "  version-header  Check that docs/gcdfo.ttl does not claim to be a release that it differs from"
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
 	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail on a parse error"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
@@ -199,6 +200,7 @@ ci:
 	@$(MAKE) quality-check
 	@$(MAKE) docs-refresh
 	@$(MAKE) published-modules
+	@$(MAKE) version-header
 	@echo "✅ CI bundle completed."
 
 # Every tracked path `make ci` regenerates. This is the single list of that
@@ -368,6 +370,10 @@ docs-refresh: docs-widoco docs-serializations docs-skos docs-postprocess
 # docs-refresh has just written: before that, a new module has no published file.
 published-modules:
 	@python3 scripts/verify_published_modules.py
+
+# Also after docs-refresh, because it compares docs/gcdfo.* with the release.
+version-header:
+	@python3 scripts/verify_version_header.py
 
 # Create an immutable snapshot of the current published artifacts under docs/releases/<version>/.
 #

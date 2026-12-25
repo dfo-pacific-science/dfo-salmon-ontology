@@ -1843,8 +1843,8 @@ dfo:EscapementMeasurement a owl:Class ;
 #### 6.7.2 Versioning
 
 **Ontology versioning:**
-- Use `owl:versionInfo` for version numbers
-- Use `owl:versionIRI` for version-specific IRIs
+- Use `owl:versionInfo` for version numbers; between releases it is the next version with `-dev`, for example `"0.0.10-dev"`
+- Use `owl:versionIRI` for version-specific IRIs; only a release has one
 - Use `owl:priorVersion` for the immediate previous version (previous version means the last published release)
 - Tag releases in GitHub
 - Maintain changelog
@@ -1854,6 +1854,7 @@ dfo:EscapementMeasurement a owl:Class ;
 1. Update `ontology/dfo-salmon.ttl` header fields: `dcterms:modified`, `owl:versionInfo`, `owl:versionIRI`, `owl:priorVersion`.
 2. Run `devenv shell make ci` (CI means automated checks on every push; it regenerates docs and must be committed).
 3. Run `devenv shell make release-snapshot VERSION=X.Y.Z` and commit `docs/releases/X.Y.Z/`.
+4. After the tag, open the next development version. `README.md`, "CI + Release Workflow", has the complete steps.
 
 **Example:**
 ```turtle

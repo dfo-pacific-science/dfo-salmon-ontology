@@ -14,7 +14,7 @@
 # incidental one. It runs inside `make test`, so a change that makes a
 # gate vacuous again fails CI instead of waiting for a reader to notice.
 #
-# Six checks. Each states what would retire it.
+# Seven checks. Each states what would retire it.
 #
 #   1. SHACL. scripts/shacl-validate.sh over tests/fixtures/shacl/
 #      invalid-survey-data.ttl must fail, must report every message that
@@ -46,6 +46,11 @@
 #      published file holds, and the module that has no file. It must not name
 #      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. Retires with that
 #      check.
+#   7. Version header. scripts/verify_version_header.py must reject each of
+#      three folders in tests/fixtures/version/ for its own reason: a file that
+#      changed after the release that it claims to be, a development version
+#      with a version IRI, and one that is not later than the last release.
+#      Retires with that check.
 
 set -euo pipefail
 
@@ -194,6 +199,23 @@ elif [ "$(grep '^ - ' "$published_log")" = " - unpublished-term.ttl: no publishe
 else
   fail "The published-modules check failed, but not on the two faults of the fixture alone (see $published_log)"
 fi
+
+# --------------------------------------------------- 7. Version header
+echo ""
+echo "── Version-header check vs $FIXTURES/version/"
+expect_version_failure() {
+  local log="$OUT_DIR/version-$1.log"
+  if "$PYTHON" scripts/verify_version_header.py "$FIXTURES/version/$1" > "$log" 2>&1; then
+    fail "The version-header check PASSED $1 (see $log)."
+  elif [ "$(grep -c '^ - ' "$log")" -eq 1 ] && grep -qF -- "$2" "$log"; then
+    echo "✅ Version-header check rejected $1: $2"
+  else
+    fail "The version-header check rejected $1, but not only because '$2' (see $log)"
+  fi
+}
+expect_version_failure changed-after-release "differs from release 0.0.2"
+expect_version_failure dev-with-version-iri "must have no owl:versionIRI"
+expect_version_failure dev-not-later "is not later than the last release"
 
 echo ""
 if [ "$failures" -gt 0 ]; then

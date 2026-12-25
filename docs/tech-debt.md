@@ -55,34 +55,6 @@ queries use is declared by `ontology/dfo-salmon.ttl` or its import closure,
 each competency query returns at least one row against the example data, and
 the runner fails on zero rows.
 
-### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
-
-**What**: `make release-snapshot` copies `docs/gcdfo.{ttl,owl,jsonld}` into
-`docs/releases/<version>/` once. Nothing re-checks the copy afterwards. A merge
-into the release branch after the snapshot is cut leaves the snapshot holding
-superseded bytes, and every gate stays green: CI's clean-tree check only
-verifies that `make ci` regenerates `docs/` reproducibly, and `make ci` does not
-write `docs/releases/` at all.
-
-**Impact**: caught on this release. `docs/releases/0.0.9/` was cut before PR #77
-merged, so it carried the pre-WSP "A group of fish…" `gcdfo:ConservationUnit`
-definition while `docs/gcdfo.ttl` carried "A group of wild salmon…". Publishing
-that would have frozen a known-superseded definition into an immutable release
-snapshot — the exact outcome the decision to land #77 before 0.0.9 was meant to
-prevent. Re-cut with `FORCE=1`; the diff was one line per serialization.
-
-**Why it is debt rather than a fixed bug**: the re-cut fixes this release. The
-next release branch that takes a merge after snapshotting has the same hole, and
-the failure is silent, so it will be found by inspection or not at all.
-
-**Intended fix path**: a CI check comparing each `docs/releases/<version>/` file
-against `docs/` **only when `<version>` equals the current `owl:versionInfo`** —
-older snapshots must keep diverging, that is what makes them snapshots. Cheap,
-and it fails exactly when a release branch has moved under its own snapshot.
-
-**Retires when**: a gate in `make ci` fails on a `docs/releases/<current
-version>/` file that does not match its `docs/` counterpart.
-
 ### 2026-08-16 — Term definitions are authored in four places, not derived
 
 **What**: a `gcdfo:` term definition string exists as four independently
@@ -204,6 +176,11 @@ someone re-doing the extraction by hand.
 **Retires when**: `curl -I https://w3id.org/gcdfo/salmon/modules/pfma-subarea-vocabulary` returns 303, and core imports the module or the maintainer decides that it never will.
 
 ## Resolved Technical Debt
+
+### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
+
+**Resolved Date**: 2026-12-24
+**Resolution**: `make version-header`, in `make ci`, fails when `docs/gcdfo.{ttl,owl,jsonld}` have the version of a release and are not the same bytes as `docs/releases/<version>/`. It covers both cases: a merge into a release branch after the snapshot was made, and a merge to `main` after the release. The second had happened: from release 0.0.9 to 2026-12-24 the published file said 0.0.9 and was not 0.0.9.
 
 ### 2026-08-25 — The published HTML does not say where the Subarea values are
 

@@ -99,7 +99,7 @@ class OntologyMetadata:
     created: str
     modified: str
     version_info: str
-    version_iri: str
+    version_iri: str  # empty between releases
     code_repository: str
 
 
@@ -110,7 +110,7 @@ def extract_ontology_metadata() -> OntologyMetadata:
     version_match = VERSION_INFO_RE.search(text)
     version_iri_match = VERSION_IRI_RE.search(text)
     code_repo_match = CODE_REPO_RE.search(text)
-    if not (created_match and modified_match and version_match and version_iri_match and code_repo_match):
+    if not (created_match and modified_match and version_match and code_repo_match):
         raise RuntimeError(
             "Could not extract required metadata (dates/version/code repository) from ontology header"
         )
@@ -118,7 +118,7 @@ def extract_ontology_metadata() -> OntologyMetadata:
         created=created_match.group(1),
         modified=modified_match.group(1),
         version_info=version_match.group(1),
-        version_iri=version_iri_match.group(1),
+        version_iri=version_iri_match.group(1) if version_iri_match else "",
         code_repository=code_repo_match.group(1),
     )
 
@@ -134,10 +134,11 @@ def update_index_metadata(metadata: OntologyMetadata) -> None:
     # Normalize them so the regex-based replacements work and the output is valid HTML.
     content = content.replace('\\"', '"')
 
-    # Release / modified dates.
+    # Release / modified dates. Between releases the page must not say "Release".
+    kind = "Release" if metadata.version_iri else "Development version"
     content, release_subs = re.subn(
-        r"(<h2>Release:\s*)(\d{4}-\d{2}-\d{2})(</h2>)",
-        rf"\g<1>{metadata.modified}\g<3>",
+        r"<h2>(?:Release|Development version):\s*\d{4}-\d{2}-\d{2}</h2>",
+        f"<h2>{kind}: {metadata.modified}</h2>",
         content,
         count=1,
     )
@@ -160,15 +161,20 @@ def update_index_metadata(metadata: OntologyMetadata) -> None:
     if revision_subs == 0:
         raise RuntimeError("Could not update Revision in docs/index.html")
 
-    # This version link: keep it aligned with owl:versionIRI.
-    content, this_version_subs = re.subn(
-        r"(<dt>This version:</dt>\s*<dd><a href=\")([^\"]+)(\">)([^<]*)(</a></dd>)",
-        rf"\g<1>{html.escape(metadata.version_iri)}\g<3>{html.escape(metadata.version_iri)}\g<5>",
-        content,
-        count=1,
-    )
-    if this_version_subs == 0:
-        raise RuntimeError("Could not update This version link in docs/index.html")
+    # This version link: keep it aligned with owl:versionIRI. Between releases there is none,
+    # so remove a link from an earlier build, and say that the previous version is the release.
+    if metadata.version_iri:
+        content, this_version_subs = re.subn(
+            r"(<dt>This version:</dt>\s*<dd><a href=\")([^\"]+)(\">)([^<]*)(</a></dd>)",
+            rf"\g<1>{html.escape(metadata.version_iri)}\g<3>{html.escape(metadata.version_iri)}\g<5>",
+            content,
+            count=1,
+        )
+        if this_version_subs == 0:
+            raise RuntimeError("Could not update This version link in docs/index.html")
+    else:
+        content = re.sub(r"<dt>This version:</dt>\s*<dd>.*?</dd>\n?", "", content, count=1)
+        content = content.replace("<dt>Previous version:</dt>", "<dt>Last release:</dt>", 1)
 
     # Latest version link: point at the stable w3id IRI (insert if missing).
     content, latest_version_subs = re.subn(
@@ -179,7 +185,7 @@ def update_index_metadata(metadata: OntologyMetadata) -> None:
     )
     if latest_version_subs == 0:
         content, insert_subs = re.subn(
-            r"(<dt>This version:</dt>\s*<dd><a href=\"[^\"]+\">[^<]*</a></dd>)",
+            r"(<dt>Modified on:[^<]*</dt>(?:\s*<dt>This version:</dt>\s*<dd><a href=\"[^\"]+\">[^<]*</a></dd>)?)",
             rf'\g<1>\n<dt>Latest version:</dt>\n<dd><a href="{DOCS_LATEST_URL}">{DOCS_LATEST_URL}</a></dd>',
             content,
             count=1,
