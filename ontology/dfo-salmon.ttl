@@ -505,7 +505,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:altLabel "Stock Status Zone Scheme"@en ;
   skos:hasTopConcept gcdfo:WSPBiologicalStatusZone ;
   skos:definition "Legacy alias scheme for stock status zones. Use :WSPBiologicalStatusZoneScheme as the canonical scheme for Red/Amber/Green Wild Salmon Policy biological status zones."@en ;
-  skos:exactMatch :WSPBiologicalStatusZoneScheme ;
+  skos:note "Deprecated. For the status zones of the Wild Salmon Policy (Red, Amber, Green), use gcdfo:WSPBiologicalStatusZoneScheme. In releases 0.0.2 and 0.0.999 this list was for the status zones of the Precautionary Approach, which is another policy, and no term replaces it for those zones. Find out which zones old data uses before you change it."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso gcdfo:WSPBiologicalStatusZoneScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:FisheriesManagementTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
