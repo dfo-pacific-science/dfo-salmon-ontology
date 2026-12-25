@@ -104,8 +104,8 @@ quality-check: prepare-import-catalog
 	@echo "🔍 Running ROBOT quality check..."
 	@ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/robot-quality-check.sh
 
-# OWL reasoning. These targets write inferred files. They are not a check: no
-# axiom in core or smn can clash, so the reasoner reports no error on any input.
+# OWL reasoning. These targets write inferred files. They are not a check: core
+# and smn declare nothing disjoint, so a reasoner passes the usual mistakes.
 reason: prepare-import-catalog
 	@echo "🧠 Running OWL reasoner (ELK)..."
 	@mkdir -p release/artifacts
