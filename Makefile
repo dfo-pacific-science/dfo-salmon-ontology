@@ -15,7 +15,7 @@ SMN_FLAT_TTL ?= ../salmon-domain-ontology/salmon-domain-ontology.ttl
 # Pinned to an smn RELEASE, not an intermediate commit: a downstream that
 # resolves this closure must be able to point at a tagged, immutable artifact.
 SMN_PIN ?= d2bf2f153212184744a36429e3778121fe561d9e
-# The published smn file. verify-mappings always reads this one, because a sibling
+# The smn release file. verify-mappings always reads this one, because a sibling
 # checkout can hold terms that no smn release has.
 SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl
 ROBOT_CATALOG := release/tmp/robot-catalog.xml

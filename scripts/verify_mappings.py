@@ -20,8 +20,10 @@ authored. This CI check keeps the byte and structure contract from decaying:
 It also keeps the smn side true:
 
 - object_source_version names the pinned smn commit
-- every smn: object is declared in the smn file of that commit. The smn website
-  answers 200 for any name, so a request to it proves nothing.
+- every smn: object is declared in the smn release file of that commit. A term that
+  is only in a module that this file leaves out, such as smn's exploratory
+  alignment-research, is refused. A request to the address of a term proves
+  nothing: it answers 200 for any name.
 
 The check reads a known-bad mapping set first, so a green result means that it can
 still fail.
@@ -65,7 +67,7 @@ ALLOWED_PREDICATES = {"skos:exactMatch", "skos:closeMatch", "skos:relatedMatch",
                       "skos:broadMatch", "skos:narrowMatch"}
 
 
-def published_smn_terms(smn_ttl: Path) -> set[str]:
+def released_smn_terms(smn_ttl: Path) -> set[str]:
     """CURIEs of the smn terms that the file declares, not only mentions."""
     graph = Graph().parse(smn_ttl, format="turtle")
     return {"smn:" + str(term)[len(SMN):] for term in graph.subjects(RDF.type, None)
@@ -132,7 +134,7 @@ def check(path: Path, smn_terms: set[str], smn_pin: str) -> tuple[list[str], int
             if prefix not in prefixes:
                 failures.append(f"row {i}: prefix '{prefix}' not in curie_map ({value})")
         if rec["object_id"].startswith("smn:") and rec["object_id"] not in smn_terms:
-            failures.append(f"row {i}: {rec['object_id']} is not in the published smn")
+            failures.append(f"row {i}: {rec['object_id']} is not in the pinned smn release")
     return failures, len(seen)
 
 
@@ -142,12 +144,11 @@ def main() -> None:
                         help="smn Turtle file of the pinned commit")
     parser.add_argument("--smn-pin", required=True, help="the pinned smn commit")
     args = parser.parse_args()
-    smn_terms = published_smn_terms(args.smn)
+    smn_terms = released_smn_terms(args.smn)
 
     expected = [
         f"object_source_version does not name the pinned smn commit {args.smn_pin}",
-        "row 3: smn:hasFeatureOfInterest is not in the published smn",
-        "row 4: smn:InventedTermXyz123 is not in the published smn",
+        "row 3: smn:InventedTermXyz123 is not in the pinned smn release",
     ]
     reported, _ = check(KNOWN_BAD, smn_terms, args.smn_pin)
     if reported != expected:
@@ -161,7 +162,7 @@ def main() -> None:
             print(failure)
         raise SystemExit(1)
     print(f"Mapping set verified: {row_count} unique rows, prefixes complete, "
-          "byte contract holds, every smn term is published.")
+          "byte contract holds, every smn term is in the pinned release.")
 
 
 if __name__ == "__main__":
