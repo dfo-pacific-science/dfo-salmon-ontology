@@ -11,6 +11,7 @@
 ## [Unreleased]
 
 ### Fixed
+- **"Abundance data type" has its own address on the web page again.** A comment stands directly above `gcdfo:AbundanceDataType` in `ontology/dfo-salmon.ttl`, and `scripts/generate_skos_section.py` took the first word of the comment for the name of the term. The page gave the term the address `####` in place of `#AbundanceDataType`. The script now skips comment lines.
 - **`make quality-check` now also finds clashes with smn.** ROBOT reports on one file without its imports, so a second definition for an smn term, or a label that smn uses for another term, passed. The target now runs the same report a second time, on a file that holds this ontology and the smn release in `SMN_PIN`. It fails if smn is not in that file, and `make validation-selftest` proves that it can fail.
 - **The copies of smn terms in this ontology cannot drift from smn unseen.** `ontology/dfo-salmon.ttl` repeats 38 smn terms. `make repeated-smn-terms`, in `make test`, fails if a kind, definition, parent, domain, range, inverse, `skos:broader` or `skos:inScheme` of one of them is not in the smn file that the build uses. Labels, themes, comments and notes are not compared.
 - **A build no longer uses a neighbouring smn checkout without asking.** If `../salmon-domain-ontology/` existed, every target read that file and not the smn release in `SMN_PIN`, so a local result, or a generated file, could differ from CI. `SMN_FLAT_TTL` is now empty by default. Set it to the path of an smn file to build against that file; the build then prints a warning.
