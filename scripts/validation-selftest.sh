@@ -267,8 +267,19 @@ fi
 # ------------------------------------------------ 6. Published modules
 echo ""
 echo "── Published-modules check vs $FIXTURES/modules/"
+# Both runs read a page made here, with an entry for each term of docs/gcdfo.ttl.
+# docs/index.html can be behind docs/gcdfo.ttl after a merge, and "make ci" runs
+# this script before it makes the page again.
+full_page="$OUT_DIR/page-with-all-terms.html"
+"$PYTHON" - > "$full_page" <<'PY'
+from rdflib import RDF, Graph
+base = "https://w3id.org/gcdfo/salmon#"
+for term in sorted({str(s) for s in Graph().parse("docs/gcdfo.ttl", format="turtle").subjects(RDF.type, None)}):
+    if term.startswith(base):
+        print(f'<div id="{term[len(base):]}"></div>')
+PY
 published_log="$OUT_DIR/published-modules.log"
-if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/modules" > "$published_log" 2>&1; then
+if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/modules" "$full_page" > "$published_log" 2>&1; then
   fail "The published-modules check PASSED its broken fixture (see $published_log)."
 elif [ "$(grep '^ - ' "$published_log")" = " - unpublished-term.ttl: no published file docs/modules/unpublished-term.ttl
  - unpublished-term.ttl: in no published file: gcdfo:FixtureUnpublishedConcept" ]; then
@@ -279,7 +290,7 @@ fi
 
 page="$OUT_DIR/page-without-theme.html"
 page_log="$OUT_DIR/page-without-theme.log"
-sed 's/ id="theme"/ id="taken-out"/' docs/index.html > "$page"
+sed 's/ id="theme"/ id="taken-out"/' "$full_page" > "$page"
 if "$PYTHON" scripts/verify_published_modules.py ontology/modules "$page" > "$page_log" 2>&1; then
   fail "The published-modules check PASSED a web page with no entry for gcdfo:theme (see $page_log)."
 elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme" ]; then
