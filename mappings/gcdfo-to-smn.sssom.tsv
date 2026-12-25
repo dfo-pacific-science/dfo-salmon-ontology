@@ -11,7 +11,7 @@
 # subject_source_version: "0.0.8+s9-step3 (release 0.0.8 commit c7a5425 plus the 2026-08-13 boundary cleanup)"
 # object_source: "https://w3id.org/smn"
 # object_source_version: "0.0.5 (release tag; commit d2bf2f153212184744a36429e3778121fe561d9e)"
-# mapping_date: "2026-12-24"
+# mapping_date: "2026-12-25"
 # sssom_version: "1.1"
 # see_also: "https://github.com/salmon-data-mobilization/metasalmon/blob/main/knowledge/plans/2026-08-12-ontology-alignment-pass.md"
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_date	comment
@@ -46,3 +46,11 @@ gcdfo:CatchYear	Catch year	skos:closeMatch	smn:CatchYearBasis	Catch year basis	s
 gcdfo:CatchYear	Catch year	skos:relatedMatch	smn:catchYear	catch year (datatype property)	semapv:ManualMappingCuration	2026-08-13	Cross-category link: the gcdfo concept informed smn's row-varying coordinate property; see smn CONVENTIONS section 12.
 gcdfo:EnumerationMethod	Enumeration Method	skos:exactMatch	smn:EnumerationMethod	Enumeration method	semapv:ManualMappingCuration	2026-10-23	smn migrated the definition verbatim from gcdfo release 0.0.2; the gcdfo concept is declared again since 2026-10-23 (ADR-010).
 gcdfo:EscapementMeasurement	Escapement measurement	skos:exactMatch	smn:EscapementEstimate	Escapement estimate	semapv:ManualMappingCuration	2026-08-13	Same migrated term; smn renamed it 2026-08-13 because the class is an IAO measurement datum, not an activity (smn finding F6).
+gcdfo:ExploitationRate	obsolete Exploitation rate	skos:closeMatch	smn:ExploitationRate	Exploitation rate	semapv:ManualMappingCuration	2026-12-25	gcdfo counts the fish that die from fishing in one year; smn counts the fish that fishing removes over any defined period. The gcdfo class was also a target or limit, and the smn class is a measured value.
+gcdfo:IndicatorRiver	obsolete Indicator river	skos:closeMatch	smn:IndicatorRiver	Indicator river	semapv:ManualMappingCuration	2026-12-25	Both name a stream whose counts are reliable enough to stand for nearby streams, from the same glossary; smn reworded and shortened the definition.
+gcdfo:LimitReferencePoint	obsolete Limit reference point	skos:closeMatch	smn:LimitReferencePoint	Limit reference point	semapv:ManualMappingCuration	2026-12-25	Both name the DFO limit reference point, but the gcdfo text describes serious harm and the Canadian rebuilding rule, and the smn text defines the point itself.
+gcdfo:MetricBenchmark	obsolete Metric benchmark	skos:closeMatch	smn:MetricBenchmark	Metric benchmark	semapv:ManualMappingCuration	2026-12-25	smn is a little wider: status categories, where gcdfo says status zones and gives the limit reference point as an example.
+gcdfo:ReferencePoint	obsolete Reference point	skos:closeMatch	smn:ReferencePoint	Reference point	semapv:ManualMappingCuration	2026-12-25	Both are a target or a limit; smn adds that it guides management actions.
+gcdfo:Stock	obsolete Stock	skos:closeMatch	smn:Stock	Stock	semapv:ManualMappingCuration	2026-12-25	smn is wider: gcdfo asks for a biologically meaningful unit and smn does not. The gcdfo class was a group of organisms, and the smn class is a reporting or management stratum.
+gcdfo:SurveyEvent	obsolete Survey event	skos:closeMatch	smn:SurveyEvent	Survey event	semapv:ManualMappingCuration	2026-12-25	The smn wording is wider: any fish population and management decisions in general, where gcdfo names key fish stocks and fishery policies.
+gcdfo:TargetOrLimitRateOrAbundance	obsolete Target or limit rate or abundance	skos:closeMatch	smn:TargetOrLimitRateOrAbundance	Target or limit rate or abundance	semapv:ManualMappingCuration	2026-12-25	gcdfo gives reference points as an example; DFO removed them from the definition in February 2026 (dfo-salmon-ontology issue 28) and smn has the shorter text. For a reference point, use smn:ReferencePoint.

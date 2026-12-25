@@ -2513,6 +2513,8 @@ gcdfo:IntegratedStatusFiveCategoryAlias a skos:Concept ;
   skos:broader gcdfo:WSPOutputVariable ;
   skos:exactMatch gcdfo:IntegratedStatusRaw ;
   owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy gcdfo:IntegratedStatusRaw ;
+  skos:note "Deprecated. Use gcdfo:IntegratedStatusRaw, which has the same meaning."@en ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved_VariableDescriptions.csv> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -2527,7 +2529,10 @@ gcdfo:IntegratedStatusThreeCategory a skos:Concept ;
   gcdfo:iadoptEntity gcdfo:ConservationUnit ;
   gcdfo:iadoptProperty gcdfo:IntegratedStatusOutcome ;
   gcdfo:iadoptConstraint gcdfo:WildSalmonPolicy ;
+  skos:closeMatch gcdfo:IntegratedStatusCollapsedCode ;
   owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso gcdfo:IntegratedStatusCollapsedCode ;
+  skos:note "Deprecated. For new data, use gcdfo:IntegratedStatusCollapsedCode, which gives the same five outcomes as short codes."@en ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -2543,6 +2548,7 @@ gcdfo:IntegratedStatusBinary a skos:Concept ;
   gcdfo:iadoptProperty gcdfo:IntegratedStatusOutcome ;
   gcdfo:iadoptConstraint gcdfo:WildSalmonPolicy ;
   owl:deprecated "true"^^xsd:boolean ;
+  skos:note "Deprecated. No term replaces this one."@en ;
   dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -3860,9 +3866,9 @@ gcdfo:StockAssessment a owl:Class ;
   rdfs:label "obsolete Stock assessment"@en ;
   iao:0000115 "The scientific process of analyzing data to estimate the abundance and productivity of fish stocks in the past, present, and future. It is the backbone of successful science-based fisheries management"@en ;
   iao:0000119 "Fisheries and Oceans Canada. (2024). Introduction to Stock Assessment. Available at https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/module-1/09-eng.html"@en ;
-  rdfs:comment "Deprecated. For new data, use smn:StockAssessment, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  rdfs:comment "Deprecated. Use smn:StockAssessment, which has the same meaning."@en ;
   owl:deprecated "true"^^xsd:boolean ;
-  rdfs:seeAlso smn:StockAssessment ;
+  dcterms:isReplacedBy smn:StockAssessment ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
