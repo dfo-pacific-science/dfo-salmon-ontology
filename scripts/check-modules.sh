@@ -18,7 +18,7 @@
 #   * a VOCABULARY MODULE enumerates the members of one SKOS concept scheme, so
 #     declaring individuals is its entire job.
 #
-# Seven checks per module, each of which states what would retire it:
+# Eight checks per module, each of which states what would retire it:
 #
 #   A1. Minted schema terms — the merge must not declare any gcdfo:/smn: class
 #       or property that the core closure does not already declare. This is the
@@ -57,6 +57,9 @@
 #       longer sees one. It reads the module file and not the merge, because
 #       core itself names them. It has to report a known-bad module correctly
 #       first. Retires if retired terms leave core again.
+#   G.  Labels and definitions in the merged closure, using the same query `make
+#       alpha-lint` runs over core, for the same reason as D. Retires if a term may
+#       have no label or no definition.
 
 set -euo pipefail
 
@@ -287,6 +290,20 @@ for module in "${modules[@]}"; do
     failures=$((failures + 1))
   else
     echo "✅ Retired terms: none in use"
+  fi
+
+  # G. Labels and definitions.
+  bare="$OUT_DIR/$name-missing-label-or-definition.tsv"
+  java -jar "$ROBOT_JAR" query \
+    --input "$merged" \
+    --query scripts/sparql/missing-label-or-definition.rq "$bare"
+
+  if [ -s "$bare" ]; then
+    echo "❌ Labels and definitions: the merged closure has gcdfo: terms with no label or no definition (see $bare)"
+    tail -n +2 "$bare" | head -n 20 | sed 's/^/     /'
+    failures=$((failures + 1))
+  else
+    echo "✅ Labels and definitions: every gcdfo: term has both"
   fi
 done
 

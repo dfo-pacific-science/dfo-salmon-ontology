@@ -70,11 +70,12 @@
 #      something. scripts/sparql/missing-label-or-definition.rq must report the
 #      two gcdfo:Lint* terms of lint-violations.ttl that miss one of the two, and
 #      not the complete one. scripts/sparql/theme-coverage.rq must report exactly
-#      three of the eight terms of tests/fixtures/robot/theme-violations.ttl.
+#      three of the nine terms of tests/fixtures/robot/theme-violations.ttl.
 #      Retires with the queries.
 #  10. Modules. scripts/check-modules.sh over tests/fixtures/check-modules/ must
-#      find exactly the two faults of its module: a class that core and smn do
-#      not declare, and a pair with two match strengths. Retires with that check.
+#      find exactly the three faults of its module: a class that core and smn do
+#      not declare, a pair with two match strengths, and a concept with no
+#      definition. Retires with that check.
 
 set -euo pipefail
 
@@ -384,11 +385,13 @@ if MODULE_DIR="$FIXTURES/check-modules" OUT_DIR="$OUT_DIR/check-modules" ROBOT_J
 elif [ "$(grep '^❌\|^     <' "$modules_log" | sed 's/ (see .*//')" = '❌ Minted schema terms: the merge declares gcdfo:/smn: classes or properties core does not
      <https://w3id.org/smn/NoSuchStratum>
 ❌ Mapping-strength conflicts in the merged closure
-     <https://w3id.org/gcdfo/salmon#AmberZone>	<http://www.w3.org/2004/02/skos/core#closeMatch>	<http://www.w3.org/2004/02/skos/core#exactMatch>	<https://example.org/two-faults#Amber>
-❌ Module checks found 2 problem(s).' ]; then
-  echo "✅ Module checks rejected the broken module, for its undeclared class and its two match strengths only"
+     <https://w3id.org/gcdfo/salmon#AmberZone>	<http://www.w3.org/2004/02/skos/core#closeMatch>	<http://www.w3.org/2004/02/skos/core#exactMatch>	<https://example.org/three-faults#Amber>
+❌ Labels and definitions: the merged closure has gcdfo: terms with no label or no definition
+     <https://w3id.org/gcdfo/salmon#NoDefinition>	"definition"
+❌ Module checks found 3 problem(s).' ]; then
+  echo "✅ Module checks rejected the broken module, for its undeclared class, its two match strengths and its missing definition only"
 else
-  fail "The module checks failed the broken module, but not for its two faults alone (see $modules_log)"
+  fail "The module checks failed the broken module, but not for its three faults alone (see $modules_log)"
 fi
 
 echo ""
