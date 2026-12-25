@@ -51,10 +51,11 @@
 #      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. Retires with that
 #      check.
 #   7. Version header. scripts/verify_version_header.py must reject each of
-#      four folders in tests/fixtures/version/ for its own reason: a file that
+#      five folders in tests/fixtures/version/ for its own reason: a file that
 #      changed after the release that it claims to be, a release that has no
-#      snapshot, a development version with a version IRI, and one that is not
-#      later than the last release.
+#      snapshot, a development version with a version IRI, one that is not higher
+#      than the last release, and one that is higher than the last release but not
+#      higher than 0.0.999.
 #      Retires with that check.
 
 set -euo pipefail
@@ -263,7 +264,8 @@ expect_version_failure() {
 expect_version_failure changed-after-release "differs from release 0.0.2"
 expect_version_failure release-without-snapshot "has no docs/releases/0.0.3/"
 expect_version_failure dev-with-version-iri "must have no owl:versionIRI"
-expect_version_failure dev-not-later "is not later than the last release"
+expect_version_failure dev-not-later "is not higher than 0.0.2"
+expect_version_failure dev-below-0.0.999 "is not higher than 0.0.999"
 
 echo ""
 if [ "$failures" -gt 0 ]; then

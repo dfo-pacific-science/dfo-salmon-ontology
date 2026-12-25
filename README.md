@@ -2,7 +2,7 @@
 
 **Namespace:** `https://w3id.org/gcdfo/salmon#` (prefix: `gcdfo:`)  
 **License:** CC-BY 4.0  
-**Status:** last release 0.0.9 (pre-1.0); `main`, which the website serves, is the development version 0.0.10-dev
+**Status:** last release 0.0.9 (pre-1.0); `main`, which the website serves, is the development version 0.1.0-dev
 
 This README is the **technical runbook** for maintaining, building, and publishing the DFO-specific ontology repo.
 
@@ -155,11 +155,11 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
    git push origin X.Y.Z
    gh release create X.Y.Z --prerelease --title "X.Y.Z — <summary>" --notes-file <changelog-entry.md>
    ```
-7. Open the next development version in its own commit: set `owl:versionInfo` to the next version with `-dev` (after `0.0.10`, `"0.0.11-dev"`), set `owl:priorVersion` to the version IRI of the release, set `dcterms:modified` to the date, and remove `owl:versionIRI`. Until then, `make version-header` fails on the first change to `docs/gcdfo.*` after the release.
+7. Open the next development version in its own commit: set `owl:versionInfo` to the next version with `-dev` (after `0.1.0`, `"0.1.1-dev"`), set `owl:priorVersion` to the version IRI of the release, set `dcterms:modified` to the date, and remove `owl:versionIRI`. Until then, `make version-header` fails on the first change to `docs/gcdfo.*` after the release.
 
 **Between releases:** GitHub Pages serves `docs/` from `main`, so `docs/gcdfo.ttl` changes with each merge. It therefore says `X.Y.Z-dev`, where `X.Y.Z` is the next release, and has no `owl:versionIRI`, because a version IRI names an immutable release. `make version-header`, in `make ci`, checks this. It also fails if a file that says `X.Y.Z` has no `docs/releases/X.Y.Z/` or differs from it. No check looks at `dcterms:modified`: between releases it is the day when the development version was opened, and `CHANGELOG.md` has the later changes. Cite a release, not a development version.
 
-**Versioning:** the version line is strictly increasing: `0.0.7 → 0.0.8 → 0.0.9 → …`. The `0.0.999` entry in `CHANGELOG.md` and the `docs/releases/0.0.999/` snapshot are a **documented anomaly** from an abandoned pre-1.0 "beta" numbering experiment; the sequence does not need to exceed it and `0.0.99x` numbering must not be re-adopted.
+**Versioning:** each new version is higher than every version in `docs/releases/`: `0.0.7 → 0.0.8 → 0.0.9 → 0.1.0 → …`. `make version-header` checks this. The `docs/releases/0.0.999/` snapshot of 30 January 2026 is older than `0.0.8`, although its number is higher. It comes from an abandoned pre-1.0 "beta" numbering, and it stays published because an address of a release never goes away. The release after `0.0.9` is therefore `0.1.0` and not `0.0.10`: a program that sorts the numbers would take `0.0.999` as newer than `0.0.10`. The `owl:priorVersion` of `0.1.0` is `0.0.9`. Do not use `0.0.99x` numbers again.
 
 **W3ID redirects:** You do **not** need a new W3ID PR for each release unless the hosting base URL changes; the existing redirect rules already handle `X.Y.Z` versions.
 

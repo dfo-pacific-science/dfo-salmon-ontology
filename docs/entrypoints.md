@@ -103,8 +103,8 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 6. After merge: annotated bare tag `X.Y.Z` on the merge commit, then `gh release create X.Y.Z --prerelease` with the changelog entry as the body
 7. Open the next development version: `owl:versionInfo "X.Y.Z-dev"`, `owl:priorVersion` the release, `dcterms:modified` the date, no `owl:versionIRI`
 
-Version numbers are strictly increasing (`0.0.8 → 0.0.9 → …`). `0.0.999` is a
-documented anomaly from an abandoned beta scheme, not a version to exceed.
+Each new version is higher than every version in `docs/releases/` (`0.0.8 → 0.0.9 → 0.1.0 → …`).
+That includes `0.0.999`, an old release from an abandoned beta numbering.
 See `README.md` § CI + Release Workflow for the full command sequence.
 
 ## Canonical vs Non-canonical Output Paths

@@ -41,7 +41,7 @@ This file is **repo-specific** guidance for using WIDOCO here. Upstream/referenc
 4. Commit and push the updated artifacts under `docs/` (including `docs/releases/X.Y.Z/`).
 5. Promote `CHANGELOG.md` `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`.
 6. After the release PR merges, create an **annotated** Git tag (a tag is a Git label for a specific commit) named `X.Y.Z` — bare, no `v` prefix — on the merge commit, then publish a GitHub Release with `--prerelease` whose body is that changelog entry.
-7. Open the next development version in its own commit: set `owl:versionInfo` to the next version with `-dev` (after `0.0.10`, `"0.0.11-dev"`), set `owl:priorVersion` to the version IRI of the release, set `dcterms:modified` to the date, and remove `owl:versionIRI`. Until then, `make version-header` fails on the first change to `docs/gcdfo.*` after the release.
+7. Open the next development version in its own commit: set `owl:versionInfo` to the next version with `-dev` (after `0.1.0`, `"0.1.1-dev"`), set `owl:priorVersion` to the version IRI of the release, set `dcterms:modified` to the date, and remove `owl:versionIRI`. Until then, `make version-header` fails on the first change to `docs/gcdfo.*` after the release.
 
 **Manual vs automated:** These release steps are manual (manual means you must run them yourself); CI (pull requests to `main` + pushes to `main`) does **not** create release snapshots or tags.
 

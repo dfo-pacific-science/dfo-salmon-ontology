@@ -401,7 +401,7 @@ def main() -> int:
     build = read(SOURCE, *sorted(MODULES.glob("*.ttl")))
     current = published_terms(build)
     smn = read(smn_file(args.catalog))
-    # A development version such as 0.0.10-dev names the release 0.0.10.
+    # A development version such as 0.1.0-dev names the release 0.1.0.
     version = VERSION.match(str(main_file.value(ONTOLOGY, OWL.versionInfo)))
     coming = version.group() if version and version.group() not in releases else None
 

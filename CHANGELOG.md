@@ -1,17 +1,17 @@
 # DFO Salmon Ontology - Changelog
 
 > **Version-numbering note.** The sequence is `0.0.1 → 0.0.2 → … → 0.0.7 →
-> 0.0.8 → 0.0.9`. The `[0.0.999]` entry dated 2026-01-30 is a **documented
-> anomaly**, not a predecessor of 0.0.8: it recorded a short-lived pre-1.0
-> "beta" numbering experiment that was abandoned when 0.0.7/0.0.8 resumed the
-> ordinary sequence. It is kept for the historical record (and because
-> `docs/releases/0.0.999/` is published) but the version line does **not** need
-> to exceed it. Do not re-adopt `0.0.99x` numbering.
+> 0.0.8 → 0.0.9 → 0.1.0`. The `[0.0.999]` entry dated 2026-01-30 is a
+> **documented anomaly**, not a predecessor of 0.0.8: it recorded a short-lived
+> pre-1.0 "beta" numbering experiment that was abandoned when 0.0.7/0.0.8 resumed
+> the ordinary sequence. `docs/releases/0.0.999/` stays published. A program that
+> sorts version numbers would take it as newer than 0.0.10, so the release after
+> 0.0.9 is **0.1.0**. Do not re-adopt `0.0.99x` numbering.
 
 ## [Unreleased]
 
 ### Fixed
-- **The file on `main` no longer says that it is release 0.0.9.** GitHub Pages serves `docs/gcdfo.ttl` from `main`, and it had changed a lot since 0.0.9 with the same version. Between releases `owl:versionInfo` is now the next version with `-dev`, today `0.0.10-dev`, there is no `owl:versionIRI`, and `owl:priorVersion` is the last release. The web page says "Development version", and its list of changes compares with 0.0.9. Release 0.0.9 itself does not change. `make version-header`, in `make ci`, fails if a published file has the version of a release that it differs from, or of a release that `docs/releases/` does not have. The release steps in `README.md` now make the snapshot before the last `make ci`, and have a new last step: open the next development version.
+- **The file on `main` no longer says that it is release 0.0.9.** GitHub Pages serves `docs/gcdfo.ttl` from `main`, and it had changed a lot since 0.0.9 with the same version. Between releases `owl:versionInfo` is now the next version with `-dev`, today `0.1.0-dev`, there is no `owl:versionIRI`, and `owl:priorVersion` is the last release. The web page says "Development version", and its list of changes compares with 0.0.9. Release 0.0.9 itself does not change. `make version-header`, in `make ci`, fails if a published file has the version of a release that it differs from, or of a release that `docs/releases/` does not have. It also fails if a new version is not higher than every version in `docs/releases/`, also 0.0.999. The release steps in `README.md` now make the snapshot before the last `make ci`, and have a new last step: open the next development version.
 - **The 604 fishery subareas, and the other modules, are now on the website.** `make docs-refresh` copies each file in `ontology/modules/` to `docs/modules/<name>.ttl`, where `<name>` is the last part of its ontology IRI, and writes `docs/modules/pfma-subarea-vocabulary.html`, which lists the subareas under their areas. A browser that opens `https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea12-14` now arrives at that subarea; before, it got a page that did not mention it. `gcdfo:PacificFisheryManagementSubarea` links to the published file instead of to GitHub. The core ontology, its serializations and the WebVOWL diagram stay without the 604 concepts (ADR-009). The addresses `https://w3id.org/gcdfo/salmon/modules/<name>` still need the W3ID rule in `docs/context/w3id.md`. `make published-modules`, in `make ci`, fails if a module uses a `gcdfo:` term that no published file holds.
 - **The shapes, the example data and the competency questions now use terms that exist.** They named classes and properties that the ontology does not declare, so the SHACL rules matched only the repository's own example and all three questions found nothing. This entry adds, changes or removes no term.
   - The shapes and the example data use `smn:EscapementSurveyEvent`, which replaced `gcdfo:EscapementSurveyEvent` on 2026-08-13. The questions use the members of `gcdfo:WSPBiologicalStatusZoneScheme`, `smn:SurveyEvent` and its subclasses, `gcdfo:StockManagementUnit` and `gcdfo:hasConservationUnit`. They now return 3, 5 and 1 rows, and a question that finds nothing fails.

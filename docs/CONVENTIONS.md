@@ -1850,7 +1850,7 @@ dfo:EscapementMeasurement a owl:Class ;
 #### 6.7.2 Versioning
 
 **Ontology versioning:**
-- Use `owl:versionInfo` for version numbers; between releases it is the next version with `-dev`, for example `"0.0.10-dev"`
+- Use `owl:versionInfo` for version numbers; between releases it is the next version with `-dev`, for example `"0.1.0-dev"`
 - Use `owl:versionIRI` for version-specific IRIs; only a release has one
 - Use `owl:priorVersion` for the immediate previous version (previous version means the last published release)
 - Tag releases in GitHub
