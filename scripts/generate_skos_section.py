@@ -361,8 +361,13 @@ def build_section(
 
     ordered_schemes = sorted(
         ((sid, info) for sid, info in schemes.items()),
-        key=lambda item: item[1]["label"].lower(),
+        key=lambda item: (item[1]["label"].lower(), bool(item[1]["notice"])),
     )
+    # A retired scheme can have the same label as the one that replaces it.
+    anchors: Dict[str, str] = {}
+    for scheme_id, info in ordered_schemes:
+        anchor = "scheme-" + slugify(info["label"])
+        anchors[scheme_id] = f"{anchor}-{scheme_id.strip(':').lower()}" if anchor in anchors.values() else anchor
 
     scheme_count = len(ordered_schemes)
     scheme_word = "scheme" if scheme_count == 1 else "schemes"
@@ -380,7 +385,7 @@ def build_section(
     ]
     nav_items = []
     for scheme_id, info in ordered_schemes:
-        anchor = "scheme-" + slugify(info["label"])
+        anchor = anchors[scheme_id]
         retired = " (deprecated)" if info["notice"] else ""
         nav_items.append(f'  <li><a href="#{anchor}">{html.escape(info["label"])}</a>{retired}</li>')
     lines.extend(nav_items)
@@ -388,7 +393,7 @@ def build_section(
     lines.append("</details>")
 
     for scheme_id, info in ordered_schemes:
-        anchor = "scheme-" + slugify(info["label"])
+        anchor = anchors[scheme_id]
         lines.append(f'<div class="scheme" id="{anchor}">')
         lines.append(f'  <h3 id="{anchor}" class="list">{html.escape(info["label"])}</h3>')
         if info["notice"]:
@@ -430,7 +435,12 @@ def build_section(
     lines.append('<h3 id="skos-concepts-header" class="list">Concepts</h3>')
     lines.append("<p>This section provides details for each SKOS concept defined in the ontology.</p>")
 
-    ordered_concepts = sorted(concepts.items(), key=lambda item: item[1]["label"].lower())
+    # The anchor is the local name, so of two terms with one name, the browser goes to the first.
+    # That must be the gcdfo: one, because a gcdfo: address leads to this page.
+    ordered_concepts = sorted(
+        concepts.items(),
+        key=lambda item: (item[1]["label"].lower(), not normalize_symbol(item[0]).startswith(":")),
+    )
     # (Deliberately no big concept navigation list here; the sidebar search is faster and avoids duplication.)
 
     # Generate entity divs for each concept
@@ -468,7 +478,7 @@ def build_section(
                 else:
                     # Fallback: use the local name as the label
                     scheme_label = to_local_name(scheme_sym)
-                scheme_anchor = "scheme-" + slugify(scheme_label)
+                scheme_anchor = anchors.get(scheme_sym, "scheme-" + slugify(scheme_label))
                 lines.append(f'    <dd><a href="#{scheme_anchor}">{html.escape(scheme_label)}</a></dd>')
             lines.append("  </dl>")
 
