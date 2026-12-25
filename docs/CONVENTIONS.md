@@ -665,11 +665,12 @@ dfo:StatusAssessment a owl:Class ;
 
 **Copies of smn terms:** this ontology imports smn, and it also repeats some smn terms, so that its published files describe them. smn owns these terms.
 
-- A copy may leave out statements that smn makes.
+- A copy may leave out statements that smn makes, with one exception: when smn retires a term (`owl:deprecated true`), the copy must say so too.
 - A copy must not make another statement than smn does, such as another label, definition, parent, domain or range.
+- A copy must not repeat an OWL restriction of smn, because the check cannot compare it. Leave it out.
 - A copy may add only `gcdfo:theme`, a note (`rdfs:comment` or `skos:scopeNote`), another name (`skos:altLabel`), and the label or definition of smn with the other property (`rdfs:label` for `skos:prefLabel`, `iao:0000115` for `skos:definition`).
 
-`make compare-with-smn` compares the copies with the smn release in `SMN_PIN`. A difference that must stay for a time needs a line with a reason in `scripts/config/smn-differences.known.tsv`.
+`make compare-with-smn` compares the copies with the smn release in `SMN_PIN`. It also refuses a match to a term that smn has retired. A difference that must stay for a time needs a line in `scripts/config/smn-differences.known.tsv` that gives the reason and says when the line goes.
 
 **DFO Salmon MIREOT Terms:**
 

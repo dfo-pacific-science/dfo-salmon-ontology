@@ -5,15 +5,15 @@ Keep it short, specific, and tied to real boundary/publishing risks.
 
 ## Active Technical Debt
 
-### 2026-12-25 — Three matches in the mapping file differ from the smn release that the build uses
+### 2026-12-25 — Three matches to smn differ from the smn release that the build uses
 
-**What**: this ontology says `skos:exactMatch` for `gcdfo:AgeNotation`, `gcdfo:AgeBasis` and `gcdfo:AgeDimension`, and smn 0.0.5 says `skos:closeMatch` for the same three pairs. `scripts/config/smn-differences.known.tsv` lists them, so `make compare-with-smn` passes.
+**What**: `ontology/dfo-salmon.ttl` and `mappings/gcdfo-to-smn.sssom.tsv` both say `skos:exactMatch` for `gcdfo:AgeNotation`, `gcdfo:AgeBasis` and `gcdfo:AgeDimension`, and smn 0.0.5 says `skos:closeMatch` for the same three pairs. `scripts/config/smn-differences.known.tsv` lists them, so `make compare-with-smn` passes.
 
-**Why it happened**: smn changed the three pairs to `skos:exactMatch` after release 0.0.5 (smn commit `688164d`). The mapping file here follows that change, but the build uses the release.
+**Why it happened**: the mapping file has said `skos:exactMatch` since 2026-08-13, and no check compared it with smn. smn changed its three statements to agree with the mapping file (smn commit `688164d`), but only after release 0.0.5, and the build uses the release.
 
-**Impact**: software that joins data on exact matches gets three more pairs from this file than from smn 0.0.5.
+**Impact**: software that joins data on exact matches finds these three pairs in this ontology and in the mapping file, but not in smn 0.0.5.
 
-**Intended fix path**: move `SMN_PIN` to smn 0.0.6 when it is released, and delete the three lines. **The list must be empty after that move.** `make compare-with-smn` fails for each line that is no longer needed, so the move cannot pass with an old line. Do not add a line to make the move pass: correct the mapping or the copy, or correct smn first.
+**Intended fix path**: move `SMN_PIN` to smn 0.0.6 when it is released, and delete the three lines. **The list must be empty after that move.** `make compare-with-smn` fails for each line that is no longer needed, so the move cannot pass with an old line. Do not add a line to make the move pass: correct the match in both files or the copy, or correct smn first.
 
 **Retires when**: the pin moves to smn 0.0.6 and `scripts/config/smn-differences.known.tsv` has only its header line.
 
