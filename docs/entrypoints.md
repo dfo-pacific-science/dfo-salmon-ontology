@@ -41,7 +41,7 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 
 ## Test
 
-- Test command(s): `make test` (mapping-set structure + theme coverage + alpha-lint + term kinds + observed and target + module overlays + SHACL + competency questions + validation self-test)
+- Test command(s): `make test` (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + SHACL + competency questions + validation self-test)
 - Fast smoke: `make theme-coverage` or `make alpha-lint`
 - SHACL: `make shacl-validate` — `scripts/shacl-validate.sh` runs `ontology/shapes/dfo-salmon-shapes.ttl` over `ontology/examples/sample-survey-data.ttl` with pyshacl (pinned in `scripts/requirements.txt`; ROBOT bundles no SHACL engine, see [ADR-012](adr/012-validation-gates.md))
   - the shapes are SHACL core only, on purpose: a SHACL-AF construct is ignored silently by an engine that lacks it, and a silently vacuous shape is what this gate replaced
@@ -50,6 +50,7 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 - Validation self-test: `make validation-selftest` — `scripts/validation-selftest.sh` points each gate at a fixture under `tests/fixtures/` that is broken on purpose and asserts the gate fails **for the documented reason**: the SHACL gate on `tests/fixtures/shacl/invalid-survey-data.ttl` (every listed message present, the aerial control node absent), the competency runner on `tests/fixtures/sparql/undeclared-prefix.rq`, and `robot report --profile robot-profile.yaml --fail-on ERROR` on `tests/fixtures/robot/duplicate-label.ttl` (exit 1, `duplicate_label` the only ERROR rule), and the observed and target check on `tests/fixtures/robot/observed-and-target.ttl` (it names only `ex:Bad`); it also asserts `robot-profile.yaml` is ROBOT's own default profile with exactly `missing_label` and `missing_definition` downgraded to INFO
   - runs inside `make test`, so a gate that becomes vacuous again fails CI rather than waiting for a reader; the fixtures are not example data and must not be "fixed"
 - ROBOT report: `make quality-check` — `scripts/robot-quality-check.sh` with `robot-profile.yaml`, which **amends** ROBOT's default profile (`--profile` replaces it, so the file carries all 32 default rules with two downgraded); see `docs/ROBOT_SETUP.md`
+- Released terms: `make released-terms` — `scripts/verify_released_terms.py` compares `ontology/dfo-salmon.ttl` with every `docs/releases/*/gcdfo.ttl` and fails if a published term vanished or changed kind with no row in `ontology/released-term-changes.csv`, or if a `dcterms:isReplacedBy` names a `gcdfo:` or `smn:` term that is not declared or is itself deprecated; it has to report its built-in known-bad fixture correctly before it reads the ontology
 - Observed and target: `make observed-target` — `scripts/check-observed-target.sh` merges the ontology with smn and fails if a class is both an observed value and a target or limit; it reads the merge because each file can be clean alone
 - Optional modules: `make check-modules`
   - the only path that validates `ontology/modules/*.ttl`; every other target loads `ontology/dfo-salmon.ttl`, which does not import them

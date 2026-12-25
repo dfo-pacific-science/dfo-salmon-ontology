@@ -613,6 +613,10 @@ gcdfo:AgeNotation a skos:Concept ;
   rdfs:label "Age notation"@en ;
   skos:definition "A notation system used to encode salmon age values in stock assessment data."@en ;
   skos:inScheme :AgeNotationScheme ;
+  skos:exactMatch smn:AgeNotation ;
+  skos:note "Deprecated. Use smn:AgeNotation, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeNotation ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -644,6 +648,10 @@ gcdfo:AgeBasis a skos:Concept ;
   rdfs:label "Age basis"@en ;
   skos:definition "The reference event or life-history point that an age value is measured against."@en ;
   skos:inScheme :AgeBasisScheme ;
+  skos:exactMatch smn:AgeBasis ;
+  skos:note "Deprecated. Use smn:AgeBasis, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -679,6 +687,10 @@ gcdfo:AgeDimension a skos:Concept ;
   rdfs:label "Age dimension"@en ;
   skos:definition "The age component represented by a value (total age, freshwater years, or ocean years)."@en ;
   skos:inScheme :AgeDimensionScheme ;
+  skos:exactMatch smn:AgeDimension ;
+  skos:note "Deprecated. Use smn:AgeDimension, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeDimension ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -3688,4 +3700,228 @@ gcdfo:PacificFisheryManagementArea142 a gcdfo:PacificFisheryManagementArea , sko
   dcterms:source <https://laws-lois.justice.gc.ca/eng/regulations/sor-2007-77/page-3.html>,
     <https://www.pac.dfo-mpo.gc.ca/fm-gp/maps-cartes/areas-secteurs/index-eng.html> ;
   gcdfo:theme gcdfo:FisheriesManagementTheme, gcdfo:StockAssessmentTheme, gcdfo:PolicyGovernanceTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+#################################################################
+# Retired terms
+#
+# Each term below was in a published release and then left this file with no
+# note. It is back so that its address still gives an answer. Do not use one for
+# new data. docs/CONVENTIONS.md, section 6.7.3, has the pattern, and
+# `make released-terms` fails if a published term leaves this file again.
+#
+# "obsolete" in the label is not decoration: smn has terms with the old labels,
+# and the ROBOT report refuses two terms with one label.
+#################################################################
+
+# The replacement has the same definition, word for word.
+
+gcdfo:Escapement a owl:Class ;
+  rdfs:label "obsolete Escapement"@en ;
+  iao:0000115 "The number of mature salmon that pass through (or escape) fisheries and return to fresh water to spawn."@en ;
+  iao:0000119 "Fisheries and Oceans Canada. (2005). Canada's Policy for Conservation of Wild Pacific Salmon. Retrieved from https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf"@en ;
+  dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf> ;
+  rdfs:comment "Deprecated. Use smn:Escapement, which has the same definition."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:Escapement ;
+  gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:EscapementMeasurement a owl:Class ;
+  rdfs:label "obsolete Escapement measurement"@en ;
+  iao:0000115 "A measurement or estimate of escapement tied to a stock and a survey event."@en ;
+  rdfs:comment "Deprecated. Use smn:EscapementEstimate, which has the same definition."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:EscapementEstimate ;
+  gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:EscapementSurveyEvent a owl:Class ;
+  rdfs:label "obsolete Escapement Survey Event"@en ;
+  iao:0000115 "A survey event specifically for estimating escapement."@en ;
+  rdfs:comment "Deprecated. Use smn:EscapementSurveyEvent, which has the same definition."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:EscapementSurveyEvent ;
+  gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:ObservedRateOrAbundance a owl:Class ;
+  rdfs:label "obsolete Observed rate or abundance"@en ;
+  iao:0000115 "A measurement datum representing an empirically observed rate, count, or abundance derived from monitoring or survey data."@en ;
+  rdfs:comment "Deprecated. Use smn:ObservedRateOrAbundance, which has the same definition."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:ObservedRateOrAbundance ;
+  gcdfo:theme gcdfo:DataModelProvenanceTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:ReportingOrManagementStratum a owl:Class ;
+  rdfs:label "obsolete Reporting or management stratum"@en ;
+  iao:0000115 "An information-defined grouping of fish populations used for reporting, conservation assessment, or management purposes. Examples include Conservation Units (CUs), Stock Management Units (MUs), and Designatable Units (DUs)."@en ;
+  rdfs:comment "Deprecated. Use smn:ReportingOrManagementStratum, which has the same definition."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:ReportingOrManagementStratum ;
+  gcdfo:theme gcdfo:PolicyGovernanceTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:SalmonOriginScheme a skos:ConceptScheme ;
+  skos:prefLabel "obsolete Salmon Origin Scheme"@en ;
+  skos:definition "Controlled vocabulary for describing the origin of individual salmon (e.g., natural-origin, hatchery-origin, mixed-origin)."@en ;
+  skos:note "Deprecated. Use smn:SalmonOriginScheme, which has the same definition."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:SalmonOriginScheme ;
+  gcdfo:theme gcdfo:GeneticsStockCompositionTheme, gcdfo:SalmonEnhancementHatcheriesTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:TotalExploitationRate a owl:Class ;
+  rdfs:label "obsolete Total exploitation rate"@en ;
+  iao:0000115 "The overall proportion of the total return of adult salmon removed by all fisheries over a defined period, aggregating across gear or fishery components."@en ;
+  rdfs:comment "Deprecated. Use smn:TotalExploitationRate, which has the same definition."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:TotalExploitationRate ;
+  gcdfo:theme gcdfo:FisheriesManagementTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:AlgorithmThreshold a owl:Class ;
+  rdfs:label "obsolete WSP Algorithm threshold"@en ;
+  iao:0000115 "Threshold value used by the rapid-status algorithm that may differ from expert-defined benchmarks to incorporate precautionary buffers."@en ;
+  iao:0000119 "DFO (2024). Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under Canada’s Wild Salmon Policy. CSAS Science Response 2024/004."@en ;
+  dcterms:source <https://www.dfo-mpo.gc.ca/csas-sccs/Publications/ScR-RS/2024/2024_004-eng.pdf> ;
+  rdfs:comment "Deprecated. Use gcdfo:WSPRapidStatusAlgorithmThreshold, the new name of this term since January 2026, with the same definition."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy gcdfo:WSPRapidStatusAlgorithmThreshold ;
+  gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+# The smn term that took the place of this one is defined in other words. It is a
+# rdfs:seeAlso until a maintainer rules that the meaning is the same.
+
+gcdfo:ExploitationRate a owl:Class ;
+  rdfs:label "obsolete Exploitation rate"@en ;
+  iao:0000115 "Expressed as a percentage, the proportion of the total return of adult salmon in a given year that die as a result of fishing activity."@en ;
+  iao:0000119 "Fisheries and Oceans Canada. (2019). Government of Canada. Pacific Salmon - Glossary. https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html. [Accessed 09-10-2025]"@en ;
+  rdfs:comment "Deprecated. For new data, use smn:ExploitationRate, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:ExploitationRate ;
+  gcdfo:theme gcdfo:FisheriesManagementTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:IndicatorRiver a owl:Class ;
+  rdfs:label "obsolete Indicator river"@en ;
+  iao:0000115 "Indicator streams are those that have been identified in some Regions as providing more reliable indices of spawner abundance. Indicator streams tend to give relatively accurate annual spawner abundance estimates, given that they use higher quality methodologies and are more intensively/regularly surveyed. Indicator streams are also assumed to be representative of spawner returns to other streams in close geographic proximity."@en ;
+  dcterms:source <https://www.salmonexplorer.ca/methods/glossary.html> ;
+  rdfs:comment "Deprecated. For new data, use smn:IndicatorRiver, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:IndicatorRiver ;
+  gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:LimitReferencePoint a owl:Class ;
+  rdfs:label "obsolete Limit reference point"@en ;
+  iao:0000115 "A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan."@en ;
+  iao:0000119 "Fisheries and Oceans Canada. (2024). Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html. [Accessed 09-10-2025]."@en ;
+  rdfs:comment "Deprecated. For new data, use smn:LimitReferencePoint, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:LimitReferencePoint ;
+  gcdfo:theme gcdfo:FisheriesManagementTheme, gcdfo:PolicyGovernanceTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:MetricBenchmark a owl:Class ;
+  rdfs:label "obsolete Metric benchmark"@en ;
+  iao:0000115 "Benchmark value for a metric that helps delineate status zones (for example, the limit reference point for absolute abundance)."@en ;
+  iao:0000119 "Pestal, G. et al. (2023). State of the Salmon: Rapid Status Assessment Approach for Pacific Salmon under Canada’s Wild Salmon Policy."@en ;
+  dcterms:source <https://publications.gc.ca/site/eng/9.928944/publication.html> ;
+  rdfs:comment "Deprecated. For new data, use smn:MetricBenchmark, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:MetricBenchmark ;
+  gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:ReferencePoint a owl:Class ;
+  rdfs:label "obsolete Reference point"@en ;
+  iao:0000115 "Reference points are used as targets to achieve or as limits to avoid."@en ;
+  iao:0000119 "DFO Introduction to Stock Assessment Glossary."@en ;
+  dcterms:source <https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html> ;
+  rdfs:comment "Deprecated. For new data, use smn:ReferencePoint, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:ReferencePoint ;
+  gcdfo:theme gcdfo:FisheriesManagementTheme, gcdfo:PolicyGovernanceTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:Stock a owl:Class ;
+  rdfs:label "obsolete Stock"@en ;
+  iao:0000115 "A biologically meaningful but operationally-focused salmon demographic unit used in assessment and reporting."@en ;
+  iao:0000119 "DFO Introduction to Stock Assessment Glossary; Pacific Salmon Commission Technical Report No. 49."@en ;
+  dcterms:source <https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html> ;
+  rdfs:comment "Deprecated. For new data, use smn:Stock, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:Stock ;
+  gcdfo:theme gcdfo:PolicyGovernanceTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:StockAssessment a owl:Class ;
+  rdfs:label "obsolete Stock assessment"@en ;
+  iao:0000115 "The scientific process of analyzing data to estimate the abundance and productivity of fish stocks in the past, present, and future. It is the backbone of successful science-based fisheries management"@en ;
+  iao:0000119 "Fisheries and Oceans Canada. (2024). Introduction to Stock Assessment. Available at https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/module-1/09-eng.html"@en ;
+  rdfs:comment "Deprecated. For new data, use smn:StockAssessment, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:StockAssessment ;
+  gcdfo:theme gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:SurveyEvent a owl:Class ;
+  rdfs:label "obsolete Survey event"@en ;
+  iao:0000115 "A field event that collects information about key fish stocks to track their status, and track progress to implement fishery policies and measures for these stocks."@en ;
+  iao:0000119 "Fisheries and Oceans Canada. (2021). About the Sustainability Survey for Fisheries. Available at https://www.dfo-mpo.gc.ca/reports-rapports/regs/sff-cpd/survey-sondage/about-propos-en.html. [Accessed 09-10-2025]."@en ;
+  rdfs:comment "Deprecated. For new data, use smn:SurveyEvent, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:SurveyEvent ;
+  gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:TargetOrLimitRateOrAbundance a owl:Class ;
+  rdfs:label "obsolete Target or limit rate or abundance"@en ;
+  iao:0000115 "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points."@en ;
+  rdfs:comment "Deprecated. For new data, use smn:TargetOrLimitRateOrAbundance, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:TargetOrLimitRateOrAbundance ;
+  gcdfo:theme gcdfo:DataModelProvenanceTheme, gcdfo:PolicyGovernanceTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+# These four had a twin in smn that no smn release has published. The link is to
+# the W3C property that each one was a subproperty of.
+
+gcdfo:hasFeatureOfInterest a owl:ObjectProperty ;
+  rdfs:label "obsolete has feature of interest"@en ;
+  iao:0000115 "Relates a survey event to the reporting or management stratum that the event targets for inference or status interpretation."@en ;
+  rdfs:comment "Deprecated. For new data, use sosa:hasFeatureOfInterest, the W3C property that this one was a narrower form of."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso sosa:hasFeatureOfInterest ;
+  gcdfo:theme gcdfo:DataModelProvenanceTheme, gcdfo:PolicyGovernanceTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:hasObservationResult a owl:ObjectProperty ;
+  rdfs:label "obsolete has observation result"@en ;
+  iao:0000115 "Relates a survey event to a measurement datum/result it produces for salmon assessment workflows."@en ;
+  rdfs:comment "Deprecated. For new data, use sosa:hasResult, the W3C property that this one was a narrower form of."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso sosa:hasResult ;
+  gcdfo:theme gcdfo:DataModelProvenanceTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:isSampleOfStratum a owl:ObjectProperty ;
+  rdfs:label "obsolete is sample of stratum"@en ;
+  iao:0000115 "Relates a material sample to the reporting or management stratum it is taken to represent in analysis."@en ;
+  rdfs:comment "Deprecated. For new data, use sosa:isSampleOf, the W3C property that this one was a narrower form of."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso sosa:isSampleOf ;
+  gcdfo:theme gcdfo:DataModelProvenanceTheme, gcdfo:PolicyGovernanceTheme, gcdfo:StockAssessmentTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:usesObservationProcedure a owl:ObjectProperty ;
+  rdfs:label "obsolete uses observation procedure"@en ;
+  iao:0000115 "Relates a survey event to the procedure/protocol used to execute it."@en ;
+  rdfs:comment "Deprecated. For new data, use sosa:usedProcedure, the W3C property that this one was a narrower form of."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso sosa:usedProcedure ;
+  gcdfo:theme gcdfo:DataModelProvenanceTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .

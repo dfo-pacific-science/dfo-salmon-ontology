@@ -30,6 +30,8 @@ LABEL_RE = re.compile(r"(?:skos:prefLabel|skos:label|rdfs:label)\s+\"([^\"]+)\"@
 IN_SCHEME_RE = re.compile(r"skos:inScheme\s+([^;]+);")
 HAS_TOP_RE = re.compile(r"skos:hasTopConcept\s+([^;]+);")
 DEF_RE = re.compile(r"skos:definition\s+\"([^\"]+)\"@en")
+DEPRECATED_RE = re.compile(r'owl:deprecated\s+(?:"true"\^\^xsd:boolean|true)')
+NOTICE_RE = re.compile(r'skos:note\s+"(Deprecated\.[^"]*)"@en')
 
 REORDER_MARKER_BEGIN = "// BEGIN gcdfo custom: reorder sections (OWL before SKOS)"
 REORDER_MARKER_END = "// END gcdfo custom: reorder sections (OWL before SKOS)"
@@ -334,6 +336,9 @@ def parse_ttl() -> Tuple[Dict[str, Dict[str, str]], Dict[str, Dict[str, str]]]:
                 "schemes": in_scheme,
                 "definition": desc,
             }
+            if DEPRECATED_RE.search(block):
+                notice_match = NOTICE_RE.search(block)
+                concepts[subject]["notice"] = notice_match.group(1) if notice_match else "Deprecated."
 
     return schemes, concepts
 
@@ -401,7 +406,8 @@ def build_section(
                     else "<em>No definition provided.</em>"
                 )
                 lines.append('      <tr>')
-                lines.append(f'        <td><a href="{href}">{html.escape(lbl)}</a></td>')
+                retired = " (deprecated)" if concepts.get(subj, {}).get("notice") else ""
+                lines.append(f'        <td><a href="{href}">{html.escape(lbl)}</a>{retired}</td>')
                 lines.append(f'        <td>{definition_html}</td>')
                 lines.append('      </tr>')
             lines.append('    </tbody>')
@@ -432,6 +438,9 @@ def build_section(
         lines.append(f'<div class="entity" id="{html.escape(local_name)}">')
         lines.append(f'  <h3>{html.escape(label)}<sup class="type-skos" title="SKOS concept">skos</sup></h3>')
         lines.append(f'  <p><strong>IRI:</strong> {html.escape(iri)}</p>')
+
+        if data.get("notice"):
+            lines.append(f'  <p class="markdown"><strong>{html.escape(data["notice"])}</strong></p>')
 
         if definition:
             lines.append('  <div class="comment">')

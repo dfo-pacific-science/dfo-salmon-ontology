@@ -1863,6 +1863,17 @@ dfo:EscapementMeasurement a owl:Class ;
     rdfs:label "DFO Salmon Ontology"@en .
 ```
 
+#### 6.7.3 Retiring a published term
+
+An address that a release published must keep giving an answer, so do not delete the term. The first three rules are the smn pattern for retired terms; the fourth is for the ROBOT report here.
+
+1. Keep the term in `ontology/dfo-salmon.ttl` with the same IRI, kind and definition, and mark it `owl:deprecated "true"^^xsd:boolean`.
+2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
+3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
+4. Remove the parents, domain and range of an OWL term, and start its label with "obsolete". The ROBOT report gives an error for a deprecated class that has a parent, and for two terms with one label. A SKOS concept keeps its label, scheme and `skos:broader`.
+
+If a term must disappear or change kind instead, add a row to `ontology/released-term-changes.csv`. `make released-terms`, in `make test`, fails until one of the two is done. `scripts/verify_released_terms.py` explains the columns.
+
 ### 6.8 Spreadsheet Templates for New Terms
 
 **Why use templates?** Spreadsheet templates help domain experts contribute terms without needing to learn OWL syntax. They also ensure consistency and completeness.
