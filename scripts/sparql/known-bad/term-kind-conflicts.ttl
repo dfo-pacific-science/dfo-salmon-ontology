@@ -15,6 +15,8 @@ skos:inScheme a owl:ObjectProperty .
 ex:GoodClass a owl:Class .
 ex:GoodSubclass a owl:Class ; rdfs:subClassOf ex:GoodClass .
 ex:goodProperty a owl:ObjectProperty ; rdfs:domain ex:GoodClass .
+ex:goodSubProperty a owl:ObjectProperty ; rdfs:subPropertyOf ex:goodProperty .
+ex:goodAnnotation a owl:AnnotationProperty ; rdfs:seeAlso ex:goodProperty .
 ex:GoodScheme a skos:ConceptScheme .
 ex:GoodConcept a skos:Concept ; skos:inScheme ex:GoodScheme .
 # The PFMA pattern: a concept that is an instance of a class.
@@ -30,3 +32,7 @@ ex:BadClassAsBroader a owl:Class .
 ex:GoodNarrower a skos:Concept ; skos:broader ex:BadClassAsBroader .
 ex:BadClassAsTopConcept a owl:Class .
 ex:GoodScheme skos:hasTopConcept ex:BadClassAsTopConcept .
+ex:badTwoPropertyKinds a owl:AnnotationProperty , owl:DatatypeProperty .
+# Declared once, as gcdfo:usedProcedure was until December 2026. The parent makes
+# the OWL API declare it as an object property too.
+ex:badAnnotationUnderObjectProperty a owl:AnnotationProperty ; rdfs:subPropertyOf ex:goodProperty .

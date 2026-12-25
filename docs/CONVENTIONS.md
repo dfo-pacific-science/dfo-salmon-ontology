@@ -382,8 +382,8 @@ We adopt a **minimal, annotation-centric pattern** for I-ADOPT that plays nicely
     - `gcdfo:iadoptProperty` – points from a variable concept to the property (e.g., abundance, rate).
     - `gcdfo:iadoptEntity` – points to the entity term in the ObjectOfInterest role (e.g., Stock, CU, SpawningPopulation).
     - `gcdfo:iadoptConstraint` – points to constraint concepts (life stage, origin, benchmark, spatial subset; multiple allowed).
-    - `gcdfo:usedProcedure` – **canonical (replaces `gcdfo:iadoptMethod`)** – an `owl:AnnotationProperty` subproperty of `sosa:usedProcedure` that points from a variable (SKOS) concept to the procedure/method concept or class (aligns to `sosa:Procedure`, `prov:Plan`, or `IAO:0000104` specification; NOT I-ADOPT). In instance data (observations/sampling), use `sosa:usedProcedure` directly.
-  - These are declared as `owl:AnnotationProperty` (with `gcdfo:usedProcedure` as an annotation subproperty of `sosa:usedProcedure`) so they do **not** involve SKOS concepts in OWL class axioms (keeps us within our "no SKOS as OWL class in axioms" rule) but remain fully queryable via SPARQL.
+    - `gcdfo:usedProcedure` – **canonical (replaces `gcdfo:iadoptMethod`)** – an `owl:AnnotationProperty`, with `rdfs:seeAlso sosa:usedProcedure`, that points from a variable (SKOS) concept to the procedure/method concept or class (aligns to `sosa:Procedure`, `prov:Plan`, or `IAO:0000104` specification; NOT I-ADOPT). In instance data (observations/sampling), use `sosa:usedProcedure` directly.
+  - These are declared as `owl:AnnotationProperty` so they do **not** involve SKOS concepts in OWL class axioms (keeps us within our "no SKOS as OWL class in axioms" rule) but remain fully queryable via SPARQL. None is a subproperty of an object property such as `sosa:usedProcedure`, because that would make it two kinds of property (see 2.3.9, Punning Policy).
 - **Component IRIs**:
   - The values of the annotation properties (properties, entities, constraints, procedures) are **existing OWL classes or SKOS concepts**:
     - Properties: quantity kinds or observables (potentially I-ADOPT `iop:Property` or QUDT/ENVO/other).
@@ -613,6 +613,12 @@ Synonyms are **lexical metadata**. In our OWL 2 authoring, synonyms are represen
 #### 2.3.9 Punning Policy
 
 **Default:** No punning (different IRIs for OWL classes vs SKOS concepts). This maintains OWL 2 DL profile compliance and avoids confusion.
+
+**One kind of property:** A property is an object, datatype or annotation property, never two of these. OWL 2 DL does not allow it. An annotation property under an object property (`rdfs:subPropertyOf`) becomes both when a tool loads it, so use `rdfs:seeAlso` for that link.
+
+**Members of a concept:** Use `skos:broader`, not `rdf:type`. `gcdfo:GreenZone a gcdfo:WSPBiologicalStatusZone` makes the zone concept a class too.
+
+`make term-kinds` checks these rules.
 
 **Strict separation:** Treat SKOS concept schemes as vocabulary artifacts only. Do not attach OWL structural axioms (`rdfs:subClassOf`, property domains/ranges, class expressions) to SKOS terms.
 
