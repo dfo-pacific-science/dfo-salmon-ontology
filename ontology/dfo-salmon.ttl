@@ -591,6 +591,13 @@ smn:MeasurementContextScheme a skos:ConceptScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
+:MeasurementContextExtensionScheme a skos:ConceptScheme ;
+  skos:prefLabel "DFO measurement context scheme"@en ;
+  skos:definition "Controlled vocabulary for the measurement context qualifiers that this ontology adds to those in smn:MeasurementContextScheme (for example, recruit stage context, data quality rating context)."@en ;
+  rdfs:seeAlso smn:MeasurementContextScheme ;
+  gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
 smn:LifePhaseScheme a skos:ConceptScheme ;
   skos:prefLabel "Life phase scheme"@en ;
   skos:definition "Controlled vocabulary for life-phase or fishery/migration segment qualifiers used to stratify measurements (e.g., ocean, terminal, mainstem)."@en ;
@@ -842,7 +849,7 @@ gcdfo:RecruitStageContext a skos:Concept ;
   skos:prefLabel "Recruit stage context"@en ;
   rdfs:label "Recruit stage context"@en ;
   skos:definition "Measurement context indicating values refer to recruits."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader smn:MeasurementContext ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -860,7 +867,7 @@ gcdfo:ManagementReferenceContext a skos:Concept ;
   skos:prefLabel "Management reference context"@en ;
   rdfs:label "Management reference context"@en ;
   skos:definition "Measurement context indicating values are management benchmarks or reference-oriented metrics."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader smn:MeasurementContext ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:PolicyGovernanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -869,7 +876,7 @@ gcdfo:DataQualityRatingContext a skos:Concept ;
   skos:prefLabel "Data quality rating context"@en ;
   rdfs:label "Data quality rating context"@en ;
   skos:definition "Measurement context indicating categorical or ordinal quality ratings."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader smn:MeasurementContext ;
   gcdfo:theme gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -2183,7 +2190,7 @@ gcdfo:AbundanceDataType a skos:Concept ;
   skos:definition "A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows)."@en ;
   iao:0000115 "A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows)."@en ;
   skos:scopeNote "In SPSR rapid-status workflows, this field distinguishes absolute abundance vs relative index inputs (often abbreviated in code as 'Abs_Abd' and 'RelIdx')."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader smn:MeasurementContext ;
   iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -2195,7 +2202,7 @@ gcdfo:AbsoluteAbundanceDataType a skos:Concept ;
   rdfs:label "Absolute abundance data type"@en ;
   skos:definition "An abundance data type value indicating that an abundance series is recorded as absolute abundance rather than as a relative index."@en ;
   iao:0000115 "An abundance data type value indicating that an abundance series is recorded as absolute abundance rather than as a relative index."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader gcdfo:AbundanceDataType ;
   iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO's Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -2207,7 +2214,7 @@ gcdfo:RelativeIndexDataType a skos:Concept ;
   rdfs:label "Relative index data type"@en ;
   skos:definition "An abundance data type value indicating that an abundance series is recorded as a relative index rather than as absolute abundance."@en ;
   iao:0000115 "An abundance data type value indicating that an abundance series is recorded as a relative index rather than as absolute abundance."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader gcdfo:AbundanceDataType ;
   iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO's Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
