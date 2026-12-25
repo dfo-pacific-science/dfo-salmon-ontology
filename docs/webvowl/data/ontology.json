@@ -826,7 +826,7 @@
         ]
       },
       "label" : { "IRI-based" : "ObservedRateOrAbundance", "en" : "Observed rate or abundance" },
-      "subClasses" : [ "1", "35", "44", "72", "98", "99", "114", "143", "153", "159", "187", "191", "200", "210", "224", "237", "238", "239" ],
+      "subClasses" : [ "1", "35", "44", "72", "98", "99", "114", "128", "143", "153", "159", "187", "191", "200", "210", "224", "237", "238", "239" ],
       "attributes" : [ "external" ],
       "id" : "36",
       "superClasses" : [ "55" ]
@@ -6066,7 +6066,7 @@
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
-            "value" : "A trend metric computed from relative hatchery-origin spawner abundance using a defined trend method; in rapid-status workflows, long-term trend is the ratio of current generational average (geometric mean) abundance to long-term average (geometric mean).",
+            "value" : "A trend metric computed from relative hatchery-origin spawner abundance using a defined trend method.",
             "type" : "label"
           }
         ],
@@ -6074,7 +6074,7 @@
           {
             "identifier" : "IAO_0000119",
             "language" : "en",
-            "value" : "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (long-term trend in abundance metric definition).",
+            "value" : "Derived for SPSR term coverage; distinct from gcdfo:LongTermTrendMetric (current generational average vs long-term average) in CSAS Science Response 2024/004.",
             "type" : "label"
           }
         ],
@@ -6105,12 +6105,11 @@
       "baseIri" : "https://w3id.org/gcdfo/salmon",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
         "IAO_0000115" : [
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
-            "value" : "A long-term trend metric expressed as the ratio of the current generational average (geometric mean) spawner abundance to the long-term average (geometric mean), yielding a dimensionless measure of relative abundance through time.",
+            "value" : "A trend metric computed from relative spawner abundance over time using a defined trend method.",
             "type" : "label"
           }
         ],
@@ -6118,14 +6117,12 @@
           {
             "identifier" : "IAO_0000119",
             "language" : "en",
-            "value" : "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (long-term trend in abundance defined as ratio of current generational average to long-term average).",
+            "value" : "Derived for SPSR term coverage; distinct from gcdfo:LongTermTrendMetric (current generational average vs long-term average) in CSAS Science Response 2024/004.",
             "type" : "label"
           }
         ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#SpawnerAbundanceTrend", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -6133,12 +6130,16 @@
             "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "RelativeSpawnerAbundanceTrend", "en" : "Relative spawner abundance trend" },
       "subClasses" : [ "127", "241" ],
       "id" : "128",
-      "superClasses" : [ "191" ]
+      "superClasses" : [ "36" ]
     },
     {
       "iri" : "https://w3id.org/smn/EventType",
@@ -18902,7 +18903,6 @@
         ]
       },
       "label" : { "IRI-based" : "SpawnerAbundanceTrend", "en" : "Spawner abundance trend" },
-      "subClasses" : [ "128" ],
       "id" : "191",
       "superClasses" : [ "36" ]
     },
@@ -20114,7 +20114,7 @@
           {
             "identifier" : "IAO_0000115",
             "language" : "en",
-            "value" : "A trend metric computed from relative natural-origin spawner abundance using a defined trend method; in rapid-status workflows, long-term trend is the ratio of current generational average (geometric mean) abundance to long-term average (geometric mean).",
+            "value" : "A trend metric computed from relative natural-origin spawner abundance using a defined trend method.",
             "type" : "label"
           }
         ],
@@ -20122,7 +20122,7 @@
           {
             "identifier" : "IAO_0000119",
             "language" : "en",
-            "value" : "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (long-term trend in abundance metric definition).",
+            "value" : "Derived for SPSR term coverage; distinct from gcdfo:LongTermTrendMetric (current generational average vs long-term average) in CSAS Science Response 2024/004.",
             "type" : "label"
           }
         ],
@@ -21008,7 +21008,6 @@
     { "id" : "225", "type" : "owl:objectProperty" },
     { "id" : "226", "type" : "owl:objectProperty" },
     { "id" : "227", "type" : "owl:objectProperty" },
-    { "id" : "233", "type" : "rdfs:SubClassOf" },
     { "id" : "234", "type" : "rdfs:SubClassOf" },
     { "id" : "242", "type" : "owl:objectProperty" },
     { "id" : "243", "type" : "rdfs:SubClassOf" },
@@ -21105,7 +21104,8 @@
     { "id" : "370", "type" : "owl:objectProperty" },
     { "id" : "371", "type" : "owl:objectProperty" },
     { "id" : "372", "type" : "owl:objectProperty" },
-    { "id" : "374", "type" : "owl:objectProperty" }
+    { "id" : "374", "type" : "owl:objectProperty" },
+    { "id" : "375", "type" : "rdfs:SubClassOf" }
   ],
   "propertyAttribute" : [
     { "range" : "2", "domain" : "1", "attributes" : [ "object", "anonymous" ], "id" : "0" },
@@ -21654,7 +21654,6 @@
       "attributes" : [ "object" ],
       "id" : "227"
     },
-    { "range" : "191", "domain" : "128", "attributes" : [ "object", "anonymous" ], "id" : "233" },
     { "range" : "70", "domain" : "69", "attributes" : [ "object", "anonymous" ], "id" : "234" },
     {
       "iri" : "https://w3id.org/smn/basedOn",
@@ -22214,6 +22213,7 @@
       "comment" : { "en" : "Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme." },
       "attributes" : [ "object" ],
       "id" : "374"
-    }
+    },
+    { "range" : "36", "domain" : "128", "attributes" : [ "anonymous", "object" ], "id" : "375" }
   ]
 }
