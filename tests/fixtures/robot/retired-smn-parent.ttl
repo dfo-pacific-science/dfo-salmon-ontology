@@ -1,0 +1,21 @@
+# Broken on purpose, for scripts/validation-selftest.sh. Not part of the
+# ontology. ex:Child is below smn:FixtureRetired, which smn has retired.
+# retired-smn-parent-merged.ttl holds the same class together with a stand-in for
+# smn. The ROBOT report must name ex:Child and not the parent that smn gives its
+# own retired class.
+@prefix ex:      <https://example.org/retired-smn-parent#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iao:     <http://purl.obolibrary.org/obo/IAO_> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix smn:     <https://w3id.org/smn/> .
+
+<https://example.org/retired-smn-parent> a owl:Ontology ;
+  dcterms:title "Self-test fixture: a class below a retired smn class"@en ;
+  dcterms:description "A small ontology that is wrong only together with smn."@en ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+ex:Child a owl:Class ;
+  rdfs:label "Child of a retired class"@en ;
+  iao:0000115 "A class below a class that smn has retired."@en ;
+  rdfs:subClassOf smn:FixtureRetired .

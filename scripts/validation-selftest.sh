@@ -65,7 +65,9 @@
 #      tests/fixtures/robot/clash-with-smn.ttl must pass its first report, on
 #      the file alone, and fail its second, on the file merged with smn, with
 #      exactly the two clashes of the fixture. It must also refuse a merged file
-#      that does not hold smn. Retires with that check.
+#      that does not hold smn. Over retired-smn-parent.ttl it must report the class
+#      below a retired smn class, and not the parent that smn gives its own retired
+#      class. Retires with that check.
 #   9. Rows of single queries. Check 2 only asks that each lint query reports
 #      something. scripts/sparql/missing-label-or-definition.rq must report the
 #      two gcdfo:Lint* terms of lint-violations.ttl that miss one of the two, and
@@ -353,6 +355,19 @@ elif grep -qF "smn is not in the merged file" "$OUT_DIR/no-smn.log"; then
   echo "✅ Quality check refused a merged file that does not hold smn"
 else
   fail "The quality check failed on a merged file without smn, but for another reason (see $OUT_DIR/no-smn.log)"
+fi
+
+# smn keeps the parents of its retired classes, and the second report must accept that.
+retired_log="$OUT_DIR/retired-smn-parent.log"
+rm -f "$OUT_DIR"/robot-quality-report*
+if ONTOLOGY_FILE="$FIXTURES/robot/retired-smn-parent.ttl" MERGED_FILE="$FIXTURES/robot/retired-smn-parent-merged.ttl" REPORT_DIR="$OUT_DIR" ./scripts/robot-quality-check.sh > "$retired_log" 2>&1; then
+  fail "The quality check PASSED a class below a retired smn class (see $retired_log)"
+elif ! grep -qF "No ERROR-level violations in this ontology alone" "$retired_log"; then
+  fail "The quality check failed the fixture with a retired smn class without smn (see $retired_log)"
+elif [ "$(awk -F'\t' '$1 == "ERROR" { print $2, $3, $4, $5 }' "$OUT_DIR/robot-quality-report-with-smn.tsv")" = "deprecated_class_reference https://w3id.org/smn/FixtureRetired rdfs:subClassOf https://example.org/retired-smn-parent#Child" ]; then
+  echo "✅ Quality check rejected a class below a retired smn class, and accepted the parent that smn keeps for that class"
+else
+  fail "The quality check failed the fixture with a retired smn class, but not for its one fault (see $retired_log)"
 fi
 
 # --------------------------------------------- 9. Rows of single queries

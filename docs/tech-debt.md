@@ -5,18 +5,6 @@ Keep it short, specific, and tied to real boundary/publishing risks.
 
 ## Active Technical Debt
 
-### 2026-12-25 — Three matches to smn differ from the smn release that the build uses
-
-**What**: `ontology/dfo-salmon.ttl` and `mappings/gcdfo-to-smn.sssom.tsv` both say `skos:exactMatch` for `gcdfo:AgeNotation`, `gcdfo:AgeBasis` and `gcdfo:AgeDimension`, and smn 0.0.5 says `skos:closeMatch` for the same three pairs. `scripts/config/smn-differences.known.tsv` lists them, so `make compare-with-smn` passes.
-
-**Why it happened**: the mapping file has said `skos:exactMatch` since 2026-08-13, and no check compared it with smn. smn changed its three statements to agree with the mapping file (smn commit `688164d`), but only after release 0.0.5, and the build uses the release.
-
-**Impact**: software that joins data on exact matches finds these three pairs in this ontology and in the mapping file, but not in smn 0.0.5.
-
-**Intended fix path**: move `SMN_PIN` to smn 0.0.6 when it is released, and delete the three lines. **The list must be empty after that move.** `make compare-with-smn` fails for each line that is no longer needed, so the move cannot pass with an old line. Do not add a line to make the move pass: correct the match in both files or the copy, or correct smn first.
-
-**Retires when**: the pin moves to smn 0.0.6 and `scripts/config/smn-differences.known.tsv` has only its header line.
-
 ### 2026-09-10 — The shapes and the example data use 14 properties that the ontology does not declare
 
 **What**: `ontology/shapes/dfo-salmon-shapes.ttl` checks eleven `gcdfo:` properties that `ontology/dfo-salmon.ttl` does not declare: `usesEnumerationMethod`, `usesEstimateMethod`, `measuredVisits`, `measuredReachCoverage`, `measuredVisibility`, `measuredObserverEfficiency`, `percentRiverSwam`, `aboutStock`, `observedDuring`, `countValue` and `countUnitIRI`. `ontology/examples/sample-survey-data.ttl` uses the same eleven and three more: `taxonIRI`, `hasDocumentation` and `hasQAReport`.

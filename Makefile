@@ -16,7 +16,7 @@ SMN_FLAT_TTL ?=
 # Pinned to an smn RELEASE, not an intermediate commit: a downstream that
 # resolves this closure must be able to point at a tagged, immutable artifact.
 # Bump deliberately; the SSSOM mapping set's object_source_version cites it.
-SMN_PIN ?= d2bf2f153212184744a36429e3778121fe561d9e
+SMN_PIN ?= d5e6931cf9ed581620586469ba30b19a395253a6
 # The smn release file. verify-mappings and compare-with-smn always read this one,
 # because the file in SMN_FLAT_TTL can hold terms that no smn release has.
 SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl

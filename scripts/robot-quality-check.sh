@@ -17,6 +17,12 @@
 # skos:definition. `make compare-with-smn` finds another definition or label of a
 # repeated concept, and warns if a gcdfo term has the label of an smn concept.
 #
+# smn keeps the parents of a class that it retires (smn CONVENTIONS.md, section 9),
+# so that old data is still found. ROBOT refuses that (deprecated_class_reference),
+# and this ontology takes such parents away. The second report therefore reads a copy
+# of the merged file without the parents that only smn gives to its own retired
+# classes. A class of this ontology below a retired smn class is still an error.
+#
 # The profile. ROBOT's `--profile` REPLACES its default report profile; it
 # does not amend it. From 2025 until 2026-09-10 robot-profile.yaml held two
 # lines (INFO missing_label, INFO missing_definition), so `--fail-on ERROR`
@@ -77,24 +83,39 @@ if [ "$ONTOLOGY_FILE" -nt "$MERGED_FILE" ]; then
 fi
 
 # The ontology repeats some smn terms itself, so the merged file holds smn only if
-# it has more smn terms than the ontology has.
-"$PYTHON" - "$ONTOLOGY_FILE" "$MERGED_FILE" <<'PY'
+# it has more smn terms than the ontology has. This also writes the input of the
+# second report.
+mkdir -p "$REPORT_DIR"
+MERGED_INPUT="$REPORT_DIR/robot-quality-with-smn-input.ttl"
+"$PYTHON" - "$ONTOLOGY_FILE" "$MERGED_FILE" "$MERGED_INPUT" <<'PY'
 import sys
-from rdflib import RDF, Graph, URIRef
+from rdflib import OWL, RDF, RDFS, Graph, URIRef
 
-def smn_terms(path):
-    subjects = Graph().parse(path, format="turtle").subjects(RDF.type)
-    return {s for s in subjects if isinstance(s, URIRef) and s.startswith("https://w3id.org/smn/")}
+SMN = "https://w3id.org/smn/"
 
-alone, merged = len(smn_terms(sys.argv[1])), len(smn_terms(sys.argv[2]))
+def smn_terms(graph):
+    return {s for s in graph.subjects(RDF.type) if isinstance(s, URIRef) and s.startswith(SMN)}
+
+ontology, both = (Graph().parse(path, format="turtle") for path in sys.argv[1:3])
+alone, merged = len(smn_terms(ontology)), len(smn_terms(both))
 counts = f"{sys.argv[1]} holds {alone} smn terms and {sys.argv[2]} holds {merged}"
 if merged <= alone:
     print(f"❌ {counts}: smn is not in the merged file.")
     sys.exit(1)
 print(f"📏 {counts}")
-PY
 
-mkdir -p "$REPORT_DIR"
+retired = [term for term in smn_terms(both) if any(value.toPython() is True for value in both.objects(term, OWL.deprecated))]
+parents = [
+    (term, RDFS.subClassOf, parent)
+    for term in retired
+    for parent in both.objects(term, RDFS.subClassOf)
+    if isinstance(parent, URIRef) and (term, RDFS.subClassOf, parent) not in ontology
+]
+for statement in parents:
+    both.remove(statement)
+both.serialize(sys.argv[3], format="turtle")
+print(f"📏 smn has retired {len(retired)} terms; the second report leaves out {len(parents)} parents that smn keeps for them")
+PY
 
 CATALOG_ARGS=()
 if [ -n "$ROBOT_CATALOG" ] && [ -f "$ROBOT_CATALOG" ]; then
@@ -126,7 +147,7 @@ run_report() {
     echo "📊 Report: $report"
     echo "📝 Log file: $log"
 
-    if [ "$status" -gt 1 ] || ! grep -q "^ERROR: " "$log"; then
+    if [ "$status" -gt 1 ] || ! grep -qE "^(ERROR: |No violations found)" "$log"; then
         echo -e "${RED}❌ ROBOT did not finish the report on $what (exit code $status)${NC}"
         echo "🔍 Last 20 lines of log:"
         tail -20 "$log"
@@ -155,7 +176,7 @@ run_report() {
 failures=0
 run_report "$ONTOLOGY_FILE" "this ontology alone" \
     robot-quality-report.html robot-quality-check.log || failures=$((failures + 1))
-run_report "$MERGED_FILE" "this ontology together with smn" \
+run_report "$MERGED_INPUT" "this ontology together with smn" \
     robot-quality-report-with-smn.html robot-quality-check-with-smn.log || failures=$((failures + 1))
 
 echo ""

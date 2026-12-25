@@ -99,7 +99,7 @@ java -jar tools/robot.jar report \
 | `ontology/dfo-salmon.ttl` | `release/artifacts/robot-quality-report.html` | `release/artifacts/robot-quality-check.log` |
 | `release/tmp/dfo-salmon-docs-input.ttl` | `release/artifacts/robot-quality-report-with-smn.html` | `release/artifacts/robot-quality-check-with-smn.log` |
 
-After a failure, the failing rows are also in a `.tsv` file beside the HTML report. The second report fails if smn is not in the merged file. smn owns its terms: if a clash is in the copy of an smn term here, correct the copy.
+After a failure, the failing rows are also in a `.tsv` file beside the HTML report. The second report fails if smn is not in the merged file. smn owns its terms: if a clash is in the copy of an smn term here, correct the copy. smn keeps the parents of a class that it retires, and ROBOT refuses that, so the second report reads `release/artifacts/robot-quality-with-smn-input.ttl`: the merged file without the parents that only smn gives to its own retired classes.
 
 The second report does not see the labels and definitions that smn gives its concepts and concept schemes. They are in `skos:prefLabel` and `skos:definition`, which ROBOT does not read. `make compare-with-smn` finds another definition or label of a concept that this ontology repeats. It also warns if a `gcdfo:` term has the label of an smn concept and the mapping file has no row for the two.
 
