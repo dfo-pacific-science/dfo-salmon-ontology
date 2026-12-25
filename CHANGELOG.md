@@ -389,6 +389,7 @@
   `gcdfo:Age1YearClass` to `gcdfo:Age7YearClass`, and smn's own file said
   `skos:closeMatch` for the same pairs. Our label says "year class", and smn says
   that its age values do not identify a year class. No term changes.
+- **`gcdfo:SpawnerAbundance` now says why it is not a kind of `smn:Abundance`.** It has `rdfs:seeAlso smn:Abundance` and a comment: the term is a whole measured variable, and `smn:Abundance` is its property. This is the ruling in the entry below (hub question Q-09), written on the term itself. The definition and the parent do not change.
 - `gcdfo:GenerationalAverageAbundance` has `gcdfo:iadoptProperty smn:Abundance`
   instead of `gcdfo:SpawnerAbundance`. Ruled by Brett Johnson on 2026-12-23 (hub
   question Q-09): `smn:Abundance` is the property, and `gcdfo:SpawnerAbundance` is
