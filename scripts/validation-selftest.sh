@@ -14,17 +14,20 @@
 # incidental one. It runs inside `make test`, so a change that makes a
 # gate vacuous again fails CI instead of waiting for a reader to notice.
 #
-# Five checks. Each states what would retire it.
+# Each check states what would retire it.
 #
 #   1. SHACL. scripts/shacl-validate.sh over tests/fixtures/shacl/
 #      invalid-survey-data.ttl must fail, must report every message that
 #      fixture documents, and must NOT report the control node whose
 #      violation is snorkel-specific but whose method is aerial. That last
 #      assertion is what proves the conditional shapes are conditional and
-#      not merely non-contradictory. Retires with the shapes file.
-#   2. Competency queries. scripts/run-competency-questions.sh over
-#      tests/fixtures/sparql/ must fail (the fixture uses an undeclared
-#      prefix, which is a parse error). Retires with the runner.
+#      not merely non-contradictory. It must also refuse nothing-to-check.ttl,
+#      whose one record no shape targets. Retires with the shapes file.
+#   2. Queries. scripts/run-competency-questions.sh must fail over
+#      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error) and
+#      over tests/fixtures/sparql-no-rows/ (a query that finds nothing). Every
+#      query in scripts/run-sparql-lint.sh must report its own violation in
+#      tests/fixtures/robot/lint-violations.ttl. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
 #      ERROR` over tests/fixtures/robot/duplicate-label.ttl must exit 1 with
 #      duplicate_label as its only ERROR rule -- a rule the pre-2026-09-10
@@ -99,7 +102,15 @@ else
   fi
 fi
 
-# --------------------------------------------------- 2. Competency queries
+if REPORT_FILE="$OUT_DIR/shacl-nothing-report.txt" ./scripts/shacl-validate.sh "$FIXTURES/shacl/nothing-to-check.ttl" > "$OUT_DIR/shacl-nothing.log" 2>&1; then
+  fail "SHACL gate PASSED a file in which no shape has a record to check (see $OUT_DIR/shacl-nothing.log)"
+elif grep -qF "a shape has no record to check" "$OUT_DIR/shacl-nothing.log"; then
+  echo "✅ SHACL gate refused a file in which no shape has a record to check"
+else
+  fail "SHACL gate failed on nothing-to-check.ttl, but not because the shapes had nothing to check (see $OUT_DIR/shacl-nothing.log)"
+fi
+
+# --------------------------------------------------- 2. Queries
 echo ""
 echo "── Competency-question runner vs $FIXTURES/sparql/"
 if OUT_DIR="$OUT_DIR/competency" ./scripts/run-competency-questions.sh "$FIXTURES/sparql" > "$OUT_DIR/competency-invalid.log" 2>&1; then
@@ -110,6 +121,24 @@ else
   else
     fail "Competency runner failed, but not on the fixture query (see $OUT_DIR/competency-invalid.log)"
   fi
+fi
+
+if OUT_DIR="$OUT_DIR/competency-no-rows" ./scripts/run-competency-questions.sh "$FIXTURES/sparql-no-rows" > "$OUT_DIR/competency-no-rows.log" 2>&1; then
+  fail "Competency runner PASSED a query that finds nothing (see $OUT_DIR/competency-no-rows.log)"
+elif grep -q "no-answer: executed, 0 rows" "$OUT_DIR/competency-no-rows.log"; then
+  echo "✅ Competency runner refused the query that finds nothing"
+else
+  fail "Competency runner failed, but not because the query found nothing (see $OUT_DIR/competency-no-rows.log)"
+fi
+
+lint_log="$OUT_DIR/lint-violations.log"
+lint_count="$(grep -c '^  "scripts/sparql/.*\.rq|' scripts/run-sparql-lint.sh)"
+if OUT_DIR="$OUT_DIR/lint" ROBOT_CATALOG="" ./scripts/run-sparql-lint.sh "$FIXTURES/robot/lint-violations.ttl" > "$lint_log" 2>&1; then
+  fail "The lint queries PASSED the file of violations (see $lint_log)"
+elif [ "$lint_count" -gt 0 ] && [ "$(grep -c '^❌ .* failed (see ' "$lint_log")" -eq "$lint_count" ]; then
+  echo "✅ Each of the $lint_count lint queries reported its violation"
+else
+  fail "Not every lint query reported its violation in $FIXTURES/robot/lint-violations.ttl (see $lint_log)"
 fi
 
 # ------------------------------------------------------ 3. ROBOT report

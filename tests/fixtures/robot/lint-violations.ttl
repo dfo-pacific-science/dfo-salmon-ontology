@@ -1,0 +1,36 @@
+# Deliberately WRONG in one way for each query that scripts/run-sparql-lint.sh
+# runs. `make validation-selftest` proves that every one of them reports it.
+# Do not fix this file.
+
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ex: <https://example.org/lint-violations#> .
+
+<https://example.org/lint-violations> a owl:Ontology .
+
+# Some queries do nothing until the ontology has these.
+gcdfo:iadoptEntity a owl:AnnotationProperty .
+gcdfo:iadoptProperty a owl:AnnotationProperty .
+gcdfo:YearBasisScheme a skos:ConceptScheme .
+gcdfo:WSPOutputVariableScheme a skos:ConceptScheme .
+gcdfo:hasYearBasis a owl:ObjectProperty .
+
+# missing-year-basis: a year basis that is not in the scheme.
+ex:Rate a owl:NamedIndividual ; gcdfo:hasYearBasis ex:SomeYear .
+
+# missing-variable-decomposition: a variable with no entity and no property.
+ex:Variable a skos:Concept ; skos:inScheme gcdfo:WSPOutputVariableScheme .
+
+# no-legacy-variablehas: a property that was replaced.
+gcdfo:variableHasProperty a owl:AnnotationProperty .
+
+# skos-match-on-owl-properties: a concept match between two properties.
+ex:property a owl:ObjectProperty ; skos:exactMatch gcdfo:hasYearBasis .
+
+# skos-match-on-owl-classes: a concept match on a class.
+ex:Class a owl:Class ; skos:exactMatch sosa:Observation .
+
+# spawner-abundance-hierarchy: gcdfo:SpawnerAbundance has no parent here.
+gcdfo:SpawnerAbundance a owl:Class .

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Run the SHACL shapes over instance data and fail on any violation.
+# Run the SHACL shapes over instance data. Fail on any violation, and fail if a
+# shape finds nothing to check.
 #
 # Usage: scripts/shacl-validate.sh [DATA_FILE]
 #   SHAPES_FILE   default ontology/shapes/dfo-salmon-shapes.ttl
@@ -20,8 +21,13 @@
 # SHACL-AF feature (a SPARQL-based target, a rule) is ignored silently by an
 # engine that does not implement it, so a shape relying on one can report a
 # vacuous pass; the shapes file explains the core-only idiom it uses instead.
+#
+# A shape whose target class matches no record conforms without checking
+# anything, so each target class is counted first and zero is a failure. The
+# classes are followed down rdfs:subClassOf, as the engine does.
+#
 # `make validation-selftest` proves this gate rejects
-# tests/fixtures/shacl/invalid-survey-data.ttl.
+# tests/fixtures/shacl/invalid-survey-data.ttl and nothing-to-check.ttl.
 
 set -euo pipefail
 
@@ -47,6 +53,24 @@ fi
 mkdir -p "$(dirname "$REPORT_FILE")"
 
 echo "🔎 SHACL: $SHAPES_FILE over $DATA_FILE (+ $ONTOLOGY_FILE)"
+
+"$PYTHON" - "$SHAPES_FILE" "$ONTOLOGY_FILE" "$DATA_FILE" <<'PY'
+import sys
+from rdflib import RDF, RDFS, SH, Graph
+
+shapes = Graph().parse(sys.argv[1], format="turtle")
+data = Graph().parse(sys.argv[2], format="turtle").parse(sys.argv[3], format="turtle")
+targets = sorted(set(shapes.objects(None, SH.targetClass)))
+empty = not targets
+for target in targets:
+    kinds = set(data.transitive_subjects(RDFS.subClassOf, target))
+    count = len({s for kind in kinds for s in data.subjects(RDF.type, kind)})
+    print(f"   {count} record(s) of {target}")
+    empty = empty or count == 0
+if empty:
+    print("❌ SHACL: a shape has no record to check, so a pass would mean nothing. Check its sh:targetClass and the data.")
+    sys.exit(1)
+PY
 
 # pyshacl exits 0 when the data conforms and 1 when it does not; anything
 # else is a tool failure. Capture the report either way so a failure is

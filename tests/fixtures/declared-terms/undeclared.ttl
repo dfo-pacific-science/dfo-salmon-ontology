@@ -1,0 +1,35 @@
+# Deliberately WRONG terms. scripts/check_declared_terms.py reads this file first
+# and must refuse exactly the names below, each for the reason given. Do not fix it.
+#
+# An address that moved to smn:
+# expect: https://w3id.org/gcdfo/salmon#EscapementSurveyEvent | not declared in gcdfo
+# An invented property:
+# expect: https://w3id.org/gcdfo/salmon#numberOfDivers | not declared in gcdfo
+# An smn name that smn does not have:
+# expect: https://w3id.org/smn/EscapementMeasurement | not declared in the pinned smn
+# A term that this ontology retired:
+# expect: https://w3id.org/gcdfo/salmon#IntegratedStatusBinary | retired in gcdfo
+# A salmon address in a wrong namespace:
+# expect: https://w3id.org/dfo/salmon#ConservationUnit | not in the gcdfo or smn namespace
+# A name that the standard vocabulary does not have:
+# expect: http://purl.org/dc/terms/Document | not a term of http://purl.org/dc/terms/
+
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix dfo: <https://w3id.org/dfo/salmon#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <https://example.org/undeclared#> .
+
+ex:Survey a gcdfo:EscapementSurveyEvent ;
+    gcdfo:numberOfDivers 2 .
+ex:Estimate a smn:EscapementMeasurement .
+ex:Status a gcdfo:IntegratedStatusBinary .
+ex:Unit a dfo:ConservationUnit .
+ex:Report a dcterms:Document .
+
+# Controls: declared terms, and a shape that this file declares, must pass.
+ex:Good a smn:EscapementSurveyEvent , gcdfo:ConservationUnit ;
+    dcterms:title "Good" .
+gcdfo:LocalShape a sh:NodeShape ;
+    sh:targetClass smn:EscapementEstimate .

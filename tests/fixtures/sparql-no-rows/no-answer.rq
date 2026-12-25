@@ -1,0 +1,10 @@
+# Deliberately finds nothing: it parses and runs, but gcdfo:ManagementUnit is not
+# a term (the ontology has gcdfo:StockManagementUnit). This was competency question
+# 3 until December 2026, and it passed. scripts/run-competency-questions.sh must
+# refuse it, and `make validation-selftest` proves that it does. Do not fix it.
+
+PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
+
+SELECT ?managementUnit WHERE {
+  ?managementUnit a gcdfo:ManagementUnit .
+}

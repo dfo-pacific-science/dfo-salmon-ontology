@@ -3,14 +3,19 @@
 # One query per file: a .rq file is a single SPARQL request, and every prefix
 # it uses is declared here. Executed by scripts/run-competency-questions.sh
 # (`make competency-questions`) against ontology/dfo-salmon.ttl merged with
-# ontology/examples/sample-survey-data.ttl. Placeholder query carried over
-# from the original example file, unchanged in what it asks.
+# ontology/examples/sample-survey-data.ttl; no rows is a failure.
+#
+# The zones are the members of gcdfo:WSPBiologicalStatusZoneScheme, which the
+# ontology names as the canonical scheme for stock status zones. The scheme's top
+# concept is the heading over the zones and not a zone, so it is left out.
 
 PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
-PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
 SELECT ?statusZone ?label ?definition WHERE {
-  ?statusZone a gcdfo:StockStatusZone ;
-              rdfs:label ?label ;
-              rdfs:comment ?definition .
+  ?statusZone skos:inScheme gcdfo:WSPBiologicalStatusZoneScheme ;
+              skos:prefLabel ?label ;
+              skos:definition ?definition .
+  FILTER NOT EXISTS { gcdfo:WSPBiologicalStatusZoneScheme skos:hasTopConcept ?statusZone }
 }
+ORDER BY ?statusZone
