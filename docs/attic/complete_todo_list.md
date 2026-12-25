@@ -1,3 +1,5 @@
+Historical. Current work is in GitHub issues and docs/tech-debt.md.
+
 # Completed Tasks — DFO Salmon Ontology
 
 ## 2025-12-08 — Validation Harmonization (ExecPlan)
