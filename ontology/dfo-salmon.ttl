@@ -593,9 +593,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Age class value scheme"@en ;
   skos:definition "Controlled vocabulary for integer-like age class values used as constraints on salmon measurements."@en ;
   skos:hasTopConcept gcdfo:AgeClassValue ;
-  skos:note "Deprecated. Use smn:AgeClassValueScheme, which has the same meaning."@en ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValueScheme. The two definitions differ, so compare them before you change old data."@en ;
   owl:deprecated "true"^^xsd:boolean ;
-  dcterms:isReplacedBy smn:AgeClassValueScheme ;
+  rdfs:seeAlso smn:AgeClassValueScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
