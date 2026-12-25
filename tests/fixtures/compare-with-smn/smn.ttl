@@ -15,8 +15,15 @@ smn:Copied a owl:Class ;
   iao:0000115 "The definition in smn."@en ;
   rdfs:subClassOf smn:Parent .
 
+smn:copiedProperty a owl:DatatypeProperty ;
+  rdfs:label "Copied property"@en ;
+  iao:0000115 "The definition of the property in smn."@en ;
+  rdfs:domain smn:Copied .
+
 smn:Agreed a skos:Concept ; skos:prefLabel "Agreed in smn"@en ; skos:closeMatch gcdfo:Agreed .
 smn:Wider a skos:Concept ; skos:prefLabel "Wider in smn"@en ; skos:narrowMatch gcdfo:Narrower .
+smn:Narrow a skos:Concept ; skos:prefLabel "Narrow in smn"@en ; skos:broadMatch gcdfo:Broader .
+smn:InOntology a skos:Concept ; skos:prefLabel "Mapped in the ontology"@en ; skos:closeMatch gcdfo:InOntology .
 smn:Excused a skos:Concept ; skos:prefLabel "Excused in smn"@en ; skos:closeMatch gcdfo:Excused .
 smn:OnlyHere a skos:Concept ; skos:prefLabel "Mapped only here"@en .
 

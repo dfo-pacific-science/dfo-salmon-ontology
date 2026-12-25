@@ -9,18 +9,20 @@ It reports three things:
 
 1. An error if a pair of terms has more than one SKOS match. It reads the mapping
    file, the ontology and the smn file, in both directions: skos:broadMatch from
-   here is the same statement as skos:narrowMatch from smn.
+   here is the same statement as skos:narrowMatch from smn. A match to a term that
+   smn has retired is an error too.
 2. An error if the copy of an smn term in the ontology makes a statement that smn
    does not make, such as another label, definition or parent. A copy may leave
-   statements out, and may add the ones in MAY_ADD. docs/CONVENTIONS.md, section
-   2.3.11.1, has the rule. A blank node in a copy is always an error, because its
-   name is not the same in two files.
+   statements out, except that smn has retired the term, and may add the ones in
+   MAY_ADD. docs/CONVENTIONS.md, section 2.3.11.1, has the rule. A blank node in a
+   copy is always an error, because its name is not the same in two files.
 3. A warning if a gcdfo term and an smn term, both in use, have the same label and
    the mapping file has no row for that pair.
 
 Differences that stay for a stated reason are in
 scripts/config/smn-differences.known.tsv. A line there covers one difference, with
-its exact values. A line that is no longer needed is an error too.
+its exact values. A line that is no longer needed is an error too, and so is a line
+that does not say why it is there or when it goes.
 """
 
 import argparse
@@ -87,6 +89,25 @@ def different_matches(here, there):
     }
 
 
+def is_retired(graph, term):
+    return any(value.toPython() is True for value in graph.objects(term, OWL.deprecated))
+
+
+def retired_in_smn(ontology, smn, here, copies):
+    """One difference for each copy that does not say that smn retired its term, and for each match to a retired smn term."""
+    silent = {
+        (term.n3(NAMES), "owl:deprecated", show(ontology.objects(term, OWL.deprecated)), show(smn.objects(term, OWL.deprecated)))
+        for term in copies
+        if is_retired(smn, term) and not is_retired(ontology, term)
+    }
+    matched = {
+        (term.n3(NAMES), f"match to {twin.n3(NAMES)}", show(found), "a retired term")
+        for (term, twin), found in here.items()
+        if is_retired(smn, twin)
+    }
+    return silent | matched
+
+
 def statements_about(graph, term):
     return {(TWIN.get(predicate, predicate), value) for predicate, value in graph.predicate_objects(term)}
 
@@ -112,16 +133,23 @@ def labels_in_use(graph, namespace):
     labels = {}
     for predicate in (RDFS.label, SKOS.prefLabel):
         for term, label in graph.subject_objects(predicate):
-            retired = any(value.toPython() is True for value in graph.objects(term, OWL.deprecated))
-            if isinstance(term, URIRef) and term.startswith(namespace) and not retired:
+            if isinstance(term, URIRef) and term.startswith(namespace) and not is_retired(graph, term):
                 labels.setdefault(" ".join(label.casefold().split()), set()).add(term)
     return labels
 
 
 def known_differences(path):
+    """The differences in the list, and each empty reason or retires_when."""
     with path.open(encoding="utf-8", newline="") as handle:
-        rows = csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE)
-        return {(row["term"], row["statement"], row["here"], row["in_smn"]) for row in rows}
+        rows = list(csv.DictReader(handle, delimiter="\t", quoting=csv.QUOTE_NONE))
+    known = {(row["term"], row["statement"], row["here"], row["in_smn"]) for row in rows}
+    unexplained = [
+        (row["term"], row["statement"], column)
+        for row in rows
+        for column in ("reason", "retires_when")
+        if not (row.get(column) or "").strip()
+    ]
+    return known, unexplained
 
 
 def main():
@@ -136,10 +164,12 @@ def main():
     ontology = Graph().parse(args.ontology, format="turtle")
     rows = mapping_rows(args.mappings)
 
+    mapped = matches(rows)
     here, there = matches([*rows, *ontology]), matches(smn)
     copies = {term for term in ontology.subjects() if term.startswith(SMN)}
     labels, smn_labels = labels_in_use(ontology, GCDFO), labels_in_use(smn, SMN)
     compared = {
+        "pairs in the mapping file": len(mapped),
         "pairs that both sides map": len(here.keys() & there.keys()),
         "copies of smn terms": len(copies),
         "labels of gcdfo terms in use": len(labels),
@@ -150,14 +180,15 @@ def main():
         print(f"❌ Comparison with smn: found no {' and no '.join(empty)}, so the check cannot judge the files.")
         return 1
 
-    found = different_matches(here, there) | different_copies(ontology, smn, copies)
-    known = known_differences(args.known)
+    found = different_matches(here, there) | different_copies(ontology, smn, copies) | retired_in_smn(ontology, smn, here, copies)
+    known, unexplained = known_differences(args.known)
     for term, statement, ours, theirs in sorted(found - known):
         print(f"❌ {term}, {statement}: here {ours}, in smn {theirs}")
     for term, statement, ours, theirs in sorted(known - found):
         print(f"❌ {term}, {statement}: the difference 'here {ours}, in smn {theirs}' is gone. Delete its line in {args.known.name}.")
+    for term, statement, column in unexplained:
+        print(f"❌ {term}, {statement}: its line in {args.known.name} has no {column}.")
 
-    mapped = matches(rows).keys()
     same_name = sorted(
         (label, term, twin)
         for label in labels.keys() & smn_labels.keys()
@@ -169,9 +200,10 @@ def main():
         print(f"⚠️  {term.n3(NAMES)} and {twin.n3(NAMES)} have the same label, '{label}', and the mapping file has no row for them.")
 
     counts = ", ".join(f"{count} {what}" for what, count in compared.items())
-    result = f"{len(found - known)} new difference(s), {len(found & known)} known, {len(known - found)} out of date, {len(same_name)} warning(s)"
-    print(f"{'❌' if found != known else '✅'} Comparison with smn: compared {counts}; {result}.")
-    return int(found != known)
+    result = f"{len(found - known)} new difference(s), {len(found & known)} known, {len(known - found)} out of date, {len(unexplained)} empty cell(s) in the list, {len(same_name)} warning(s)"
+    failed = found != known or bool(unexplained)
+    print(f"{'❌' if failed else '✅'} Comparison with smn: compared {counts}; {result}.")
+    return int(failed)
 
 
 if __name__ == "__main__":

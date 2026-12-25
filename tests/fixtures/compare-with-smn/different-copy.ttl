@@ -5,13 +5,23 @@
 @prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
 
-# Broken on purpose: this copy of smn:Copied has another label, definition and
-# parent than smn.ttl. scripts/compare_with_smn.py must report all three. Do not fix
-# this file.
+# Broken on purpose: the copy of smn:Copied has another label, definition and parent
+# than smn.ttl, the copy of smn:copiedProperty has another definition and domain, and
+# the copy of smn:Retired does not say that the term is retired.
+# scripts/compare_with_smn.py must report all six. known.tsv has a line for the label
+# of smn:Excused. Do not fix this file.
 
 smn:Copied a owl:Class ;
   rdfs:label "Another label"@en ;
   iao:0000115 "Another definition."@en ;
   rdfs:subClassOf smn:AnotherParent .
+
+smn:copiedProperty a owl:DatatypeProperty ;
+  rdfs:label "Copied property"@en ;
+  skos:definition "Another definition of the property."@en ;
+  rdfs:domain smn:AnotherDomain .
+
+smn:Retired a skos:Concept ; skos:prefLabel "Same name, retired"@en .
+smn:Excused a skos:Concept ; skos:prefLabel "Excused here"@en .
 
 gcdfo:OnlyHere a skos:Concept ; skos:prefLabel "Mapped only in gcdfo"@en .

@@ -1,7 +1,9 @@
-# Broken on purpose. scripts/compare_with_smn.py must report that Agreed is not the match in smn.ttl, that Narrower is turned round, and that OnlyHere is not the match in correct.ttl. Excused now agrees with smn.ttl, so its line in known.tsv is out of date. Do not fix this file.
+# Broken on purpose. scripts/compare_with_smn.py must report that Agreed is not the match in smn.ttl, that Narrower and Broader are turned round, that OnlyHere is not the match in correct.ttl, and that smn.ttl has retired smn:Retired. Do not fix this file.
 subject_id	predicate_id	object_id
 gcdfo:Agreed	skos:exactMatch	smn:Agreed
 gcdfo:Narrower	skos:narrowMatch	smn:Wider
-gcdfo:Excused	skos:closeMatch	smn:Excused
+gcdfo:Broader	skos:broadMatch	smn:Narrow
+gcdfo:Excused	skos:exactMatch	smn:Excused
 gcdfo:OnlyHere	skos:closeMatch	smn:OnlyHere
 gcdfo:WithRow	skos:relatedMatch	smn:WithRow
+gcdfo:Retired	skos:closeMatch	smn:Retired

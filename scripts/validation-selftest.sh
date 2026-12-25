@@ -60,9 +60,11 @@
 #      Retires with that check.
 #   8. Comparison with smn. scripts/compare_with_smn.py must report exactly the
 #      faults of different-match.sssom.tsv and of different-copy.ttl in
-#      tests/fixtures/compare-with-smn/. It must accept the correct files of that
-#      folder, with one warning for two terms that have the same label, and must
-#      refuse a file that gives it nothing to compare. Retires with that check.
+#      tests/fixtures/compare-with-smn/. It must refuse a list of known differences
+#      whose only fault is a line that is out of date, and a list with a line that
+#      has no reason or no end. It must accept the correct files of that folder,
+#      with one warning for two terms that have the same label, and must refuse
+#      files that give it nothing to compare. Retires with that check.
 
 set -euo pipefail
 
@@ -276,39 +278,56 @@ expect_version_failure dev-not-later "is not later than the last release"
 # ------------------------------------------------ 8. Comparison with smn
 echo ""
 echo "── Comparison with smn vs $FIXTURES/compare-with-smn/"
-# expect_comparison NAME STATUS ONTOLOGY MAPPINGS WHAT EXPECTED_LINES
+# expect_comparison NAME STATUS ONTOLOGY MAPPINGS KNOWN WHAT EXPECTED_LINES
 # The expected lines are all lines before the summary, in order.
 expect_comparison() {
   local log="$OUT_DIR/compare-$1.log" status=0
   "$PYTHON" scripts/compare_with_smn.py --smn "$FIXTURES/compare-with-smn/smn.ttl" \
-    --known "$FIXTURES/compare-with-smn/known.tsv" \
-    --ontology "$FIXTURES/$3" --mappings "$FIXTURES/compare-with-smn/$4" > "$log" 2>&1 || status=$?
-  if [ "$status" -eq "$2" ] && [ "$(sed '$d' "$log")" = "$6" ]; then
-    echo "✅ Comparison with smn $5"
+    --ontology "$FIXTURES/$3" --mappings "$FIXTURES/compare-with-smn/$4" \
+    --known "$FIXTURES/compare-with-smn/$5" > "$log" 2>&1 || status=$?
+  if [ "$status" -eq "$2" ] && [ "$(sed '$d' "$log")" = "$7" ]; then
+    echo "✅ Comparison with smn $6"
   else
     fail "The comparison with smn gave exit status $status and not exactly the expected report for $1 (see $log)"
   fi
 }
+# expect_nothing NAME ONTOLOGY MAPPINGS WHAT
+expect_nothing() {
+  expect_comparison "$1" 1 "$2" "$3" known.tsv "refused files that have no $4" ""
+  if ! grep -qF "found no $4, so" "$OUT_DIR/compare-$1.log"; then
+    fail "The comparison with smn failed on $1, but not because it found no $4 (see $OUT_DIR/compare-$1.log)"
+  fi
+}
 same_label="⚠️  gcdfo:NoRow and smn:NoRow have the same label, 'same name', and the mapping file has no row for them."
-expect_comparison same-label 0 compare-with-smn/correct.ttl correct.sssom.tsv \
+expect_comparison same-label 0 compare-with-smn/correct.ttl correct.sssom.tsv known.tsv \
   "accepted the correct files, and warned about the one pair with the same label and no mapping row" "$same_label"
-expect_comparison different-match 1 compare-with-smn/correct.ttl different-match.sssom.tsv \
-  "rejected three different matches and one exception that is out of date" \
+expect_comparison different-match 1 compare-with-smn/correct.ttl different-match.sssom.tsv known.tsv \
+  "rejected four different matches and a match to a retired smn term" \
 "❌ gcdfo:Agreed, match to smn:Agreed: here skos:exactMatch, in smn skos:closeMatch
+❌ gcdfo:Broader, match to smn:Narrow: here skos:broadMatch, in smn skos:narrowMatch
 ❌ gcdfo:Narrower, match to smn:Wider: here skos:narrowMatch, in smn skos:broadMatch
 ❌ gcdfo:OnlyHere, match to smn:OnlyHere: here skos:closeMatch; skos:exactMatch, in smn nothing
-❌ gcdfo:Excused, match to smn:Excused: the difference 'here skos:exactMatch, in smn skos:closeMatch' is gone. Delete its line in known.tsv.
+❌ gcdfo:Retired, match to smn:Retired: here skos:closeMatch, in smn a retired term
 $same_label"
-expect_comparison different-copy 1 compare-with-smn/different-copy.ttl correct.sssom.tsv \
-  "rejected another definition, label and parent in a copy of an smn term" \
+expect_comparison different-copy 1 compare-with-smn/different-copy.ttl correct.sssom.tsv known.tsv \
+  "rejected another definition, label, parent and domain in copies of smn terms, and a copy that does not say that its term is retired" \
 '❌ smn:Copied, obo:IAO_0000115: here "Another definition."@en, in smn "The definition in smn."@en
 ❌ smn:Copied, rdfs:label: here "Another label"@en, in smn "Copied term"@en
-❌ smn:Copied, rdfs:subClassOf: here smn:AnotherParent, in smn smn:Parent'
-expect_comparison nothing-to-compare 1 robot/duplicate-label.ttl correct.sssom.tsv \
-  "refused a file with no copies of smn terms and no gcdfo labels" ""
-if ! grep -qF "found no copies of smn terms and no labels of gcdfo terms in use" "$OUT_DIR/compare-nothing-to-compare.log"; then
-  fail "The comparison with smn failed on a file with nothing to compare, but not for that reason (see $OUT_DIR/compare-nothing-to-compare.log)"
-fi
+❌ smn:Copied, rdfs:subClassOf: here smn:AnotherParent, in smn smn:Parent
+❌ smn:Retired, owl:deprecated: here nothing, in smn "true"^^xsd:boolean
+❌ smn:copiedProperty, obo:IAO_0000115: here "Another definition of the property."@en, in smn "The definition of the property in smn."@en
+❌ smn:copiedProperty, rdfs:domain: here smn:AnotherDomain, in smn smn:Copied'
+expect_comparison known-out-of-date 1 compare-with-smn/correct.ttl correct.sssom.tsv known-out-of-date.tsv \
+  "rejected a list whose only fault is a line that is out of date" \
+"❌ gcdfo:Agreed, match to smn:Agreed: the difference 'here skos:exactMatch, in smn skos:closeMatch' is gone. Delete its line in known-out-of-date.tsv.
+$same_label"
+expect_comparison known-no-reason 1 compare-with-smn/correct.ttl correct.sssom.tsv known-no-reason.tsv \
+  "rejected a list with a line that gives no reason and a line that does not say when it goes" \
+"❌ gcdfo:Excused, match to smn:Excused: its line in known-no-reason.tsv has no reason.
+❌ smn:Excused, rdfs:label: its line in known-no-reason.tsv has no retires_when.
+$same_label"
+expect_nothing no-copies robot/duplicate-label.ttl correct.sssom.tsv "copies of smn terms and no labels of gcdfo terms in use"
+expect_nothing no-rows compare-with-smn/correct.ttl no-rows.sssom.tsv "pairs in the mapping file"
 
 echo ""
 if [ "$failures" -gt 0 ]; then
