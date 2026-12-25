@@ -73,6 +73,7 @@
     duplicate-label fixture. Shown to go red against the pre-fix shapes and
     the pre-fix profile before it was wired in.
 
+- **`gcdfo:StockAssessmentTheme` is now labelled "Stock Assessment Models and Metrics".** Its label was "Stock Assessment", and `smn:StockAssessment`, the activity, is "Stock assessment", so a search returned two terms that only a capital letter told apart. The new label follows the definition of the theme. It does not say "Methods", because a term search that looks for that word, as metasalmon does, would then offer the theme as a method. The IRI and the definition do not change.
 - **`gcdfo:WildSalmonPolicyTheme` is now labelled "Wild Salmon Policy
   Assessment".** It shared the label "Wild Salmon Policy" with
   `gcdfo:WildSalmonPolicy`, the policy itself, which keeps that name. The new
