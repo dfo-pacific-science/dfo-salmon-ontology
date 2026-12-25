@@ -21,6 +21,7 @@
   - In the example data, the records are named under `example.org` and no longer under `gcdfo:`. The taxon link pointed at a GBIF page that does not exist and now points at *Oncorhynchus nerka*, and `dcterms:Document`, which Dublin Core does not have, is `iao:0000310` (document).
   - `scripts/sparql/missing-variable-decomposition.rq` listed five variable schemes that do not exist. It now lists the two that do. Its result does not change.
 - **`docs/CONVENTIONS.md` section 2.5 showed a SHACL pattern that rejects all data.** It required every survey to be a snorkel survey. It now shows the conditional pattern that the shapes use. ADR-005 in `docs/ADR.md` no longer says that SHACL assigns estimate types.
+- **The contributor documents no longer ask for a reasoner check.** `docs/ROBOT_SETUP.md`, `docs/CONVENTIONS.md` and the pull request template sent people to a reasoner, which reports success for the usual mistakes in a new term. They now ask for `make term-kinds` and `make observed-target`. They also named `robot validate`, a command that ROBOT does not have, and a JFact warning about `gcdfo:EstimateType` that JFact no longer prints.
 
 - **The validation layer was inert; it now runs, and can be shown to fail.**
   Three quality gates this repo documented (ADR-005, ADR-009, ADR-010 in

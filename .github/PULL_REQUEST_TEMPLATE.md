@@ -34,7 +34,8 @@ Fixes #(issue number)
 
 ## Testing
 Describe the tests you ran to verify your changes:
-- [ ] ROBOT reasoner check
+- [ ] `make term-kinds` (no IRI is two kinds of term)
+- [ ] `make observed-target` (no class is both an observed value and a target or limit)
 - [ ] ROBOT validation
 - [ ] SHACL validation
 - [ ] SPARQL competency question tests

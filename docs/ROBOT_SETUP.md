@@ -7,8 +7,11 @@ This document describes ROBOT configuration for the DFO Salmon Ontology and docu
 ### Basic Quality Checks
 
 ```bash
-# Check logical consistency (canonical)
-make reason
+# Check that no IRI is two kinds of term (canonical)
+make term-kinds
+
+# Check that no class is both an observed value and a target, with smn loaded (canonical)
+make observed-target
 
 # Generate quality report (canonical)
 make quality-check
@@ -21,6 +24,8 @@ java -jar tools/robot.jar report \
   --fail-on ERROR \
   --output release/artifacts/robot-quality-report.html
 ```
+
+**A reasoner is not a check here.** A reasoner is a program that adds the facts that follow from the ontology and reports statements that contradict each other. Neither this ontology nor smn declares disjoint classes or properties, so a reasoner reports success for the usual mistakes in a new term. On 2026-12-25 it passed a class that was also a SKOS concept, and a class that was both an observed value and a target; the two checks above refused them. The two checks do not see restrictions that conflict, such as at least 2 and at most 1 value of the same property. `make reason-all` reports that conflict, and `make reason` alone does not. `make reason` and `make reason-all` write the inferred ontology to `release/artifacts/` for people who want to read it. Add a reasoner check only when this ontology or smn declares disjoint classes or properties (see `scripts/check-term-kinds.sh`).
 
 **Import-resolution note:** local make targets call `make prepare-import-catalog` first, which writes `release/tmp/robot-catalog.xml` and maps `https://w3id.org/smn` to the flat root file `../salmon-domain-ontology/salmon-domain-ontology.ttl` when present.
 
@@ -131,15 +136,6 @@ python3 -c 'import zipfile; print(zipfile.ZipFile("tools/robot.jar").read("repor
 The self-test also proves the gate can fail: `tests/fixtures/robot/duplicate-label.ttl`
 must exit 1 under this profile with `duplicate_label` as its only ERROR rule.
 
-### Multi-Reasoner Analysis
-
-```bash
-# Test with multiple reasoners
-robot reason --input ontology/dfo-salmon.ttl --reasoner ELK --output release/artifacts/elk-inferred.ttl
-robot reason --input ontology/dfo-salmon.ttl --reasoner HermiT --output release/artifacts/hermit-inferred.ttl
-robot reason --input ontology/dfo-salmon.ttl --reasoner JFact --output release/artifacts/jfact-inferred.ttl
-```
-
 ## Known ROBOT Limitations with SKOS
 
 ### Missing Label Errors for SKOS Concepts
@@ -163,11 +159,11 @@ robot reason --input ontology/dfo-salmon.ttl --reasoner JFact --output release/a
 
 ### JFact Datatype Warning
 
-**Issue:** JFact may report datatype-related warnings involving `gcdfo:EstimateType` when SKOS concept ranges are interpreted as datatypes by strict datatype checks.
+**Issue:** `make reason-all` prints `A known datatype for http://www.w3.org/2001/XMLSchema#gYear cannot be found; literal will be replaced with rdfs:Literal`.
 
-**Root Cause:** `EstimateType` is correctly modeled as `skos:Concept` (not a datatype). JFact's datatype checking system is confused by SKOS concept usage as object property ranges.
+**Root Cause:** JFact does not know the datatype `xsd:gYear` and reads such a value as plain text.
 
-**Impact:** None - all reasoners (ELK, HermiT, JFact) produce identical results (2183 lines). Ontology is logically consistent.
+**Impact:** None. No check runs JFact.
 
 **Action:** This warning can be safely ignored.
 
@@ -234,7 +230,7 @@ theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
 
 ### Automated Checks
 
-Use canonical project targets (`make quality-check`, `make reason`, `make test`) for consistent quality checking.
+Use canonical project targets (`make test`, which runs `make term-kinds` and `make observed-target`, and `make quality-check`) for consistent quality checking.
 
 ### Regression Detection
 
@@ -249,10 +245,9 @@ When adding new terms:
 
 Before submitting changes:
 
-1. Run ROBOT reasoner to ensure logical consistency
+1. Run `make term-kinds` and `make observed-target` (`make test` runs both)
 2. Check that new violations are documented as acceptable
 3. Update ROBOT_SETUP.md if new expected violations are introduced
-4. Ensure all three reasoners (ELK, HermiT, JFact) produce consistent results
 
 ## Troubleshooting
 
@@ -262,12 +257,6 @@ Before submitting changes:
 - Check that `tools/robot.jar` exists
 - Verify file paths in commands are correct
 
-### Inconsistent Reasoner Results
-
-- All three reasoners should produce identical line counts
-- If results differ, there may be a logical inconsistency
-- Check for unsatisfiable classes or contradictory axioms
-
 ### Unexpected Violations
 
 - Compare against baseline expected violations in this document
@@ -276,5 +265,5 @@ Before submitting changes:
 
 ---
 
-_Last updated: 2026-09-10_
+_Last updated: 2026-12-25_
 _ROBOT version: 1.9.8_
