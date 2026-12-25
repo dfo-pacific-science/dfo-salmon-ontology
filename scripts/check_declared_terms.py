@@ -50,8 +50,9 @@ DEFAULT_GLOBS = [
     "ontology/examples/*.ttl",
     "ontology/sparql/**/*.rq",
     "scripts/sparql/*.rq",
-    # Broken on purpose, but only in the ways that its comments name.
+    # The first is broken on purpose, but only in the ways that its comments name.
     "tests/fixtures/shacl/invalid-survey-data.ttl",
+    "tests/fixtures/shacl/correct-surveys.ttl",
 ]
 STANDARD = [DCTERMS, FOAF, OWL, PROV, RDF, RDFS, SH, SKOS, SOSA, XSD]
 # Any address that looks like a salmon vocabulary, right or wrong.

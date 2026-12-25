@@ -68,6 +68,8 @@ competing option worth recording.
 
 6. **The shapes, the example data and the queries may name only declared terms.** `scripts/check_declared_terms.py` (`make declared-terms`, inside `make test`) looks up each `gcdfo:` name in this ontology and each `smn:` name in the pinned smn. `scripts/config/undeclared-terms.known.tsv` lists the exceptions, with the reason for each and the files that it covers.
 
+7. **Rules exist only for declared properties, and the ontology is part of the data that the engine reads (added 2026-12-25).** The shapes had rules for eleven `gcdfo:` properties that the ontology does not declare. The two method properties are now `sosa:usedProcedure`, with one rule for each method list. The rules for the other nine are deleted until a data set needs them; they are in the shapes file at commit `8a31d2c`. That leaves no rule for one method, so the two conditional shapes in decision 2 are gone, and `docs/CONVENTIONS.md` section 2.5 keeps the pattern. `scripts/shacl-validate.sh` writes the ontology and the data into one file, because pyshacl copies only class and property statements from `--ont-graph`, and then no method is in a list.
+
 ## Consequences
 
 ### Positive

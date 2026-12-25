@@ -1,8 +1,7 @@
 @prefix gcdfo:     <https://w3id.org/gcdfo/salmon#> .
 @prefix smn:       <https://w3id.org/smn/> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix dwc:     <http://rs.tdwg.org/dwc/terms/> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
 @prefix ex:      <https://example.org/gcdfo-survey-data#> .
 
 #################################################################
@@ -10,76 +9,37 @@
 #
 # This is not example data. It exists so that `make validation-selftest`
 # (scripts/validation-selftest.sh) can prove the SHACL gate still fails:
-# ontology/shapes/dfo-salmon-shapes.ttl must report every violation listed
-# below, and the self-test asserts on the messages, not only on the exit
-# code. A gate that cannot be shown to fail is the defect this file
+# ontology/shapes/dfo-salmon-shapes.ttl must report exactly the violations
+# listed below. The self-test compares each record and its message, not only
+# the exit code. A gate that cannot be shown to fail is the defect this file
 # guards against (queue item B-44 in the metasalmon hub).
 #
 # Do not "fix" this data. Retires when: the shapes file is deleted, or a
 # different mechanism proves the SHACL gate can fail.
 #################################################################
 
-# Violation 1 and 2: a measurement with no stock and no survey event.
-# Violation 3: a negative count.
-# (MeasurementShape: "Measurement must be about a stock",
-#  "Measurement must be observed during a survey event",
-#  "Count value must be a non-negative integer")
-ex:BrokenCount a smn:EscapementEstimate ;
-    rdfs:label "Broken count"@en ;
-    gcdfo:countValue -5 ;
-    gcdfo:countUnitIRI <http://qudt.org/vocab/unit/Each> .
+# Two violations: no method at all.
+ex:NoMethod a smn:EscapementSurveyEvent ;
+    rdfs:label "Survey without a method"@en .
 
-# Violation 4: a count unit that is a plain string, not an IRI.
-# (MeasurementShape: "Count unit must be a valid IRI")
-ex:BrokenUnit a smn:EscapementEstimate ;
-    rdfs:label "Broken unit"@en ;
-    gcdfo:aboutStock ex:SomeStock ;
-    gcdfo:observedDuring ex:BrokenSnorkel ;
-    gcdfo:countValue 10 ;
-    gcdfo:countUnitIRI "Each" .
+# One violation: two enumeration methods and no estimate method. A rule that only
+# counted the methods would pass this record.
+ex:TwoEnumerationMethods a smn:EscapementSurveyEvent ;
+    rdfs:label "Survey with two enumeration methods"@en ;
+    sosa:usedProcedure gcdfo:AerialSurveyCount, gcdfo:VisualGroundCount .
 
-# Violation 5: a snorkel survey whose observer efficiency is above 1.0.
-# This one fires ONLY if the conditional (method-specific) targeting in
-# SnorkelSurveyShape is honoured by the engine. An engine that ignored the
-# conditional shapes would pass this node, so its presence here is what
-# keeps a silently-vacuous snorkel shape from going unnoticed.
-# (SnorkelSurveyShape: "Snorkel survey ... violates a snorkel-specific
-#  constraint")
-ex:BrokenSnorkel a smn:EscapementSurveyEvent ;
-    rdfs:label "Broken snorkel survey"@en ;
-    gcdfo:usesEnumerationMethod gcdfo:VisualSnorkelCount ;
-    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
-    gcdfo:measuredVisits 3 ;
-    gcdfo:measuredReachCoverage 0.5 ;
-    gcdfo:measuredVisibility "Good" ;
-    gcdfo:measuredObserverEfficiency 1.5 ;
-    gcdfo:percentRiverSwam 50.0 ;
-    dwc:eventDate "2022-08-15"^^xsd:date .
+# One violation: an estimate method and no enumeration method.
+ex:OnlyEstimateMethod a smn:EscapementSurveyEvent ;
+    rdfs:label "Survey with an estimate method only"@en ;
+    sosa:usedProcedure gcdfo:PeakCountAnalysis .
 
-# Violation 6: a survey with no enumeration method and an unknown visibility.
-# (SurveyEventShape: "Survey must specify an enumeration method",
-#  "Visibility must be one of: Excellent, Good, Fair, Poor")
-ex:BrokenSurvey a smn:EscapementSurveyEvent ;
-    rdfs:label "Broken survey"@en ;
-    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
-    gcdfo:measuredVisits 2 ;
-    gcdfo:measuredVisibility "Great" ;
-    dwc:eventDate "2022-08-16"^^xsd:date .
+# One violation: an expansion factor is a number and not a method, so it is not in
+# the list of estimate methods.
+ex:FactorAsMethod a smn:EscapementSurveyEvent ;
+    rdfs:label "Survey with an expansion factor as its estimate method"@en ;
+    sosa:usedProcedure gcdfo:VisualGroundCount, gcdfo:ExpansionFactor .
 
-# Control: an aerial survey with an out-of-range observer efficiency must
-# NOT be reported by SnorkelSurveyShape (the constraint is snorkel-specific),
-# and there is no aerial-specific range rule. The self-test asserts this
-# node is absent from the report so the implication is known to be
-# conditional in both directions, not merely non-contradictory.
+# Control: correct, so the report must not name it.
 ex:ControlAerial a smn:EscapementSurveyEvent ;
     rdfs:label "Control aerial survey"@en ;
-    gcdfo:usesEnumerationMethod gcdfo:AerialSurveyCount ;
-    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
-    gcdfo:measuredVisits 3 ;
-    gcdfo:measuredReachCoverage 0.9 ;
-    gcdfo:measuredVisibility "Excellent" ;
-    gcdfo:measuredObserverEfficiency 1.5 ;
-    dwc:eventDate "2022-08-25"^^xsd:date .
-
-ex:SomeStock a smn:Stock ;
-    rdfs:label "Some stock"@en .
+    sosa:usedProcedure gcdfo:AerialSurveyCount, gcdfo:PeakCountAnalysis .

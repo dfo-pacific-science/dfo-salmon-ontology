@@ -137,7 +137,7 @@ The `ontology/dfo-salmon.ttl` file must contain **schema elements only** - no in
 **What Goes in the Ontology File (`ontology/dfo-salmon.ttl`):**
 
 - **OWL Classes**: `EscapementSurveyEvent`, `Stock`, `Measurement`
-- **OWL Properties**: `usesEnumerationMethod`, `aboutStock`, `hasCountValue`
+- **OWL Properties**: `hasConservationUnit`, `hasYearBasis`
 - **SKOS Concepts**: `SnorkelSurvey`, `Type2`, `VISITS`
 - **Axioms and Rules**: Class restrictions and equivalence axioms (SHACL shapes are maintained in `ontology/shapes/`)
 - **Metadata**: Labels, definitions, sources, examples
@@ -171,9 +171,7 @@ The `ontology/dfo-salmon.ttl` file must contain **schema elements only** - no in
 
 # IN survey-data-2022.ttl (Instance Data Only)
 :SkeenaSnorkel2022_001 a :EscapementSurveyEvent ;
-    dfo:usesEnumerationMethod :SnorkelSurvey ;
-    dfo:measuredVisits 6 ;
-    dfo:measuredReachCoverage 0.85 ;
+    sosa:usedProcedure :SnorkelSurvey ;
     dwc:eventDate "2022-08-15"^^xsd:date .
 ```
 
@@ -1076,15 +1074,7 @@ gcdfo:TissueSample rdfs:subClassOf dwc:MaterialEntity .
 # Layer 4: Event Instance with Metadata
 :SkeenaSnorkel2022_001 a :EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-001"@en ;
-    dfo:usesEnumerationMethod :SnorkelSurvey ;
-    dfo:usesEstimateMethod :AreaUnderCurve ;
-    dfo:measuredVisits 6 ;
-    dfo:measuredReachCoverage 0.85 ;
-    dfo:measuredVisibility :Good ;
-    dfo:measuredObserverEfficiency 0.8 ;
-    dfo:percentRiverSwam 0.75 ;
-    dfo:hasDocumentation :SIL_2022_001 ;
-    dfo:hasQAReport :QA_2022_001 ;
+    sosa:usedProcedure :SnorkelSurvey, :AreaUnderCurve ;
     dfo:downgradeCriteriaMet :VISIBILITY, :REACH_COVERAGE ;
     dwc:eventDate "2022-08-15"^^xsd:date ;
     dwc:samplingProtocol :DFOSnorkelProtocol ;
@@ -1095,7 +1085,7 @@ gcdfo:TissueSample rdfs:subClassOf dwc:MaterialEntity .
 
 - **Methods are vocabulary terms** - Use SKOS for enumeration methods, estimate methods, and downgrade criteria
 - **Events carry the data** - OWL classes for survey events with rich metadata properties
-- **Metadata on instances** - Observer efficiency, coverage, visibility are properties of specific surveys
+- **Metadata on instances** - Observer efficiency, coverage, visibility are properties of specific surveys (the ontology declares no property for these yet)
  - **Classification (current)** - Estimate types are manually assigned based on criteria; SHACL flags inconsistencies. Automated classification is deferred (see 2.5).
 
 #### 2.4.1 Keep SKOS Concepts Separate from OWL Classes
@@ -1112,7 +1102,7 @@ What not to do (anti-pattern):
 # ❌ Do NOT use a SKOS concept as if it were an OWL class in restrictions
 :EscapementSurveyEvent rdfs:subClassOf [
   a owl:Restriction ;
-  owl:onProperty dfo:usesEnumerationMethod ;
+  owl:onProperty sosa:usedProcedure ;
   owl:allValuesFrom :RedZone  # :RedZone should be a skos:Concept, not a class
 ] .
 ```
@@ -1139,41 +1129,37 @@ Why: Per SKOS and OWL best practices (W3C SKOS Reference) and community guidance
 
 **Note:** Estimate types are manually assigned based on the updated NuSEDS guidance, which was developed from Hyatt 1997. Automated classification is deferred to post-MVP.
 
-**A rule for every survey** targets the class. This one applies to each escapement survey event:
+**A rule for every survey** targets the class. This one is in `ontology/shapes/dfo-salmon-shapes.ttl`, with a second one for the estimate method:
 
 ```turtle
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
 @prefix smn: <https://w3id.org/smn/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
 
 gcdfo:SurveyEventShape a sh:NodeShape ;
     sh:targetClass smn:EscapementSurveyEvent ;
     sh:property [
-        sh:path gcdfo:measuredVisits ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 1 ;
-        sh:message "Number of visits must be a positive integer"
+        sh:path sosa:usedProcedure ;
+        sh:qualifiedValueShape [ sh:property [ sh:path skos:inScheme ; sh:hasValue gcdfo:EnumerationMethodScheme ] ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "Survey must specify an enumeration method: a sosa:usedProcedure from gcdfo:EnumerationMethodScheme"
     ] .
 ```
 
-**A rule for one method** needs a condition. SHACL has no "if", so write "not this method, or this method and its rules" with `sh:or`:
+A survey names all its methods with the one property `sosa:usedProcedure`. The list that a method is in says which kind it is, so `sh:qualifiedValueShape` counts only the methods from one list. The engine must read the ontology and the data as one graph; `scripts/shacl-validate.sh` does that.
+
+**A rule for one method** needs a condition. SHACL has no "if", so write "not this method, or the rules of this method" with `sh:or`. No such rule exists today. `ex:observerEfficiency` stands for a property that the ontology must declare first:
 
 ```turtle
 gcdfo:SnorkelSurveyShape a sh:NodeShape ;
     sh:targetClass smn:EscapementSurveyEvent ;
     sh:message "Snorkel survey: observer efficiency must be a decimal between 0.0 and 1.0" ;
     sh:or (
+        [ sh:not [ sh:property [ sh:path sosa:usedProcedure ; sh:hasValue gcdfo:VisualSnorkelCount ] ] ]
         [ sh:property [
-            sh:path gcdfo:usesEnumerationMethod ;
-            sh:not [ sh:hasValue gcdfo:VisualSnorkelCount ]
-        ] ]
-        [ sh:property [
-            sh:path gcdfo:usesEnumerationMethod ;
-            sh:hasValue gcdfo:VisualSnorkelCount
-        ] ;
-          sh:property [
-            sh:path gcdfo:measuredObserverEfficiency ;
+            sh:path ex:observerEfficiency ;
             sh:datatype xsd:decimal ;
             sh:minInclusive 0.0 ;
             sh:maxInclusive 1.0
@@ -1183,7 +1169,7 @@ gcdfo:SnorkelSurveyShape a sh:NodeShape ;
 
 Do not put `sh:hasValue gcdfo:VisualSnorkelCount` directly under the target class. That says that every survey must be a snorkel survey, and two such shapes for two methods reject all data. This guide taught that pattern until December 2026.
 
-The full shapes are in `ontology/shapes/dfo-salmon-shapes.ttl`. The `gcdfo:` properties in these examples are not declared in the ontology yet; `docs/tech-debt.md` has the list. `make declared-terms` refuses any other undeclared name in the shapes.
+Write a rule only for a declared property. A rule for a property that nobody uses checks nothing, and `make declared-terms` refuses an undeclared `gcdfo:` or `smn:` name in the shapes.
 
 **Implementation Pipeline:**
 

@@ -5,7 +5,7 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix dwc:     <http://rs.tdwg.org/dwc/terms/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
-@prefix iao:     <http://purl.obolibrary.org/obo/IAO_> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
 @prefix ex:      <https://example.org/gcdfo-survey-data#> .
 
 #################################################################
@@ -19,8 +19,7 @@
 
 # Sample Stock
 ex:SkeenaSockeyeStock a smn:Stock ;
-    rdfs:label "Skeena Sockeye Stock"@en ;
-    gcdfo:taxonIRI <https://www.gbif.org/species/5204039> .
+    rdfs:label "Skeena Sockeye Stock"@en .
 
 # Sample Conservation Unit
 ex:SkeenaSockeyeCU a gcdfo:ConservationUnit ;
@@ -31,99 +30,40 @@ ex:SkeenaMU a gcdfo:StockManagementUnit ;
     rdfs:label "Skeena Management Unit"@en ;
     gcdfo:hasConservationUnit ex:SkeenaSockeyeCU .
 
-# Sample Survey Event 1: Snorkel Survey (Type 2)
+# Sample Survey Event 1: Snorkel Survey
 ex:SkeenaSnorkel2022_001 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-001"@en ;
-    gcdfo:usesEnumerationMethod gcdfo:VisualSnorkelCount ;
-    gcdfo:usesEstimateMethod gcdfo:AreaUnderTheCurve ;
-    gcdfo:measuredVisits 6 ;
-    gcdfo:measuredReachCoverage 0.85 ;
-    gcdfo:measuredVisibility "Good" ;
-    gcdfo:measuredObserverEfficiency 0.8 ;
-    gcdfo:percentRiverSwam 75.0 ;
-    gcdfo:hasDocumentation ex:SIL_2022_001 ;
-    gcdfo:hasQAReport ex:QA_2022_001 ;
+    sosa:usedProcedure gcdfo:VisualSnorkelCount, gcdfo:AreaUnderTheCurve ;
     dwc:eventDate "2022-08-15"^^xsd:date ;
     dwc:samplingProtocol ex:DFOSnorkelProtocol .
 
-# Sample Survey Event 2: Snorkel Survey (Type 3)
+# Sample Survey Event 2: Snorkel Survey
 ex:SkeenaSnorkel2022_002 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-002"@en ;
-    gcdfo:usesEnumerationMethod gcdfo:VisualSnorkelCount ;
-    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
-    gcdfo:measuredVisits 4 ;
-    gcdfo:measuredReachCoverage 0.65 ;
-    gcdfo:measuredVisibility "Fair" ;
-    gcdfo:measuredObserverEfficiency 0.7 ;
-    gcdfo:percentRiverSwam 60.0 ;
-    gcdfo:hasDocumentation ex:SIL_2022_002 ;
+    sosa:usedProcedure gcdfo:VisualSnorkelCount, gcdfo:PeakCountAnalysis ;
     dwc:eventDate "2022-08-20"^^xsd:date ;
     dwc:samplingProtocol ex:DFOSnorkelProtocol .
 
-# Sample Survey Event 3: Aerial Survey (Type 3)
+# Sample Survey Event 3: Aerial Survey
 ex:SkeenaAerial2022_001 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Aerial Survey 2022-001"@en ;
-    gcdfo:usesEnumerationMethod gcdfo:AerialSurveyCount ;
-    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
-    gcdfo:measuredVisits 3 ;
-    gcdfo:measuredReachCoverage 0.90 ;
-    gcdfo:measuredVisibility "Excellent" ;
+    sosa:usedProcedure gcdfo:AerialSurveyCount, gcdfo:PeakCountAnalysis ;
     dwc:eventDate "2022-08-25"^^xsd:date ;
     dwc:samplingProtocol ex:DFOAerialProtocol .
 
-# Sample Survey Event 4: Snorkel Survey (Type 4 - low visits)
+# Sample Survey Event 4: Snorkel Survey
 ex:SkeenaSnorkel2022_003 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-003"@en ;
-    gcdfo:usesEnumerationMethod gcdfo:VisualSnorkelCount ;
-    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
-    gcdfo:measuredVisits 2 ;
-    gcdfo:measuredReachCoverage 0.40 ;
-    gcdfo:measuredVisibility "Poor" ;
-    gcdfo:measuredObserverEfficiency 0.6 ;
-    gcdfo:percentRiverSwam 30.0 ;
+    sosa:usedProcedure gcdfo:VisualSnorkelCount, gcdfo:PeakCountAnalysis ;
     dwc:eventDate "2022-08-30"^^xsd:date ;
     dwc:samplingProtocol ex:DFOSnorkelProtocol .
 
-# Sample Survey Event 5: Missing documentation (should trigger DOC downgrade)
+# Sample Survey Event 5: Snorkel Survey
 ex:SkeenaSnorkel2022_004 a smn:EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-004"@en ;
-    gcdfo:usesEnumerationMethod gcdfo:VisualSnorkelCount ;
-    gcdfo:usesEstimateMethod gcdfo:PeakCountAnalysis ;
-    gcdfo:measuredVisits 5 ;
-    gcdfo:measuredReachCoverage 0.80 ;
-    gcdfo:measuredVisibility "Good" ;
-    gcdfo:measuredObserverEfficiency 0.8 ;
-    gcdfo:percentRiverSwam 70.0 ;
+    sosa:usedProcedure gcdfo:VisualSnorkelCount, gcdfo:PeakCountAnalysis ;
     dwc:eventDate "2022-09-01"^^xsd:date ;
     dwc:samplingProtocol ex:DFOSnorkelProtocol .
-
-# Sample Measurements
-ex:SkeenaCount2022_001 a smn:EscapementEstimate ;
-    rdfs:label "Skeena Count 2022-001"@en ;
-    gcdfo:aboutStock ex:SkeenaSockeyeStock ;
-    gcdfo:observedDuring ex:SkeenaSnorkel2022_001 ;
-    gcdfo:countValue 1250 ;
-    gcdfo:countUnitIRI <http://qudt.org/vocab/unit/Each> .
-
-ex:SkeenaCount2022_002 a smn:EscapementEstimate ;
-    rdfs:label "Skeena Count 2022-002"@en ;
-    gcdfo:aboutStock ex:SkeenaSockeyeStock ;
-    gcdfo:observedDuring ex:SkeenaSnorkel2022_002 ;
-    gcdfo:countValue 980 ;
-    gcdfo:countUnitIRI <http://qudt.org/vocab/unit/Each> .
-
-# Sample Documentation (iao:0000310 is "document")
-ex:SIL_2022_001 a iao:0000310 ;
-    rdfs:label "SIL 2022-001"@en ;
-    dcterms:title "Survey Information Log 2022-001"@en .
-
-ex:SIL_2022_002 a iao:0000310 ;
-    rdfs:label "SIL 2022-002"@en ;
-    dcterms:title "Survey Information Log 2022-002"@en .
-
-ex:QA_2022_001 a iao:0000310 ;
-    rdfs:label "QA 2022-001"@en ;
-    dcterms:title "Quality Assurance Report 2022-001"@en .
 
 # Sample Protocols
 ex:DFOSnorkelProtocol a dcterms:Standard ;

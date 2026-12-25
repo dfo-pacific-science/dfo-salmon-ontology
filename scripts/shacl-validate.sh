@@ -4,9 +4,9 @@
 #
 # Usage: scripts/shacl-validate.sh [DATA_FILE]
 #   SHAPES_FILE   default ontology/shapes/dfo-salmon-shapes.ttl
-#   ONTOLOGY_FILE default ontology/dfo-salmon.ttl (added to the data graph so
-#                 that sh:targetClass sees rdfs:subClassOf declared by the
-#                 ontology; owl:imports are NOT followed, so no network)
+#   ONTOLOGY_FILE default ontology/dfo-salmon.ttl (written into one file with the
+#                 data, so that the engine sees the subclasses and which list a
+#                 method is in; owl:imports are NOT followed, so no network)
 #   DATA_FILE     default ontology/examples/sample-survey-data.ttl
 #   REPORT_FILE   default release/tmp/shacl-report.txt
 #
@@ -17,6 +17,10 @@
 # ROBOT 1.9.8), which is why this gate is Python where every other gate in
 # this repo is Java. See docs/adr/012.
 #
+# The ontology is not given with --ont-graph: pyshacl then copies only its class
+# and property statements, not skos:inScheme, and the rules about survey methods
+# reject correct data.
+#
 # No --advanced flag on purpose: the shapes are SHACL core only. A
 # SHACL-AF feature (a SPARQL-based target, a rule) is ignored silently by an
 # engine that does not implement it, so a shape relying on one can report a
@@ -26,13 +30,13 @@
 # anything, so the records in DATA_FILE are counted for each target class first.
 # The classes are followed down rdfs:subClassOf, as the engine does. The
 # repository's example file must have a record for every shape. Any other file
-# must have a record for at least one, because a file of survey events without
-# estimates is correct data.
+# must have a record for at least one, because correct data need not have a record
+# for each shape.
 #
 # `make validation-selftest` proves this gate rejects
 # tests/fixtures/shacl/invalid-survey-data.ttl and nothing-to-check.ttl, and the
 # example file when one shape targets a class that no record has. It also proves
-# that surveys-only.ttl passes.
+# that correct-surveys.ttl passes.
 
 set -euo pipefail
 
@@ -41,6 +45,7 @@ ONTOLOGY_FILE="${ONTOLOGY_FILE:-ontology/dfo-salmon.ttl}"
 EXAMPLE_FILE="ontology/examples/sample-survey-data.ttl"
 DATA_FILE="${1:-${DATA_FILE:-$EXAMPLE_FILE}}"
 REPORT_FILE="${REPORT_FILE:-release/tmp/shacl-report.txt}"
+MERGED_FILE="${REPORT_FILE%.txt}-data-and-ontology.ttl"
 PYTHON="${PYTHON:-python3}"
 
 for f in "$SHAPES_FILE" "$ONTOLOGY_FILE" "$DATA_FILE"; do
@@ -65,16 +70,16 @@ fi
 
 echo "🔎 SHACL: $SHAPES_FILE over $DATA_FILE (+ $ONTOLOGY_FILE)"
 
-"$PYTHON" - "$SHAPES_FILE" "$ONTOLOGY_FILE" "$DATA_FILE" "$NEEDS" <<'PY'
+"$PYTHON" - "$SHAPES_FILE" "$ONTOLOGY_FILE" "$DATA_FILE" "$NEEDS" "$MERGED_FILE" <<'PY'
 import sys
 from rdflib import RDF, RDFS, SH, Graph
 
 shapes = Graph().parse(sys.argv[1], format="turtle")
 data = Graph().parse(sys.argv[3], format="turtle")
-classes = Graph().parse(sys.argv[2], format="turtle") + data
+merged = Graph().parse(sys.argv[2], format="turtle") + data
 counts = []
 for target in sorted(set(shapes.objects(None, SH.targetClass))):
-    kinds = set(classes.transitive_subjects(RDFS.subClassOf, target))
+    kinds = set(merged.transitive_subjects(RDFS.subClassOf, target))
     counts.append(len({s for kind in kinds for s in data.subjects(RDF.type, kind)}))
     print(f"   {counts[-1]} record(s) of {target}")
 if not any(counts):
@@ -83,6 +88,7 @@ if not any(counts):
 if sys.argv[4] == "every" and not all(counts):
     print("❌ SHACL: a shape has no record to check in the example data, so a pass would say nothing about that shape. Check its sh:targetClass and the data.")
     sys.exit(1)
+merged.serialize(sys.argv[5], format="turtle")
 PY
 
 # pyshacl exits 0 when the data conforms and 1 when it does not; anything
@@ -91,9 +97,8 @@ PY
 set +e
 "$PYTHON" -m pyshacl \
   --shacl "$SHAPES_FILE" \
-  --ont-graph "$ONTOLOGY_FILE" \
   --format human \
-  "$DATA_FILE" > "$REPORT_FILE" 2>&1
+  "$MERGED_FILE" > "$REPORT_FILE" 2>&1
 STATUS=$?
 set -e
 
