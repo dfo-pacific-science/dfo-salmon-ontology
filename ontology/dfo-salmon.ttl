@@ -553,6 +553,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Age notation scheme"@en ;
   skos:definition "Controlled vocabulary for salmon age notation systems (for example, Gilbert-Rich and European notation)."@en ;
   skos:hasTopConcept gcdfo:AgeNotation ;
+  skos:note "Deprecated. Use smn:AgeNotationScheme, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeNotationScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -560,6 +563,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Age basis scheme"@en ;
   skos:definition "Controlled vocabulary for the reference event used by an age value (for example, age at return)."@en ;
   skos:hasTopConcept gcdfo:AgeBasis ;
+  skos:note "Deprecated. Use smn:AgeBasisScheme, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeBasisScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -567,6 +573,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Year basis scheme"@en ;
   skos:definition "Controlled vocabulary for year-basis references used to contextualize salmon measurements and rates (for example, brood year, catch year, return year)."@en ;
   skos:hasTopConcept gcdfo:YearBasis ;
+  skos:note "Deprecated. For new data, use smn:YearBasisScheme. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:YearBasisScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -574,6 +583,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Age dimension scheme"@en ;
   skos:definition "Controlled vocabulary for which age component is represented (total age, freshwater years, or ocean years)."@en ;
   skos:hasTopConcept gcdfo:AgeDimension ;
+  skos:note "Deprecated. Use smn:AgeDimensionScheme, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeDimensionScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -581,6 +593,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Age class value scheme"@en ;
   skos:definition "Controlled vocabulary for integer-like age class values used as constraints on salmon measurements."@en ;
   skos:hasTopConcept gcdfo:AgeClassValue ;
+  skos:note "Deprecated. Use smn:AgeClassValueScheme, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeClassValueScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -639,6 +654,9 @@ gcdfo:GilbertRichAgeNotation a skos:Concept ;
   skos:inScheme :AgeNotationScheme ;
   skos:broader gcdfo:AgeNotation ;
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/docs/archiv-reports-rapports/indigenous-autochtone/2010FrasRvrChkInformDoc.htm> ;
+  skos:note "Deprecated. For new data, use smn:GilbertRichAgeNotation. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:GilbertRichAgeNotation ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -650,6 +668,9 @@ gcdfo:EuropeanAgeNotation a skos:Concept ;
   skos:inScheme :AgeNotationScheme ;
   skos:broader gcdfo:AgeNotation ;
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/docs/archiv-reports-rapports/indigenous-autochtone/2010FrasRvrChkInformDoc.htm> ;
+  skos:note "Deprecated. For new data, use smn:EuropeanAgeNotation. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:EuropeanAgeNotation ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -671,6 +692,9 @@ gcdfo:AgeAtReturnBasis a skos:Concept ;
   skos:definition "Age measured at return migration (adult return timing)."@en ;
   skos:inScheme :AgeBasisScheme ;
   skos:broader gcdfo:AgeBasis ;
+  skos:note "Deprecated. For new data, use smn:AgeAtReturnBasis. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeAtReturnBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -680,6 +704,9 @@ gcdfo:AgeAtMaturityBasis a skos:Concept ;
   skos:definition "Age measured at maturity."@en ;
   skos:inScheme :AgeBasisScheme ;
   skos:broader gcdfo:AgeBasis ;
+  skos:note "Deprecated. For new data, use smn:AgeAtMaturityBasis. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeAtMaturityBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -689,6 +716,9 @@ gcdfo:AgeAtSamplingBasis a skos:Concept ;
   skos:definition "Age measured at the time of sampling or observation."@en ;
   skos:inScheme :AgeBasisScheme ;
   skos:broader gcdfo:AgeBasis ;
+  skos:note "Deprecated. For new data, use smn:AgeAtSamplingBasis. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeAtSamplingBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -710,6 +740,9 @@ gcdfo:TotalAgeDimension a skos:Concept ;
   skos:definition "Age value represents total age in years."@en ;
   skos:inScheme :AgeDimensionScheme ;
   skos:broader gcdfo:AgeDimension ;
+  skos:note "Deprecated. For new data, use smn:TotalAgeDimension. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:TotalAgeDimension ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -719,6 +752,9 @@ gcdfo:FreshwaterAgeDimension a skos:Concept ;
   skos:definition "Age value represents years spent in freshwater."@en ;
   skos:inScheme :AgeDimensionScheme ;
   skos:broader gcdfo:AgeDimension ;
+  skos:note "Deprecated. For new data, use smn:FreshwaterAgeDimension. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:FreshwaterAgeDimension ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -729,6 +765,9 @@ gcdfo:OceanAgeDimension a skos:Concept ;
   skos:definition "Age value represents years spent in the marine environment."@en ;
   skos:inScheme :AgeDimensionScheme ;
   skos:broader gcdfo:AgeDimension ;
+  skos:note "Deprecated. For new data, use smn:OceanAgeDimension. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:OceanAgeDimension ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -737,6 +776,9 @@ gcdfo:AgeClassValue a skos:Concept ;
   rdfs:label "Age class value"@en ;
   skos:definition "An integer-like age class value used as a compositional constraint in salmon measurements."@en ;
   skos:inScheme :AgeClassValueScheme ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -747,6 +789,9 @@ gcdfo:Age1YearClass a skos:Concept ;
   skos:definition "Age class value 1 year."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue1. It is an age value of 1 year, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue1 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -757,6 +802,9 @@ gcdfo:Age2YearClass a skos:Concept ;
   skos:definition "Age class value 2 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue2. It is an age value of 2 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue2 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -767,6 +815,9 @@ gcdfo:Age3YearClass a skos:Concept ;
   skos:definition "Age class value 3 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue3. It is an age value of 3 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue3 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -777,6 +828,9 @@ gcdfo:Age4YearClass a skos:Concept ;
   skos:definition "Age class value 4 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue4. It is an age value of 4 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue4 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -787,6 +841,9 @@ gcdfo:Age5YearClass a skos:Concept ;
   skos:definition "Age class value 5 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue5. It is an age value of 5 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue5 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -797,6 +854,9 @@ gcdfo:Age6YearClass a skos:Concept ;
   skos:definition "Age class value 6 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue6. It is an age value of 6 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue6 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -807,6 +867,9 @@ gcdfo:Age7YearClass a skos:Concept ;
   skos:definition "Age class value 7 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue7. It is an age value of 7 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue7 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1694,7 +1757,7 @@ gcdfo:hasYearBasis a owl:ObjectProperty ;
   iao:0000115 "Links a measurement or rate to the year basis (e.g., brood year, catch year, or return year) it is reported against."@en ; # definition
   rdfs:domain [ owl:unionOf ( smn:ExploitationRate gcdfo:ObservedExploitationRate gcdfo:TargetOrLimitExploitationRate smn:TotalExploitationRate gcdfo:SpawnerAbundance smn:EscapementEstimate ) ] ;
   rdfs:range skos:Concept ;
-  rdfs:comment "Expected values are concepts in :YearBasisScheme (for example, gcdfo:BroodYear, gcdfo:CatchYear, and gcdfo:ReturnYear)."@en ;
+  rdfs:comment "Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme."@en ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme .
 
@@ -1803,6 +1866,9 @@ gcdfo:YearBasis a skos:Concept ;
   skos:definition "A year-based temporal reference used to contextualize measurements or rates (e.g., brood year, catch year, or return year)."@en ;
   iao:0000115 "A year-based temporal reference used to contextualize measurements or rates (e.g., brood year, catch year, or return year)."@en ; # definition
   skos:inScheme :YearBasisScheme ;
+  skos:note "Deprecated. For new data, use smn:YearBasis. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:YearBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1816,6 +1882,9 @@ gcdfo:BroodYear a skos:Concept ;
   iao:0000119 "Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html."@en ; # definition source
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
   skos:closeMatch odo:SALMON_00000520 ; # "Brood Year" from NCEAS Salmon Ontology (ODO)
+  skos:note "Deprecated. For new data, use smn:BroodYearBasis as the year basis of a measurement, and smn:broodYear for a column that holds the year. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:BroodYearBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1826,6 +1895,9 @@ gcdfo:CatchYear a skos:Concept ;
   iao:0000115 "The calendar year in which returning salmon are caught in fisheries (as opposed to the brood year in which the cohort was spawned)."@en ; # definition
   skos:inScheme :YearBasisScheme ;
   skos:broader gcdfo:YearBasis ;
+  skos:note "Deprecated. For new data, use smn:CatchYearBasis as the year basis of a measurement, and smn:catchYear for a column that holds the year. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:CatchYearBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -2242,7 +2314,7 @@ gcdfo:GenerationalAverageAbundance a skos:Concept ;
   skos:broader gcdfo:RapidStatusMetric ;
   gcdfo:iadoptProperty smn:Abundance ;
   gcdfo:iadoptEntity gcdfo:ConservationUnit ;
-  gcdfo:iadoptConstraint gcdfo:ReturnYear, smn:SpawnerStageContext ;
+  gcdfo:iadoptConstraint smn:ReturnYearBasis, smn:SpawnerStageContext ;
   gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
   iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -2654,6 +2726,9 @@ gcdfo:ReturnYear a skos:Concept ;
   skos:broader gcdfo:YearBasis ;
   iao:0000119 "Fisheries and Oceans Canada. Pacific Salmon Glossary (Pacific Region web page)."@en ;
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
+  skos:note "Deprecated. For new data, use smn:ReturnYearBasis as the year basis of a measurement, and smn:returnYear for a column that holds the year. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:ReturnYearBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme, gcdfo:FisheriesManagementTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 

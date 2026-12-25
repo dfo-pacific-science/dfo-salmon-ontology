@@ -5,6 +5,7 @@
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
 @prefix ex: <https://example.org/lint-violations#> .
 
@@ -13,12 +14,14 @@
 # Some queries do nothing until the ontology has these.
 gcdfo:iadoptEntity a owl:AnnotationProperty .
 gcdfo:iadoptProperty a owl:AnnotationProperty .
-gcdfo:YearBasisScheme a skos:ConceptScheme .
 gcdfo:WSPOutputVariableScheme a skos:ConceptScheme .
 gcdfo:hasYearBasis a owl:ObjectProperty .
 
-# missing-year-basis: a year basis that is not in the scheme.
-ex:Rate a owl:NamedIndividual ; gcdfo:hasYearBasis ex:SomeYear .
+# missing-year-basis: a value that is not a year basis, and a retired gcdfo: copy of
+# one. The query must not report ex:RateOk.
+ex:RateNoBasis a owl:NamedIndividual ; gcdfo:hasYearBasis smn:Stock .
+ex:RateOldBasis a owl:NamedIndividual ; gcdfo:hasYearBasis gcdfo:ReturnYear .
+ex:RateOk a owl:NamedIndividual ; gcdfo:hasYearBasis smn:ReturnYearBasis .
 
 # missing-variable-decomposition: a variable with no entity and no property.
 ex:Variable a skos:Concept ; skos:inScheme gcdfo:WSPOutputVariableScheme .

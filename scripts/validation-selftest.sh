@@ -30,7 +30,8 @@
 #      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error) and
 #      over tests/fixtures/sparql-no-rows/ (a query that finds nothing). Every
 #      query in scripts/run-sparql-lint.sh must report its own violation in
-#      tests/fixtures/robot/lint-violations.ttl. Retires with the runners.
+#      tests/fixtures/robot/lint-violations.ttl, and the year-basis query must
+#      report no more than its two. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
 #      ERROR` over tests/fixtures/robot/duplicate-label.ttl must exit 1 with
 #      duplicate_label as its only ERROR rule -- a rule the pre-2026-09-10
@@ -170,6 +171,13 @@ elif [ "$lint_count" -gt 0 ] && [ "$(grep -c '^❌ .* failed (see ' "$lint_log")
   echo "✅ Each of the $lint_count lint queries reported its violation"
 else
   fail "Not every lint query reported its violation in $FIXTURES/robot/lint-violations.ttl (see $lint_log)"
+fi
+
+year_basis_tsv="$OUT_DIR/lint/missing-year-basis.tsv"
+if [ "$(grep -o 'lint-violations#[A-Za-z]*' "$year_basis_tsv" | sort -u | tr '\n' ' ')" = "lint-violations#RateNoBasis lint-violations#RateOldBasis " ]; then
+  echo "✅ The year-basis query refused smn:Stock and the retired gcdfo:ReturnYear, and accepted smn:ReturnYearBasis"
+else
+  fail "The year-basis query did not report exactly ex:RateNoBasis and ex:RateOldBasis (see $year_basis_tsv)"
 fi
 
 # ------------------------------------------------------ 3. ROBOT report

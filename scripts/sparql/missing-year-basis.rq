@@ -1,22 +1,19 @@
 PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX smn: <https://w3id.org/smn/>
 
-# Alpha 0.0.6 migration check:
-# 1) hasYearBasis targets must be SKOS concepts in gcdfo:YearBasisScheme.
-# 2) Legacy class-based year terms should be retired once YearBasisScheme exists.
-#
-# The query is intentionally dormant until gcdfo:YearBasisScheme is present so it
-# can be merged ahead of ontology migration without breaking CI.
+# 1) A value of gcdfo:hasYearBasis must be one of the three smn year bases. The
+#    gcdfo: copies (gcdfo:BroodYear, gcdfo:CatchYear, gcdfo:ReturnYear) are
+#    retired, so they are refused too. The three are named here and not read from
+#    smn:YearBasisScheme, because ROBOT does not load the import into this query.
+# 2) A year term must not be an OWL class again; it was one until release 0.0.8.
 SELECT DISTINCT ?resource ?issue ?detail
 WHERE {
-  FILTER EXISTS { gcdfo:YearBasisScheme a skos:ConceptScheme . }
-
   {
     ?resource gcdfo:hasYearBasis ?detail .
-    FILTER NOT EXISTS { ?detail skos:inScheme gcdfo:YearBasisScheme }
-    BIND("hasYearBasis target is not in gcdfo:YearBasisScheme" AS ?issue)
+    FILTER(?detail NOT IN (smn:BroodYearBasis, smn:CatchYearBasis, smn:ReturnYearBasis))
+    BIND("hasYearBasis value is not smn:BroodYearBasis, smn:CatchYearBasis or smn:ReturnYearBasis" AS ?issue)
   }
   UNION
   {
@@ -25,7 +22,7 @@ WHERE {
       ?resource = gcdfo:YearBasis ||
       EXISTS { ?resource rdfs:subClassOf gcdfo:YearBasis }
     )
-    BIND("legacy class-based year term remains (migrate to SKOS concept(s) in gcdfo:YearBasisScheme)" AS ?issue)
+    BIND("a year term is an OWL class (use the concepts of smn:YearBasisScheme)" AS ?issue)
     BIND(?resource AS ?detail)
   }
 }

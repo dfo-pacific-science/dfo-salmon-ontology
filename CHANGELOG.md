@@ -250,7 +250,12 @@
   [ADR-007](docs/adr/007-webvowl-duplicate-node-disambiguation.md).
 
 ### Changed
-- `gcdfo:AgeNotation`, `gcdfo:AgeBasis` and `gcdfo:AgeDimension` are retired in favour of the smn concepts with the same names. The mapping set and smn both call these three an exact match. The other 25 age and year terms that smn also has stay in use: 20 concepts and one scheme are only a close match, and four schemes still hold concepts that are in use. The concepts below the three retired ones keep their `skos:broader` links. `docs/index.html` now shows the notice of a deprecated SKOS concept.
+- **The 28 `gcdfo:` age and year terms are retired in favour of their smn terms.** They are the lists `AgeNotationScheme`, `AgeBasisScheme`, `AgeDimensionScheme`, `AgeClassValueScheme` and `YearBasisScheme` and the 23 concepts in them. Every address stays, with its definition, its list and its `skos:broader` link. Each term is `owl:deprecated`, has a notice, and points to one smn term, by the match strength in `mappings/gcdfo-to-smn.sssom.tsv`.
+  - Seven have `dcterms:isReplacedBy`, because the meaning is the same: `gcdfo:AgeNotation`, `AgeBasis`, `AgeDimension`, `AgeNotationScheme`, `AgeBasisScheme`, `AgeDimensionScheme` and `AgeClassValueScheme`.
+  - The other 21 have only `rdfs:seeAlso`, because they are a close match: `gcdfo:YearBasisScheme`, `YearBasis`, `BroodYear` (now `smn:BroodYearBasis`), `CatchYear` (`smn:CatchYearBasis`), `ReturnYear` (`smn:ReturnYearBasis`), `GilbertRichAgeNotation`, `EuropeanAgeNotation`, the three age bases, the three age dimensions, `AgeClassValue`, and `Age1YearClass` to `Age7YearClass` (`smn:AgeClassValue1` to `smn:AgeClassValue7`).
+  - `gcdfo:hasYearBasis` now asks for `smn:BroodYearBasis`, `smn:CatchYearBasis` or `smn:ReturnYearBasis`, and `make alpha-lint` refuses every other value, also a retired `gcdfo:` one. The two lint queries about `skos:*Match` no longer wait for `gcdfo:YearBasisScheme`, so they always run. `gcdfo:GenerationalAverageAbundance` has the constraint `smn:ReturnYearBasis` instead of `gcdfo:ReturnYear`.
+  - **For users:** old data keeps working. metasalmon, the R package, warns about the old terms after it takes in the next release.
+  - `docs/index.html` now shows the notice of a deprecated SKOS concept.
 - `mappings/gcdfo-to-smn.sssom.tsv` gains the two missing year rows, `gcdfo:BroodYear` and `gcdfo:ReturnYear`, both `skos:closeMatch`. smn already states both.
 - The DFO enumeration methods (`FixedSiteCensusManual`,
   `FixedSiteCensusElectronic`, `VisualGroundCount`, `VisualSnorkelCount`,
