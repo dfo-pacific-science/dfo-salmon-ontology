@@ -239,10 +239,26 @@
     { "id" : "308", "type" : "owl:Class" },
     { "id" : "328", "type" : "owl:Class" },
     { "id" : "331", "type" : "owl:Class" },
-    { "id" : "332", "type" : "owl:Thing" },
     { "id" : "333", "type" : "owl:Thing" },
     { "id" : "342", "type" : "owl:Class" },
-    { "id" : "343", "type" : "owl:Thing" }
+    { "id" : "343", "type" : "owl:Thing" },
+    { "id" : "349", "type" : "owl:Class" },
+    { "id" : "350", "type" : "owl:Class" },
+    { "id" : "351", "type" : "owl:Class" },
+    { "id" : "352", "type" : "owl:Class" },
+    { "id" : "353", "type" : "owl:Class" },
+    { "id" : "354", "type" : "owl:Class" },
+    { "id" : "355", "type" : "owl:Class" },
+    { "id" : "356", "type" : "owl:Class" },
+    { "id" : "357", "type" : "owl:Class" },
+    { "id" : "358", "type" : "owl:Class" },
+    { "id" : "359", "type" : "owl:Class" },
+    { "id" : "360", "type" : "owl:Class" },
+    { "id" : "361", "type" : "owl:Class" },
+    { "id" : "362", "type" : "owl:Class" },
+    { "id" : "363", "type" : "owl:Class" },
+    { "id" : "364", "type" : "owl:Class" },
+    { "id" : "365", "type" : "owl:Thing" }
   ],
   "classAttribute" : [
     {
@@ -6868,6 +6884,47 @@
           "labels" : { "IRI-based" : "RapidStatusMetricScheme" }
         },
         {
+          "iri" : "https://w3id.org/gcdfo/salmon#SalmonOriginScheme",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Controlled vocabulary for describing the origin of individual salmon (e.g., natural-origin, hatchery-origin, mixed-origin).",
+                "type" : "label"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/SalmonOriginScheme", "type" : "iri" } ],
+            "note" : [
+              {
+                "identifier" : "note",
+                "language" : "en",
+                "value" : "Deprecated. Use smn:SalmonOriginScheme, which has the same definition.",
+                "type" : "label"
+              }
+            ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "obsolete Salmon Origin Scheme", "type" : "label" } ],
+            "theme" : [
+              {
+                "identifier" : "theme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#GeneticsStockCompositionTheme",
+                "type" : "iri"
+              },
+              {
+                "identifier" : "theme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#SalmonEnhancementHatcheriesTheme",
+                "type" : "iri"
+              },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ]
+          },
+          "labels" : { "IRI-based" : "SalmonOriginScheme" }
+        },
+        {
           "iri" : "https://w3id.org/gcdfo/salmon#StockStatusZoneScheme",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
@@ -8064,13 +8121,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#AgeBasis",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeBasisScheme", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age basis", "type" : "label" } ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
-            ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -8078,6 +8128,16 @@
                 "value" : "The reference event or life-history point that an age value is measured against.",
                 "type" : "label"
               }
+            ],
+            "exactMatch" : [ { "identifier" : "exactMatch", "language" : "undefined", "value" : "https://w3id.org/smn/AgeBasis", "type" : "iri" } ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeBasisScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/AgeBasis", "type" : "iri" } ],
+            "note" : [ { "identifier" : "note", "language" : "en", "value" : "Deprecated. Use smn:AgeBasis, which has the same meaning.", "type" : "label" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age basis", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "AgeBasis", "en" : "Age basis" }
@@ -8105,9 +8165,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#AgeDimension",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeDimensionScheme", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age dimension", "type" : "label" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -8116,6 +8173,14 @@
                 "type" : "label"
               }
             ],
+            "exactMatch" : [ { "identifier" : "exactMatch", "language" : "undefined", "value" : "https://w3id.org/smn/AgeDimension", "type" : "iri" } ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeDimensionScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/AgeDimension", "type" : "iri" } ],
+            "note" : [
+              { "identifier" : "note", "language" : "en", "value" : "Deprecated. Use smn:AgeDimension, which has the same meaning.", "type" : "label" }
+            ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age dimension", "type" : "label" } ],
             "theme" : [ { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" } ]
           },
           "labels" : { "IRI-based" : "AgeDimension", "en" : "Age dimension" }
@@ -8124,13 +8189,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#AgeNotation",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeNotationScheme", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age notation", "type" : "label" } ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -8138,6 +8196,16 @@
                 "value" : "A notation system used to encode salmon age values in stock assessment data.",
                 "type" : "label"
               }
+            ],
+            "exactMatch" : [ { "identifier" : "exactMatch", "language" : "undefined", "value" : "https://w3id.org/smn/AgeNotation", "type" : "iri" } ],
+            "inScheme" : [ { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AgeNotationScheme", "type" : "iri" } ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/AgeNotation", "type" : "iri" } ],
+            "note" : [ { "identifier" : "note", "language" : "en", "value" : "Deprecated. Use smn:AgeNotation, which has the same meaning.", "type" : "label" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Age notation", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "AgeNotation", "en" : "Age notation" }
@@ -19668,7 +19736,6 @@
       "attributes" : [ "external" ],
       "id" : "331"
     },
-    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "332", "label" : { "undefined" : "Thing" } },
     { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "333", "label" : { "undefined" : "Thing" } },
     {
       "iri" : "http://purl.obolibrary.org/obo/NCIT_C54154",
@@ -19689,7 +19756,536 @@
       "attributes" : [ "external" ],
       "id" : "342"
     },
-    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "343", "label" : { "undefined" : "Thing" } }
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "343", "label" : { "undefined" : "Thing" } },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#AlgorithmThreshold",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Threshold value used by the rapid-status algorithm that may differ from expert-defined benchmarks to incorporate precautionary buffers.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "DFO (2024). Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under Canada’s Wild Salmon Policy. CSAS Science Response 2024/004.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "isReplacedBy" : [
+          {
+            "identifier" : "isReplacedBy",
+            "language" : "undefined",
+            "value" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAlgorithmThreshold",
+            "type" : "iri"
+          }
+        ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.dfo-mpo.gc.ca/csas-sccs/Publications/ScR-RS/2024/2024_004-eng.pdf",
+            "type" : "iri"
+          }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "AlgorithmThreshold", "en" : "obsolete WSP Algorithm threshold" },
+      "comment" : { "en" : "Deprecated. Use gcdfo:WSPRapidStatusAlgorithmThreshold, the new name of this term since January 2026, with the same definition." },
+      "attributes" : [ "deprecated" ],
+      "id" : "349"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#Escapement",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "The number of mature salmon that pass through (or escape) fisheries and return to fresh water to spawn.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Fisheries and Oceans Canada. (2005). Canada's Policy for Conservation of Wild Pacific Salmon. Retrieved from https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/Escapement", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/315577.pdf",
+            "type" : "iri"
+          }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "Escapement", "en" : "obsolete Escapement" },
+      "comment" : { "en" : "Deprecated. Use smn:Escapement, which has the same definition." },
+      "attributes" : [ "deprecated" ],
+      "id" : "350"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#EscapementMeasurement",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A measurement or estimate of escapement tied to a stock and a survey event.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/EscapementEstimate", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "EscapementMeasurement", "en" : "obsolete Escapement measurement" },
+      "comment" : { "en" : "Deprecated. Use smn:EscapementEstimate, which has the same definition." },
+      "attributes" : [ "deprecated" ],
+      "id" : "351"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#EscapementSurveyEvent",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          { "identifier" : "IAO_0000115", "language" : "en", "value" : "A survey event specifically for estimating escapement.", "type" : "label" }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/EscapementSurveyEvent", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "EscapementSurveyEvent", "en" : "obsolete Escapement Survey Event" },
+      "comment" : { "en" : "Deprecated. Use smn:EscapementSurveyEvent, which has the same definition." },
+      "attributes" : [ "deprecated" ],
+      "id" : "352"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#ExploitationRate",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Expressed as a percentage, the proportion of the total return of adult salmon in a given year that die as a result of fishing activity.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Fisheries and Oceans Canada. (2019). Government of Canada. Pacific Salmon - Glossary. https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html. [Accessed 09-10-2025]",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/ExploitationRate", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#FisheriesManagementTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "ExploitationRate", "en" : "obsolete Exploitation rate" },
+      "comment" : {
+        "en" : "Deprecated. For new data, use smn:ExploitationRate, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+      },
+      "attributes" : [ "deprecated" ],
+      "id" : "353"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#IndicatorRiver",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Indicator streams are those that have been identified in some Regions as providing more reliable indices of spawner abundance. Indicator streams tend to give relatively accurate annual spawner abundance estimates, given that they use higher quality methodologies and are more intensively/regularly surveyed. Indicator streams are also assumed to be representative of spawner returns to other streams in close geographic proximity.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/IndicatorRiver", "type" : "iri" } ],
+        "source" : [ { "identifier" : "source", "language" : "undefined", "value" : "https://www.salmonexplorer.ca/methods/glossary.html", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "IndicatorRiver", "en" : "obsolete Indicator river" },
+      "comment" : {
+        "en" : "Deprecated. For new data, use smn:IndicatorRiver, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+      },
+      "attributes" : [ "deprecated" ],
+      "id" : "354"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#LimitReferencePoint",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Fisheries and Oceans Canada. (2024). Introduction to Stock Assessment - Glossary. https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html. [Accessed 09-10-2025].",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/LimitReferencePoint", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#FisheriesManagementTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "LimitReferencePoint", "en" : "obsolete Limit reference point" },
+      "comment" : {
+        "en" : "Deprecated. For new data, use smn:LimitReferencePoint, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+      },
+      "attributes" : [ "deprecated" ],
+      "id" : "355"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#MetricBenchmark",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Benchmark value for a metric that helps delineate status zones (for example, the limit reference point for absolute abundance).",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Pestal, G. et al. (2023). State of the Salmon: Rapid Status Assessment Approach for Pacific Salmon under Canada’s Wild Salmon Policy.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/MetricBenchmark", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://publications.gc.ca/site/eng/9.928944/publication.html",
+            "type" : "iri"
+          }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "MetricBenchmark", "en" : "obsolete Metric benchmark" },
+      "comment" : {
+        "en" : "Deprecated. For new data, use smn:MetricBenchmark, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+      },
+      "attributes" : [ "deprecated" ],
+      "id" : "356"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#ObservedRateOrAbundance",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A measurement datum representing an empirically observed rate, count, or abundance derived from monitoring or survey data.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/ObservedRateOrAbundance", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "ObservedRateOrAbundance", "en" : "obsolete Observed rate or abundance" },
+      "comment" : { "en" : "Deprecated. Use smn:ObservedRateOrAbundance, which has the same definition." },
+      "attributes" : [ "deprecated" ],
+      "id" : "357"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#ReferencePoint",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Reference points are used as targets to achieve or as limits to avoid.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [ { "identifier" : "IAO_0000119", "language" : "en", "value" : "DFO Introduction to Stock Assessment Glossary.", "type" : "label" } ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/ReferencePoint", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html",
+            "type" : "iri"
+          }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#FisheriesManagementTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "ReferencePoint", "en" : "obsolete Reference point" },
+      "comment" : {
+        "en" : "Deprecated. For new data, use smn:ReferencePoint, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+      },
+      "attributes" : [ "deprecated" ],
+      "id" : "358"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#ReportingOrManagementStratum",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "An information-defined grouping of fish populations used for reporting, conservation assessment, or management purposes. Examples include Conservation Units (CUs), Stock Management Units (MUs), and Designatable Units (DUs).",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "isReplacedBy" : [
+          { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/ReportingOrManagementStratum", "type" : "iri" }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "ReportingOrManagementStratum", "en" : "obsolete Reporting or management stratum" },
+      "comment" : { "en" : "Deprecated. Use smn:ReportingOrManagementStratum, which has the same definition." },
+      "attributes" : [ "deprecated" ],
+      "id" : "359"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#Stock",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A biologically meaningful but operationally-focused salmon demographic unit used in assessment and reporting.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "DFO Introduction to Stock Assessment Glossary; Pacific Salmon Commission Technical Report No. 49.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/Stock", "type" : "iri" } ],
+        "source" : [
+          {
+            "identifier" : "source",
+            "language" : "undefined",
+            "value" : "https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/glossary-glossaire/index-eng.html",
+            "type" : "iri"
+          }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "Stock", "en" : "obsolete Stock" },
+      "comment" : {
+        "en" : "Deprecated. For new data, use smn:Stock, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+      },
+      "attributes" : [ "deprecated" ],
+      "id" : "360"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#StockAssessment",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "The scientific process of analyzing data to estimate the abundance and productivity of fish stocks in the past, present, and future. It is the backbone of successful science-based fisheries management",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Fisheries and Oceans Canada. (2024). Introduction to Stock Assessment. Available at https://www.dfo-mpo.gc.ca/science/species-especes/fisheries-halieutiques/assessment-evaluation/module-1/09-eng.html",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/StockAssessment", "type" : "iri" } ],
+        "theme" : [ { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" } ]
+      },
+      "label" : { "IRI-based" : "StockAssessment", "en" : "obsolete Stock assessment" },
+      "comment" : {
+        "en" : "Deprecated. For new data, use smn:StockAssessment, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+      },
+      "attributes" : [ "deprecated" ],
+      "id" : "361"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#SurveyEvent",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A field event that collects information about key fish stocks to track their status, and track progress to implement fishery policies and measures for these stocks.",
+            "type" : "label"
+          }
+        ],
+        "IAO_0000119" : [
+          {
+            "identifier" : "IAO_0000119",
+            "language" : "en",
+            "value" : "Fisheries and Oceans Canada. (2021). About the Sustainability Survey for Fisheries. Available at https://www.dfo-mpo.gc.ca/reports-rapports/regs/sff-cpd/survey-sondage/about-propos-en.html. [Accessed 09-10-2025].",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/SurveyEvent", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "SurveyEvent", "en" : "obsolete Survey event" },
+      "comment" : {
+        "en" : "Deprecated. For new data, use smn:SurveyEvent, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+      },
+      "attributes" : [ "deprecated" ],
+      "id" : "362"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#TargetOrLimitRateOrAbundance",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "A value specification representing a policy- or model-defined target or limit, such as TAC, UMSY, or reference points.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/TargetOrLimitRateOrAbundance", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "TargetOrLimitRateOrAbundance", "en" : "obsolete Target or limit rate or abundance" },
+      "comment" : {
+        "en" : "Deprecated. For new data, use smn:TargetOrLimitRateOrAbundance, which took the place of this term in March 2026. The two definitions differ, so compare them before you change old data."
+      },
+      "attributes" : [ "deprecated" ],
+      "id" : "363"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#TotalExploitationRate",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "instances" : 0,
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "The overall proportion of the total return of adult salmon removed by all fisheries over a defined period, aggregating across gear or fishery components.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "isReplacedBy" : [ { "identifier" : "isReplacedBy", "language" : "undefined", "value" : "https://w3id.org/smn/TotalExploitationRate", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#FisheriesManagementTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "TotalExploitationRate", "en" : "obsolete Total exploitation rate" },
+      "comment" : { "en" : "Deprecated. Use smn:TotalExploitationRate, which has the same definition." },
+      "attributes" : [ "deprecated" ],
+      "id" : "364"
+    },
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "365", "label" : { "undefined" : "Thing" } }
   ],
   "property" : [
     { "id" : "0", "type" : "rdfs:SubClassOf" },
@@ -19860,7 +20456,11 @@
     { "id" : "345", "type" : "owl:objectProperty" },
     { "id" : "346", "type" : "owl:objectProperty" },
     { "id" : "347", "type" : "owl:objectProperty" },
-    { "id" : "348", "type" : "rdfs:SubClassOf" }
+    { "id" : "348", "type" : "rdfs:SubClassOf" },
+    { "id" : "366", "type" : "owl:objectProperty" },
+    { "id" : "367", "type" : "owl:objectProperty" },
+    { "id" : "368", "type" : "owl:objectProperty" },
+    { "id" : "369", "type" : "owl:objectProperty" }
   ],
   "propertyAttribute" : [
     { "range" : "2", "domain" : "1", "attributes" : [ "object", "anonymous" ], "id" : "0" },
@@ -19909,9 +20509,9 @@
     {
       "iri" : "http://purl.obolibrary.org/obo/RO_0002351",
       "baseIri" : "http://purl.obolibrary.org/obo",
-      "range" : "332",
+      "range" : "365",
       "label" : { "IRI-based" : "RO_0002351" },
-      "domain" : "332",
+      "domain" : "365",
       "subproperty" : [ "24", "335" ],
       "attributes" : [ "object", "external" ],
       "id" : "27"
@@ -20044,7 +20644,7 @@
         ]
       },
       "label" : { "IRI-based" : "returnYear", "en" : "return year" },
-      "domain" : "332",
+      "domain" : "365",
       "attributes" : [ "datatype", "external" ],
       "id" : "106"
     },
@@ -20155,9 +20755,9 @@
     {
       "iri" : "http://www.w3.org/ns/prov#used",
       "baseIri" : "http://www.w3.org/ns/prov",
-      "range" : "332",
+      "range" : "365",
       "label" : { "IRI-based" : "used" },
-      "domain" : "332",
+      "domain" : "365",
       "subproperty" : [ "116", "225" ],
       "attributes" : [ "object", "external" ],
       "id" : "120"
@@ -20165,7 +20765,7 @@
     {
       "iri" : "http://www.w3.org/ns/dqv#inDimension",
       "baseIri" : "http://www.w3.org/ns/dqv",
-      "range" : "332",
+      "range" : "365",
       "annotations" : {
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "http://www.w3.org/ns/dqv#", "type" : "iri" } ],
         "IAO_0000115" : [
@@ -20179,7 +20779,7 @@
         "IAO_0000119" : [ { "identifier" : "IAO_0000119", "language" : "undefined", "value" : "https://www.w3.org/TR/vocab-dqv/", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "inDimension", "en" : "in dimension" },
-      "domain" : "332",
+      "domain" : "365",
       "comment" : {
         "en" : "Dimensions are meant to systematically organize metrics, quality certificates and quality annotations. The Data Quality Vocabulary defines no specific cardinality constraints for dqv:inDimension, since distinct quality frameworks might have different perspectives over a metric. A metric may therefore be associated to more than one dimension. However, those who define new quality metrics should try to avoid this as much as possible and assign only one dimension to the metrics they define. More than one dimension can be indicated for each quality annotation or certificate."
       },
@@ -20226,7 +20826,7 @@
         ]
       },
       "label" : { "IRI-based" : "catchYear", "en" : "catch year" },
-      "domain" : "332",
+      "domain" : "365",
       "attributes" : [ "datatype", "external" ],
       "id" : "156"
     },
@@ -20347,7 +20947,7 @@
         ]
       },
       "label" : { "IRI-based" : "broodYear", "en" : "brood year" },
-      "domain" : "332",
+      "domain" : "365",
       "attributes" : [ "datatype", "external" ],
       "id" : "202"
     },
@@ -20357,9 +20957,9 @@
     { "range" : "79", "domain" : "81", "attributes" : [ "object", "anonymous" ], "id" : "208" },
     { "range" : "79", "domain" : "80", "attributes" : [ "object", "anonymous" ], "id" : "209" },
     { "range" : "8", "domain" : "10", "attributes" : [ "object", "anonymous" ], "id" : "215" },
-    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
+    { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#hasAssessmentReferencePoint",
       "inverse" : "226",
@@ -20440,7 +21040,7 @@
     {
       "iri" : "https://w3id.org/gcdfo/salmon#usedProcedure",
       "baseIri" : "https://w3id.org/gcdfo/salmon",
-      "range" : "332",
+      "range" : "365",
       "annotations" : {
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
         "IAO_0000115" : [
@@ -20457,7 +21057,7 @@
         ]
       },
       "label" : { "IRI-based" : "usedProcedure", "en" : "used procedure" },
-      "domain" : "332",
+      "domain" : "365",
       "attributes" : [ "object" ],
       "id" : "229"
     },
@@ -20856,6 +21456,112 @@
       "attributes" : [ "external", "object" ],
       "id" : "347"
     },
-    { "range" : "41", "domain" : "50", "attributes" : [ "anonymous", "object" ], "id" : "348" }
+    { "range" : "41", "domain" : "50", "attributes" : [ "anonymous", "object" ], "id" : "348" },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#hasFeatureOfInterest",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "range" : "365",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a survey event to the reporting or management stratum that the event targets for inference or status interpretation.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/hasFeatureOfInterest", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "hasFeatureOfInterest", "en" : "obsolete has feature of interest" },
+      "domain" : "365",
+      "comment" : { "en" : "Deprecated. For new data, use sosa:hasFeatureOfInterest, the W3C property that this one was a narrower form of." },
+      "attributes" : [ "deprecated", "object" ],
+      "id" : "366"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#hasObservationResult",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "range" : "365",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a survey event to a measurement datum/result it produces for salmon assessment workflows.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/hasResult", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "hasObservationResult", "en" : "obsolete has observation result" },
+      "domain" : "365",
+      "comment" : { "en" : "Deprecated. For new data, use sosa:hasResult, the W3C property that this one was a narrower form of." },
+      "attributes" : [ "deprecated", "object" ],
+      "id" : "367"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#isSampleOfStratum",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "range" : "365",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a material sample to the reporting or management stratum it is taken to represent in analysis.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/isSampleOf", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "isSampleOfStratum", "en" : "obsolete is sample of stratum" },
+      "domain" : "365",
+      "comment" : { "en" : "Deprecated. For new data, use sosa:isSampleOf, the W3C property that this one was a narrower form of." },
+      "attributes" : [ "deprecated", "object" ],
+      "id" : "368"
+    },
+    {
+      "iri" : "https://w3id.org/gcdfo/salmon#usesObservationProcedure",
+      "baseIri" : "https://w3id.org/gcdfo/salmon",
+      "range" : "365",
+      "annotations" : {
+        "IAO_0000115" : [
+          {
+            "identifier" : "IAO_0000115",
+            "language" : "en",
+            "value" : "Relates a survey event to the procedure/protocol used to execute it.",
+            "type" : "label"
+          }
+        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "http://www.w3.org/ns/sosa/usedProcedure", "type" : "iri" } ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+        ]
+      },
+      "label" : { "IRI-based" : "usesObservationProcedure", "en" : "obsolete uses observation procedure" },
+      "domain" : "365",
+      "comment" : { "en" : "Deprecated. For new data, use sosa:usedProcedure, the W3C property that this one was a narrower form of." },
+      "attributes" : [ "deprecated", "object" ],
+      "id" : "369"
+    }
   ]
 }
