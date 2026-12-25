@@ -3,9 +3,8 @@ PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX smn: <https://w3id.org/smn/>
 
 # Each metric keeps its parent, a query for a count-based class must not return
-# the relative abundance, change or percentile, and a query for counts must not
-# return a change, a trend or a percentile. The relative trends stay under
-# gcdfo:SpawnerAbundanceTrend.
+# a relative metric (abundance, change, trend or percentile), and a query for
+# counts must not return a change, a trend or a percentile.
 SELECT DISTINCT ?term ?problem WHERE {
   {
     VALUES (?term ?parent) {
@@ -22,7 +21,7 @@ SELECT DISTINCT ?term ?problem WHERE {
       (gcdfo:SpawnerAbundanceChange smn:ObservedRateOrAbundance)
       (gcdfo:SpawnerAbundanceTrend smn:ObservedRateOrAbundance)
       (gcdfo:SpawnerAbundancePercentile smn:ObservedRateOrAbundance)
-      (gcdfo:RelativeSpawnerAbundanceTrend gcdfo:SpawnerAbundanceTrend)
+      (gcdfo:RelativeSpawnerAbundanceTrend smn:ObservedRateOrAbundance)
       (gcdfo:RelativeWildSpawnerAbundanceTrend gcdfo:RelativeSpawnerAbundanceTrend)
       (gcdfo:RelativeHatcherySpawnerAbundanceTrend gcdfo:RelativeSpawnerAbundanceTrend)
     }
@@ -32,6 +31,7 @@ SELECT DISTINCT ?term ?problem WHERE {
     VALUES ?relative {
       gcdfo:RelativeSpawnerAbundance
       gcdfo:RelativeSpawnerAbundanceChange
+      gcdfo:RelativeSpawnerAbundanceTrend
       gcdfo:RelativeSpawnerAbundancePercentile
     }
     VALUES ?plain {

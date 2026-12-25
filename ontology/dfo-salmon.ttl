@@ -2848,27 +2848,28 @@ gcdfo:SpawnerAbundanceTrend a owl:Class ;
 
 gcdfo:RelativeSpawnerAbundanceTrend a owl:Class ;
     rdfs:label "Relative spawner abundance trend"@en ;
-    iao:0000115 "A long-term trend metric expressed as the ratio of the current generational average (geometric mean) spawner abundance to the long-term average (geometric mean), yielding a dimensionless measure of relative abundance through time."@en ;
-    rdfs:subClassOf gcdfo:SpawnerAbundanceTrend ;
-    iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (long-term trend in abundance defined as ratio of current generational average to long-term average)."@en ;
+    iao:0000115 "A trend metric computed from relative spawner abundance over time using a defined trend method."@en ;
+    rdfs:subClassOf smn:ObservedRateOrAbundance ;
+    rdfs:seeAlso gcdfo:SpawnerAbundanceTrend ;
+    iao:0000119 "Derived for SPSR term coverage; distinct from gcdfo:LongTermTrendMetric (current generational average vs long-term average) in CSAS Science Response 2024/004."@en ;
     dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
     gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
     rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 gcdfo:RelativeWildSpawnerAbundanceTrend a owl:Class ;
     rdfs:label "Relative wild spawner abundance trend"@en ;
-    iao:0000115 "A trend metric computed from relative natural-origin spawner abundance using a defined trend method; in rapid-status workflows, long-term trend is the ratio of current generational average (geometric mean) abundance to long-term average (geometric mean)."@en ;
+    iao:0000115 "A trend metric computed from relative natural-origin spawner abundance using a defined trend method."@en ;
     rdfs:subClassOf gcdfo:RelativeSpawnerAbundanceTrend ;
-    iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (long-term trend in abundance metric definition)."@en ;
+    iao:0000119 "Derived for SPSR term coverage; distinct from gcdfo:LongTermTrendMetric (current generational average vs long-term average) in CSAS Science Response 2024/004."@en ;
     dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
     gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
     rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 gcdfo:RelativeHatcherySpawnerAbundanceTrend a owl:Class ;
     rdfs:label "Relative hatchery spawner abundance trend"@en ;
-    iao:0000115 "A trend metric computed from relative hatchery-origin spawner abundance using a defined trend method; in rapid-status workflows, long-term trend is the ratio of current generational average (geometric mean) abundance to long-term average (geometric mean)."@en ;
+    iao:0000115 "A trend metric computed from relative hatchery-origin spawner abundance using a defined trend method."@en ;
     rdfs:subClassOf gcdfo:RelativeSpawnerAbundanceTrend ;
-    iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon… CSAS Pacific Region Science Response 2024/004 (long-term trend in abundance metric definition)."@en ;
+    iao:0000119 "Derived for SPSR term coverage; distinct from gcdfo:LongTermTrendMetric (current generational average vs long-term average) in CSAS Science Response 2024/004."@en ;
     dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
     gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:SalmonEnhancementHatcheriesTheme ;
     rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .

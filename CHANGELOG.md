@@ -373,14 +373,8 @@
     itself moved `smn:ExploitationRate`, so one for
     `smn:TargetOrLimitRateOrAbundance` no longer returns that class,
     `smn:TotalExploitationRate` or `gcdfo:ObservedExploitationRate`.
-- `gcdfo:RelativeSpawnerAbundanceChange` and
-  `gcdfo:RelativeSpawnerAbundancePercentile` are now subclasses of
-  `smn:ObservedRateOrAbundance`, with `rdfs:seeAlso` to the class they left, for
-  the same reason as `gcdfo:RelativeSpawnerAbundance` above. **Query change:** ask
-  for the relative class as well. `gcdfo:RelativeSpawnerAbundanceTrend` does not
-  move: its definition is a ratio of two averages of plain spawner abundance. Its
-  wild and hatchery subclasses are defined from relative abundance but stay under
-  it, so a query for `gcdfo:SpawnerAbundanceTrend` still returns them.
+- `gcdfo:RelativeSpawnerAbundanceChange`, `gcdfo:RelativeSpawnerAbundanceTrend` and `gcdfo:RelativeSpawnerAbundancePercentile` are now subclasses of `smn:ObservedRateOrAbundance`, with `rdfs:seeAlso` to the class they left, for the same reason as `gcdfo:RelativeSpawnerAbundance` above. **Query change:** ask for the relative class as well.
+- **`gcdfo:RelativeSpawnerAbundanceTrend` had the definition of a different metric.** It described the current generational average divided by the long-term average, which is `gcdfo:LongTermTrendMetric`. It is now the trend of relative spawner abundance over time, as it was until 2026-02-20 (commit `1970440`). Its wild and hatchery subclasses lose the clause about that ratio. The three source notes now say that the terms are distinct from `gcdfo:LongTermTrendMetric`, as the note on `gcdfo:SpawnerAbundanceTrend` does.
 - **The seven age classes are now a close match to smn's age values, not an exact
   one.** `mappings/gcdfo-to-smn.sssom.tsv` said `skos:exactMatch` for
   `gcdfo:Age1YearClass` to `gcdfo:Age7YearClass`, and smn's own file said
