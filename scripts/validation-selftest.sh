@@ -52,8 +52,9 @@
 #   6. Published modules. scripts/verify_published_modules.py over
 #      tests/fixtures/modules/ must fail, and must name the concept that no
 #      published file holds, and the module that has no file. It must not name
-#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. Retires with that
-#      check.
+#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse the
+#      real web page with the entry of gcdfo:theme taken out, for that alone.
+#      Retires with that check.
 #   7. Version header. scripts/verify_version_header.py must reject each of
 #      four folders in tests/fixtures/version/ for its own reason: a file that
 #      changed after the release that it claims to be, a release that has no
@@ -274,6 +275,17 @@ elif [ "$(grep '^ - ' "$published_log")" = " - unpublished-term.ttl: no publishe
   echo "✅ Published-modules check rejected the fixture, and named only the missing file and gcdfo:FixtureUnpublishedConcept"
 else
   fail "The published-modules check failed, but not on the two faults of the fixture alone (see $published_log)"
+fi
+
+page="$OUT_DIR/page-without-theme.html"
+page_log="$OUT_DIR/page-without-theme.log"
+sed 's/ id="theme"/ id="taken-out"/' docs/index.html > "$page"
+if "$PYTHON" scripts/verify_published_modules.py ontology/modules "$page" > "$page_log" 2>&1; then
+  fail "The published-modules check PASSED a web page with no entry for gcdfo:theme (see $page_log)."
+elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme" ]; then
+  echo "✅ Published-modules check refused a web page with no entry for gcdfo:theme"
+else
+  fail "The published-modules check failed, but not on the missing entry for gcdfo:theme alone (see $page_log)"
 fi
 
 # --------------------------------------------------- 7. Version header

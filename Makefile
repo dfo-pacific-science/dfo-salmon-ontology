@@ -42,7 +42,7 @@ help:
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
 	@echo "  declared-terms  Check that the ontology, modules, shapes, example data and queries name only declared gcdfo: and smn: terms"
 	@echo "  repeated-smn-terms  Check that smn says everything that this ontology repeats about smn terms"
-	@echo "  published-modules  Check that every gcdfo: term a module uses is in a published file"
+	@echo "  published-modules  Check that every gcdfo: term a module uses is in a published file, and that the web page has an entry for every gcdfo: term"
 	@echo "  version-header  Check that docs/gcdfo.ttl does not claim to be a release that it differs from"
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
 	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail if one does not parse, finds nothing or does not give its stored answer"
@@ -359,6 +359,7 @@ docs-widoco: check-widoco docs-widoco-input
 			-ontFile $(WIDOCO_ONTOLOGY_INPUT) \
 			-outFolder "$$OUT" \
 			-ignoreIndividuals \
+			-includeAnnotationProperties \
 			-uniteSections \
 			-webVowl \
 			-rewriteAll \

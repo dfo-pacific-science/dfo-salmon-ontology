@@ -101,6 +101,7 @@
 - **`make alpha-lint` refuses a `gcdfo:` term with no label or no definition.** Such a term passed every check, because the ROBOT report gives both only as INFO. All terms pass today. `docs/CONVENTIONS.md` now says that a SKOS concept must have a definition; it said "recommended". A source stays optional.
 - **Each of the three competency questions must now give its exact answer.** `make competency-questions` passed when a question found any row, so question 1 still passed when `gcdfo:AmberZone` left its list. The addresses of the right rows are now in `ontology/sparql/competency/cq-*.expected.tsv`. A change to a label or a definition does not break the check.
 - **Three check queries now have a known-bad case.** `make validation-selftest` proves that `theme-coverage.rq`, `conflicting-mapping-strength.rq` and `declared-owned-schema-iris.rq` can still find a fault. Before, a change that broke one of them passed.
+- **The web page now has an entry for every `gcdfo:` term.** `gcdfo:theme`, `gcdfo:iadoptEntity`, `gcdfo:iadoptProperty`, `gcdfo:iadoptConstraint` and `gcdfo:usedProcedure` had none, so their addresses opened the top of the page. The page now lists the annotation properties, and also the outside ones that this ontology uses, such as `skos:altLabel`. `make published-modules`, in `make ci`, fails if a term has no entry.
 - `gcdfo:EnumerationMethod` is declared again, with the IRI and definition it
   had in releases 0.0.2 and 0.0.999. It is a `skos:Concept` and a
   `sosa:Procedure`, the top concept of `gcdfo:EnumerationMethodScheme`, and

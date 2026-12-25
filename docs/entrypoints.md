@@ -66,7 +66,7 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
   - the theme check is there because `make theme-coverage` loads core alone: a concept that moves out of `ontology/dfo-salmon.ttl` into a module would otherwise leave the theme rule behind with it
   - runs inside `make test`, so the modules are no longer excluded from validation; run it standalone when iterating on a module
 
-- Published modules: `make published-modules` — `scripts/verify_published_modules.py` fails if a module has no file in `docs/modules/`, uses a `gcdfo:` term that neither `docs/gcdfo.ttl` nor `docs/modules/` declares, or has a concept that is not an anchor on its page
+- Published modules: `make published-modules` — `scripts/verify_published_modules.py` fails if a module has no file in `docs/modules/`, uses a `gcdfo:` term that neither `docs/gcdfo.ttl` nor `docs/modules/` declares, or has a concept that is not an anchor on its page. It also fails if a `gcdfo:` term of `docs/gcdfo.ttl` has no entry in `docs/index.html`
   - runs last in `make ci` and not in `make test`, because it reads what `make docs-refresh` writes; `make validation-selftest` proves that it fails on `tests/fixtures/modules/`
 
 - Version header: `make version-header` — `scripts/verify_version_header.py` fails if `docs/gcdfo.ttl` has the version of a release that it differs from or that `docs/releases/` does not have, or if a development version (`X.Y.Z-dev`) has an `owl:versionIRI` or is not later than the last release
