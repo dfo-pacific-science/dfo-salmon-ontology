@@ -83,6 +83,7 @@ branches stay here and this ontology gets its own enumeration-method top concept
   smn:EnumerationMethod`) are unaffected, because `smn:EnumerationMethod` is unchanged.
 - **Earlier ADRs.** This supersedes, for enumeration methods only, the 2026-03-15 decision that
   ADR-008 records. It does not change the other terms that migration retargeted to smn.
+- **Each method has the type too (2026-12-25).** The 10 enumeration methods and the 10 estimate methods are typed `sosa:Procedure` themselves, as the smn methods are, so a plain query for procedures finds them without following `skos:broader`. `gcdfo:ExpansionFactor` is a number that a method uses, so it does not have the type.
 
 ## Alternatives considered
 
