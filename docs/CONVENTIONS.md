@@ -1876,7 +1876,7 @@ An address keeps its meaning. A new meaning gets a new address, and the old term
 An address that a release published must keep giving an answer, so do not delete the term. Rules 1 to 3 are the pattern that Brett Johnson ruled for smn on 2026-12-24 (smn `CONVENTIONS.md`, section 9). Rule 4 departs from it for OWL classes only, because the ROBOT report here refuses what that pattern keeps.
 
 1. Keep the term in its file with the same IRI, kind, label, definition and parents, and mark it `owl:deprecated "true"^^xsd:boolean`.
-2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
+2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`. If the term has a row in `mappings/gcdfo-to-smn.sssom.tsv`, change both together: `skos:exactMatch` goes with `dcterms:isReplacedBy`, and a close, broad or narrow match with `rdfs:seeAlso`. `make verify-mappings` fails if they disagree.
 3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
 4. For an OWL class, remove the parents (ROBOT rule `deprecated_class_reference`). If a term in use has the same `rdfs:label`, here or in smn, start the label of the class with "obsolete" (ROBOT rule `duplicate_label`).
 
