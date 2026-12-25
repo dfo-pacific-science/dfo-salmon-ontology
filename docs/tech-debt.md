@@ -191,81 +191,24 @@ because the diff is its consumer.
 vocabulary still match the current consolidation of SOR/2007-77?" without
 someone re-doing the extraction by hand.
 
-### 2026-08-25 — 604 `gcdfo:` IRIs are not retrievable from the `gcdfo:` document
+### 2026-08-25 — `docs/gcdfo.ttl` does not hold the 604 subareas, and module IRIs return 404
 
-**What**: the PFMA Subarea concepts are `gcdfo:` IRIs
-(`https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea12-14`) that live
-in `ontology/modules/vocabulary-pfma-subareas.ttl`, which
-`ontology/dfo-salmon.ttl` does not import. Dereferencing the ontology IRI
-returns a document that does not contain them. Each concept nonetheless carries
-`rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon>` — kept on purpose, so the two
-halves of one vocabulary agree about their own governance, but it is now a claim
-about who owns the term rather than about where to fetch it.
+**What**: since 2026-12-24 the module is published (`docs/modules/pfma-subarea-vocabulary.ttl` and `.html`), and a browser that opens a subarea IRI is sent to the page. A program that asks for Turtle at the same IRI still gets `docs/gcdfo.ttl`, which does not hold the concept. It can follow `rdfs:seeAlso` on `gcdfo:PacificFisheryManagementSubarea` to the published file. `https://w3id.org/gcdfo/salmon/modules/<name>` returns 404.
 
-**Why it happened**: the module cannot be imported by core, because
-`https://w3id.org/gcdfo/salmon/modules/<anything>` returns 404 — the W3ID
-`.htaccess` matches the ontology IRI and a `X.Y.Z` version pattern and nothing
-else (verified 2026-08-25 with `curl -I`). Importing an unresolvable IRI from
-the published `docs/gcdfo.ttl` would break every consumer that loads the
-ontology without this repo's ROBOT catalog, which is a worse defect than this
-one. See ADR-009 and `docs/context/w3id.md`.
+**Why it happened**: a server never sees the part of an IRI after the `#`, so no redirect can tell a subarea from another term, and core does not import the module, to stay small (ADR-009). The W3ID rule is a change to the publication contract, which `AGENTS.md` puts under explicit instruction.
 
-**Impact**: a consumer that resolves `gcdfo:` IRIs to find their definitions
-finds nothing for 604 of the 652 PFMA concepts, and has no machine-readable
-pointer to the module — `rdfs:isDefinedBy` points them back at the document that
-does not have it. The signposting is prose: a `skos:scopeNote` on
-`gcdfo:PacificFisheryManagementSubarea` names the module file.
+**Impact**: small. Only a program that reads one subarea IRI, and does not know the module, finds nothing.
 
-**Intended fix path**: a PR to `perma-id/w3id.org` adding a redirect for
-`https://w3id.org/gcdfo/salmon/modules/…`, then publishing the module under
-`docs/` and having core import it. That is a change to the W3ID publication
-contract, which `AGENTS.md` puts under explicit instruction, so it is not made
-here. Note the follow-on: importing the module puts its 604 concepts back into
-`release/tmp/dfo-salmon-docs-input.ttl` (built with
-`merge --collapse-import-closure true`) and therefore back into the WebVOWL
-graph, so that PR needs a WebVOWL exclusion step to land with it.
+**Intended fix path**: send the module rule in `docs/context/w3id.md` to `perma-id/w3id.org`. Then decide whether core should import the module; if it does, the WebVOWL export must leave the 604 concepts out.
 
-**Retires when**: `curl -I https://w3id.org/gcdfo/salmon/modules/pfma-subarea-vocabulary`
-resolves and core imports the module — or when some other mechanism makes a
-Subarea IRI dereference to a document containing it.
+**Retires when**: `curl -I https://w3id.org/gcdfo/salmon/modules/pfma-subarea-vocabulary` returns 303, and core imports the module or the maintainer decides that it never will.
+
+## Resolved Technical Debt
 
 ### 2026-08-25 — The published HTML does not say where the Subarea values are
 
-**What**: `gcdfo:PacificFisheryManagementSubarea` carries a `skos:scopeNote`
-naming `ontology/modules/vocabulary-pfma-subareas.ttl` and an `rdfs:seeAlso`
-linking to it on GitHub. Both reach `docs/gcdfo.ttl`, `docs/gcdfo.owl` and
-`docs/gcdfo.jsonld`. **Neither reaches `docs/index.html`.** WIDOCO renders a
-class's definition, its `iao:0000119` sources and its superclasses, and renders
-`skos:scopeNote` and `rdfs:seeAlso` for classes not at all — verified by reading
-the generated entity block. So a human on the documentation site is told the
-class exists and is given no route to its 604 values.
-
-**Why it happened**: the values moved out of `ontology/dfo-salmon.ttl` into a
-module (ADR-009), which is what keeps the docs navigable; the signpost left
-behind was written as ontology annotation on the assumption that the docs
-renderer would show it. It does not. Recording the assumption because it is the
-kind that looks satisfied — the annotation is present, correct, and published in
-three RDF serializations — while being false where it matters.
-
-**Impact**: bounded but real. It affects the two PFMA classes, which are the
-only classes in this ontology carrying `skos:scopeNote` (five statements between
-them), so this is not an ontology-wide loss of guidance. It is a dead end for
-the one vocabulary a reader is most likely to go looking for a value of.
-
-**Intended fix path**: the standalone vocabulary page designed in ADR-009 —
-`docs/vocabularies/pfma-subareas.html`, generated by extending
-`scripts/generate_skos_section.py` to take a source ontology and an output
-target, and linked from the class entry by `scripts/postprocess_widoco_html.py`.
-The link and the page are one job: linking from the entity block needs
-post-processing whether or not the page exists, so build them together. Do
-**not** solve it by moving the pointer into the class's definition — a
-definition defines a term, it does not give file paths.
-
-**Retires when**: a reader on <https://w3id.org/gcdfo/salmon> can get from
-`gcdfo:PacificFisheryManagementSubarea` to a list of its values without opening
-the repository.
-
-## Resolved Technical Debt
+**Resolved Date**: 2026-12-24
+**Resolution**: the entry for `gcdfo:PacificFisheryManagementSubarea` in `docs/index.html` links to `docs/modules/pfma-subarea-vocabulary.html`, which lists the 604 values under their areas. `scripts/generate_skos_section.py` writes both.
 
 ### 2026-08-16 — Alignment overlays restate mappings the shared layer already owns
 

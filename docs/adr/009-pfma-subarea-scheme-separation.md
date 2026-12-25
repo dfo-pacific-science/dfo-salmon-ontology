@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Amended 2026-12-24: the modules are published in `docs/modules/`, so the 604 concepts are now in a file and on a page of the website. The page that *Where the vocabulary is browsable* designs is `docs/modules/pfma-subarea-vocabulary.html`, not `docs/vocabularies/pfma-subareas.html`, so that one W3ID rule can serve the file and the page. Core still does not import the module, and the WebVOWL diagram still does not show it.
 
 ## Context
 

@@ -20,9 +20,10 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
   - regenerates WIDOCO HTML in `docs/`
   - regenerates `docs/gcdfo.{ttl,owl,jsonld}` from `ontology/dfo-salmon.ttl`
   - refreshes SKOS sections in `docs/index.html`
+  - publishes `ontology/modules/` to `docs/modules/`: a copy of each module, named after the last part of its ontology IRI, and an HTML page for each vocabulary module, which `docs/index.html` links to
 - Full CI-equivalent local run: `make ci`
 - Supported way to stage regenerated artifacts locally: `make ci-sync-artifacts`
-  - runs `make ci`, then stages every tracked path it regenerates, listed once in the Makefile as `CI_ARTIFACT_PATHS`: `docs/gcdfo.{ttl,owl,jsonld}`, `docs/index.html`, `docs/index-en.html`, and the WIDOCO-owned `docs/provenance/`, `docs/resources/`, `docs/webvowl/` trees
+  - runs `make ci`, then stages every tracked path it regenerates, listed once in the Makefile as `CI_ARTIFACT_PATHS`: `docs/gcdfo.{ttl,owl,jsonld}`, `docs/index.html`, `docs/index-en.html`, `docs/modules/`, and the WIDOCO-owned `docs/provenance/`, `docs/resources/`, `docs/webvowl/` trees
   - that list is what CI's post-`make ci` clean-tree check enforces, so the two must not diverge; the CI failure message points here rather than repeating the paths
 - WIDOCO only: `make docs-widoco`
   - internally builds `release/tmp/dfo-salmon-docs-input.ttl` via `make docs-widoco-input` (collapsed import closure for deterministic docs rendering)
@@ -57,6 +58,9 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
   - the theme check is there because `make theme-coverage` loads core alone: a concept that moves out of `ontology/dfo-salmon.ttl` into a module would otherwise leave the theme rule behind with it
   - runs inside `make test`, so the modules are no longer excluded from validation; run it standalone when iterating on a module
 
+- Published modules: `make published-modules` — `scripts/verify_published_modules.py` fails if a module has no file in `docs/modules/`, uses a `gcdfo:` term that neither `docs/gcdfo.ttl` nor `docs/modules/` declares, or has a concept that is not an anchor on its page
+  - runs last in `make ci` and not in `make test`, because it reads what `make docs-refresh` writes; `make validation-selftest` proves that it fails on `tests/fixtures/modules/`
+
 ## App Entry Points / Wiring
 
 - Canonical ontology source: `ontology/dfo-salmon.ttl`
@@ -66,7 +70,8 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 - Namespace boundary policy (canonical): see [`README.md` — "Namespace Boundary and Shared-Layer Preference"](../README.md#namespace-boundary-and-shared-layer-preference).
 - Locally-owned optional modules: `ontology/modules/alignment-main.ttl`, `ontology/modules/alignment-research.ttl` (alignment overlays) and `ontology/modules/vocabulary-pfma-subareas.ttl` (a vocabulary module: the 604 PFMA Subarea concepts) — none imported by core, each importing core, loaded by contributors alongside it, validated by `make check-modules`.
 - Import direction is forced, not stylistic: `https://w3id.org/gcdfo/salmon` resolves and `https://w3id.org/gcdfo/salmon/modules/…` 404s, so a module can import core but core cannot import a module without a W3ID redirect PR. See [`ontology/modules/README.md`](../ontology/modules/README.md) and [ADR-009](adr/009-pfma-subarea-scheme-separation.md).
-- Modules are outside every generated artifact: `docs/index.html`, `docs/gcdfo.{ttl,owl,jsonld}` and `docs/webvowl/` are all built from `ontology/dfo-salmon.ttl` and its import closure. Adding a module changes no `docs/` byte, which is the point for `vocabulary-pfma-subareas.ttl`.
+- Modules are published only in `docs/modules/`: `docs/gcdfo.{ttl,owl,jsonld}` and `docs/webvowl/` are built from `ontology/dfo-salmon.ttl` and its import closure, which do not hold them, and `docs/index.html` has only a link to the page of each vocabulary module. That is the point for `vocabulary-pfma-subareas.ttl`.
+- A subarea address such as `https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea12-14` opens `docs/index.html`, because a server never sees the part after the `#`. `forwardToModulePage()` in `docs/resources/gcdfo-enhancements.js` sends the browser on to the module's page.
 - Optional metamodel/upper-level views are no longer owned here; use the shared SMN `ontology/views/` layer for that perspective.
 - Boundary detail here is intentionally minimized; this file only records the import/wiring mechanics above.
 - Runtime routes/handlers: none
@@ -98,4 +103,4 @@ See `README.md` § CI + Release Workflow for the full command sequence.
 - Canonical published outputs: `docs/`, `docs/releases/X.Y.Z/`
 - Non-canonical transient build outputs: `release/`
 - Deprecated local-only term-table outputs: `release/artifacts/term-tables/`, `scripts/sparql/*-terms.rq`
-- Deliberately broken fixtures, read only by `scripts/validation-selftest.sh`: `tests/fixtures/{shacl,sparql,robot}/`
+- Deliberately broken fixtures, read only by `scripts/validation-selftest.sh`: `tests/fixtures/{shacl,sparql,robot,modules}/`

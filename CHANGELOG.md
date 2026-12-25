@@ -11,6 +11,7 @@
 ## [Unreleased]
 
 ### Fixed
+- **The 604 fishery subareas, and the other modules, are now on the website.** `make docs-refresh` copies each file in `ontology/modules/` to `docs/modules/<name>.ttl`, where `<name>` is the last part of its ontology IRI, and writes `docs/modules/pfma-subarea-vocabulary.html`, which lists the subareas under their areas. A browser that opens `https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea12-14` now arrives at that subarea; before, it got a page that did not mention it. `gcdfo:PacificFisheryManagementSubarea` links to the published file instead of to GitHub. The core ontology, its serializations and the WebVOWL diagram stay without the 604 concepts (ADR-009). The addresses `https://w3id.org/gcdfo/salmon/modules/<name>` still need the W3ID rule in `docs/context/w3id.md`. `make published-modules`, in `make ci`, fails if a module uses a `gcdfo:` term that no published file holds.
 - **The validation layer was inert; it now runs, and can be shown to fail.**
   Three quality gates this repo documented (ADR-005, ADR-009, ADR-010 in
   `docs/ADR.md`) had never executed. Verified 2026-08-10 in the metasalmon
