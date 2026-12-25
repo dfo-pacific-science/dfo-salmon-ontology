@@ -8,15 +8,17 @@ WIDOCO_VERSION := 1.4.25
 WIDOCO_JAR := tools/widoco.jar
 WIDOCO_URL := https://github.com/dgarijo/Widoco/releases/download/v$(WIDOCO_VERSION)/widoco-$(WIDOCO_VERSION)-jar-with-dependencies_JDK-17.jar
 DSU_ONTOLOGY_DIR ?= ../data-stewardship-unit/data/ontology
-SMN_FLAT_TTL ?= ../salmon-domain-ontology/salmon-domain-ontology.ttl
-# Pinned smn commit used when no sibling checkout exists (was: silent
-# remote-latest resolution, which made provenance uncitable). Bump
-# deliberately; the SSSOM mapping set's object_source_version cites it.
+# Every target reads the smn release in SMN_PIN. To build against another smn
+# file, name it: make SMN_FLAT_TTL=../salmon-domain-ontology/salmon-domain-ontology.ttl test
+# Do not commit generated files from such a build, because CI uses SMN_PIN. Until
+# December 2026 a neighbouring smn checkout was used without asking.
+SMN_FLAT_TTL ?=
 # Pinned to an smn RELEASE, not an intermediate commit: a downstream that
 # resolves this closure must be able to point at a tagged, immutable artifact.
+# Bump deliberately; the SSSOM mapping set's object_source_version cites it.
 SMN_PIN ?= d2bf2f153212184744a36429e3778121fe561d9e
-# The smn release file. verify-mappings always reads this one, because a sibling
-# checkout can hold terms that no smn release has.
+# The smn release file. verify-mappings always reads this one, because the file in
+# SMN_FLAT_TTL can hold terms that no smn release has.
 SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
@@ -84,9 +86,9 @@ prepare-import-catalog: $(if $(wildcard $(SMN_FLAT_TTL)),,$(SMN_PINNED_TTL))
 			"  <uri name=\"https://w3id.org/gcdfo/salmon\" uri=\"$$GCDFO_URI\"/>" \
 			'</catalog>' \
 			> "$(ROBOT_CATALOG)"; \
-		echo "✅ ROBOT catalog maps smn import to flat root file: $(SMN_FLAT_TTL)"; \
+		echo "⚠️  ROBOT catalog maps smn import to $(SMN_FLAT_TTL), not to the pinned release; do not commit files that this build generates"; \
 	else \
-		echo "Flat SMN sibling not found; using pinned smn commit $(SMN_PIN)"; \
+		if [ -n "$$SMN_FILE" ]; then echo "No file at SMN_FLAT_TTL=$$SMN_FILE; using the pinned smn release instead"; fi; \
 		SMN_URI=$$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' $(SMN_PINNED_TTL)); \
 		printf '%s\n' \
 			'<?xml version="1.0" encoding="UTF-8"?>' \

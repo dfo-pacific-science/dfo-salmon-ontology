@@ -51,7 +51,7 @@ The GC DFO Salmon Ontology is a **data stewardship and operational process ontol
 - **DFO-specific namespace (`gcdfo:`):** <https://w3id.org/gcdfo/salmon#>
 - **Shared Salmon Domain namespace (`smn:`):** <https://w3id.org/smn>
 - **Shared Salmon Domain repo:** <https://github.com/salmon-data-mobilization/salmon-domain-ontology>
-- **Local sibling checkout expected by default build tooling:** `../salmon-domain-ontology/`
+- **Local checkout of the shared repo:** not needed. The build downloads the smn release pinned as `SMN_PIN` in the Makefile, and ignores a neighbouring `../salmon-domain-ontology/` unless `SMN_FLAT_TTL` names a file in it.
 
 If a term is clearly **cross-organization, policy-neutral, and reusable**, it probably belongs in the shared Salmon Domain Ontology rather than here. If it is **DFO-specific, policy-program-specific, or intentionally profile-scoped**, it belongs in `gcdfo:`.
 
@@ -65,7 +65,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 - **Darwin Core aligned**: Uses DwC classes as top-level framework for interoperability; **implements Darwin Core Conceptual Model (DwC-CM) patterns**
 - **OBO Foundry principles**: Open, interoperable, logically well-formed, scientifically accurate
 - **Pragmatic imports**: imports shared `smn` plus MIREOT for BFO/IAO/DQV (~12 terms); prefix-only for PROV-O/RO/SKOS
-  - local build/docs default resolves `https://w3id.org/smn` to the flat root file `../salmon-domain-ontology/salmon-domain-ontology.ttl` (via ROBOT catalog) when available
+  - the build resolves `https://w3id.org/smn` (via a ROBOT catalog) to the smn release pinned as `SMN_PIN` in the Makefile
 - **Upper-level/metamodel views**: maintained upstream in `smn` under `ontology/views/` as optional non-normative material; this repo keeps DFO core + optional overlays
 - **Units**: QUDT/OM IRIs stored as literals (starter convention)
 - **Community-aligned**: builds on NCEAS Salmon Ontology, ENVO, and OBO Foundry vocabularies
@@ -81,7 +81,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 - **Use `gcdfo:` for DFO-specific or deferred-profile semantics.** Terms such as DFO program/policy constructs — and any term intentionally kept out of the shared layer — remain canonical in `gcdfo:`.
 - **Practical resolution order for downstream tools:** use `smn:` wherever a shared term exists in the Salmon Domain Ontology; use `gcdfo:` only for DFO-specific terms with no shared replacement.
 - `ontology/dfo-salmon.ttl` explicitly imports `https://w3id.org/smn`.
-- Local build/docs pipeline resolves that import to flat root `../salmon-domain-ontology/salmon-domain-ontology.ttl` (settable via `SMN_FLAT_TTL`) when present; otherwise it fetches the smn release commit pinned as `SMN_PIN` in the Makefile.
+- The build resolves that import to the smn release commit pinned as `SMN_PIN` in the Makefile, also when a checkout of smn is beside this one. To test against another smn file, name it: `make SMN_FLAT_TTL=../salmon-domain-ontology/salmon-domain-ontology.ttl test`. Do not commit files generated that way: CI builds with `SMN_PIN` and rejects the difference.
 - This repo now uses the hard-migrated shared identifiers directly for overlapping shared terms (for example: `Stock`, `Deme`, `Population`, `SurveyEvent`, `Escapement`, `ReferencePoint`, `MetricBenchmark`, and related shared SKOS schemes/concepts/properties). The two method schemes are the exception: both keep their top concepts here (`gcdfo:EnumerationMethod`, `skos:exactMatch smn:EnumerationMethod`, and `gcdfo:EstimateMethod`); see [ADR-010](docs/adr/010-gcdfo-method-scheme-top-concepts.md).
 - **Transition note:** some upstream migration artifacts may still show draft shared IRIs under `salmon:` / `http://w3id.org/salmon/`. Treat those as pre-`smn` placeholders rather than the preferred steady-state target.
 - Historical conservative-boundary notes remain in `docs/plans/2026-03-13-smn-boundary-passable.md` as change history, not current policy.
@@ -114,7 +114,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 - **Theme navigation**: tag every term with 1–3 `gcdfo:theme` values from `gcdfo:ThemeScheme` directly in the canonical file; `gcdfo:ThemeScheme` and its member theme concepts are excluded from the missing-theme check.
 - **Deprecated term-table extraction flow**: generated term tables and generated term-table SPARQL queries from `scripts/extract-term-tables.py` are local ad hoc artifacts only; they are not canonical docs artifacts and are not used for DSU/FADS sync.
 - **Docs publishing**: `make docs-refresh` regenerates `docs/gcdfo.{ttl,owl}` via ROBOT and `docs/gcdfo.jsonld` via `rdflib` (JSON-LD is a JSON-based RDF serialization) from `ontology/dfo-salmon.ttl`, then refreshes the SKOS sections inside `docs/index.html` (it also enforces OWL Classes appearing before the SKOS sections on the rendered page).
-  - `make docs-widoco` now builds `release/tmp/dfo-salmon-docs-input.ttl` with collapsed import closure first, so WIDOCO consumes the flat SMN root file instead of traversing modular imports when `SMN_FLAT_TTL` is available.
+  - `make docs-widoco` now builds `release/tmp/dfo-salmon-docs-input.ttl` with collapsed import closure first, so WIDOCO reads one file that holds this ontology and the pinned smn release, and follows no imports.
 - **Release paths**: root-level `release/` is for transient local/CI build outputs; canonical published artifacts and immutable version snapshots live under `docs/` and `docs/releases/X.Y.Z/`.
 - **OBO-style workflow**: use ROBOT for quality control and release management.
 - **Pre-commit validation**: install pre-commit hooks (`pre-commit install`) to validate ontology before commit.
