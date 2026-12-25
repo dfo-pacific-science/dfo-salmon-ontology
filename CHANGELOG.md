@@ -333,6 +333,13 @@
     that marks the stock status below which serious harm is occurring to the
     stock", which follows the DFO glossary that it cites. Our earlier text was the
     glossary's entry for "Serious harm".
+  - **Lower fishery reference point.** `gcdfo:FisheriesReferencePointLower` is now
+    a direct subclass of `smn:ReferencePoint`. It was under
+    `smn:LimitReferencePoint`, which would now say that every lower fishery
+    reference point marks serious harm. DFO's 2024/25 Southern BC salmon plan says
+    that fishery reference points "are used to trigger fisheries, in contrast to
+    biological reference points". **Query change:** a query for
+    `smn:LimitReferencePoint` no longer returns it.
   - **Query change:** a query for `smn:ReportingOrManagementStratum` no longer
     returns `smn:IndicatorRiver`, and one for `gcdfo:ObservedExploitationRate` or
     `smn:ObservedRateOrAbundance` no longer returns `smn:TotalExploitationRate`.

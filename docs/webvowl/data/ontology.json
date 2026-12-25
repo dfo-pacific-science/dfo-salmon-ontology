@@ -1089,7 +1089,7 @@
         ]
       },
       "label" : { "IRI-based" : "ReferencePoint", "en" : "Reference point" },
-      "subClasses" : [ "51", "109", "40" ],
+      "subClasses" : [ "40", "50", "51", "109" ],
       "comment" : {
         "en" : "DFO profile note: this ontology applies `smn:ReferencePoint` in DFO fisheries-management and assessment workflows. Before December 2026 this ontology worded the definition as: Reference points are used as targets to achieve or as limits to avoid."
       },
@@ -1295,7 +1295,7 @@
         "en" : "Re-namespaced from smn:FisheriesReferencePointLower on 2026-08-13 (S9 step 3): the term was minted in the smn namespace but never declared upstream, and every sibling DFO-policy reference-point term is gcdfo-namespaced; smn's wave-1 migration dispositioned it as policy/program-specific."
       },
       "id" : "50",
-      "superClasses" : [ "51" ]
+      "superClasses" : [ "41" ]
     },
     {
       "iri" : "https://w3id.org/smn/LimitReferencePoint",
@@ -1335,7 +1335,6 @@
         ]
       },
       "label" : { "IRI-based" : "LimitReferencePoint", "en" : "Limit reference point" },
-      "subClasses" : [ "50" ],
       "comment" : {
         "en" : "DFO profile note: before December 2026 this ontology worded the definition as: A fish stock experiencing serious harm may be depleted to the point where it has impaired productivity or reproductive capacity. As a result, the stock would be less resilient to fishing and could not easily rebuild. Serious harm may be irreversible, or only slowly reversible over the long-term, and can be due to fishing, other human-induced impacts, or natural causes. Under the Precautionary Approach policy and the Fish Stocks Provisions (FSPs), breaching the LRP is a trigger for a rebuilding plan."
       },
@@ -19744,7 +19743,6 @@
     { "id" : "170", "type" : "rdfs:SubClassOf" },
     { "id" : "173", "type" : "rdfs:SubClassOf" },
     { "id" : "175", "type" : "rdfs:SubClassOf" },
-    { "id" : "177", "type" : "rdfs:SubClassOf" },
     { "id" : "178", "type" : "rdfs:SubClassOf" },
     { "id" : "179", "type" : "rdfs:SubClassOf" },
     { "id" : "180", "type" : "rdfs:SubClassOf" },
@@ -19861,7 +19859,8 @@
     { "id" : "344", "type" : "owl:objectProperty" },
     { "id" : "345", "type" : "owl:objectProperty" },
     { "id" : "346", "type" : "owl:objectProperty" },
-    { "id" : "347", "type" : "owl:objectProperty" }
+    { "id" : "347", "type" : "owl:objectProperty" },
+    { "id" : "348", "type" : "rdfs:SubClassOf" }
   ],
   "propertyAttribute" : [
     { "range" : "2", "domain" : "1", "attributes" : [ "object", "anonymous" ], "id" : "0" },
@@ -20240,7 +20239,6 @@
     { "range" : "12", "domain" : "85", "attributes" : [ "object", "anonymous" ], "id" : "170" },
     { "range" : "174", "domain" : "22", "attributes" : [ "object", "anonymous" ], "id" : "173" },
     { "range" : "174", "domain" : "176", "attributes" : [ "object", "anonymous" ], "id" : "175" },
-    { "range" : "51", "domain" : "50", "attributes" : [ "object", "anonymous" ], "id" : "177" },
     { "range" : "57", "domain" : "105", "attributes" : [ "object", "anonymous" ], "id" : "178" },
     { "range" : "29", "domain" : "174", "attributes" : [ "object", "anonymous" ], "id" : "179" },
     { "range" : "29", "domain" : "181", "attributes" : [ "object", "anonymous" ], "id" : "180" },
@@ -20857,6 +20855,7 @@
       },
       "attributes" : [ "external", "object" ],
       "id" : "347"
-    }
+    },
+    { "range" : "41", "domain" : "50", "attributes" : [ "anonymous", "object" ], "id" : "348" }
   ]
 }
