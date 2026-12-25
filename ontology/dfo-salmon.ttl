@@ -1063,16 +1063,18 @@ smn:InRiverPhase a skos:Concept ;
 gcdfo:LowerBenchmark a skos:Concept ;
   skos:prefLabel "Lower benchmark"@en ;
   rdfs:label "Lower benchmark"@en ;
-  skos:definition "A lower-threshold benchmark value, typically delineating the boundary between Red and Amber status zones."@en ;
+  skos:definition "A lower-threshold benchmark level, typically delineating the boundary between Red and Amber status zones."@en ;
   skos:inScheme :BenchmarkLevelScheme ;
+  rdfs:seeAlso gcdfo:LowerBiologicalBenchmark ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 gcdfo:UpperBenchmark a skos:Concept ;
   skos:prefLabel "Upper benchmark"@en ;
   rdfs:label "Upper benchmark"@en ;
-  skos:definition "An upper-threshold benchmark value, typically delineating the boundary between Amber and Green status zones."@en ;
+  skos:definition "An upper-threshold benchmark level, typically delineating the boundary between Amber and Green status zones."@en ;
   skos:inScheme :BenchmarkLevelScheme ;
+  rdfs:seeAlso gcdfo:UpperBiologicalBenchmark ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
