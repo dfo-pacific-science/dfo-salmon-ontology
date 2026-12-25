@@ -38,7 +38,7 @@
         <dcterms:creator xml:lang="en">Fishery &amp; Assessment Data Section (FADS) Data Stewardship Unit</dcterms:creator>
         <dcterms:description xml:lang="en">OWL + SKOS ontology for DFO salmon data: stocks/CUs/MUs, survey events, escapement measurements, and GSI constructs; aligns to DwC via rdfs:subClassOf; hybrid approach with SKOS for methods and OWL for events.</dcterms:description>
         <dcterms:license rdf:resource="https://creativecommons.org/licenses/by/4.0/"/>
-        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-25</dcterms:modified>
+        <dcterms:modified rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-12-24</dcterms:modified>
         <dcterms:publisher xml:lang="en">Fisheries and Oceans Canada (DFO) Pacific Region Science Branch</dcterms:publisher>
         <dcterms:title xml:lang="en">DFO Salmon Ontology</dcterms:title>
         <vann:preferredNamespacePrefix>gcdfo</vann:preferredNamespacePrefix>
@@ -46,7 +46,7 @@
         <rdfs:comment xml:lang="en">Migration note (2026-03-15): overlapping shared terms now use `smn:` IRIs directly in this ontology; DFO-specific semantics remain only where no shared replacement exists.</rdfs:comment>
         <rdfs:seeAlso rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology"/>
         <owl:priorVersion rdf:resource="https://w3id.org/gcdfo/salmon/0.0.9"/>
-        <owl:versionInfo>0.1.0-dev</owl:versionInfo>
+        <owl:versionInfo>0.0.10-dev</owl:versionInfo>
         <schema:codeRepository rdf:resource="https://github.com/dfo-pacific-science/dfo-salmon-ontology"/>
     </owl:Ontology>
     
@@ -548,9 +548,21 @@
     <!-- https://w3id.org/gcdfo/salmon#hasYearBasis -->
 
     <owl:ObjectProperty rdf:about="https://w3id.org/gcdfo/salmon#hasYearBasis">
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#ObservedExploitationRate"/>
+                    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#SpawnerAbundance"/>
+                    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#TargetOrLimitExploitationRate"/>
+                    <rdf:Description rdf:about="https://w3id.org/smn/EscapementEstimate"/>
+                    <rdf:Description rdf:about="https://w3id.org/smn/ExploitationRate"/>
+                    <rdf:Description rdf:about="https://w3id.org/smn/TotalExploitationRate"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <obo:IAO_0000115 xml:lang="en">Links a measurement or rate to the year basis (e.g., brood year, catch year, or return year) it is reported against.</obo:IAO_0000115>
-        <rdfs:comment xml:lang="en">Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Expected values are concepts in :YearBasisScheme (for example, gcdfo:BroodYear, gcdfo:CatchYear, and gcdfo:ReturnYear).</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">has year basis</rdfs:label>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
@@ -1701,10 +1713,8 @@
         <obo:IAO_0000115 xml:lang="en">The abundance (count) of adult salmon that reach spawning grounds in a given system and time period (often operationalized as escapement/spawning escapement).</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Pacific Salmon Glossary (defines escapement/spawning escapement as the number of salmon returning to the spawning grounds).</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
-        <rdfs:comment xml:lang="en">This term is a whole measured variable, and smn:Abundance is its property, the thing that is measured. The two are separate on purpose, so a search for the kinds of smn:Abundance does not find this term. In a Salmon Data Package, a column of spawner counts has this term as its term_iri and smn:Abundance as its property_iri.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Spawner abundance</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/Abundance"/>
         <skos:altLabel xml:lang="en">Escapement (count)</skos:altLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
@@ -2246,7 +2256,7 @@
         <rdfs:label xml:lang="en">Absolute abundance data type</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AbundanceDataType"/>
         <skos:definition xml:lang="en">An abundance data type value indicating that an abundance series is recorded as absolute abundance rather than as a relative index.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
         <skos:prefLabel xml:lang="en">Absolute abundance data type</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -2290,7 +2300,7 @@
         <rdfs:label xml:lang="en">Abundance data type</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/smn/MeasurementContext"/>
         <skos:definition xml:lang="en">A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows).</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
         <skos:prefLabel xml:lang="en">Abundance data type</skos:prefLabel>
         <skos:scopeNote xml:lang="en">In SPSR rapid-status workflows, this field distinguishes absolute abundance vs relative index inputs (often abbreviated in code as &apos;Abs_Abd&apos; and &apos;RelIdx&apos;).</skos:scopeNote>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
@@ -2351,7 +2361,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#AerialSurveyCount">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Helicopter, Fixed Wing Aircraft, Aerial, Drone, UAS, UAV</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Aerial Survey Count</rdfs:label>
@@ -2371,13 +2380,10 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age 1 year class</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValue1"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
         <skos:definition xml:lang="en">Age class value 1 year.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValueScheme"/>
         <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</skos:notation>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValue1. It is an age value of 1 year, and not a year class (the fish of one brood year).</skos:note>
         <skos:prefLabel xml:lang="en">Age 1 year class</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2390,13 +2396,10 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age 2 year class</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValue2"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
         <skos:definition xml:lang="en">Age class value 2 years.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValueScheme"/>
         <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</skos:notation>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValue2. It is an age value of 2 years, and not a year class (the fish of one brood year).</skos:note>
         <skos:prefLabel xml:lang="en">Age 2 year class</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2409,13 +2412,10 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age 3 year class</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValue3"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
         <skos:definition xml:lang="en">Age class value 3 years.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValueScheme"/>
         <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</skos:notation>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValue3. It is an age value of 3 years, and not a year class (the fish of one brood year).</skos:note>
         <skos:prefLabel xml:lang="en">Age 3 year class</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2428,13 +2428,10 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age 4 year class</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValue4"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
         <skos:definition xml:lang="en">Age class value 4 years.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValueScheme"/>
         <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</skos:notation>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValue4. It is an age value of 4 years, and not a year class (the fish of one brood year).</skos:note>
         <skos:prefLabel xml:lang="en">Age 4 year class</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2447,13 +2444,10 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age 5 year class</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValue5"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
         <skos:definition xml:lang="en">Age class value 5 years.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValueScheme"/>
         <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</skos:notation>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValue5. It is an age value of 5 years, and not a year class (the fish of one brood year).</skos:note>
         <skos:prefLabel xml:lang="en">Age 5 year class</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2466,13 +2460,10 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age 6 year class</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValue6"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
         <skos:definition xml:lang="en">Age class value 6 years.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValueScheme"/>
         <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">6</skos:notation>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValue6. It is an age value of 6 years, and not a year class (the fish of one brood year).</skos:note>
         <skos:prefLabel xml:lang="en">Age 6 year class</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2485,13 +2476,10 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age 7 year class</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValue7"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
         <skos:definition xml:lang="en">Age class value 7 years.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValueScheme"/>
         <skos:notation rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">7</skos:notation>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValue7. It is an age value of 7 years, and not a year class (the fish of one brood year).</skos:note>
         <skos:prefLabel xml:lang="en">Age 7 year class</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2504,12 +2492,9 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age at maturity basis</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeAtMaturityBasis"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasis"/>
         <skos:definition xml:lang="en">Age measured at maturity.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasisScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeAtMaturityBasis. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Age at maturity basis</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -2523,12 +2508,9 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age at return basis</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeAtReturnBasis"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasis"/>
         <skos:definition xml:lang="en">Age measured at return migration (adult return timing).</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasisScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeAtReturnBasis. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Age at return basis</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -2542,12 +2524,9 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age at sampling basis</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeAtSamplingBasis"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasis"/>
         <skos:definition xml:lang="en">Age measured at the time of sampling or observation.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasisScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeAtSamplingBasis. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Age at sampling basis</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -2578,12 +2557,9 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#AgeBasisScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-        <dcterms:isReplacedBy rdf:resource="https://w3id.org/smn/AgeBasisScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:definition xml:lang="en">Controlled vocabulary for the reference event used by an age value (for example, age at return).</skos:definition>
         <skos:hasTopConcept rdf:resource="https://w3id.org/gcdfo/salmon#AgeBasis"/>
-        <skos:note xml:lang="en">Deprecated. Use smn:AgeBasisScheme, which has the same meaning.</skos:note>
         <skos:prefLabel xml:lang="en">Age basis scheme</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -2597,11 +2573,8 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Age class value</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValue"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:definition xml:lang="en">An integer-like age class value used as a compositional constraint in salmon measurements.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValueScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValue. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Age class value</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2613,11 +2586,8 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#AgeClassValueScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/AgeClassValueScheme"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:definition xml:lang="en">Controlled vocabulary for integer-like age class values used as constraints on salmon measurements.</skos:definition>
         <skos:hasTopConcept rdf:resource="https://w3id.org/gcdfo/salmon#AgeClassValue"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:AgeClassValueScheme. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Age class value scheme</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2646,12 +2616,9 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#AgeDimensionScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-        <dcterms:isReplacedBy rdf:resource="https://w3id.org/smn/AgeDimensionScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:definition xml:lang="en">Controlled vocabulary for which age component is represented (total age, freshwater years, or ocean years).</skos:definition>
         <skos:hasTopConcept rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimension"/>
-        <skos:note xml:lang="en">Deprecated. Use smn:AgeDimensionScheme, which has the same meaning.</skos:note>
         <skos:prefLabel xml:lang="en">Age dimension scheme</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -2681,12 +2648,9 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#AgeNotationScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-        <dcterms:isReplacedBy rdf:resource="https://w3id.org/smn/AgeNotationScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:definition xml:lang="en">Controlled vocabulary for salmon age notation systems (for example, Gilbert-Rich and European notation).</skos:definition>
         <skos:hasTopConcept rdf:resource="https://w3id.org/gcdfo/salmon#AgeNotation"/>
-        <skos:note xml:lang="en">Deprecated. Use smn:AgeNotationScheme, which has the same meaning.</skos:note>
         <skos:prefLabel xml:lang="en">Age notation scheme</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -2719,7 +2683,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#AreaUnderTheCurve">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Area Under the Curve</rdfs:label>
         <skos:altLabel xml:lang="en">AUC</skos:altLabel>
@@ -2812,155 +2775,13 @@
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Brood year</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/BroodYearBasis"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
+        <rdfs:seeAlso rdf:resource="http://purl.dataone.org/odo/SALMON_00000520"/>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#YearBasis"/>
-        <skos:closeMatch rdf:resource="http://purl.dataone.org/odo/SALMON_00000520"/>
         <skos:definition xml:lang="en">The parental year for a group of returning salmon, i.e. the calendar year when the majority of parents of these fish spawned.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#YearBasisScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:BroodYearBasis as the year basis of a measurement, and smn:broodYear for a column that holds the year. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Brood year</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#COSEWICDataDeficient -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#COSEWICDataDeficient">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000119 xml:lang="en">COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry &apos;Data deficient (DD)&apos;. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf"/>
-        <dcterms:source rdf:resource="https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Data Deficient (COSEWIC)</rdfs:label>
-        <skos:altLabel xml:lang="en">Data Deficient</skos:altLabel>
-        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusCategory"/>
-        <skos:definition xml:lang="en">A category that applies when the available information is insufficient (a) to resolve a wildlife species&apos; eligibility for assessment or (b) to permit an assessment of the wildlife species&apos; risk of extinction.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusScheme"/>
-        <skos:notation>DD</skos:notation>
-        <skos:prefLabel xml:lang="en">Data Deficient (COSEWIC)</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#SpeciesAtRiskRecoveryTheme"/>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#COSEWICEndangered -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#COSEWICEndangered">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000119 xml:lang="en">COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry &apos;Endangered (E)&apos;. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf"/>
-        <dcterms:source rdf:resource="https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Endangered (COSEWIC)</rdfs:label>
-        <skos:altLabel xml:lang="en">Endangered</skos:altLabel>
-        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusCategory"/>
-        <skos:definition xml:lang="en">A wildlife species facing imminent extirpation or extinction.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusScheme"/>
-        <skos:notation>E</skos:notation>
-        <skos:prefLabel xml:lang="en">Endangered (COSEWIC)</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#SpeciesAtRiskRecoveryTheme"/>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#COSEWICExtinct -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#COSEWICExtinct">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000119 xml:lang="en">COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry &apos;Extinct (X)&apos;. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf"/>
-        <dcterms:source rdf:resource="https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Extinct (COSEWIC)</rdfs:label>
-        <skos:altLabel xml:lang="en">Extinct</skos:altLabel>
-        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusCategory"/>
-        <skos:definition xml:lang="en">A wildlife species that no longer exists.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusScheme"/>
-        <skos:notation>X</skos:notation>
-        <skos:prefLabel xml:lang="en">Extinct (COSEWIC)</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#SpeciesAtRiskRecoveryTheme"/>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#COSEWICExtirpated -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#COSEWICExtirpated">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000119 xml:lang="en">COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry &apos;Extirpated (XT)&apos;. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf"/>
-        <dcterms:source rdf:resource="https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Extirpated (COSEWIC)</rdfs:label>
-        <skos:altLabel xml:lang="en">Extirpated</skos:altLabel>
-        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusCategory"/>
-        <skos:definition xml:lang="en">A wildlife species that no longer exists in the wild in Canada, but exists elsewhere.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusScheme"/>
-        <skos:notation>XT</skos:notation>
-        <skos:prefLabel xml:lang="en">Extirpated (COSEWIC)</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#SpeciesAtRiskRecoveryTheme"/>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#COSEWICNotAtRisk -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#COSEWICNotAtRisk">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000119 xml:lang="en">COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry &apos;Not at Risk (NAR)&apos;. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf"/>
-        <dcterms:source rdf:resource="https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Not at Risk (COSEWIC)</rdfs:label>
-        <skos:altLabel xml:lang="en">Not at Risk</skos:altLabel>
-        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusCategory"/>
-        <skos:definition xml:lang="en">A wildlife species that has been evaluated and found to be not at risk of extinction given the current circumstances.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusScheme"/>
-        <skos:notation>NAR</skos:notation>
-        <skos:prefLabel xml:lang="en">Not at Risk (COSEWIC)</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#SpeciesAtRiskRecoveryTheme"/>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#COSEWICSpecialConcern -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#COSEWICSpecialConcern">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000119 xml:lang="en">COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry &apos;Special Concern (SC)&apos;. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf"/>
-        <dcterms:source rdf:resource="https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Special Concern (COSEWIC)</rdfs:label>
-        <skos:altLabel xml:lang="en">Special Concern</skos:altLabel>
-        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusCategory"/>
-        <skos:definition xml:lang="en">A wildlife species that may become threatened or endangered because of a combination of biological characteristics and identified threats.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusScheme"/>
-        <skos:notation>SC</skos:notation>
-        <skos:prefLabel xml:lang="en">Special Concern (COSEWIC)</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#SpeciesAtRiskRecoveryTheme"/>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#COSEWICStatusCategory -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#COSEWICStatusCategory">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000119 xml:lang="en">Composed from COSEWIC. COSEWIC Assessment Process, Categories and Guidelines, approved by COSEWIC in November 2025, page 1 and Table 5; and COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry &apos;Status assessment&apos;. Scope note: the first of these, page 1, and COSEWIC. About us.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf"/>
-        <dcterms:source rdf:resource="https://cosewic.ca/index.php/en/about-us.html"/>
-        <dcterms:source rdf:resource="https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">COSEWIC status category</rdfs:label>
-        <skos:definition xml:lang="en">A category that the Committee on the Status of Endangered Wildlife in Canada (COSEWIC) gives to a wildlife species when it assesses the species&apos; risk of extinction or extirpation.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusScheme"/>
-        <skos:prefLabel xml:lang="en">COSEWIC status category</skos:prefLabel>
-        <skos:scopeNote xml:lang="en">A COSEWIC status is advice to governments. It is not legal protection: the Species at Risk Act applies only to the wildlife species on the official list of the Act.</skos:scopeNote>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#SpeciesAtRiskRecoveryTheme"/>
     </owl:NamedIndividual>
     
 
@@ -2980,31 +2801,10 @@
     
 
 
-    <!-- https://w3id.org/gcdfo/salmon#COSEWICThreatened -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#COSEWICThreatened">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <obo:IAO_0000119 xml:lang="en">COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry &apos;Threatened (T)&apos;. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf"/>
-        <dcterms:source rdf:resource="https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Threatened (COSEWIC)</rdfs:label>
-        <skos:altLabel xml:lang="en">Threatened</skos:altLabel>
-        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusCategory"/>
-        <skos:definition xml:lang="en">A wildlife species that is likely to become endangered if nothing is done to reverse the factors leading to its extirpation or extinction.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#COSEWICStatusScheme"/>
-        <skos:notation>T</skos:notation>
-        <skos:prefLabel xml:lang="en">Threatened (COSEWIC)</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#SpeciesAtRiskRecoveryTheme"/>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://w3id.org/gcdfo/salmon#CalibratedTimeSeries -->
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#CalibratedTimeSeries">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Document calibration source years, transferability, diagnostics and revision history. Calibration is an analysis layer, not a new estimate type, so the type of a recalibrated or revised value should generally stay the same.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Calibrated Time Series</rdfs:label>
@@ -3025,12 +2825,9 @@
         <obo:IAO_0000115 xml:lang="en">The calendar year in which returning salmon are caught in fisheries (as opposed to the brood year in which the cohort was spawned).</obo:IAO_0000115>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Catch year</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/CatchYearBasis"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#YearBasis"/>
         <skos:definition xml:lang="en">The calendar year in which returning salmon are caught in fisheries (as opposed to the brood year in which the cohort was spawned).</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#YearBasisScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:CatchYearBasis as the year basis of a measurement, and smn:catchYear for a column that holds the year. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Catch year</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -3130,7 +2927,7 @@
         <rdfs:label xml:lang="en">Data quality rating context</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/smn/MeasurementContext"/>
         <skos:definition xml:lang="en">Measurement context indicating categorical or ordinal quality ratings.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
         <skos:prefLabel xml:lang="en">Data quality rating context</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
     </owl:NamedIndividual>
@@ -3237,7 +3034,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#ElectrofishingCount">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Electrofishing, Electroshocking</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Electrofishing Count</rdfs:label>
@@ -3385,13 +3181,10 @@
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/docs/archiv-reports-rapports/indigenous-autochtone/2010FrasRvrChkInformDoc.htm"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">European age notation</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/EuropeanAgeNotation"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeNotation"/>
         <skos:definition xml:lang="en">Salmon age notation that records freshwater years followed by ocean years (for example, 1.2).</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeNotationScheme"/>
         <skos:notation>European</skos:notation>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:EuropeanAgeNotation. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">European age notation</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -3408,9 +3201,10 @@
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/Library/40978680.pdf"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Expansion factor</rdfs:label>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#ExpansionMathematicalOperations"/>
         <skos:definition xml:lang="en">A multiplicative factor used to expand observed counts or detections from a sampled subset (e.g., indicator sites, PIT detections) to an estimated total abundance or escapement.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateMethodScheme"/>
         <skos:prefLabel xml:lang="en">Expansion factor</skos:prefLabel>
-        <skos:related rdf:resource="https://w3id.org/gcdfo/salmon#ExpansionMathematicalOperations"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -3421,7 +3215,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#ExpansionMathematicalOperations">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Lake Expansion, Redd Expansion, Peak×Factor, (Peak+CumDead)×Factor, Addition/Subtraction, Multiplication/Division. Inherits base method&apos;s Type; weak provenance = downgrade one Type.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Expansion/Mathematical Operations</rdfs:label>
@@ -3471,7 +3264,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#FixedSiteCensusElectronic">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Electronic/Optical counter, Electronic Counters, Resistivity Counter, Video/Camera counter</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Fixed Site Census (Electronic)</rdfs:label>
@@ -3489,7 +3281,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#FixedSiteCensusManual">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Fence, Weir, Fixed Site Census (manual), Enumeration by Hatchery, Broodstock Removal</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Fixed Site Census (Manual)</rdfs:label>
@@ -3507,7 +3298,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#FixedStationTally">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Fixed‑Station Tally</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateMethod"/>
@@ -3526,12 +3316,9 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Freshwater age dimension</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/FreshwaterAgeDimension"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimension"/>
         <skos:definition xml:lang="en">Age value represents years spent in freshwater.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimensionScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:FreshwaterAgeDimension. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Freshwater age dimension</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -3551,7 +3338,7 @@
         <skos:definition xml:lang="en">The generational average of spawner abundance, calculated as a geometric mean across the number of years corresponding to the most common age at return (generation length), optionally after smoothing depending on CU group.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme"/>
         <skos:prefLabel xml:lang="en">Generational average abundance</skos:prefLabel>
-        <iadoptConstraint rdf:resource="https://w3id.org/smn/ReturnYearBasis"/>
+        <iadoptConstraint rdf:resource="https://w3id.org/gcdfo/salmon#ReturnYear"/>
         <iadoptConstraint rdf:resource="https://w3id.org/smn/SpawnerStageContext"/>
         <iadoptEntity rdf:resource="https://w3id.org/gcdfo/salmon#ConservationUnit"/>
         <iadoptProperty rdf:resource="https://w3id.org/smn/Abundance"/>
@@ -3584,14 +3371,11 @@
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/docs/archiv-reports-rapports/indigenous-autochtone/2010FrasRvrChkInformDoc.htm"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Gilbert-Rich age notation</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/GilbertRichAgeNotation"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:altLabel xml:lang="en">GR age notation</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeNotation"/>
         <skos:definition xml:lang="en">Salmon age notation where total age is annotated with freshwater years as a subscript-like suffix (for example, 4_2 for total age 4 with 2 freshwater years).</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeNotationScheme"/>
         <skos:notation>Gilbert-Rich</skos:notation>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:GilbertRichAgeNotation. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Gilbert-Rich age notation</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -3638,7 +3422,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#HydroacousticModelling">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Hydroacoustics, Sonar (ARIS/DIDSON). Type 2 at best under the updated NuSEDS guidance; interpolation and classification error are central downgrades.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Hydroacoustic Modelling</rdfs:label>
@@ -3656,7 +3439,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#HydroacousticSonarCount">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Sonar-ARIS, Sonar-DIDSON, Hydroacoustic, Hydroacoustic Station</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Hydroacoustic Sonar Count</rdfs:label>
@@ -4026,7 +3808,7 @@
         <rdfs:label xml:lang="en">Management reference context</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/smn/MeasurementContext"/>
         <skos:definition xml:lang="en">Measurement context indicating values are management benchmarks or reference-oriented metrics.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
         <skos:prefLabel xml:lang="en">Management reference context</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -4038,7 +3820,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#MarkRecaptureAnalysis">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Petersen, Jolly-Seber, Open model, Bayesian MR. Store uncertainty (e.g., CV) when available; note tag loss/recovery protocols.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Mark-Recapture Analysis</rdfs:label>
@@ -4073,7 +3854,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#MarkRecaptureFieldProgram">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Tag Recovery</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Mark-Recapture Field Program</rdfs:label>
@@ -4082,20 +3862,6 @@
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EnumerationMethodScheme"/>
         <skos:prefLabel xml:lang="en">Mark-Recapture Field Program</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#MonitoringFieldWorkTheme"/>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme -->
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme">
-        <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
-        <skos:definition xml:lang="en">Controlled vocabulary for the measurement context qualifiers that this ontology adds to those in smn:MeasurementContextScheme (for example, recruit stage context, data quality rating context).</skos:definition>
-        <skos:prefLabel xml:lang="en">DFO measurement context scheme</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
     
@@ -4175,13 +3941,10 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Ocean age dimension</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/OceanAgeDimension"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:altLabel xml:lang="en">Marine age dimension</skos:altLabel>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimension"/>
         <skos:definition xml:lang="en">Age value represents years spent in the marine environment.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimensionScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:OceanAgeDimension. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Ocean age dimension</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -5414,7 +5177,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#PeakCountAnalysis">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Peak Live, Peak Live + Dead, Peak + Cumulative Dead, Cumulative New</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Peak Count Analysis</rdfs:label>
@@ -5797,7 +5559,7 @@
         <rdfs:label xml:lang="en">Recruit stage context</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/smn/MeasurementContext"/>
         <skos:definition xml:lang="en">Measurement context indicating values refer to recruits.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
         <skos:prefLabel xml:lang="en">Recruit stage context</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -5829,7 +5591,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#ReddCount">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Redd Counts</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Redd Count</rdfs:label>
@@ -5847,7 +5608,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#ReddExpansionAnalysis">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Requires validated spawners-per-redd factor and documentation of detectability assumptions.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Redd Expansion Analysis</rdfs:label>
@@ -5895,7 +5655,7 @@
         <rdfs:label xml:lang="en">Relative index data type</rdfs:label>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AbundanceDataType"/>
         <skos:definition xml:lang="en">An abundance data type value indicating that an abundance series is recorded as a relative index rather than as absolute abundance.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#MeasurementContextExtensionScheme"/>
+        <skos:inScheme rdf:resource="https://w3id.org/smn/MeasurementContextScheme"/>
         <skos:prefLabel xml:lang="en">Relative index data type</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -5913,12 +5673,9 @@
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Return year</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/ReturnYearBasis"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#YearBasis"/>
         <skos:definition xml:lang="en">The calendar year in which adult salmon return from the ocean to freshwater systems (a year basis used to contextualize run/return-related measurements).</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#YearBasisScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:ReturnYearBasis as the year basis of a measurement, and smn:returnYear for a column that holds the year. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Return year</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#FisheriesManagementTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -6031,10 +5788,10 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#StockAssessmentTheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Stock Assessment Models and Metrics</rdfs:label>
+        <rdfs:label xml:lang="en">Stock Assessment</rdfs:label>
         <skos:definition xml:lang="en">Stock assessment models, benchmarks, status determinations, and performance metrics for salmon units.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#ThemeScheme"/>
-        <skos:prefLabel xml:lang="en">Stock Assessment Models and Metrics</skos:prefLabel>
+        <skos:prefLabel xml:lang="en">Stock Assessment</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
     </owl:NamedIndividual>
     
@@ -6045,10 +5802,12 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#StockStatusZoneScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"/>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:altLabel xml:lang="en">Stock Status Zone Scheme</skos:altLabel>
         <skos:definition xml:lang="en">Legacy alias scheme for stock status zones. Use :WSPBiologicalStatusZoneScheme as the canonical scheme for Red/Amber/Green Wild Salmon Policy biological status zones.</skos:definition>
-        <skos:exactMatch rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"/>
         <skos:hasTopConcept rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
+        <skos:note xml:lang="en">Deprecated. For the status zones of the Wild Salmon Policy (Red, Amber, Green), use gcdfo:WSPBiologicalStatusZoneScheme. In releases 0.0.2 and 0.0.999 this list was for the status zones of the Precautionary Approach, which is another policy, and no term replaces it for those zones. Find out which zones old data uses before you change it.</skos:note>
         <skos:prefLabel xml:lang="en">Stock Status Zone Scheme (legacy alias)</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#FisheriesManagementTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -6092,12 +5851,9 @@
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Total age dimension</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/TotalAgeDimension"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimension"/>
         <skos:definition xml:lang="en">Age value represents total age in years.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#AgeDimensionScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:TotalAgeDimension. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Total age dimension</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:NamedIndividual>
@@ -6108,7 +5864,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#TrapCount">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Trap, Hatchery Passage Counting</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Trap Count</rdfs:label>
@@ -6143,7 +5898,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#TrapModelAnalysis">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Requires documented trap efficiency measurements and cross-section coverage factors.</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Trap Model Analysis</rdfs:label>
@@ -6355,7 +6109,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#VisualGroundCount">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Stream Walk, Ground count, Bank Walk, Walk, Boat, Float, Strip Counts, Spot Checks, Dead Pitch, Peak Live and Dead Count</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Visual Ground Count</rdfs:label>
@@ -6373,7 +6126,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#VisualSnorkelCount">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <rdfs:comment xml:lang="en">Legacy methods: Snorkel, Snorkel Swim</rdfs:comment>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Visual Snorkel Count</rdfs:label>
@@ -6455,13 +6207,14 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="http://www.w3.org/ns/sosa/Procedure"/>
         <obo:IAO_0000119 xml:lang="en">Pestal, G., MacDonald, B.L., Grant, S.C.H., and Holt, C.A. 2023. State of the salmon: rapid status assessment approach for Pacific salmon under Canada&apos;s Wild Salmon Policy. Canadian Technical Report of Fisheries and Aquatic Sciences 3570.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://publications.gc.ca/site/eng/9.928944/publication.html"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">WSP rapid-status assessment method</rdfs:label>
         <skos:altLabel xml:lang="en">WSP rapid status method</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#EstimateMethod"/>
         <skos:definition xml:lang="en">The analytical method used to produce rapid-status metrics under the Wild Salmon Policy rapid-status approach.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#EstimateMethodScheme"/>
         <skos:prefLabel xml:lang="en">WSP rapid-status assessment method</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -6509,11 +6262,8 @@
         <obo:IAO_0000115 xml:lang="en">A year-based temporal reference used to contextualize measurements or rates (e.g., brood year, catch year, or return year).</obo:IAO_0000115>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Year basis</rdfs:label>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/YearBasis"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:definition xml:lang="en">A year-based temporal reference used to contextualize measurements or rates (e.g., brood year, catch year, or return year).</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#YearBasisScheme"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:YearBasis. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Year basis</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
@@ -6526,11 +6276,8 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#YearBasisScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:seeAlso rdf:resource="https://w3id.org/smn/YearBasisScheme"/>
-        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:definition xml:lang="en">Controlled vocabulary for year-basis references used to contextualize salmon measurements and rates (for example, brood year, catch year, return year).</skos:definition>
         <skos:hasTopConcept rdf:resource="https://w3id.org/gcdfo/salmon#YearBasis"/>
-        <skos:note xml:lang="en">Deprecated. For new data, use smn:YearBasisScheme. The two definitions differ, so compare them before you change old data.</skos:note>
         <skos:prefLabel xml:lang="en">Year basis scheme</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>

@@ -4,7 +4,7 @@
 #   skos: "http://www.w3.org/2004/02/skos/core#"
 #   semapv: "https://w3id.org/semapv/vocab/"
 # mapping_set_id: "https://w3id.org/gcdfo/salmon/mappings/gcdfo-to-smn"
-# mapping_set_description: "Curated boundary mapping between the GC DFO Salmon Ontology (subject side, release 0.0.8 plus the 2026-08-13 S9 step-3 cleanup, repo dfo-pacific-science/dfo-salmon-ontology) and the shared Salmon Domain Ontology (object side, repo salmon-data-mobilization/salmon-domain-ontology at release 0.0.5). Every row is a reviewed editorial commitment grounded in smn's per-term migration provenance: terms smn migrated verbatim map skos:exactMatch; terms smn adapted (definition or scope changed) map skos:closeMatch; one cross-category concept-to-property link is skos:relatedMatch. Same-IRI MIREOT mirrors are identity, not mappings, and take no rows."
+# mapping_set_description: "Curated boundary mapping between the GC DFO Salmon Ontology (subject side, release 0.0.8 plus the 2026-08-13 S9 step-3 cleanup, repo dfo-pacific-science/dfo-salmon-ontology) and the shared Salmon Domain Ontology (object side, repo salmon-data-mobilization/salmon-domain-ontology at release 0.0.5). Every row is a reviewed editorial commitment grounded in smn's per-term migration provenance: terms smn migrated verbatim, or reworded with the same meaning, map skos:exactMatch; other terms smn adapted (definition or scope changed) map skos:closeMatch; one cross-category concept-to-property link is skos:relatedMatch. Same-IRI MIREOT mirrors are identity, not mappings, and take no rows."
 # license: "https://creativecommons.org/licenses/by/4.0/"
 # mapping_set_version: "0.1.1"
 # subject_source: "https://w3id.org/gcdfo/salmon"
@@ -15,22 +15,22 @@
 # sssom_version: "1.1"
 # see_also: "https://github.com/salmon-data-mobilization/metasalmon/blob/main/knowledge/plans/2026-08-12-ontology-alignment-pass.md"
 subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_date	comment
-gcdfo:AgeNotation	Age notation	skos:exactMatch	smn:AgeNotation	Age notation	semapv:ManualMappingCuration	2026-08-13	Migrated verbatim; smn iao:0000119 names this term.
+gcdfo:AgeNotation	Age notation	skos:exactMatch	smn:AgeNotation	Age notation	semapv:ManualMappingCuration	2026-08-13	Same meaning; smn reworded the definition. Only a hyphen differs. smn iao:0000119 names this term.
 gcdfo:GilbertRichAgeNotation	Gilbert-Rich age notation	skos:closeMatch	smn:GilbertRichAgeNotation	Gilbert-Rich age notation	semapv:ManualMappingCuration	2026-08-13	Adapted: smn reworded the definition during migration.
 gcdfo:EuropeanAgeNotation	European age notation	skos:closeMatch	smn:EuropeanAgeNotation	European age notation	semapv:ManualMappingCuration	2026-08-13	Adapted: smn reworded the definition during migration.
-gcdfo:AgeBasis	Age basis	skos:exactMatch	smn:AgeBasis	Age basis	semapv:ManualMappingCuration	2026-08-13	Migrated verbatim.
+gcdfo:AgeBasis	Age basis	skos:exactMatch	smn:AgeBasis	Age basis	semapv:ManualMappingCuration	2026-08-13	Same meaning; smn reworded the definition.
 gcdfo:AgeAtReturnBasis	Age at return basis	skos:closeMatch	smn:AgeAtReturnBasis	Age at return basis	semapv:ManualMappingCuration	2026-08-13	Adapted definition.
 gcdfo:AgeAtMaturityBasis	Age at maturity basis	skos:closeMatch	smn:AgeAtMaturityBasis	Age at maturity basis	semapv:ManualMappingCuration	2026-08-13	Adapted definition.
 gcdfo:AgeAtSamplingBasis	Age at sampling basis	skos:closeMatch	smn:AgeAtSamplingBasis	Age at sampling basis	semapv:ManualMappingCuration	2026-08-13	Adapted definition.
-gcdfo:AgeDimension	Age dimension	skos:exactMatch	smn:AgeDimension	Age dimension	semapv:ManualMappingCuration	2026-08-13	Migrated verbatim.
+gcdfo:AgeDimension	Age dimension	skos:exactMatch	smn:AgeDimension	Age dimension	semapv:ManualMappingCuration	2026-08-13	Same meaning; smn reworded the definition.
 gcdfo:TotalAgeDimension	Total age dimension	skos:closeMatch	smn:TotalAgeDimension	Total age dimension	semapv:ManualMappingCuration	2026-08-13	Adapted definition.
 gcdfo:FreshwaterAgeDimension	Freshwater age dimension	skos:closeMatch	smn:FreshwaterAgeDimension	Freshwater age dimension	semapv:ManualMappingCuration	2026-08-13	Adapted definition.
 gcdfo:OceanAgeDimension	Ocean age dimension	skos:closeMatch	smn:OceanAgeDimension	Ocean age dimension	semapv:ManualMappingCuration	2026-08-13	Adapted definition.
 gcdfo:AgeClassValue	Age class value	skos:closeMatch	smn:AgeClassValue	Age class value	semapv:ManualMappingCuration	2026-08-13	Adapted and relabeled; smn adds a scope note excluding brood-cohort readings.
 gcdfo:YearBasis	Year basis	skos:closeMatch	smn:YearBasis	Year basis	semapv:ManualMappingCuration	2026-08-13	Adapted definition.
-gcdfo:AgeNotationScheme	Age notation scheme	skos:exactMatch	smn:AgeNotationScheme	Age notation scheme	semapv:ManualMappingCuration	2026-08-13	Migrated verbatim.
-gcdfo:AgeBasisScheme	Age basis scheme	skos:exactMatch	smn:AgeBasisScheme	Age basis scheme	semapv:ManualMappingCuration	2026-08-13	Migrated verbatim.
-gcdfo:AgeDimensionScheme	Age dimension scheme	skos:exactMatch	smn:AgeDimensionScheme	Age dimension scheme	semapv:ManualMappingCuration	2026-08-13	Migrated verbatim.
+gcdfo:AgeNotationScheme	Age notation scheme	skos:exactMatch	smn:AgeNotationScheme	Age notation scheme	semapv:ManualMappingCuration	2026-08-13	Same meaning; smn reworded the definition.
+gcdfo:AgeBasisScheme	Age basis scheme	skos:exactMatch	smn:AgeBasisScheme	Age basis scheme	semapv:ManualMappingCuration	2026-08-13	Same meaning; smn reworded the definition.
+gcdfo:AgeDimensionScheme	Age dimension scheme	skos:exactMatch	smn:AgeDimensionScheme	Age dimension scheme	semapv:ManualMappingCuration	2026-08-13	Same meaning; smn reworded the definition.
 gcdfo:AgeClassValueScheme	Age class value scheme	skos:closeMatch	smn:AgeClassValueScheme	Age class value scheme	semapv:ManualMappingCuration	2026-12-25	Adapted and relabeled; the members correspond one to one, but smn calls them age-component values, says that they are not a year class, and keeps its list open.
 gcdfo:YearBasisScheme	Year basis scheme	skos:closeMatch	smn:YearBasisScheme	Year basis scheme	semapv:ManualMappingCuration	2026-08-13	Adapted from the 0.0.8 year-basis vocabulary.
 gcdfo:Age1YearClass	Age-1 year class	skos:closeMatch	smn:AgeClassValue1	Age class value 1	semapv:ManualMappingCuration	2026-12-24	Adapted and relabeled; gcdfo calls it a year class, and smn says that its age values do not identify a year class.
