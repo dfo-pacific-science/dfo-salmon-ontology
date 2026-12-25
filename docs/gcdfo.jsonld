@@ -2573,9 +2573,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#AmberZone",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome",
-      "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
@@ -2597,6 +2595,14 @@
       {
         "@language": "en",
         "@value": "Amber zone"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
+      },
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -2818,15 +2824,22 @@
         "@id": "https://w3id.org/gcdfo/salmon"
       }
     ],
+    "http://www.w3.org/2002/07/owl#deprecated": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#boolean",
+        "@value": true
+      }
+    ],
     "http://www.w3.org/2004/02/skos/core#definition": [
       {
         "@language": "en",
         "@value": "Controlled vocabulary for key biological benchmarks, performance indicators, and reference points used in salmon stock assessment and management (e.g., SMSY, Sgen, spawner abundance)."
       }
     ],
-    "http://www.w3.org/2004/02/skos/core#hasTopConcept": [
+    "http://www.w3.org/2004/02/skos/core#note": [
       {
-        "@id": "https://w3id.org/smn/TargetOrLimitRateOrAbundance"
+        "@language": "en",
+        "@value": "Deprecated. This list never had a member concept: its only entry was the class smn:TargetOrLimitRateOrAbundance. For reference points and benchmarks, use the classes smn:ReferencePoint and smn:MetricBenchmark."
       }
     ],
     "http://www.w3.org/2004/02/skos/core#prefLabel": [
@@ -4962,9 +4975,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#GreenZone",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome",
-      "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
@@ -4986,6 +4997,14 @@
       {
         "@language": "en",
         "@value": "Green zone"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
+      },
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -5271,8 +5290,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusAmberGreen",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
@@ -5294,6 +5312,11 @@
       {
         "@language": "en",
         "@value": "Amber/Green integrated status"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -5501,8 +5524,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusDataDeficient",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
@@ -5524,6 +5546,11 @@
       {
         "@language": "en",
         "@value": "Data deficient integrated status"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -5642,8 +5669,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusNotRed",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.org/dc/terms/source": [
       {
@@ -5659,6 +5685,11 @@
       {
         "@language": "en",
         "@value": "Not-red integrated status"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -5939,8 +5970,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusRedAmber",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
@@ -5962,6 +5992,11 @@
       {
         "@language": "en",
         "@value": "Red/Amber integrated status"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -6092,8 +6127,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusUndetermined",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
@@ -6121,6 +6155,11 @@
       {
         "@language": "en",
         "@value": "to be determined"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -12258,8 +12297,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceHigh",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#ConfidenceCategory"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
@@ -12282,6 +12320,11 @@
       {
         "@language": "en",
         "@value": "High rapid-status confidence"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#ConfidenceCategory"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -12313,8 +12356,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceLow",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#ConfidenceCategory"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
@@ -12337,6 +12379,11 @@
       {
         "@language": "en",
         "@value": "Low rapid-status confidence"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#ConfidenceCategory"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -12368,8 +12415,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceMedium",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#ConfidenceCategory"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000115": [
       {
@@ -12396,6 +12442,11 @@
       {
         "@language": "en",
         "@value": "Moderate"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#ConfidenceCategory"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -12747,9 +12798,7 @@
   {
     "@id": "https://w3id.org/gcdfo/salmon#RedZone",
     "@type": [
-      "http://www.w3.org/2004/02/skos/core#Concept",
-      "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome",
-      "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"
+      "http://www.w3.org/2004/02/skos/core#Concept"
     ],
     "http://purl.obolibrary.org/obo/IAO_0000119": [
       {
@@ -12771,6 +12820,14 @@
       {
         "@language": "en",
         "@value": "Red zone"
+      }
+    ],
+    "http://www.w3.org/2004/02/skos/core#broader": [
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"
+      },
+      {
+        "@id": "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"
       }
     ],
     "http://www.w3.org/2004/02/skos/core#definition": [
@@ -16856,7 +16913,7 @@
         "@value": "used procedure"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#subPropertyOf": [
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
         "@id": "http://www.w3.org/ns/sosa/usedProcedure"
       }

@@ -149,6 +149,10 @@ skos:historyNote rdf:type owl:AnnotationProperty .
 skos:inScheme rdf:type owl:AnnotationProperty .
 
 
+###  http://www.w3.org/2004/02/skos/core#note
+skos:note rdf:type owl:AnnotationProperty .
+
+
 ###  http://www.w3.org/2004/02/skos/core#prefLabel
 skos:prefLabel rdf:type owl:AnnotationProperty .
 
@@ -198,7 +202,13 @@ gcdfo:theme rdf:type owl:AnnotationProperty ;
 
 
 ###  https://w3id.org/gcdfo/salmon#usedProcedure
-gcdfo:usedProcedure rdf:type owl:AnnotationProperty .
+gcdfo:usedProcedure rdf:type owl:AnnotationProperty ;
+                    <http://purl.obolibrary.org/obo/IAO_0000115> "Annotation used on a variable SKOS concept to identify the procedure, protocol, or computational method used to derive the variable."@en ;
+                    rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                    rdfs:label "used procedure"@en ;
+                    rdfs:seeAlso sosa:usedProcedure ;
+                    gcdfo:theme gcdfo:DataModelProvenanceTheme ,
+                                gcdfo:StockAssessmentTheme .
 
 
 #################################################################
@@ -405,11 +415,6 @@ gcdfo:isTargetOrLimitForObservedExploitationRate rdf:type owl:ObjectProperty ;
                                                  gcdfo:theme gcdfo:FisheriesManagementTheme ,
                                                              gcdfo:PolicyGovernanceTheme ,
                                                              gcdfo:StockAssessmentTheme .
-
-
-###  https://w3id.org/gcdfo/salmon#usedProcedure
-gcdfo:usedProcedure rdf:type owl:ObjectProperty ;
-                    rdfs:subPropertyOf sosa:usedProcedure .
 
 
 ###  https://w3id.org/gcdfo/salmon#usesAssessmentDatum
@@ -749,10 +754,6 @@ gcdfo:CWTMarineSurvivalRate rdf:type owl:Class ;
                                         gcdfo:StockAssessmentTheme .
 
 
-###  https://w3id.org/gcdfo/salmon#ConfidenceCategory
-gcdfo:ConfidenceCategory rdf:type owl:Class .
-
-
 ###  https://w3id.org/gcdfo/salmon#ConservationUnit
 gcdfo:ConservationUnit rdf:type owl:Class ;
                        rdfs:subClassOf smn:ReportingOrManagementStratum ;
@@ -793,10 +794,6 @@ gcdfo:InRiverMortalityRate rdf:type owl:Class ;
                            rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                            rdfs:label "In-river mortality rate"@en ;
                            gcdfo:theme gcdfo:StockAssessmentTheme .
-
-
-###  https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome
-gcdfo:IntegratedStatusOutcome rdf:type owl:Class .
 
 
 ###  https://w3id.org/gcdfo/salmon#LowerBiologicalBenchmark
@@ -1206,10 +1203,6 @@ gcdfo:UpperStockReferencePoint rdf:type owl:Class ;
                                            gcdfo:StockAssessmentTheme .
 
 
-###  https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone
-gcdfo:WSPBiologicalStatusZone rdf:type owl:Class .
-
-
 ###  https://w3id.org/gcdfo/salmon#WSPRapidStatus
 gcdfo:WSPRapidStatus rdf:type owl:Class ;
                      rdfs:subClassOf <http://purl.obolibrary.org/obo/IAO_0000030> ;
@@ -1504,7 +1497,6 @@ gcdfo:AbundanceDataType rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#AbundancePercentileMetric
 gcdfo:AbundancePercentileMetric rdf:type owl:NamedIndividual ,
                                          skos:Concept ;
-                                gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
                                 <http://purl.obolibrary.org/obo/IAO_0000115> "An abundance percentile metric giving the percentile rank of the current generational average spawner abundance relative to a historical reference distribution."@en ;
                                 <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
                                 dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -1519,7 +1511,8 @@ gcdfo:AbundancePercentileMetric rdf:type owl:NamedIndividual ,
                                 gcdfo:iadoptProperty gcdfo:SpawnerAbundancePercentile ;
                                 gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                             gcdfo:StockAssessmentTheme ,
-                                            gcdfo:WildSalmonPolicyTheme .
+                                            gcdfo:WildSalmonPolicyTheme ;
+                                gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod .
 
 
 ###  https://w3id.org/gcdfo/salmon#AbundancePercentileMetricStatus
@@ -1776,13 +1769,13 @@ gcdfo:AgeNotationScheme rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#AmberZone
 gcdfo:AmberZone rdf:type owl:NamedIndividual ,
-                         skos:Concept ,
-                         gcdfo:IntegratedStatusOutcome ,
-                         gcdfo:WSPBiologicalStatusZone ;
+                         skos:Concept ;
                 <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf."@en ;
                 dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> ;
                 rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                 rdfs:label "Amber zone"@en ;
+                skos:broader gcdfo:IntegratedStatusOutcome ,
+                             gcdfo:WSPBiologicalStatusZone ;
                 skos:definition "Amber status implies caution in the management of the Conservation Unit. While a CU in the Amber zone should be at a low risk of loss, there will be a degree of lost production. Decisions about the conservation of CUs in the Amber zone will involve broader consideration of biological, social, and economic issues. "@en ;
                 skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ,
                               gcdfo:WSPBiologicalStatusZoneScheme ;
@@ -1819,7 +1812,6 @@ gcdfo:BenchmarkLevelScheme rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#BenchmarkRatioMetric
 gcdfo:BenchmarkRatioMetric rdf:type owl:NamedIndividual ,
                                     skos:Concept ;
-                           gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
                            <http://purl.obolibrary.org/obo/IAO_0000115> "A benchmark-ratio metric equal to the ratio of current generational average spawner abundance to a specified benchmark (lower or upper benchmark), where 1.0 indicates equality to that benchmark."@en ;
                            <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
                            dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -1835,15 +1827,17 @@ gcdfo:BenchmarkRatioMetric rdf:type owl:NamedIndividual ,
                            gcdfo:iadoptProperty gcdfo:RelativeSpawnerAbundance ;
                            gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                        gcdfo:StockAssessmentTheme ,
-                                       gcdfo:WildSalmonPolicyTheme .
+                                       gcdfo:WildSalmonPolicyTheme ;
+                           gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod .
 
 
 ###  https://w3id.org/gcdfo/salmon#BiologicalBenchmarkAndIndicatorScheme
 gcdfo:BiologicalBenchmarkAndIndicatorScheme rdf:type owl:NamedIndividual ,
                                                      skos:ConceptScheme ;
                                             rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                                            owl:deprecated "true"^^xsd:boolean ;
                                             skos:definition "Controlled vocabulary for key biological benchmarks, performance indicators, and reference points used in salmon stock assessment and management (e.g., SMSY, Sgen, spawner abundance)."@en ;
-                                            skos:hasTopConcept smn:TargetOrLimitRateOrAbundance ;
+                                            skos:note "Deprecated. This list never had a member concept: its only entry was the class smn:TargetOrLimitRateOrAbundance. For reference points and benchmarks, use the classes smn:ReferencePoint and smn:MetricBenchmark."@en ;
                                             skos:prefLabel "Biological Benchmark and Indicator Scheme"@en ;
                                             gcdfo:theme gcdfo:StockAssessmentTheme ,
                                                         gcdfo:WildSalmonPolicyTheme .
@@ -1936,7 +1930,14 @@ gcdfo:Classification rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#ConfidenceCategory
 gcdfo:ConfidenceCategory rdf:type owl:NamedIndividual ,
-                                  skos:Concept .
+                                  skos:Concept ;
+                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                         rdfs:label "Confidence category"@en ;
+                         skos:definition "Categorical confidence rating (High, Medium, Low) for stock assessment metrics."@en ;
+                         skos:inScheme gcdfo:RapidStatusConfidenceScheme ;
+                         skos:prefLabel "Confidence category"@en ;
+                         gcdfo:theme gcdfo:StockAssessmentTheme ,
+                                     gcdfo:WildSalmonPolicyTheme .
 
 
 ###  https://w3id.org/gcdfo/salmon#ConservationUnitName
@@ -2316,7 +2317,6 @@ gcdfo:FreshwaterAgeDimension rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#GenerationalAverageAbundance
 gcdfo:GenerationalAverageAbundance rdf:type owl:NamedIndividual ,
                                             skos:Concept ;
-                                   gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
                                    <http://purl.obolibrary.org/obo/IAO_0000115> "The generational average of spawner abundance, calculated as a geometric mean across the number of years corresponding to the most common age at return (generation length), optionally after smoothing depending on CU group."@en ;
                                    <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
                                    dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -2332,7 +2332,8 @@ gcdfo:GenerationalAverageAbundance rdf:type owl:NamedIndividual ,
                                    gcdfo:iadoptProperty smn:Abundance ;
                                    gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                                gcdfo:StockAssessmentTheme ,
-                                               gcdfo:WildSalmonPolicyTheme .
+                                               gcdfo:WildSalmonPolicyTheme ;
+                                   gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod .
 
 
 ###  https://w3id.org/gcdfo/salmon#GeneticsStockCompositionTheme
@@ -2364,13 +2365,13 @@ gcdfo:GilbertRichAgeNotation rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#GreenZone
 gcdfo:GreenZone rdf:type owl:NamedIndividual ,
-                         skos:Concept ,
-                         gcdfo:IntegratedStatusOutcome ,
-                         gcdfo:WSPBiologicalStatusZone ;
+                         skos:Concept ;
                 <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf."@en ;
                 dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> ;
                 rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                 rdfs:label "Green zone"@en ;
+                skos:broader gcdfo:IntegratedStatusOutcome ,
+                             gcdfo:WSPBiologicalStatusZone ;
                 skos:definition "Social and economic considerations will tend to be the primary drivers for the management of Conservation Units in the Green zone, though ecosystem or other non-consumptive use values could also be considered."@en ;
                 skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ,
                               gcdfo:WSPBiologicalStatusZoneScheme ;
@@ -2435,12 +2436,12 @@ gcdfo:InfillMethod rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#IntegratedStatusAmberGreen
 gcdfo:IntegratedStatusAmberGreen rdf:type owl:NamedIndividual ,
-                                          skos:Concept ,
-                                          gcdfo:IntegratedStatusOutcome ;
+                                          skos:Concept ;
                                  <http://purl.obolibrary.org/obo/IAO_0000119> "Approved WSP statuses output uses IntStatusRaw value AmberGreen and IntStatusRaw_Short code AG."@en ;
                                  dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
                                  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                  rdfs:label "Amber/Green integrated status"@en ;
+                                 skos:broader gcdfo:IntegratedStatusOutcome ;
                                  skos:definition "Blended integrated status outcome between Amber and Green used when expert evidence supports an intermediate boundary outcome."@en ;
                                  skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ;
                                  skos:notation "AG" ;
@@ -2493,12 +2494,12 @@ gcdfo:IntegratedStatusCollapsedCode rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#IntegratedStatusDataDeficient
 gcdfo:IntegratedStatusDataDeficient rdf:type owl:NamedIndividual ,
-                                             skos:Concept ,
-                                             gcdfo:IntegratedStatusOutcome ;
+                                             skos:Concept ;
                                     <http://purl.obolibrary.org/obo/IAO_0000119> "WSP integrated-status documentation defines data deficient outcomes where status cannot be assigned because information is insufficient."@en ;
                                     dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
                                     rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                     rdfs:label "Data deficient integrated status"@en ;
+                                    skos:broader gcdfo:IntegratedStatusOutcome ;
                                     skos:definition "Integrated status outcome indicating insufficient information to assign a biological zone outcome."@en ;
                                     skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ;
                                     skos:notation "DD" ;
@@ -2529,11 +2530,11 @@ gcdfo:IntegratedStatusFiveCategoryAlias rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#IntegratedStatusNotRed
 gcdfo:IntegratedStatusNotRed rdf:type owl:NamedIndividual ,
-                                      skos:Concept ,
-                                      gcdfo:IntegratedStatusOutcome ;
+                                      skos:Concept ;
                              dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
                              rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                              rdfs:label "Not-red integrated status"@en ;
+                             skos:broader gcdfo:IntegratedStatusOutcome ;
                              skos:definition "Binary integrated-status outcome indicating the Conservation Unit is not in Red status after binary collapse of integrated outcomes."@en ;
                              skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ;
                              skos:notation "NotRed" ;
@@ -2545,7 +2546,14 @@ gcdfo:IntegratedStatusNotRed rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome
 gcdfo:IntegratedStatusOutcome rdf:type owl:NamedIndividual ,
-                                       skos:Concept .
+                                       skos:Concept ;
+                              rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                              rdfs:label "Integrated status outcome"@en ;
+                              skos:definition "Outcome category assigned by integrated WSP status workflows for a Conservation Unit."@en ;
+                              skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ;
+                              skos:prefLabel "Integrated status outcome"@en ;
+                              gcdfo:theme gcdfo:StockAssessmentTheme ,
+                                          gcdfo:WildSalmonPolicyTheme .
 
 
 ###  https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme
@@ -2601,12 +2609,12 @@ gcdfo:IntegratedStatusRawCode rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#IntegratedStatusRedAmber
 gcdfo:IntegratedStatusRedAmber rdf:type owl:NamedIndividual ,
-                                        skos:Concept ,
-                                        gcdfo:IntegratedStatusOutcome ;
+                                        skos:Concept ;
                                <http://purl.obolibrary.org/obo/IAO_0000119> "Approved WSP statuses output uses IntStatusRaw value RedAmber and IntStatusRaw_Short code RA."@en ;
                                dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
                                rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                rdfs:label "Red/Amber integrated status"@en ;
+                               skos:broader gcdfo:IntegratedStatusOutcome ;
                                skos:definition "Blended integrated status outcome between Red and Amber used when expert evidence supports an intermediate boundary outcome."@en ;
                                skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ;
                                skos:notation "RA" ;
@@ -2640,13 +2648,13 @@ gcdfo:IntegratedStatusThreeCategory rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#IntegratedStatusUndetermined
 gcdfo:IntegratedStatusUndetermined rdf:type owl:NamedIndividual ,
-                                            skos:Concept ,
-                                            gcdfo:IntegratedStatusOutcome ;
+                                            skos:Concept ;
                                    <http://purl.obolibrary.org/obo/IAO_0000119> "Approved WSP statuses output uses UD for undetermined integrated-status outcomes."@en ;
                                    dcterms:source <https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv> ;
                                    rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                    rdfs:label "Undetermined integrated status"@en ;
                                    skos:altLabel "to be determined"@en ;
+                                   skos:broader gcdfo:IntegratedStatusOutcome ;
                                    skos:definition "Integrated status outcome used when an assessment is unresolved or pending completion."@en ;
                                    skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ;
                                    skos:notation "UD" ;
@@ -2659,7 +2667,6 @@ gcdfo:IntegratedStatusUndetermined rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#LongTermTrendMetric
 gcdfo:LongTermTrendMetric rdf:type owl:NamedIndividual ,
                                    skos:Concept ;
-                          gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
                           <http://purl.obolibrary.org/obo/IAO_0000115> "A long-term trend metric comparing the current generational average (geometric mean) spawner abundance to the long-term average (geometric mean) spawner abundance for an assessed time series."@en ;
                           <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
                           dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -2674,7 +2681,8 @@ gcdfo:LongTermTrendMetric rdf:type owl:NamedIndividual ,
                           gcdfo:iadoptProperty gcdfo:SpawnerAbundanceTrend ;
                           gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                       gcdfo:StockAssessmentTheme ,
-                                      gcdfo:WildSalmonPolicyTheme .
+                                      gcdfo:WildSalmonPolicyTheme ;
+                          gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod .
 
 
 ###  https://w3id.org/gcdfo/salmon#LongTermTrendMetricStatus
@@ -3925,7 +3933,6 @@ gcdfo:PeakCountAnalysis rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#PercentChangeMetric
 gcdfo:PercentChangeMetric rdf:type owl:NamedIndividual ,
                                    skos:Concept ;
-                          gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
                           <http://purl.obolibrary.org/obo/IAO_0000115> "A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations, or ten years if that is longer."@en ;
                           <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004. Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2."@en ;
                           dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf> ,
@@ -3942,7 +3949,8 @@ gcdfo:PercentChangeMetric rdf:type owl:NamedIndividual ,
                           gcdfo:iadoptProperty gcdfo:SpawnerAbundanceChange ;
                           gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                       gcdfo:StockAssessmentTheme ,
-                                      gcdfo:WildSalmonPolicyTheme .
+                                      gcdfo:WildSalmonPolicyTheme ;
+                          gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod .
 
 
 ###  https://w3id.org/gcdfo/salmon#PercentChangeMetricStatus
@@ -4065,7 +4073,6 @@ gcdfo:PrecisionAccuracy rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#ProbabilityDeclineBelowLowerBenchmarkMetric
 gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetric rdf:type owl:NamedIndividual ,
                                                            skos:Concept ;
-                                                  gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
                                                   <http://purl.obolibrary.org/obo/IAO_0000115> "The probability that the percent change in spawner abundance over the most recent three generations, or ten years if that is longer, is at or below the lower benchmark of the percent change metric (-25%), given uncertainty in the estimated trend."@en ;
                                                   <http://purl.obolibrary.org/obo/IAO_0000119> "Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada's Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, Table 3. Grant, S.C.H., MacDonald, B.L., Cone, T.E., Holt, C.A., Cass, A., Porszt, E.J., Hume, J.M.B., and Pon, L.B. 2011. Evaluation of Uncertainty in Fraser Sockeye (Oncorhynchus nerka) Wild Salmon Policy Status using Abundance and Trends in Abundance Metrics. DFO Can. Sci. Advis. Sec. Res. Doc. 2011/087, p. 36."@en ;
                                                   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf> ,
@@ -4083,7 +4090,8 @@ gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetric rdf:type owl:NamedIndividual ,
                                                   gcdfo:iadoptProperty ncit:C54154 ;
                                                   gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                                               gcdfo:StockAssessmentTheme ,
-                                                              gcdfo:WildSalmonPolicyTheme .
+                                                              gcdfo:WildSalmonPolicyTheme ;
+                                                  gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod .
 
 
 ###  https://w3id.org/gcdfo/salmon#ProbabilityDeclineBelowLowerBenchmarkMetricStatus
@@ -4108,12 +4116,12 @@ gcdfo:ProbabilityDeclineBelowLowerBenchmarkMetricStatus rdf:type owl:NamedIndivi
 
 ###  https://w3id.org/gcdfo/salmon#RapidStatusConfidenceHigh
 gcdfo:RapidStatusConfidenceHigh rdf:type owl:NamedIndividual ,
-                                         skos:Concept ,
-                                         gcdfo:ConfidenceCategory ;
+                                         skos:Concept ;
                                 <http://purl.obolibrary.org/obo/IAO_0000115> "Rapid status confidence category indicating that high-quality abundance metrics support the result."@en ;
                                 rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                 rdfs:label "High confidence"@en ;
                                 skos:altLabel "High rapid-status confidence"@en ;
+                                skos:broader gcdfo:ConfidenceCategory ;
                                 skos:definition "Rapid status confidence category indicating that high-quality abundance metrics support the result."@en ;
                                 skos:inScheme gcdfo:RapidStatusConfidenceScheme ;
                                 skos:prefLabel "High confidence"@en ;
@@ -4123,12 +4131,12 @@ gcdfo:RapidStatusConfidenceHigh rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#RapidStatusConfidenceLow
 gcdfo:RapidStatusConfidenceLow rdf:type owl:NamedIndividual ,
-                                        skos:Concept ,
-                                        gcdfo:ConfidenceCategory ;
+                                        skos:Concept ;
                                <http://purl.obolibrary.org/obo/IAO_0000115> "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone)."@en ;
                                rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                rdfs:label "Low confidence"@en ;
                                skos:altLabel "Low rapid-status confidence"@en ;
+                               skos:broader gcdfo:ConfidenceCategory ;
                                skos:definition "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone)."@en ;
                                skos:inScheme gcdfo:RapidStatusConfidenceScheme ;
                                skos:prefLabel "Low confidence"@en ;
@@ -4138,13 +4146,13 @@ gcdfo:RapidStatusConfidenceLow rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#RapidStatusConfidenceMedium
 gcdfo:RapidStatusConfidenceMedium rdf:type owl:NamedIndividual ,
-                                           skos:Concept ,
-                                           gcdfo:ConfidenceCategory ;
+                                           skos:Concept ;
                                   <http://purl.obolibrary.org/obo/IAO_0000115> "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information."@en ;
                                   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                                   rdfs:label "Medium confidence"@en ;
                                   skos:altLabel "Medium rapid-status confidence"@en ,
                                                 "Moderate"@en ;
+                                  skos:broader gcdfo:ConfidenceCategory ;
                                   skos:definition "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information."@en ;
                                   skos:inScheme gcdfo:RapidStatusConfidenceScheme ;
                                   skos:prefLabel "Medium confidence"@en ;
@@ -4166,7 +4174,6 @@ gcdfo:RapidStatusConfidenceScheme rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#RapidStatusMetric
 gcdfo:RapidStatusMetric rdf:type owl:NamedIndividual ,
                                  skos:Concept ;
-                        gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
                         rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                         rdfs:label "Rapid status metric"@en ;
                         skos:definition "A compound variable concept representing a metric used by WSP rapid-status workflows."@en ;
@@ -4175,7 +4182,8 @@ gcdfo:RapidStatusMetric rdf:type owl:NamedIndividual ,
                         gcdfo:iadoptEntity gcdfo:ConservationUnit ;
                         gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                     gcdfo:StockAssessmentTheme ,
-                                    gcdfo:WildSalmonPolicyTheme .
+                                    gcdfo:WildSalmonPolicyTheme ;
+                        gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod .
 
 
 ###  https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme
@@ -4193,7 +4201,6 @@ gcdfo:RapidStatusMetricScheme rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/gcdfo/salmon#RapidStatusScoreMetric
 gcdfo:RapidStatusScoreMetric rdf:type owl:NamedIndividual ,
                                       skos:Concept ;
-                             gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
                              <http://purl.obolibrary.org/obo/IAO_0000115> "A numeric score produced by a rapid-status algorithm used to represent an ordered status outcome and/or decision-rule position."@en ;
                              <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
                              dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -4209,7 +4216,8 @@ gcdfo:RapidStatusScoreMetric rdf:type owl:NamedIndividual ,
                              gcdfo:iadoptProperty gcdfo:WSPBiologicalStatusZone ;
                              gcdfo:theme gcdfo:DataModelProvenanceTheme ,
                                          gcdfo:StockAssessmentTheme ,
-                                         gcdfo:WildSalmonPolicyTheme .
+                                         gcdfo:WildSalmonPolicyTheme ;
+                             gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod .
 
 
 ###  https://w3id.org/gcdfo/salmon#ReachCoverage
@@ -4240,13 +4248,13 @@ gcdfo:RecruitStageContext rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#RedZone
 gcdfo:RedZone rdf:type owl:NamedIndividual ,
-                       skos:Concept ,
-                       gcdfo:IntegratedStatusOutcome ,
-                       gcdfo:WSPBiologicalStatusZone ;
+                       skos:Concept ;
               <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf."@en ;
               dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> ;
               rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
               rdfs:label "Red zone"@en ;
+              skos:broader gcdfo:IntegratedStatusOutcome ,
+                           gcdfo:WSPBiologicalStatusZone ;
               skos:definition "A Conservation Unit in the Red zone is undesirable because of the risk of extirpation, and the loss of ecological benefits and salmon production. Changes in status will trigger management actions that will vary depending on species, geographic regions, and cause of the decline."@en ;
               skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ,
                             gcdfo:WSPBiologicalStatusZoneScheme ;
@@ -4701,7 +4709,17 @@ gcdfo:VisualSnorkelCount rdf:type owl:NamedIndividual ,
 
 ###  https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone
 gcdfo:WSPBiologicalStatusZone rdf:type owl:NamedIndividual ,
-                                       skos:Concept .
+                                       skos:Concept ;
+                              <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf."@en ;
+                              dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> ;
+                              rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
+                              rdfs:label "Wild Salmon Policy biological status zone"@en ;
+                              skos:definition "The biological status of a Conservation Unit (CU) will normally be based on the abundance and distribution of spawners in the unit, or proxies thereof. For each CU, higher and lower benchmarks will be defined that will delimit three status zones: Green, Amber, and Red. As spawner abundance decreases, a CU moves towards the lower status zone, and the extent of management intervention for conservation purposes will increase."@en ;
+                              skos:inScheme gcdfo:WSPBiologicalStatusZoneScheme ;
+                              skos:prefLabel "Wild Salmon Policy biological status zone"@en ;
+                              gcdfo:theme gcdfo:PolicyGovernanceTheme ,
+                                          gcdfo:StockAssessmentTheme ,
+                                          gcdfo:WildSalmonPolicyTheme .
 
 
 ###  https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme
@@ -5001,47 +5019,6 @@ smn:TerminalPhase rdf:type skos:Concept ;
                   skos:inScheme smn:LifePhaseScheme ;
                   skos:prefLabel "Terminal phase"@en ;
                   gcdfo:theme gcdfo:StockAssessmentTheme .
-
-
-#################################################################
-#    Annotations
-#################################################################
-
-gcdfo:ConfidenceCategory rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                         rdfs:label "Confidence category"@en ;
-                         skos:definition "Categorical confidence rating (High, Medium, Low) for stock assessment metrics."@en ;
-                         skos:inScheme gcdfo:RapidStatusConfidenceScheme ;
-                         skos:prefLabel "Confidence category"@en ;
-                         gcdfo:theme gcdfo:StockAssessmentTheme ,
-                                     gcdfo:WildSalmonPolicyTheme .
-
-
-gcdfo:IntegratedStatusOutcome rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                              rdfs:label "Integrated status outcome"@en ;
-                              skos:definition "Outcome category assigned by integrated WSP status workflows for a Conservation Unit."@en ;
-                              skos:inScheme gcdfo:IntegratedStatusOutcomeScheme ;
-                              skos:prefLabel "Integrated status outcome"@en ;
-                              gcdfo:theme gcdfo:StockAssessmentTheme ,
-                                          gcdfo:WildSalmonPolicyTheme .
-
-
-gcdfo:WSPBiologicalStatusZone <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf."@en ;
-                              dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf> ;
-                              rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                              rdfs:label "Wild Salmon Policy biological status zone"@en ;
-                              skos:definition "The biological status of a Conservation Unit (CU) will normally be based on the abundance and distribution of spawners in the unit, or proxies thereof. For each CU, higher and lower benchmarks will be defined that will delimit three status zones: Green, Amber, and Red. As spawner abundance decreases, a CU moves towards the lower status zone, and the extent of management intervention for conservation purposes will increase."@en ;
-                              skos:inScheme gcdfo:WSPBiologicalStatusZoneScheme ;
-                              skos:prefLabel "Wild Salmon Policy biological status zone"@en ;
-                              gcdfo:theme gcdfo:PolicyGovernanceTheme ,
-                                          gcdfo:StockAssessmentTheme ,
-                                          gcdfo:WildSalmonPolicyTheme .
-
-
-gcdfo:usedProcedure <http://purl.obolibrary.org/obo/IAO_0000115> "Annotation used on a variable SKOS concept to identify the procedure, protocol, or computational method used to derive the variable."@en ;
-                    rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
-                    rdfs:label "used procedure"@en ;
-                    gcdfo:theme gcdfo:DataModelProvenanceTheme ,
-                                gcdfo:StockAssessmentTheme .
 
 
 ###  Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi

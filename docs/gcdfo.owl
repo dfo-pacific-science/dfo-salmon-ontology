@@ -208,6 +208,12 @@
     
 
 
+    <!-- http://www.w3.org/2004/02/skos/core#note -->
+
+    <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#note"/>
+    
+
+
     <!-- http://www.w3.org/2004/02/skos/core#prefLabel -->
 
     <owl:AnnotationProperty rdf:about="http://www.w3.org/2004/02/skos/core#prefLabel"/>
@@ -276,7 +282,14 @@
 
     <!-- https://w3id.org/gcdfo/salmon#usedProcedure -->
 
-    <owl:AnnotationProperty rdf:about="https://w3id.org/gcdfo/salmon#usedProcedure"/>
+    <owl:AnnotationProperty rdf:about="https://w3id.org/gcdfo/salmon#usedProcedure">
+        <obo:IAO_0000115 xml:lang="en">Annotation used on a variable SKOS concept to identify the procedure, protocol, or computational method used to derive the variable.</obo:IAO_0000115>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
+        <rdfs:label xml:lang="en">used procedure</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://www.w3.org/ns/sosa/usedProcedure"/>
+        <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
+        <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
+    </owl:AnnotationProperty>
     
 
 
@@ -559,14 +572,6 @@
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#FisheriesManagementTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
-    </owl:ObjectProperty>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#usedProcedure -->
-
-    <owl:ObjectProperty rdf:about="https://w3id.org/gcdfo/salmon#usedProcedure">
-        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/ns/sosa/usedProcedure"/>
     </owl:ObjectProperty>
     
 
@@ -1029,12 +1034,6 @@
     
 
 
-    <!-- https://w3id.org/gcdfo/salmon#ConfidenceCategory -->
-
-    <owl:Class rdf:about="https://w3id.org/gcdfo/salmon#ConfidenceCategory"/>
-    
-
-
     <!-- https://w3id.org/gcdfo/salmon#ConservationUnit -->
 
     <owl:Class rdf:about="https://w3id.org/gcdfo/salmon#ConservationUnit">
@@ -1083,12 +1082,6 @@
         <rdfs:label xml:lang="en">In-river mortality rate</rdfs:label>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </owl:Class>
-    
-
-
-    <!-- https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome -->
-
-    <owl:Class rdf:about="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
     
 
 
@@ -1592,12 +1585,6 @@
     
 
 
-    <!-- https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone -->
-
-    <owl:Class rdf:about="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
-    
-
-
     <!-- https://w3id.org/gcdfo/salmon#WSPRapidStatus -->
 
     <owl:Class rdf:about="https://w3id.org/gcdfo/salmon#WSPRapidStatus">
@@ -1966,7 +1953,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#AbundancePercentileMetric">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
         <obo:IAO_0000115 xml:lang="en">An abundance percentile metric giving the percentile rank of the current generational average spawner abundance relative to a historical reference distribution.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf"/>
@@ -1982,6 +1968,7 @@
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
+        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
     </owl:NamedIndividual>
     
 
@@ -2302,12 +2289,12 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#AmberZone">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Amber zone</rdfs:label>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
         <skos:definition xml:lang="en">Amber status implies caution in the management of the Conservation Unit. While a CU in the Amber zone should be at a low risk of loss, there will be a degree of lost production. Decisions about the conservation of CUs in the Amber zone will involve broader consideration of biological, social, and economic issues. </skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"/>
@@ -2353,7 +2340,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#BenchmarkRatioMetric">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
         <obo:IAO_0000115 xml:lang="en">A benchmark-ratio metric equal to the ratio of current generational average spawner abundance to a specified benchmark (lower or upper benchmark), where 1.0 indicates equality to that benchmark.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf"/>
@@ -2370,6 +2356,7 @@
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
+        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
     </owl:NamedIndividual>
     
 
@@ -2379,8 +2366,9 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#BiologicalBenchmarkAndIndicatorScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:definition xml:lang="en">Controlled vocabulary for key biological benchmarks, performance indicators, and reference points used in salmon stock assessment and management (e.g., SMSY, Sgen, spawner abundance).</skos:definition>
-        <skos:hasTopConcept rdf:resource="https://w3id.org/smn/TargetOrLimitRateOrAbundance"/>
+        <skos:note xml:lang="en">Deprecated. This list never had a member concept: its only entry was the class smn:TargetOrLimitRateOrAbundance. For reference points and benchmarks, use the classes smn:ReferencePoint and smn:MetricBenchmark.</skos:note>
         <skos:prefLabel xml:lang="en">Biological Benchmark and Indicator Scheme</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
@@ -2495,6 +2483,13 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#ConfidenceCategory">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
+        <rdfs:label xml:lang="en">Confidence category</rdfs:label>
+        <skos:definition xml:lang="en">Categorical confidence rating (High, Medium, Low) for stock assessment metrics.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme"/>
+        <skos:prefLabel xml:lang="en">Confidence category</skos:prefLabel>
+        <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
+        <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
     </owl:NamedIndividual>
     
 
@@ -2961,7 +2956,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#GenerationalAverageAbundance">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
         <obo:IAO_0000115 xml:lang="en">The generational average of spawner abundance, calculated as a geometric mean across the number of years corresponding to the most common age at return (generation length), optionally after smoothing depending on CU group.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf"/>
@@ -2978,6 +2972,7 @@
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
+        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
     </owl:NamedIndividual>
     
 
@@ -3019,12 +3014,12 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#GreenZone">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Green zone</rdfs:label>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
         <skos:definition xml:lang="en">Social and economic considerations will tend to be the primary drivers for the management of Conservation Units in the Green zone, though ecosystem or other non-consumptive use values could also be considered.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"/>
@@ -3105,11 +3100,11 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#IntegratedStatusAmberGreen">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <obo:IAO_0000119 xml:lang="en">Approved WSP statuses output uses IntStatusRaw value AmberGreen and IntStatusRaw_Short code AG.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Amber/Green integrated status</rdfs:label>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <skos:definition xml:lang="en">Blended integrated status outcome between Amber and Green used when expert evidence supports an intermediate boundary outcome.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
         <skos:notation>AG</skos:notation>
@@ -3172,11 +3167,11 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#IntegratedStatusDataDeficient">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <obo:IAO_0000119 xml:lang="en">WSP integrated-status documentation defines data deficient outcomes where status cannot be assigned because information is insufficient.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Data deficient integrated status</rdfs:label>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <skos:definition xml:lang="en">Integrated status outcome indicating insufficient information to assign a biological zone outcome.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
         <skos:notation>DD</skos:notation>
@@ -3214,10 +3209,10 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#IntegratedStatusNotRed">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <dcterms:source rdf:resource="https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Not-red integrated status</rdfs:label>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <skos:definition xml:lang="en">Binary integrated-status outcome indicating the Conservation Unit is not in Red status after binary collapse of integrated outcomes.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
         <skos:notation>NotRed</skos:notation>
@@ -3233,6 +3228,13 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
+        <rdfs:label xml:lang="en">Integrated status outcome</rdfs:label>
+        <skos:definition xml:lang="en">Outcome category assigned by integrated WSP status workflows for a Conservation Unit.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
+        <skos:prefLabel xml:lang="en">Integrated status outcome</skos:prefLabel>
+        <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
+        <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
     </owl:NamedIndividual>
     
 
@@ -3301,11 +3303,11 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#IntegratedStatusRedAmber">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <obo:IAO_0000119 xml:lang="en">Approved WSP statuses output uses IntStatusRaw value RedAmber and IntStatusRaw_Short code RA.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Red/Amber integrated status</rdfs:label>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <skos:definition xml:lang="en">Blended integrated status outcome between Red and Amber used when expert evidence supports an intermediate boundary outcome.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
         <skos:notation>RA</skos:notation>
@@ -3346,12 +3348,12 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#IntegratedStatusUndetermined">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <obo:IAO_0000119 xml:lang="en">Approved WSP statuses output uses UD for undetermined integrated-status outcomes.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Undetermined integrated status</rdfs:label>
         <skos:altLabel xml:lang="en">to be determined</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
         <skos:definition xml:lang="en">Integrated status outcome used when an assessment is unresolved or pending completion.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
         <skos:notation>UD</skos:notation>
@@ -3367,7 +3369,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#LongTermTrendMetric">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
         <obo:IAO_0000115 xml:lang="en">A long-term trend metric comparing the current generational average (geometric mean) spawner abundance to the long-term average (geometric mean) spawner abundance for an assessed time series.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf"/>
@@ -3383,6 +3384,7 @@
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
+        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
     </owl:NamedIndividual>
     
 
@@ -4819,7 +4821,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#PercentChangeMetric">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
         <obo:IAO_0000115 xml:lang="en">A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations, or ten years if that is longer.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004. Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada&apos;s Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, section 3.2.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf"/>
@@ -4837,6 +4838,7 @@
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
+        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
     </owl:NamedIndividual>
     
 
@@ -4986,7 +4988,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#ProbabilityDeclineBelowLowerBenchmarkMetric">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
         <obo:IAO_0000115 xml:lang="en">The probability that the percent change in spawner abundance over the most recent three generations, or ten years if that is longer, is at or below the lower benchmark of the percent change metric (-25%), given uncertainty in the estimated trend.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Holt, C.A., Cass, A., Holtby, B., and Riddell, B. 2009. Indicators of Status and Benchmarks for Conservation Units in Canada&apos;s Wild Salmon Policy. DFO Can. Sci. Advis. Sec. Res. Doc. 2009/058, Table 3. Grant, S.C.H., MacDonald, B.L., Cone, T.E., Holt, C.A., Cass, A., Porszt, E.J., Hume, J.M.B., and Pon, L.B. 2011. Evaluation of Uncertainty in Fraser Sockeye (Oncorhynchus nerka) Wild Salmon Policy Status using Abundance and Trends in Abundance Metrics. DFO Can. Sci. Advis. Sec. Res. Doc. 2011/087, p. 36.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/339096.pdf"/>
@@ -5005,6 +5006,7 @@
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
+        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
     </owl:NamedIndividual>
     
 
@@ -5036,11 +5038,11 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#RapidStatusConfidenceHigh">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#ConfidenceCategory"/>
         <obo:IAO_0000115 xml:lang="en">Rapid status confidence category indicating that high-quality abundance metrics support the result.</obo:IAO_0000115>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">High confidence</rdfs:label>
         <skos:altLabel xml:lang="en">High rapid-status confidence</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#ConfidenceCategory"/>
         <skos:definition xml:lang="en">Rapid status confidence category indicating that high-quality abundance metrics support the result.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme"/>
         <skos:prefLabel xml:lang="en">High confidence</skos:prefLabel>
@@ -5054,11 +5056,11 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#RapidStatusConfidenceLow">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#ConfidenceCategory"/>
         <obo:IAO_0000115 xml:lang="en">Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone).</obo:IAO_0000115>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Low confidence</rdfs:label>
         <skos:altLabel xml:lang="en">Low rapid-status confidence</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#ConfidenceCategory"/>
         <skos:definition xml:lang="en">Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone).</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme"/>
         <skos:prefLabel xml:lang="en">Low confidence</skos:prefLabel>
@@ -5072,12 +5074,12 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#RapidStatusConfidenceMedium">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#ConfidenceCategory"/>
         <obo:IAO_0000115 xml:lang="en">Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information.</obo:IAO_0000115>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Medium confidence</rdfs:label>
         <skos:altLabel xml:lang="en">Medium rapid-status confidence</skos:altLabel>
         <skos:altLabel xml:lang="en">Moderate</skos:altLabel>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#ConfidenceCategory"/>
         <skos:definition xml:lang="en">Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme"/>
         <skos:prefLabel xml:lang="en">Medium confidence</skos:prefLabel>
@@ -5105,7 +5107,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#RapidStatusMetric">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Rapid status metric</rdfs:label>
         <skos:definition xml:lang="en">A compound variable concept representing a metric used by WSP rapid-status workflows.</skos:definition>
@@ -5115,6 +5116,7 @@
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
+        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
     </owl:NamedIndividual>
     
 
@@ -5138,7 +5140,6 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#RapidStatusScoreMetric">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
         <obo:IAO_0000115 xml:lang="en">A numeric score produced by a rapid-status algorithm used to represent an ordered status outcome and/or decision-rule position.</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf"/>
@@ -5155,6 +5156,7 @@
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
+        <usedProcedure rdf:resource="https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod"/>
     </owl:NamedIndividual>
     
 
@@ -5195,12 +5197,12 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#RedZone">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
-        <rdf:type rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
         <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.</obo:IAO_0000119>
         <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Red zone</rdfs:label>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome"/>
+        <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
         <skos:definition xml:lang="en">A Conservation Unit in the Red zone is undesirable because of the risk of extirpation, and the loss of ecological benefits and salmon production. Changes in status will trigger management actions that will vary depending on species, geographic regions, and cause of the decline.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"/>
@@ -5749,6 +5751,16 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#Concept"/>
+        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.</obo:IAO_0000119>
+        <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf"/>
+        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
+        <rdfs:label xml:lang="en">Wild Salmon Policy biological status zone</rdfs:label>
+        <skos:definition xml:lang="en">The biological status of a Conservation Unit (CU) will normally be based on the abundance and distribution of spawners in the unit, or proxies thereof. For each CU, higher and lower benchmarks will be defined that will delimit three status zones: Green, Amber, and Red. As spawner abundance decreases, a CU moves towards the lower status zone, and the extent of management intervention for conservation purposes will increase.</skos:definition>
+        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"/>
+        <skos:prefLabel xml:lang="en">Wild Salmon Policy biological status zone</skos:prefLabel>
+        <theme rdf:resource="https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme"/>
+        <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
+        <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
     </owl:NamedIndividual>
     
 
@@ -6139,54 +6151,6 @@
         <skos:definition xml:lang="en">Phase occurring in terminal areas near river mouths or spawning areas (often including terminal fisheries and local migration to spawning sites).</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/smn/LifePhaseScheme"/>
         <skos:prefLabel xml:lang="en">Terminal phase</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
-    </rdf:Description>
-    
-
-
-    <!-- 
-    ///////////////////////////////////////////////////////////////////////////////////////
-    //
-    // Annotations
-    //
-    ///////////////////////////////////////////////////////////////////////////////////////
-     -->
-
-    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#ConfidenceCategory">
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Confidence category</rdfs:label>
-        <skos:definition xml:lang="en">Categorical confidence rating (High, Medium, Low) for stock assessment metrics.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme"/>
-        <skos:prefLabel xml:lang="en">Confidence category</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome">
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Integrated status outcome</rdfs:label>
-        <skos:definition xml:lang="en">Outcome category assigned by integrated WSP status workflows for a Conservation Unit.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme"/>
-        <skos:prefLabel xml:lang="en">Integrated status outcome</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone">
-        <obo:IAO_0000119 xml:lang="en">Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.</obo:IAO_0000119>
-        <dcterms:source rdf:resource="https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf"/>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">Wild Salmon Policy biological status zone</rdfs:label>
-        <skos:definition xml:lang="en">The biological status of a Conservation Unit (CU) will normally be based on the abundance and distribution of spawners in the unit, or proxies thereof. For each CU, higher and lower benchmarks will be defined that will delimit three status zones: Green, Amber, and Red. As spawner abundance decreases, a CU moves towards the lower status zone, and the extent of management intervention for conservation purposes will increase.</skos:definition>
-        <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"/>
-        <skos:prefLabel xml:lang="en">Wild Salmon Policy biological status zone</skos:prefLabel>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme"/>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme"/>
-    </rdf:Description>
-    <rdf:Description rdf:about="https://w3id.org/gcdfo/salmon#usedProcedure">
-        <obo:IAO_0000115 xml:lang="en">Annotation used on a variable SKOS concept to identify the procedure, protocol, or computational method used to derive the variable.</obo:IAO_0000115>
-        <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
-        <rdfs:label xml:lang="en">used procedure</rdfs:label>
-        <theme rdf:resource="https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>
     </rdf:Description>
 </rdf:RDF>

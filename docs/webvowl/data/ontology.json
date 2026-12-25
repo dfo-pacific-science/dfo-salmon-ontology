@@ -102,7 +102,6 @@
     { "id" : "19", "type" : "owl:Class" },
     { "id" : "21", "type" : "owl:Class" },
     { "id" : "22", "type" : "owl:Class" },
-    { "id" : "23", "type" : "owl:Class" },
     { "id" : "25", "type" : "owl:Class" },
     { "id" : "26", "type" : "owl:Class" },
     { "id" : "28", "type" : "owl:Class" },
@@ -220,8 +219,6 @@
     { "id" : "213", "type" : "owl:Class" },
     { "id" : "216", "type" : "owl:Class" },
     { "id" : "217", "type" : "owl:Class" },
-    { "id" : "220", "type" : "owl:Class" },
-    { "id" : "222", "type" : "owl:Class" },
     { "id" : "224", "type" : "owl:Class" },
     { "id" : "231", "type" : "owl:unionOf" },
     { "id" : "236", "type" : "owl:Class" },
@@ -239,10 +236,10 @@
     { "id" : "308", "type" : "owl:Class" },
     { "id" : "328", "type" : "owl:Class" },
     { "id" : "331", "type" : "owl:Class" },
-    { "id" : "332", "type" : "owl:Thing" },
     { "id" : "333", "type" : "owl:Thing" },
     { "id" : "342", "type" : "owl:Class" },
-    { "id" : "343", "type" : "owl:Thing" }
+    { "id" : "343", "type" : "owl:Thing" },
+    { "id" : "349", "type" : "owl:Thing" }
   ],
   "classAttribute" : [
     {
@@ -593,212 +590,6 @@
       "attributes" : [ "external" ],
       "id" : "22",
       "superClasses" : [ "174" ]
-    },
-    {
-      "iri" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone",
-      "baseIri" : "https://w3id.org/gcdfo/salmon",
-      "instances" : 0,
-      "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-        "inScheme" : [
-          {
-            "identifier" : "inScheme",
-            "language" : "undefined",
-            "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme",
-            "type" : "iri"
-          }
-        ],
-        "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Wild Salmon Policy biological status zone", "type" : "label" } ],
-        "IAO_0000119" : [
-          {
-            "identifier" : "IAO_0000119",
-            "language" : "en",
-            "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-            "type" : "label"
-          }
-        ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" }
-        ],
-        "definition" : [
-          {
-            "identifier" : "definition",
-            "language" : "en",
-            "value" : "The biological status of a Conservation Unit (CU) will normally be based on the abundance and distribution of spawners in the unit, or proxies thereof. For each CU, higher and lower benchmarks will be defined that will delimit three status zones: Green, Amber, and Red. As spawner abundance decreases, a CU moves towards the lower status zone, and the extent of management intervention for conservation purposes will increase.",
-            "type" : "label"
-          }
-        ],
-        "source" : [
-          {
-            "identifier" : "source",
-            "language" : "undefined",
-            "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
-            "type" : "iri"
-          }
-        ]
-      },
-      "label" : { "IRI-based" : "WSPBiologicalStatusZone", "en" : "Wild Salmon Policy biological status zone" },
-      "individuals" : [
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#RedZone",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme",
-                "type" : "iri"
-              },
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "R", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Red zone", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "A Conservation Unit in the Red zone is undesirable because of the risk of extirpation, and the loss of ecological benefits and salmon production. Changes in status will trigger management actions that will vary depending on species, geographic regions, and cause of the decline.",
-                "type" : "label"
-              }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "RedZone", "en" : "Red zone" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#GreenZone",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              },
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "G", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Green zone", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Social and economic considerations will tend to be the primary drivers for the management of Conservation Units in the Green zone, though ecosystem or other non-consumptive use values could also be considered.",
-                "type" : "label"
-              }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "GreenZone", "en" : "Green zone" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#AmberZone",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme",
-                "type" : "iri"
-              },
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "A", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Amber zone", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Amber status implies caution in the management of the Conservation Unit. While a CU in the Amber zone should be at a low risk of loss, there will be a degree of lost production. Decisions about the conservation of CUs in the Amber zone will involve broader consideration of biological, social, and economic issues. ",
-                "type" : "label"
-              }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "AmberZone", "en" : "Amber zone" }
-        }
-      ],
-      "id" : "23"
     },
     {
       "iri" : "https://w3id.org/smn/Population",
@@ -6529,15 +6320,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#BiologicalBenchmarkAndIndicatorScheme",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Biological Benchmark and Indicator Scheme", "type" : "label" } ],
-            "hasTopConcept" : [
-              { "identifier" : "hasTopConcept", "language" : "undefined", "value" : "https://w3id.org/smn/TargetOrLimitRateOrAbundance", "type" : "iri" }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-            ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -6545,6 +6327,20 @@
                 "value" : "Controlled vocabulary for key biological benchmarks, performance indicators, and reference points used in salmon stock assessment and management (e.g., SMSY, Sgen, spawner abundance).",
                 "type" : "label"
               }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "note" : [
+              {
+                "identifier" : "note",
+                "language" : "en",
+                "value" : "Deprecated. This list never had a member concept: its only entry was the class smn:TargetOrLimitRateOrAbundance. For reference points and benchmarks, use the classes smn:ReferencePoint and smn:MetricBenchmark.",
+                "type" : "label"
+              }
+            ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Biological Benchmark and Indicator Scheme", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "BiologicalBenchmarkAndIndicatorScheme" }
@@ -7591,7 +7387,7 @@
     {
       "iri" : "http://www.w3.org/2004/02/skos/core#Concept",
       "baseIri" : "http://www.w3.org/2004/02/skos/core",
-      "instances" : 3,
+      "instances" : 0,
       "label" : { "IRI-based" : "Concept" },
       "individuals" : [
         {
@@ -7768,11 +7564,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#AbundancePercentileMetric",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
-            ],
             "IAO_0000115" : [
               {
                 "identifier" : "IAO_0000115",
@@ -7780,10 +7571,6 @@
                 "value" : "An abundance percentile metric giving the percentile rank of the current generational average spawner abundance relative to a historical reference distribution.",
                 "type" : "label"
               }
-            ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Abundance percentile metric", "type" : "label" } ],
-            "iadoptConstraint" : [
-              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicy", "type" : "iri" }
             ],
             "IAO_0000119" : [
               {
@@ -7793,6 +7580,7 @@
                 "type" : "label"
               }
             ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -7801,11 +7589,23 @@
                 "type" : "label"
               }
             ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
+            "iadoptConstraint" : [
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicy", "type" : "iri" }
             ],
+            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
+            "iadoptProperty" : [
+              {
+                "identifier" : "iadoptProperty",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#SpawnerAbundancePercentile",
+                "type" : "iri"
+              }
+            ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Abundance percentile metric", "type" : "label" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -7814,12 +7614,16 @@
                 "type" : "iri"
               }
             ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ],
-            "iadoptProperty" : [
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
+            ],
+            "usedProcedure" : [
               {
-                "identifier" : "iadoptProperty",
+                "identifier" : "usedProcedure",
                 "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#SpawnerAbundancePercentile",
+                "value" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
                 "type" : "iri"
               }
             ]
@@ -8146,7 +7950,26 @@
           "iri" : "https://w3id.org/gcdfo/salmon#AmberZone",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome", "type" : "iri" },
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone", "type" : "iri" }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Amber status implies caution in the management of the Conservation Unit. While a CU in the Amber zone should be at a low risk of loss, there will be a degree of lost production. Decisions about the conservation of CUs in the Amber zone will involve broader consideration of biological, social, and economic issues. ",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [
               {
                 "identifier" : "inScheme",
@@ -8161,28 +7984,9 @@
                 "type" : "iri"
               }
             ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "A", "type" : "label" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Amber zone", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Amber status implies caution in the management of the Conservation Unit. While a CU in the Amber zone should be at a low risk of loss, there will be a degree of lost production. Decisions about the conservation of CUs in the Amber zone will involve broader consideration of biological, social, and economic issues. ",
-                "type" : "label"
-              }
-            ],
             "source" : [
               {
                 "identifier" : "source",
@@ -8190,6 +7994,10 @@
                 "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
                 "type" : "iri"
               }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "AmberZone", "en" : "Amber zone" }
@@ -8222,11 +8030,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#BenchmarkRatioMetric",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
-            ],
             "IAO_0000115" : [
               {
                 "identifier" : "IAO_0000115",
@@ -8235,7 +8038,6 @@
                 "type" : "label"
               }
             ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Benchmark ratio metric", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -8244,15 +8046,7 @@
                 "type" : "label"
               }
             ],
-            "iadoptConstraint" : [
-              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#UpperBenchmark", "type" : "iri" },
-              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#LowerBenchmark", "type" : "iri" }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -8261,6 +8055,11 @@
                 "type" : "label"
               }
             ],
+            "iadoptConstraint" : [
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#UpperBenchmark", "type" : "iri" },
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#LowerBenchmark", "type" : "iri" }
+            ],
+            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
             "iadoptProperty" : [
               {
                 "identifier" : "iadoptProperty",
@@ -8269,12 +8068,29 @@
                 "type" : "iri"
               }
             ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Benchmark ratio metric", "type" : "label" } ],
             "source" : [
               {
                 "identifier" : "source",
                 "language" : "undefined",
                 "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf",
+                "type" : "iri"
+              }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ],
+            "usedProcedure" : [
+              {
+                "identifier" : "usedProcedure",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
                 "type" : "iri"
               }
             ]
@@ -8430,6 +8246,35 @@
           },
           "comment" : { "en" : "Limits to Type 3 maximum" },
           "labels" : { "IRI-based" : "Classification", "en" : "Classification" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#ConfidenceCategory",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Categorical confidence rating (High, Medium, Low) for stock assessment metrics.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Confidence category", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
+            ]
+          },
+          "labels" : { "IRI-based" : "ConfidenceCategory", "en" : "Confidence category" }
         },
         {
           "iri" : "https://w3id.org/gcdfo/salmon#ConservationUnitName",
@@ -9078,8 +8923,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#GenerationalAverageAbundance",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "IAO_0000115" : [
               {
                 "identifier" : "IAO_0000115",
@@ -9088,10 +8931,6 @@
                 "type" : "label"
               }
             ],
-            "inScheme" : [
-              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
-            ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Generational average abundance", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -9100,15 +8939,7 @@
                 "type" : "label"
               }
             ],
-            "iadoptConstraint" : [
-              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ReturnYear", "type" : "iri" },
-              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/smn/SpawnerStageContext", "type" : "iri" }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -9117,6 +8948,17 @@
                 "type" : "label"
               }
             ],
+            "iadoptConstraint" : [
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ReturnYear", "type" : "iri" },
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/smn/SpawnerStageContext", "type" : "iri" }
+            ],
+            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
+            "iadoptProperty" : [ { "identifier" : "iadoptProperty", "language" : "undefined", "value" : "https://w3id.org/smn/Abundance", "type" : "iri" } ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Generational average abundance", "type" : "label" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -9125,8 +8967,19 @@
                 "type" : "iri"
               }
             ],
-            "iadoptProperty" : [ { "identifier" : "iadoptProperty", "language" : "undefined", "value" : "https://w3id.org/smn/Abundance", "type" : "iri" } ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ]
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ],
+            "usedProcedure" : [
+              {
+                "identifier" : "usedProcedure",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
+                "type" : "iri"
+              }
+            ]
           },
           "labels" : { "IRI-based" : "GenerationalAverageAbundance", "en" : "Generational average abundance" }
         },
@@ -9186,7 +9039,26 @@
           "iri" : "https://w3id.org/gcdfo/salmon#GreenZone",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome", "type" : "iri" },
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone", "type" : "iri" }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Social and economic considerations will tend to be the primary drivers for the management of Conservation Units in the Green zone, though ecosystem or other non-consumptive use values could also be considered.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [
               {
                 "identifier" : "inScheme",
@@ -9201,28 +9073,9 @@
                 "type" : "iri"
               }
             ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "G", "type" : "label" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Green zone", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Social and economic considerations will tend to be the primary drivers for the management of Conservation Units in the Green zone, though ecosystem or other non-consumptive use values could also be considered.",
-                "type" : "label"
-              }
-            ],
             "source" : [
               {
                 "identifier" : "source",
@@ -9230,6 +9083,10 @@
                 "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
                 "type" : "iri"
               }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "GreenZone", "en" : "Green zone" }
@@ -9335,21 +9192,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusAmberGreen",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "related" : [
-              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#GreenZone", "type" : "iri" },
-              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AmberZone", "type" : "iri" }
-            ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "AG", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Amber/Green integrated status", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -9358,10 +9200,8 @@
                 "type" : "label"
               }
             ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome", "type" : "iri" }
             ],
             "definition" : [
               {
@@ -9371,6 +9211,21 @@
                 "type" : "label"
               }
             ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "AG", "type" : "label" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Amber/Green integrated status", "type" : "label" } ],
+            "related" : [
+              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#GreenZone", "type" : "iri" },
+              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AmberZone", "type" : "iri" }
+            ],
             "source" : [
               {
                 "identifier" : "source",
@@ -9378,6 +9233,11 @@
                 "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
                 "type" : "iri"
               }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "IntegratedStatusAmberGreen", "en" : "Amber/Green integrated status" }
@@ -9478,17 +9338,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusDataDeficient",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "DD", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Data deficient integrated status", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -9497,10 +9346,8 @@
                 "type" : "label"
               }
             ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome", "type" : "iri" }
             ],
             "definition" : [
               {
@@ -9510,6 +9357,17 @@
                 "type" : "label"
               }
             ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "DD", "type" : "label" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Data deficient integrated status", "type" : "label" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -9517,6 +9375,11 @@
                 "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
                 "type" : "iri"
               }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "IntegratedStatusDataDeficient", "en" : "Data deficient integrated status" }
@@ -9569,17 +9432,9 @@
           "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusNotRed",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome", "type" : "iri" }
             ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "NotRed", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Not-red integrated status", "type" : "label" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -9588,11 +9443,17 @@
                 "type" : "label"
               }
             ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
+                "type" : "iri"
+              }
             ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "NotRed", "type" : "label" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Not-red integrated status", "type" : "label" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -9600,9 +9461,43 @@
                 "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
                 "type" : "iri"
               }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "IntegratedStatusNotRed", "en" : "Not-red integrated status" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "Outcome category assigned by integrated WSP status workflows for a Conservation Unit.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Integrated status outcome", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
+            ]
+          },
+          "labels" : { "IRI-based" : "IntegratedStatusOutcome", "en" : "Integrated status outcome" }
         },
         {
           "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusRaw",
@@ -9710,21 +9605,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusRedAmber",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "related" : [
-              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AmberZone", "type" : "iri" },
-              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RedZone", "type" : "iri" }
-            ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "RA", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Red/Amber integrated status", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -9732,6 +9612,9 @@
                 "value" : "Approved WSP statuses output uses IntStatusRaw value RedAmber and IntStatusRaw_Short code RA.",
                 "type" : "label"
               }
+            ],
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome", "type" : "iri" }
             ],
             "definition" : [
               {
@@ -9741,10 +9624,20 @@
                 "type" : "label"
               }
             ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "RA", "type" : "label" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Red/Amber integrated status", "type" : "label" } ],
+            "related" : [
+              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AmberZone", "type" : "iri" },
+              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RedZone", "type" : "iri" }
             ],
             "source" : [
               {
@@ -9753,6 +9646,11 @@
                 "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
                 "type" : "iri"
               }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "IntegratedStatusRedAmber", "en" : "Red/Amber integrated status" }
@@ -9808,17 +9706,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusUndetermined",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "UD", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Undetermined integrated status", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -9827,10 +9714,9 @@
                 "type" : "label"
               }
             ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "to be determined", "type" : "label" } ],
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome", "type" : "iri" }
             ],
             "definition" : [
               {
@@ -9840,7 +9726,17 @@
                 "type" : "label"
               }
             ],
-            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "to be determined", "type" : "label" } ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "UD", "type" : "label" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Undetermined integrated status", "type" : "label" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -9848,6 +9744,11 @@
                 "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
                 "type" : "iri"
               }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "IntegratedStatusUndetermined", "en" : "Undetermined integrated status" }
@@ -9856,8 +9757,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#LongTermTrendMetric",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "IAO_0000115" : [
               {
                 "identifier" : "IAO_0000115",
@@ -9866,10 +9765,6 @@
                 "type" : "label"
               }
             ],
-            "inScheme" : [
-              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
-            ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Long-term trend metric", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -9878,14 +9773,7 @@
                 "type" : "label"
               }
             ],
-            "iadoptConstraint" : [
-              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicy", "type" : "iri" }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -9894,6 +9782,10 @@
                 "type" : "label"
               }
             ],
+            "iadoptConstraint" : [
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicy", "type" : "iri" }
+            ],
+            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
             "iadoptProperty" : [
               {
                 "identifier" : "iadoptProperty",
@@ -9902,6 +9794,11 @@
                 "type" : "iri"
               }
             ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Long-term trend metric", "type" : "label" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -9910,7 +9807,19 @@
                 "type" : "iri"
               }
             ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ]
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ],
+            "usedProcedure" : [
+              {
+                "identifier" : "usedProcedure",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
+                "type" : "iri"
+              }
+            ]
           },
           "labels" : { "IRI-based" : "LongTermTrendMetric", "en" : "Long-term trend metric" }
         },
@@ -13685,11 +13594,14 @@
           "iri" : "https://w3id.org/gcdfo/salmon#PercentChangeMetric",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
+            "IAO_0000115" : [
+              {
+                "identifier" : "IAO_0000115",
+                "language" : "en",
+                "value" : "A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations, or ten years if that is longer.",
+                "type" : "label"
+              }
             ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Percent change metric", "type" : "label" } ],
             "IAO_0000119" : [
               {
                 "identifier" : "IAO_0000119",
@@ -13699,6 +13611,19 @@
               }
             ],
             "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Rapid-status percent change metric", "type" : "label" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations, or ten years if that is longer.",
+                "type" : "label"
+              }
+            ],
+            "iadoptConstraint" : [
+              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicy", "type" : "iri" }
+            ],
+            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
             "iadoptProperty" : [
               {
                 "identifier" : "iadoptProperty",
@@ -13707,6 +13632,11 @@
                 "type" : "iri"
               }
             ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Percent change metric", "type" : "label" } ],
             "source" : [
               {
                 "identifier" : "source",
@@ -13721,32 +13651,19 @@
                 "type" : "iri"
               }
             ],
-            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
-            "IAO_0000115" : [
-              {
-                "identifier" : "IAO_0000115",
-                "language" : "en",
-                "value" : "A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations, or ten years if that is longer.",
-                "type" : "label"
-              }
-            ],
-            "iadoptConstraint" : [
-              { "identifier" : "iadoptConstraint", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicy", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "A short-term trend metric quantifying the percent (linear) change in spawner abundance over the most recent three generations, or ten years if that is longer.",
-                "type" : "label"
-              }
-            ],
             "theme" : [
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ],
-            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric", "type" : "iri" } ]
+            "usedProcedure" : [
+              {
+                "identifier" : "usedProcedure",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
+                "type" : "iri"
+              }
+            ]
           },
           "labels" : { "IRI-based" : "PercentChangeMetric", "en" : "Percent change metric" }
         },
@@ -14029,6 +13946,14 @@
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ],
+            "usedProcedure" : [
+              {
+                "identifier" : "usedProcedure",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
+                "type" : "iri"
+              }
             ]
           },
           "labels" : { "IRI-based" : "ProbabilityDeclineBelowLowerBenchmarkMetric", "en" : "Probability of decline below lower benchmark metric" }
@@ -14099,10 +14024,19 @@
           "iri" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceHigh",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "IAO_0000115" : [
               {
                 "identifier" : "IAO_0000115",
+                "language" : "en",
+                "value" : "Rapid status confidence category indicating that high-quality abundance metrics support the result.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "High rapid-status confidence", "type" : "label" } ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConfidenceCategory", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
                 "language" : "en",
                 "value" : "Rapid status confidence category indicating that high-quality abundance metrics support the result.",
                 "type" : "label"
@@ -14116,16 +14050,8 @@
                 "type" : "iri"
               }
             ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "High confidence", "type" : "label" } ],
-            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "High rapid-status confidence", "type" : "label" } ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Rapid status confidence category indicating that high-quality abundance metrics support the result.",
-                "type" : "label"
-              }
-            ],
             "theme" : [
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
@@ -14137,15 +14063,6 @@
           "iri" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceLow",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme",
-                "type" : "iri"
-              }
-            ],
             "IAO_0000115" : [
               {
                 "identifier" : "IAO_0000115",
@@ -14154,12 +14071,8 @@
                 "type" : "label"
               }
             ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Low confidence", "type" : "label" } ],
             "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Low rapid-status confidence", "type" : "label" } ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConfidenceCategory", "type" : "iri" } ],
             "definition" : [
               {
                 "identifier" : "definition",
@@ -14167,6 +14080,20 @@
                 "value" : "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone).",
                 "type" : "label"
               }
+            ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Low confidence", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "RapidStatusConfidenceLow", "en" : "Low confidence" }
@@ -14175,10 +14102,22 @@
           "iri" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceMedium",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "IAO_0000115" : [
               {
                 "identifier" : "IAO_0000115",
+                "language" : "en",
+                "value" : "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information.",
+                "type" : "label"
+              }
+            ],
+            "altLabel" : [
+              { "identifier" : "altLabel", "language" : "en", "value" : "Medium rapid-status confidence", "type" : "label" },
+              { "identifier" : "altLabel", "language" : "en", "value" : "Moderate", "type" : "label" }
+            ],
+            "broader" : [ { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConfidenceCategory", "type" : "iri" } ],
+            "definition" : [
+              {
+                "identifier" : "definition",
                 "language" : "en",
                 "value" : "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information.",
                 "type" : "label"
@@ -14192,22 +14131,11 @@
                 "type" : "iri"
               }
             ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Medium confidence", "type" : "label" } ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information.",
-                "type" : "label"
-              }
-            ],
             "theme" : [
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
-            "altLabel" : [
-              { "identifier" : "altLabel", "language" : "en", "value" : "Medium rapid-status confidence", "type" : "label" },
-              { "identifier" : "altLabel", "language" : "en", "value" : "Moderate", "type" : "label" }
             ]
           },
           "labels" : { "IRI-based" : "RapidStatusConfidenceMedium", "en" : "Medium confidence" }
@@ -14216,23 +14144,31 @@
           "iri" : "https://w3id.org/gcdfo/salmon#RapidStatusMetric",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
-            ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Rapid status metric", "type" : "label" } ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
             "definition" : [
               {
                 "identifier" : "definition",
                 "language" : "en",
                 "value" : "A compound variable concept representing a metric used by WSP rapid-status workflows.",
                 "type" : "label"
+              }
+            ],
+            "iadoptEntity" : [ { "identifier" : "iadoptEntity", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#ConservationUnit", "type" : "iri" } ],
+            "inScheme" : [
+              { "identifier" : "inScheme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RapidStatusMetricScheme", "type" : "iri" }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Rapid status metric", "type" : "label" } ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ],
+            "usedProcedure" : [
+              {
+                "identifier" : "usedProcedure",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
+                "type" : "iri"
               }
             ]
           },
@@ -14304,6 +14240,14 @@
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
               { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
+            ],
+            "usedProcedure" : [
+              {
+                "identifier" : "usedProcedure",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#WSPRapidStatusAssessmentMethod",
+                "type" : "iri"
+              }
             ]
           },
           "labels" : { "IRI-based" : "RapidStatusScoreMetric", "en" : "Rapid status score metric" }
@@ -14346,7 +14290,26 @@
           "iri" : "https://w3id.org/gcdfo/salmon#RedZone",
           "baseIri" : "https://w3id.org/gcdfo/salmon",
           "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
+                "type" : "label"
+              }
+            ],
+            "broader" : [
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome", "type" : "iri" },
+              { "identifier" : "broader", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone", "type" : "iri" }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "A Conservation Unit in the Red zone is undesirable because of the risk of extirpation, and the loss of ecological benefits and salmon production. Changes in status will trigger management actions that will vary depending on species, geographic regions, and cause of the decline.",
+                "type" : "label"
+              }
+            ],
             "inScheme" : [
               {
                 "identifier" : "inScheme",
@@ -14361,28 +14324,9 @@
                 "type" : "iri"
               }
             ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
             "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "R", "type" : "label" } ],
             "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Red zone", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "A Conservation Unit in the Red zone is undesirable because of the risk of extirpation, and the loss of ecological benefits and salmon production. Changes in status will trigger management actions that will vary depending on species, geographic regions, and cause of the decline.",
-                "type" : "label"
-              }
-            ],
             "source" : [
               {
                 "identifier" : "source",
@@ -14390,6 +14334,10 @@
                 "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
                 "type" : "iri"
               }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
             ]
           },
           "labels" : { "IRI-based" : "RedZone", "en" : "Red zone" }
@@ -15311,6 +15259,52 @@
           },
           "comment" : { "en" : "Legacy methods: Snorkel, Snorkel Swim" },
           "labels" : { "IRI-based" : "VisualSnorkelCount", "en" : "Visual Snorkel Count" }
+        },
+        {
+          "iri" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone",
+          "baseIri" : "https://w3id.org/gcdfo/salmon",
+          "annotations" : {
+            "IAO_0000119" : [
+              {
+                "identifier" : "IAO_0000119",
+                "language" : "en",
+                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
+                "type" : "label"
+              }
+            ],
+            "definition" : [
+              {
+                "identifier" : "definition",
+                "language" : "en",
+                "value" : "The biological status of a Conservation Unit (CU) will normally be based on the abundance and distribution of spawners in the unit, or proxies thereof. For each CU, higher and lower benchmarks will be defined that will delimit three status zones: Green, Amber, and Red. As spawner abundance decreases, a CU moves towards the lower status zone, and the extent of management intervention for conservation purposes will increase.",
+                "type" : "label"
+              }
+            ],
+            "inScheme" : [
+              {
+                "identifier" : "inScheme",
+                "language" : "undefined",
+                "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme",
+                "type" : "iri"
+              }
+            ],
+            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Wild Salmon Policy biological status zone", "type" : "label" } ],
+            "source" : [
+              {
+                "identifier" : "source",
+                "language" : "undefined",
+                "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
+                "type" : "iri"
+              }
+            ],
+            "theme" : [
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
+            ]
+          },
+          "labels" : { "IRI-based" : "WSPBiologicalStatusZone", "en" : "Wild Salmon Policy biological status zone" }
         },
         {
           "iri" : "https://w3id.org/gcdfo/salmon#WSPOutputVariable",
@@ -18372,581 +18366,6 @@
       "superClasses" : [ "125" ]
     },
     {
-      "iri" : "https://w3id.org/gcdfo/salmon#ConfidenceCategory",
-      "baseIri" : "https://w3id.org/gcdfo/salmon",
-      "instances" : 0,
-      "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-        "inScheme" : [
-          {
-            "identifier" : "inScheme",
-            "language" : "undefined",
-            "value" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme",
-            "type" : "iri"
-          }
-        ],
-        "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Confidence category", "type" : "label" } ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-        ],
-        "definition" : [
-          {
-            "identifier" : "definition",
-            "language" : "en",
-            "value" : "Categorical confidence rating (High, Medium, Low) for stock assessment metrics.",
-            "type" : "label"
-          }
-        ]
-      },
-      "label" : { "IRI-based" : "ConfidenceCategory", "en" : "Confidence category" },
-      "individuals" : [
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceLow",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme",
-                "type" : "iri"
-              }
-            ],
-            "IAO_0000115" : [
-              {
-                "identifier" : "IAO_0000115",
-                "language" : "en",
-                "value" : "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone).",
-                "type" : "label"
-              }
-            ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Low confidence", "type" : "label" } ],
-            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Low rapid-status confidence", "type" : "label" } ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone).",
-                "type" : "label"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "RapidStatusConfidenceLow", "en" : "Low confidence" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceMedium",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "IAO_0000115" : [
-              {
-                "identifier" : "IAO_0000115",
-                "language" : "en",
-                "value" : "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information.",
-                "type" : "label"
-              }
-            ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme",
-                "type" : "iri"
-              }
-            ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Medium confidence", "type" : "label" } ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Rapid status confidence category indicating mixed evidence or reliance on trend metrics supplemented by some abundance information.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
-            "altLabel" : [
-              { "identifier" : "altLabel", "language" : "en", "value" : "Medium rapid-status confidence", "type" : "label" },
-              { "identifier" : "altLabel", "language" : "en", "value" : "Moderate", "type" : "label" }
-            ]
-          },
-          "labels" : { "IRI-based" : "RapidStatusConfidenceMedium", "en" : "Medium confidence" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceHigh",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "IAO_0000115" : [
-              {
-                "identifier" : "IAO_0000115",
-                "language" : "en",
-                "value" : "Rapid status confidence category indicating that high-quality abundance metrics support the result.",
-                "type" : "label"
-              }
-            ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#RapidStatusConfidenceScheme",
-                "type" : "iri"
-              }
-            ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "High confidence", "type" : "label" } ],
-            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "High rapid-status confidence", "type" : "label" } ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Rapid status confidence category indicating that high-quality abundance metrics support the result.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-            ]
-          },
-          "labels" : { "IRI-based" : "RapidStatusConfidenceHigh", "en" : "High confidence" }
-        }
-      ],
-      "id" : "220"
-    },
-    {
-      "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcome",
-      "baseIri" : "https://w3id.org/gcdfo/salmon",
-      "instances" : 0,
-      "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-        "inScheme" : [
-          {
-            "identifier" : "inScheme",
-            "language" : "undefined",
-            "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-            "type" : "iri"
-          }
-        ],
-        "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Integrated status outcome", "type" : "label" } ],
-        "definition" : [
-          {
-            "identifier" : "definition",
-            "language" : "en",
-            "value" : "Outcome category assigned by integrated WSP status workflows for a Conservation Unit.",
-            "type" : "label"
-          }
-        ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-        ]
-      },
-      "label" : { "IRI-based" : "IntegratedStatusOutcome", "en" : "Integrated status outcome" },
-      "individuals" : [
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusRedAmber",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "related" : [
-              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AmberZone", "type" : "iri" },
-              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#RedZone", "type" : "iri" }
-            ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "RA", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Red/Amber integrated status", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Approved WSP statuses output uses IntStatusRaw value RedAmber and IntStatusRaw_Short code RA.",
-                "type" : "label"
-              }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Blended integrated status outcome between Red and Amber used when expert evidence supports an intermediate boundary outcome.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "IntegratedStatusRedAmber", "en" : "Red/Amber integrated status" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#RedZone",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme",
-                "type" : "iri"
-              },
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "R", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Red zone", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "A Conservation Unit in the Red zone is undesirable because of the risk of extirpation, and the loss of ecological benefits and salmon production. Changes in status will trigger management actions that will vary depending on species, geographic regions, and cause of the decline.",
-                "type" : "label"
-              }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "RedZone", "en" : "Red zone" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusNotRed",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "NotRed", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Not-red integrated status", "type" : "label" } ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Binary integrated-status outcome indicating the Conservation Unit is not in Red status after binary collapse of integrated outcomes.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "IntegratedStatusNotRed", "en" : "Not-red integrated status" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusDataDeficient",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "DD", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Data deficient integrated status", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "WSP integrated-status documentation defines data deficient outcomes where status cannot be assigned because information is insufficient.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Integrated status outcome indicating insufficient information to assign a biological zone outcome.",
-                "type" : "label"
-              }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "IntegratedStatusDataDeficient", "en" : "Data deficient integrated status" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusUndetermined",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "UD", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Undetermined integrated status", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Approved WSP statuses output uses UD for undetermined integrated-status outcomes.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Integrated status outcome used when an assessment is unresolved or pending completion.",
-                "type" : "label"
-              }
-            ],
-            "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "to be determined", "type" : "label" } ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "IntegratedStatusUndetermined", "en" : "Undetermined integrated status" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#IntegratedStatusAmberGreen",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "related" : [
-              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#GreenZone", "type" : "iri" },
-              { "identifier" : "related", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#AmberZone", "type" : "iri" }
-            ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "AG", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Amber/Green integrated status", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Approved WSP statuses output uses IntStatusRaw value AmberGreen and IntStatusRaw_Short code AG.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Blended integrated status outcome between Amber and Green used when expert evidence supports an intermediate boundary outcome.",
-                "type" : "label"
-              }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://github.com/sos-program/Approved-WSP-Statuses/blob/master/OUTPUT/Retrospective_RapidStatus_Results_Approved.csv",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "IntegratedStatusAmberGreen", "en" : "Amber/Green integrated status" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#GreenZone",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              },
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "G", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Green zone", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#PolicyGovernanceTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Social and economic considerations will tend to be the primary drivers for the management of Conservation Units in the Green zone, though ecosystem or other non-consumptive use values could also be considered.",
-                "type" : "label"
-              }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "GreenZone", "en" : "Green zone" }
-        },
-        {
-          "iri" : "https://w3id.org/gcdfo/salmon#AmberZone",
-          "baseIri" : "https://w3id.org/gcdfo/salmon",
-          "annotations" : {
-            "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-            "inScheme" : [
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme",
-                "type" : "iri"
-              },
-              {
-                "identifier" : "inScheme",
-                "language" : "undefined",
-                "value" : "https://w3id.org/gcdfo/salmon#IntegratedStatusOutcomeScheme",
-                "type" : "iri"
-              }
-            ],
-            "notation" : [ { "identifier" : "notation", "language" : "undefined", "value" : "A", "type" : "label" } ],
-            "prefLabel" : [ { "identifier" : "prefLabel", "language" : "en", "value" : "Amber zone", "type" : "label" } ],
-            "IAO_0000119" : [
-              {
-                "identifier" : "IAO_0000119",
-                "language" : "en",
-                "value" : "Fisheries and Oceans Canada. Wild Salmon Policy 2018-2022 Implementation Plan. https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf.",
-                "type" : "label"
-              }
-            ],
-            "theme" : [
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" },
-              { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-            ],
-            "definition" : [
-              {
-                "identifier" : "definition",
-                "language" : "en",
-                "value" : "Amber status implies caution in the management of the Conservation Unit. While a CU in the Amber zone should be at a low risk of loss, there will be a degree of lost production. Decisions about the conservation of CUs in the Amber zone will involve broader consideration of biological, social, and economic issues. ",
-                "type" : "label"
-              }
-            ],
-            "source" : [
-              {
-                "identifier" : "source",
-                "language" : "undefined",
-                "value" : "https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/40728109.pdf",
-                "type" : "iri"
-              }
-            ]
-          },
-          "labels" : { "IRI-based" : "AmberZone", "en" : "Amber zone" }
-        }
-      ],
-      "id" : "222"
-    },
-    {
       "iri" : "https://w3id.org/gcdfo/salmon#OceanMortalityRate",
       "baseIri" : "https://w3id.org/gcdfo/salmon",
       "instances" : 0,
@@ -19668,7 +19087,6 @@
       "attributes" : [ "external" ],
       "id" : "331"
     },
-    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "332", "label" : { "undefined" : "Thing" } },
     { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "333", "label" : { "undefined" : "Thing" } },
     {
       "iri" : "http://purl.obolibrary.org/obo/NCIT_C54154",
@@ -19689,7 +19107,8 @@
       "attributes" : [ "external" ],
       "id" : "342"
     },
-    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "343", "label" : { "undefined" : "Thing" } }
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "343", "label" : { "undefined" : "Thing" } },
+    { "iri" : "http://www.w3.org/2002/07/owl#Thing", "baseIri" : "http://owl2vowl.de", "id" : "349", "label" : { "undefined" : "Thing" } }
   ],
   "property" : [
     { "id" : "0", "type" : "rdfs:SubClassOf" },
@@ -19764,13 +19183,9 @@
     { "id" : "208", "type" : "rdfs:SubClassOf" },
     { "id" : "209", "type" : "rdfs:SubClassOf" },
     { "id" : "215", "type" : "rdfs:SubClassOf" },
-    { "id" : "219", "type" : "rdf:Property" },
-    { "id" : "221", "type" : "rdf:Property" },
-    { "id" : "223", "type" : "rdf:Property" },
     { "id" : "225", "type" : "owl:objectProperty" },
     { "id" : "226", "type" : "owl:objectProperty" },
     { "id" : "227", "type" : "owl:objectProperty" },
-    { "id" : "229", "type" : "owl:objectProperty" },
     { "id" : "233", "type" : "rdfs:SubClassOf" },
     { "id" : "234", "type" : "rdfs:SubClassOf" },
     { "id" : "242", "type" : "owl:objectProperty" },
@@ -19909,9 +19324,9 @@
     {
       "iri" : "http://purl.obolibrary.org/obo/RO_0002351",
       "baseIri" : "http://purl.obolibrary.org/obo",
-      "range" : "332",
+      "range" : "349",
       "label" : { "IRI-based" : "RO_0002351" },
-      "domain" : "332",
+      "domain" : "349",
       "subproperty" : [ "24", "335" ],
       "attributes" : [ "object", "external" ],
       "id" : "27"
@@ -20044,7 +19459,7 @@
         ]
       },
       "label" : { "IRI-based" : "returnYear", "en" : "return year" },
-      "domain" : "332",
+      "domain" : "349",
       "attributes" : [ "datatype", "external" ],
       "id" : "106"
     },
@@ -20155,9 +19570,9 @@
     {
       "iri" : "http://www.w3.org/ns/prov#used",
       "baseIri" : "http://www.w3.org/ns/prov",
-      "range" : "332",
+      "range" : "349",
       "label" : { "IRI-based" : "used" },
-      "domain" : "332",
+      "domain" : "349",
       "subproperty" : [ "116", "225" ],
       "attributes" : [ "object", "external" ],
       "id" : "120"
@@ -20165,7 +19580,7 @@
     {
       "iri" : "http://www.w3.org/ns/dqv#inDimension",
       "baseIri" : "http://www.w3.org/ns/dqv",
-      "range" : "332",
+      "range" : "349",
       "annotations" : {
         "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "http://www.w3.org/ns/dqv#", "type" : "iri" } ],
         "IAO_0000115" : [
@@ -20179,7 +19594,7 @@
         "IAO_0000119" : [ { "identifier" : "IAO_0000119", "language" : "undefined", "value" : "https://www.w3.org/TR/vocab-dqv/", "type" : "iri" } ]
       },
       "label" : { "IRI-based" : "inDimension", "en" : "in dimension" },
-      "domain" : "332",
+      "domain" : "349",
       "comment" : {
         "en" : "Dimensions are meant to systematically organize metrics, quality certificates and quality annotations. The Data Quality Vocabulary defines no specific cardinality constraints for dqv:inDimension, since distinct quality frameworks might have different perspectives over a metric. A metric may therefore be associated to more than one dimension. However, those who define new quality metrics should try to avoid this as much as possible and assign only one dimension to the metrics they define. More than one dimension can be indicated for each quality annotation or certificate."
       },
@@ -20226,7 +19641,7 @@
         ]
       },
       "label" : { "IRI-based" : "catchYear", "en" : "catch year" },
-      "domain" : "332",
+      "domain" : "349",
       "attributes" : [ "datatype", "external" ],
       "id" : "156"
     },
@@ -20347,7 +19762,7 @@
         ]
       },
       "label" : { "IRI-based" : "broodYear", "en" : "brood year" },
-      "domain" : "332",
+      "domain" : "349",
       "attributes" : [ "datatype", "external" ],
       "id" : "202"
     },
@@ -20357,9 +19772,6 @@
     { "range" : "79", "domain" : "81", "attributes" : [ "object", "anonymous" ], "id" : "208" },
     { "range" : "79", "domain" : "80", "attributes" : [ "object", "anonymous" ], "id" : "209" },
     { "range" : "8", "domain" : "10", "attributes" : [ "object", "anonymous" ], "id" : "215" },
-    { "domain" : "145", "range" : "220", "id" : "219", "label" : { "IRI-based" : "17", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "222", "id" : "221", "label" : { "IRI-based" : "18", "undefined" : "is a" } },
-    { "domain" : "145", "range" : "23", "id" : "223", "label" : { "IRI-based" : "16", "undefined" : "is a" } },
     {
       "iri" : "https://w3id.org/gcdfo/salmon#hasAssessmentReferencePoint",
       "inverse" : "226",
@@ -20436,30 +19848,6 @@
       "domain" : "85",
       "attributes" : [ "object" ],
       "id" : "227"
-    },
-    {
-      "iri" : "https://w3id.org/gcdfo/salmon#usedProcedure",
-      "baseIri" : "https://w3id.org/gcdfo/salmon",
-      "range" : "332",
-      "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
-        "IAO_0000115" : [
-          {
-            "identifier" : "IAO_0000115",
-            "language" : "en",
-            "value" : "Annotation used on a variable SKOS concept to identify the procedure, protocol, or computational method used to derive the variable.",
-            "type" : "label"
-          }
-        ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#DataModelProvenanceTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" }
-        ]
-      },
-      "label" : { "IRI-based" : "usedProcedure", "en" : "used procedure" },
-      "domain" : "332",
-      "attributes" : [ "object" ],
-      "id" : "229"
     },
     { "range" : "191", "domain" : "128", "attributes" : [ "object", "anonymous" ], "id" : "233" },
     { "range" : "70", "domain" : "69", "attributes" : [ "object", "anonymous" ], "id" : "234" },
