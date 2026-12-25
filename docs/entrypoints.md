@@ -66,7 +66,7 @@ Purpose: one short, reliable map of what is canonical vs optional/deprecated.
 - Published modules: `make published-modules` — `scripts/verify_published_modules.py` fails if a module has no file in `docs/modules/`, uses a `gcdfo:` term that neither `docs/gcdfo.ttl` nor `docs/modules/` declares, or has a concept that is not an anchor on its page
   - runs last in `make ci` and not in `make test`, because it reads what `make docs-refresh` writes; `make validation-selftest` proves that it fails on `tests/fixtures/modules/`
 
-- Version header: `make version-header` — `scripts/verify_version_header.py` fails if `docs/gcdfo.ttl` has the version of a release that it differs from or that `docs/releases/` does not have, or if a development version (`X.Y.Z-dev`) has an `owl:versionIRI` or is not later than the last release
+- Version header: `make version-header` — `scripts/verify_version_header.py` fails if `docs/gcdfo.ttl` has the version of a release that it differs from or that `docs/releases/` does not have, or if a development version (`X.Y.Z-dev`) has an `owl:versionIRI`, or if a new version is not higher than every version in `docs/releases/`, also `0.0.999`
   - runs last in `make ci`, for the same reason as `make published-modules`; `make validation-selftest` proves that it fails on `tests/fixtures/version/`
 
 ## App Entry Points / Wiring

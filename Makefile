@@ -397,11 +397,11 @@ version-header:
 # Snapshots are treated as immutable: by default, the target refuses to overwrite an existing folder.
 #
 # Usage:
-#   make release-snapshot VERSION=0.0.999
-#   make release-snapshot VERSION=0.0.999 FORCE=1   # overwrite (not recommended)
+#   make release-snapshot VERSION=0.1.0
+#   make release-snapshot VERSION=0.1.0 FORCE=1   # overwrite (not recommended)
 release-snapshot: docs-refresh
 	@if [ -z "$(VERSION)" ]; then \
-		echo "❌ VERSION is required (e.g., make release-snapshot VERSION=0.0.999)"; \
+		echo "❌ VERSION is required (e.g., make release-snapshot VERSION=0.1.0)"; \
 		exit 1; \
 	fi
 	@set -e; \
