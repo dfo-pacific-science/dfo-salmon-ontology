@@ -15,6 +15,9 @@ SMN_FLAT_TTL ?= ../salmon-domain-ontology/salmon-domain-ontology.ttl
 # Pinned to an smn RELEASE, not an intermediate commit: a downstream that
 # resolves this closure must be able to point at a tagged, immutable artifact.
 SMN_PIN ?= d2bf2f153212184744a36429e3778121fe561d9e
+# The published smn file. verify-mappings always reads this one, because a sibling
+# checkout can hold terms that no smn release has.
+SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
@@ -54,7 +57,13 @@ help:
 	@echo "  docs-widoco-input  Build merged WIDOCO input with collapsed import closure"
 	@echo "  release-snapshot VERSION=X.Y.Z  Create an immutable docs snapshot under docs/releases/VERSION/"
 
-prepare-import-catalog:
+$(SMN_PINNED_TTL):
+	@mkdir -p $(@D)
+	@curl -sfL "https://raw.githubusercontent.com/salmon-data-mobilization/salmon-domain-ontology/$(SMN_PIN)/salmon-domain-ontology.ttl" -o $@.part \
+	  || { echo "❌ Failed to fetch pinned smn commit $(SMN_PIN); stopping rather than checking against a missing file."; rm -f $@.part; exit 1; }
+	@mv $@.part $@
+
+prepare-import-catalog: $(if $(wildcard $(SMN_FLAT_TTL)),,$(SMN_PINNED_TTL))
 	@mkdir -p release/tmp
 	@set -e; \
 	SMN_FILE="$(SMN_FLAT_TTL)"; \
@@ -73,11 +82,8 @@ prepare-import-catalog:
 			> "$(ROBOT_CATALOG)"; \
 		echo "✅ ROBOT catalog maps smn import to flat root file: $(SMN_FLAT_TTL)"; \
 	else \
-		mkdir -p release/tmp; \
-		echo "Flat SMN sibling not found; fetching pinned smn commit $(SMN_PIN)"; \
-		curl -sfL "https://raw.githubusercontent.com/salmon-data-mobilization/salmon-domain-ontology/$(SMN_PIN)/salmon-domain-ontology.ttl" -o release/tmp/smn-pinned.ttl \
-		  || { echo "❌ Failed to fetch pinned smn commit $(SMN_PIN); aborting rather than writing a catalog to a missing file."; exit 1; }; \
-		SMN_URI=$$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' release/tmp/smn-pinned.ttl); \
+		echo "Flat SMN sibling not found; using pinned smn commit $(SMN_PIN)"; \
+		SMN_URI=$$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' $(SMN_PINNED_TTL)); \
 		printf '%s\n' \
 			'<?xml version="1.0" encoding="UTF-8"?>' \
 			'<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog">' \
@@ -161,8 +167,8 @@ term-kinds: check-robot prepare-import-catalog
 observed-target: check-robot prepare-import-catalog
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/check-observed-target.sh ontology/dfo-salmon.ttl
 
-verify-mappings:
-	@python3 scripts/verify_mappings.py
+verify-mappings: $(SMN_PINNED_TTL)
+	@python3 scripts/verify_mappings.py --smn $(SMN_PINNED_TTL) --smn-pin $(SMN_PIN)
 
 # The optional overlays in ontology/modules/ are not imported by core, so every
 # other target in this file loads core without them. This one merges each overlay

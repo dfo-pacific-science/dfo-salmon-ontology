@@ -214,6 +214,7 @@
     granularity and still has no term in this ontology; see issue #67.
 
 ### Removed
+- **Four rows of `mappings/gcdfo-to-smn.sssom.tsv` that pointed to properties that no smn release has.** Release 0.0.9 removed four `gcdfo:` properties and said to use their smn twins, but those are only in a module that smn does not publish. Use the SOSA property that was the parent of each one: `sosa:hasFeatureOfInterest` for `gcdfo:hasFeatureOfInterest`, `sosa:hasResult` for `gcdfo:hasObservationResult`, `sosa:usedProcedure` for `gcdfo:usesObservationProcedure`, and `sosa:isSampleOf` for `gcdfo:isSampleOfStratum`. `make verify-mappings` now refuses a row whose `smn:` term is not in the smn release that `SMN_PIN` names, and an `object_source_version` that names another commit.
 - `docs/webvowl/data/ontology.stamp`, the orphaned output of the pre-normalizer
   WebVOWL stabilization approach. It recorded a merged-input + WIDOCO-version
   hash so `scripts/stabilize_webvowl_output.py` could restore prior

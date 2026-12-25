@@ -1677,26 +1677,6 @@ gcdfo:hasYearBasis a owl:ObjectProperty ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme .
 
-# gcdfo:hasFeatureOfInterest removed 2026-08-13 (S9 step 3): it duplicated
-# smn:hasFeatureOfInterest verbatim (label, definition, domain, range) and added no
-# semantic content. Use the smn property; see mappings/gcdfo-to-smn.sssom.tsv
-# and CHANGELOG.
-
-# gcdfo:hasObservationResult removed 2026-08-13 (S9 step 3): it duplicated
-# smn:hasObservationResult verbatim (label, definition, domain, range) and added no
-# semantic content. Use the smn property; see mappings/gcdfo-to-smn.sssom.tsv
-# and CHANGELOG.
-
-# gcdfo:usesObservationProcedure removed 2026-08-13 (S9 step 3): it duplicated
-# smn:usesObservationProcedure verbatim (label, definition, domain, range) and added no
-# semantic content. Use the smn property; see mappings/gcdfo-to-smn.sssom.tsv
-# and CHANGELOG.
-
-# gcdfo:isSampleOfStratum removed 2026-08-13 (S9 step 3): it duplicated
-# smn:isSampleOfStratum verbatim (label, definition, domain, range) and added no
-# semantic content. Use the smn property; see mappings/gcdfo-to-smn.sssom.tsv
-# and CHANGELOG.
-
 gcdfo:hasObservedVariable a owl:ObjectProperty ;
   rdfs:label "has observed variable"@en ;
   iao:0000115 "Relates a survey event to a variable compound term represented as a SKOS concept that defines what was measured or derived in SDP workflows."@en ; # definition
@@ -2086,7 +2066,6 @@ gcdfo:ConfidenceCategory a skos:Concept ;
   rdfs:label "Confidence category"@en ;
   skos:definition "Categorical confidence rating (High, Medium, Low) for stock assessment metrics."@en ; # definition
   skos:inScheme :RapidStatusConfidenceScheme ;
-  skos:broader gcdfo:ConfidenceCategory ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -2119,6 +2098,7 @@ gcdfo:RapidStatusConfidenceLow a skos:Concept ;
   iao:0000115 "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone)."@en ; # definition
   skos:definition "Rapid status confidence category indicating limited supporting data (for example, derived from trend metrics alone)."@en ;
   skos:inScheme :RapidStatusConfidenceScheme ;
+  skos:broader gcdfo:ConfidenceCategory ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
