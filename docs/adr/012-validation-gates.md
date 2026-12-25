@@ -64,13 +64,9 @@ competing option worth recording.
    red against the pre-fix shapes and the pre-fix profile before it was
    wired in.
 
-5. **A zero-row competency query is reported, not failed — for now.** All
-   three shipped queries return zero rows because they name terms the
-   ontology does not declare. Failing on zero rows today would fail CI on a
-   term decision this change does not make; hiding the count would be the
-   old vacuity in a new place. The runner prints the count, and
-   `docs/tech-debt.md` records the retirement condition under which zero
-   rows becomes a failure.
+5. **A competency query that finds nothing fails.** When the gates first ran, this was only reported, because all three shipped queries named terms that the ontology does not declare. They were pointed at declared terms on 2026-12-24, each now finds an answer in the ontology or the example data, and zero rows is a failure. For the same reason a shape whose target class matches no record is a failure: an engine calls that a pass.
+
+6. **The shapes, the example data and the queries may name only declared terms.** `scripts/check_declared_terms.py` (`make declared-terms`, inside `make test`) looks up each `gcdfo:` name in this ontology and each `smn:` name in the pinned smn. `scripts/config/undeclared-terms.known.tsv` lists the exceptions, with the reason for each.
 
 ## Consequences
 

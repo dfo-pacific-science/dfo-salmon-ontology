@@ -5,55 +5,19 @@ Keep it short, specific, and tied to real boundary/publishing risks.
 
 ## Active Technical Debt
 
-### 2026-09-10 — The shapes, the example data and the competency queries name terms the ontology does not declare
+### 2026-09-10 — The shapes and the example data use 14 properties that the ontology does not declare
 
-**What**: now that the SHACL shapes and the competency queries actually run
-(see `CHANGELOG.md`, Unreleased), what they run *against* is visible.
-`ontology/shapes/dfo-salmon-shapes.ttl` targets two classes and eleven
-properties in the `gcdfo:` namespace that `ontology/dfo-salmon.ttl` does not
-declare: `gcdfo:EscapementSurveyEvent`, `gcdfo:EscapementMeasurement`,
-`gcdfo:usesEnumerationMethod`, `gcdfo:usesEstimateMethod`,
-`gcdfo:measuredVisits`, `gcdfo:measuredReachCoverage`,
-`gcdfo:measuredVisibility`, `gcdfo:measuredObserverEfficiency`,
-`gcdfo:percentRiverSwam`, `gcdfo:aboutStock`, `gcdfo:observedDuring`,
-`gcdfo:countValue`, `gcdfo:countUnitIRI`. `ontology/examples/sample-survey-data.ttl`
-types its instances with the same two classes (plus `gcdfo:taxonIRI`,
-`gcdfo:hasDocumentation`, `gcdfo:hasQAReport`, also undeclared). The three
-competency queries name `gcdfo:StockStatusZone`, `gcdfo:SurveyEvent`,
-`gcdfo:ManagementUnit` and `gcdfo:hasMember`, none declared, and so return
-zero rows against the example data.
+**What**: `ontology/shapes/dfo-salmon-shapes.ttl` checks eleven `gcdfo:` properties that `ontology/dfo-salmon.ttl` does not declare: `usesEnumerationMethod`, `usesEstimateMethod`, `measuredVisits`, `measuredReachCoverage`, `measuredVisibility`, `measuredObserverEfficiency`, `percentRiverSwam`, `aboutStock`, `observedDuring`, `countValue` and `countUnitIRI`. `ontology/examples/sample-survey-data.ttl` uses the same eleven and three more: `taxonIRI`, `hasDocumentation` and `hasQAReport`.
 
-**Why it happened**: the shapes, data and queries were written against an
-early draft vocabulary and never executed, so they never had to track the
-ontology. The two event classes moved to `smn:` on 2026-08-13
-(`smn:SurveyEvent`, `smn:EscapementSurveyEvent`; `smn:EscapementEstimate`
-was `gcdfo:EscapementMeasurement`); `gcdfo:StockStatusZoneScheme` is a legacy
-alias whose canonical scheme is `gcdfo:WSPBiologicalStatusZoneScheme`;
-`gcdfo:StockManagementUnit` exists where the query says
-`gcdfo:ManagementUnit`. The eleven survey/measurement properties have never
-existed in any namespace.
+**Where they come from**: all 14 have a label, a definition and a domain in `draft/dfo-salmon-draft.ttl`, the idea bank. They were in the ontology until 2025-12-04, when the publishable core was split out of it (commit `41025c7`), and no release has carried them. An earlier version of this entry said that they had never existed; that was wrong.
 
-**Impact**: the SHACL gate validates the example data against shapes whose
-vocabulary the ontology does not own, so it is a consistency check between
-two files rather than against the ontology; the competency gate proves the
-queries parse and run, and nothing more. Both are honest about this — the
-runner prints the zero row counts — but neither is yet the gate ADR-009 in
-`docs/ADR.md` describes.
+**Impact**: the SHACL rules check real classes but these field names. Data that DFO publishes with real terms would not be checked by them.
 
-**Intended fix path**: a term-by-term decision, not a bulk retarget (the
-same rule as `AGENTS.md`'s red list). For each undeclared IRI: retarget the
-shape/data/query to the term that now exists (`smn:EscapementSurveyEvent`,
-`gcdfo:StockManagementUnit`, `skos:inScheme gcdfo:WSPBiologicalStatusZoneScheme`,
-…), mint the term in `gcdfo:` if it is DFO-specific survey metadata, or
-delete the constraint/query. Then flip `scripts/run-competency-questions.sh`
-to fail on zero rows (its header says where), and widen
-`scripts/validation-selftest.sh` to assert every `sh:targetClass` and
-`sh:path` in the shapes is declared by the import closure.
+**Intended fix path**: one decision for each property, by Brett Johnson (metasalmon queue item B-134): declare it in `gcdfo:`, use a term from a standard vocabulary, or delete it with its rule.
 
-**Retires when**: every IRI the shapes, the example data and the competency
-queries use is declared by `ontology/dfo-salmon.ttl` or its import closure,
-each competency query returns at least one row against the example data, and
-the runner fails on zero rows.
+**What stops it growing**: `make declared-terms` refuses every undeclared `gcdfo:` or `smn:` name in the shapes, the example data and the queries, except the names in `scripts/config/undeclared-terms.known.tsv`. It also fails when a line in that file is no longer needed.
+
+**Retires when**: no line in `scripts/config/undeclared-terms.known.tsv` has the status `awaiting-decision`.
 
 ### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
 

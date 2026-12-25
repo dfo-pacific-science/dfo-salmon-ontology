@@ -11,6 +11,14 @@
 ## [Unreleased]
 
 ### Fixed
+- **The shapes, the example data and the competency questions now use terms that exist.** They named classes and properties that the ontology does not declare, so the SHACL rules matched only the repository's own example and all three questions found nothing. No term is added, changed or removed.
+  - The shapes and the example data use `smn:EscapementSurveyEvent` and `smn:EscapementEstimate`, which replaced `gcdfo:EscapementSurveyEvent` and `gcdfo:EscapementMeasurement` on 2026-08-13. The questions use the members of `gcdfo:WSPBiologicalStatusZoneScheme`, `smn:SurveyEvent` and its subclasses, `gcdfo:StockManagementUnit` and `gcdfo:hasConservationUnit`. They now return 3, 5 and 1 rows, and a question that finds nothing fails.
+  - `make declared-terms` (`scripts/check_declared_terms.py`, inside `make test`) refuses an undeclared or retired `gcdfo:` or `smn:` name in the shapes, the example data and the queries. It reads two known-bad files first. `scripts/config/undeclared-terms.known.tsv` lists 14 survey properties that wait for a decision (`docs/tech-debt.md`) and six old names that a query exists to refuse.
+  - `make shacl-validate` counts the records that each shape checks, and fails if a shape has none. `make validation-selftest` also proves that each of the six lint queries can report a problem.
+  - In the example data, the records are named under `example.org` and no longer under `gcdfo:`. The taxon link pointed at a GBIF page that does not exist and now points at *Oncorhynchus nerka*, and `dcterms:Document`, which Dublin Core does not have, is `iao:0000310` (document).
+  - `scripts/sparql/missing-variable-decomposition.rq` listed five variable schemes that do not exist. It now lists the two that do. Its result does not change.
+- **`docs/CONVENTIONS.md` section 2.5 showed a SHACL pattern that rejects all data.** It required every survey to be a snorkel survey. It now shows the conditional pattern that the shapes use. ADR-005 in `docs/ADR.md` no longer says that SHACL assigns estimate types.
+
 - **The validation layer was inert; it now runs, and can be shown to fail.**
   Three quality gates this repo documented (ADR-005, ADR-009, ADR-010 in
   `docs/ADR.md`) had never executed. Verified 2026-08-10 in the metasalmon
@@ -37,11 +45,9 @@
     declaring its prefixes and unchanged in what it asks;
     `make competency-questions` (`scripts/run-competency-questions.sh`)
     executes each separately against the ontology merged with the example
-    data and fails on any parse error. All three return zero rows today
-    because they name `gcdfo:StockStatusZone`, `gcdfo:SurveyEvent`,
-    `gcdfo:ManagementUnit` and `gcdfo:hasMember`, none of which the ontology
-    declares; the runner prints the count rather than failing, and
-    `docs/tech-debt.md` records the term decision that would change that.
+    data and fails on any parse error. All three returned zero rows, because
+    they named terms that the ontology does not declare; the entry above
+    corrects that.
   - **ROBOT report.** `robot report --profile` *replaces* the default
     profile, and `robot-profile.yaml` listed two INFO rules, so
     `--fail-on ERROR` had run two checks that cannot fail since 2025 and

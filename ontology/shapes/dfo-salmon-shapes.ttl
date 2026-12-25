@@ -28,6 +28,10 @@
 # pyshacl run without --advanced -- ignores such a target silently and
 # reports a vacuous pass, which is the failure class this file has already
 # exhibited once. See docs/adr/012-validation-gates.md.
+#
+# The two target classes are declared in smn. The eleven gcdfo: properties that
+# the sh:path lines name are not declared yet: docs/tech-debt.md lists them, and
+# `make declared-terms` refuses any other undeclared name in this file.
 #################################################################
 
 <https://w3id.org/gcdfo/salmon/shapes> a owl:Ontology ;
