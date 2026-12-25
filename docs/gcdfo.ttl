@@ -1307,8 +1307,10 @@ gcdfo:SpawnerAbundance rdf:type owl:Class ;
                        <http://purl.obolibrary.org/obo/IAO_0000115> "The abundance (count) of adult salmon that reach spawning grounds in a given system and time period (often operationalized as escapement/spawning escapement)."@en ;
                        <http://purl.obolibrary.org/obo/IAO_0000119> "Fisheries and Oceans Canada. Pacific Salmon Glossary (defines escapement/spawning escapement as the number of salmon returning to the spawning grounds)."@en ;
                        dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
+                       rdfs:comment "This term is a whole measured variable, and smn:Abundance is its property, the thing that is measured. The two are separate on purpose, so a search for the kinds of smn:Abundance does not find this term. In a Salmon Data Package, a column of spawner counts has this term as its term_iri and smn:Abundance as its property_iri."@en ;
                        rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
                        rdfs:label "Spawner abundance"@en ;
+                       rdfs:seeAlso smn:Abundance ;
                        skos:altLabel "Escapement (count)"@en ;
                        gcdfo:theme gcdfo:StockAssessmentTheme ,
                                    gcdfo:WildSalmonPolicyTheme .

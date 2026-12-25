@@ -6,7 +6,7 @@ Accepted (2026-09-10)
 
 ## Context
 
-`docs/ADR.md` (ADR-005, ADR-009, ADR-010 there) describes a quality-assurance
+`docs/attic/ADR-2025.md` (ADR-005, ADR-009, ADR-010 there) describes a quality-assurance
 framework of ROBOT report, SHACL validation and SPARQL competency-question
 tests. On 2026-08-10 a read-only verification in the metasalmon hub (queue
 item B-44) found all three inert: the SHACL shapes had never been executed
@@ -64,9 +64,9 @@ competing option worth recording.
    red against the pre-fix shapes and the pre-fix profile before it was
    wired in.
 
-5. **A competency query that finds nothing fails.** When the gates first ran, this was only reported, because all three shipped queries named terms that the ontology does not declare. They were pointed at declared terms on 2026-12-24, each now finds an answer in the ontology or the example data, and zero rows is a failure. For the same reason a shape whose target class matches no record in the example data is a failure: an engine calls that a pass. Another file that a person gives to `scripts/shacl-validate.sh` fails only if no shape finds a record in it, because a file of surveys without estimates is correct data.
+5. **A competency query that finds nothing fails.** When the gates first ran, this was only reported, because all three shipped queries named terms that the ontology does not declare. They were pointed at declared terms on 2026-12-24, each now finds an answer in the ontology or the example data, and zero rows is a failure. For the same reason a shape whose target class matches no record in the example data is a failure: an engine calls that a pass. Another file that a person gives to `scripts/shacl-validate.sh` fails only if no shape finds a record in it, because a file of surveys without estimates is correct data. Since 2026-12-25 each question must also give its stored answer, `cq-*.expected.tsv`.
 
-6. **The shapes, the example data and the queries may name only declared terms.** `scripts/check_declared_terms.py` (`make declared-terms`, inside `make test`) looks up each `gcdfo:` name in this ontology and each `smn:` name in the pinned smn. `scripts/config/undeclared-terms.known.tsv` lists the exceptions, with the reason for each and the files that it covers.
+6. **The ontology, its modules, the shapes, the example data and the queries may name only declared terms.** `scripts/check_declared_terms.py` (`make declared-terms`, inside `make test`) looks up each `gcdfo:` name in this ontology and each `smn:` name in the pinned smn. `scripts/config/undeclared-terms.known.tsv` lists the exceptions, with the reason for each and the files that it covers.
 
 ## Consequences
 
@@ -105,5 +105,5 @@ competing option worth recording.
 - [ADR-007](007-webvowl-duplicate-node-disambiguation.md) — the previous
   placebo gate in this repo, and the lesson that a gate needs a test it can
   fail.
-- `docs/ADR.md` ADR-005, ADR-009, ADR-010 — the framework these gates
+- `docs/attic/ADR-2025.md` ADR-005, ADR-009, ADR-010 — the framework these gates
   implement.

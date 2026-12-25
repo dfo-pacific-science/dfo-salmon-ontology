@@ -137,9 +137,9 @@ follows, from measurement rather than from argument.
 ### Measured: what `scripts/sparql/skos-match-on-owl-classes.rq` actually reports
 
 Run over merged closures (ROBOT 1.9.8, 2026-08-16). Two `smn` resolutions are shown because
-the build uses either: the pinned `SMN_PIN` commit `a5d4f28` when no sibling checkout exists,
-or `SMN_FLAT_TTL` when one does. The numbers move by one row between them, and the conclusion
-does not.
+the build then used either: the pinned `SMN_PIN` commit `a5d4f28` when no sibling checkout existed,
+or `SMN_FLAT_TTL` when one did. The numbers move by one row between them, and the conclusion
+does not. (Since December 2026 the build always uses `SMN_PIN`, unless a person sets `SMN_FLAT_TTL`.)
 
 | Closure | Pinned `a5d4f28` | Sibling checkout at `78b4435` |
 |---|---|---|

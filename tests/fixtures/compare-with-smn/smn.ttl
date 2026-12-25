@@ -13,7 +13,7 @@
 smn:Copied a owl:Class ;
   rdfs:label "Copied term"@en ;
   iao:0000115 "The definition in smn."@en ;
-  rdfs:subClassOf smn:Parent .
+  rdfs:subClassOf smn:Parent, [ a owl:Restriction ; owl:onProperty smn:copiedProperty ; owl:someValuesFrom smn:Value ] .
 
 smn:copiedProperty a owl:DatatypeProperty ;
   rdfs:label "Copied property"@en ;

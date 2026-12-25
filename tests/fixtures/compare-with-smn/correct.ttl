@@ -7,7 +7,7 @@
 
 # An ontology that scripts/compare_with_smn.py must accept, with one warning, for
 # gcdfo:NoRow. The copies leave out statements of smn and add only what a copy may
-# add. smn:Retired says that it is retired, as smn does. smn:Excused has another
+# add. The restriction on smn:Copied is the one of smn, written in another order. smn:Retired says that it is retired, as smn does. smn:Excused has another
 # label than smn, and known.tsv has a line for it.
 
 smn:Copied a owl:Class ;
@@ -16,7 +16,8 @@ smn:Copied a owl:Class ;
   skos:altLabel "A DFO name"@en ;
   skos:definition "The definition in smn."@en ;
   rdfs:comment "DFO profile note: a note of this ontology."@en ;
-  gcdfo:theme gcdfo:FixtureTheme .
+  gcdfo:theme gcdfo:FixtureTheme ;
+  rdfs:subClassOf [ owl:someValuesFrom smn:Value ; owl:onProperty smn:copiedProperty ; a owl:Restriction ] .
 
 smn:Retired a skos:Concept ; skos:prefLabel "Same name, retired"@en ; owl:deprecated "true"^^xsd:boolean .
 smn:Excused a skos:Concept ; skos:prefLabel "Excused here"@en .

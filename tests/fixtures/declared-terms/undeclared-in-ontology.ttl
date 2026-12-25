@@ -1,0 +1,37 @@
+# Deliberately WRONG links, in the places where the ontology itself can have them.
+# scripts/check_declared_terms.py reads this file first, by the rules for
+# ontology/dfo-salmon.ttl, and must refuse exactly the names below. Do not fix it.
+#
+# Invented parents, one from smn and one from a standard vocabulary:
+# expect: https://w3id.org/smn/RunTimingEarly | not declared in the pinned smn
+# expect: http://www.w3.org/ns/sosa/NoSuchThing | not a term of http://www.w3.org/ns/sosa/
+# An invented broader concept and an invented match:
+# expect: https://w3id.org/gcdfo/salmon#NoSuchBroader | not declared in gcdfo
+# expect: https://w3id.org/smn/NoSuchConcept | not declared in the pinned smn
+# An address that looks like a version and is not one:
+# expect: https://w3id.org/gcdfo/salmon/latest | not in the gcdfo or smn namespace
+
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ex: <https://example.org/undeclared#> .
+
+ex:Class a owl:Class ;
+    rdfs:subClassOf smn:RunTimingEarly , sosa:NoSuchThing .
+ex:Concept a skos:Concept ;
+    skos:broader gcdfo:NoSuchBroader ;
+    skos:closeMatch smn:NoSuchConcept ;
+    dcterms:isPartOf <https://w3id.org/gcdfo/salmon/latest> .
+
+# Controls: declared terms, a list that only a module declares, a retired term, the
+# address of a version and a URN must pass.
+ex:GoodClass a owl:Class ;
+    rdfs:subClassOf smn:SurveyEvent , gcdfo:ConservationUnit , sosa:Procedure .
+ex:GoodConcept a skos:Concept ;
+    rdfs:seeAlso gcdfo:PacificFisheryManagementSubareaScheme ;
+    skos:broader gcdfo:AgeNotation ;
+    dcterms:isPartOf <urn:ISBN:0662405382> , <https://w3id.org/gcdfo/salmon/0.0.9> .

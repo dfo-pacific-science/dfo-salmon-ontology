@@ -288,7 +288,7 @@ build reported success anyway, so between PR #78 and PR #82 nothing stabilized t
 all — while this entry sat in the Resolved section asserting that something did.
 
 **Re-verification hook**: do not trust this entry on its own wording; it has been wrong before.
-Run `SMN_FLAT_TTL=/nonexistent/smn.ttl make ci` twice and confirm
+Run `make ci` twice (without `SMN_FLAT_TTL`) and confirm
 `git status --porcelain --untracked-files=all` is empty both times. Since PR #82 removed the
 `docs/webvowl/data/ontology.json` exclusion from `.github/workflows/ci.yml`, CI runs that same
 check on every PR, so a regression here fails the build rather than needing anyone to re-read

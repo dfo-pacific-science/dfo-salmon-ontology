@@ -14,8 +14,8 @@ It reports three things:
 2. An error if the copy of an smn term in the ontology makes a statement that smn
    does not make, such as another label, definition or parent. A copy may leave
    statements out, except that smn has retired the term, and may add the ones in
-   MAY_ADD. docs/CONVENTIONS.md, section 2.3.11.1, has the rule. A blank node in a
-   copy is always an error, because its name is not the same in two files.
+   MAY_ADD. docs/CONVENTIONS.md, section 2.3.11.1, has the rule. An unnamed class,
+   such as an OWL restriction, is compared by what it says.
 3. A warning if a gcdfo term and an smn term, both in use, have the same label and
    the mapping file has no row for that pair.
 
@@ -30,7 +30,7 @@ import csv
 import sys
 from pathlib import Path
 
-from rdflib import OWL, RDFS, SKOS, Graph, Namespace, URIRef
+from rdflib import OWL, RDFS, SKOS, BNode, Graph, Literal, Namespace, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 GCDFO = "https://w3id.org/gcdfo/salmon#"
@@ -108,8 +108,15 @@ def retired_in_smn(ontology, smn, here, copies):
     return silent | matched
 
 
+def meaning(graph, value):
+    """A value that is equal in two files: an unnamed class has another name in each, so its statements stand for it."""
+    if not isinstance(value, BNode):
+        return value
+    return Literal("unnamed class: " + "; ".join(sorted(f"{p.n3(NAMES)} {meaning(graph, o).n3(NAMES)}" for p, o in graph.predicate_objects(value))))
+
+
 def statements_about(graph, term):
-    return {(TWIN.get(predicate, predicate), value) for predicate, value in graph.predicate_objects(term)}
+    return {(TWIN.get(predicate, predicate), meaning(graph, value)) for predicate, value in graph.predicate_objects(term)}
 
 
 def different_copies(ontology, smn, copies):

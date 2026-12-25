@@ -23,7 +23,7 @@ Fixes #(issue number)
 ## Ontology-Specific Checklist
 - [ ] All new terms have labels and definitions
 - [ ] All terms follow naming conventions (PascalCase for classes, lowerCamelCase for properties)
-- [ ] Domain and range are set for new properties (when known)
+- [ ] A new property has a domain or range only if it is always true, also outside DFO (`docs/CONVENTIONS.md`, 2.3.2)
 - [ ] Terms fit existing patterns (Measurement, Hierarchy, Event)
 - [ ] No instance data added to `dfo-salmon.ttl`
 - [ ] External alignments use valid IRIs
@@ -31,10 +31,12 @@ Fixes #(issue number)
 - [ ] SHACL validation passes
 - [ ] SPARQL tests updated (if applicable)
 - [ ] Changelog updated
+- [ ] The description names each changed check and each new exception, and no agent approves a term, a mapping or a check that it wrote (`AGENTS.md`, "Pull requests")
 
 ## Testing
 Describe the tests you ran to verify your changes:
-- [ ] ROBOT reasoner check
+- [ ] `make term-kinds` (no IRI is two kinds of term)
+- [ ] `make observed-target` (no class is both an observed value and a target or limit)
 - [ ] ROBOT validation
 - [ ] SHACL validation
 - [ ] SPARQL competency question tests

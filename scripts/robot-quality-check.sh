@@ -2,6 +2,21 @@
 # ROBOT Quality Check Script for DFO Salmon Ontology
 # This script runs ROBOT with appropriate configuration for our hybrid OWL+SKOS ontology
 #
+# Usage: make quality-check, which builds the merged file first. The variables
+# ONTOLOGY_FILE, MERGED_FILE and REPORT_DIR name other files, for the self-test.
+#
+# Two reports. ROBOT reports on one file and leaves its imports out, so the first
+# report, on ontology/dfo-salmon.ttl, cannot see that smn defines the same class
+# or property in other words, or has another one with the same label. The second
+# report reads this ontology and smn in one file. Until December 2026 only the
+# first one ran, and 24 clashes with smn had to be found by hand.
+# scripts/validation-selftest.sh proves that the second report can fail.
+#
+# The second report does not see the labels and definitions that smn gives its
+# concepts and concept schemes, because ROBOT does not read skos:prefLabel or
+# skos:definition. `make compare-with-smn` finds another definition or label of a
+# repeated concept, and warns if a gcdfo term has the label of an smn concept.
+#
 # The profile. ROBOT's `--profile` REPLACES its default report profile; it
 # does not amend it. From 2025 until 2026-09-10 robot-profile.yaml held two
 # lines (INFO missing_label, INFO missing_definition), so `--fail-on ERROR`
@@ -20,23 +35,18 @@
 set -e  # Exit on any error
 
 # Configuration
-ONTOLOGY_FILE="ontology/dfo-salmon.ttl"
+ONTOLOGY_FILE="${ONTOLOGY_FILE:-ontology/dfo-salmon.ttl}"
+# This ontology and smn in one file; `make docs-widoco-input` writes it.
+MERGED_FILE="${MERGED_FILE:-release/tmp/dfo-salmon-docs-input.ttl}"
 PROFILE_FILE="robot-profile.yaml"
-REPORT_FILE="release/artifacts/robot-quality-report.html"
-LOG_FILE="release/artifacts/robot-quality-check.log"
+REPORT_DIR="${REPORT_DIR:-release/artifacts}"
 ROBOT_CATALOG="${ROBOT_CATALOG:-}"
+PYTHON="${PYTHON:-python3}"
 
 # Colors for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
-YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
-
-echo "🔍 Running ROBOT quality check for DFO Salmon Ontology..."
-echo "📁 Ontology: $ONTOLOGY_FILE"
-echo "⚙️  Profile: $PROFILE_FILE"
-echo "📊 Report: $REPORT_FILE"
-echo ""
 
 # Check if Java is available
 if ! command -v java &> /dev/null; then
@@ -52,17 +62,39 @@ if [ ! -f "tools/robot.jar" ]; then
     exit 1
 fi
 
-# Check if ontology file exists
-if [ ! -f "$ONTOLOGY_FILE" ]; then
-    echo -e "${RED}❌ Ontology file not found: $ONTOLOGY_FILE${NC}"
+# Check if the files exist. Without the profile, ROBOT would use its default one.
+for file in "$ONTOLOGY_FILE" "$MERGED_FILE" "$PROFILE_FILE"; do
+    if [ ! -f "$file" ]; then
+        echo -e "${RED}❌ File not found: $file${NC}"
+        echo "Run 'make quality-check', which builds the merged file first."
+        exit 1
+    fi
+done
+if [ "$ONTOLOGY_FILE" -nt "$MERGED_FILE" ]; then
+    echo -e "${RED}❌ $MERGED_FILE is older than $ONTOLOGY_FILE${NC}"
+    echo "Run 'make quality-check', which builds the merged file first."
     exit 1
 fi
 
-# Create output directory if it doesn't exist
-mkdir -p "$(dirname "$REPORT_FILE")"
-mkdir -p "$(dirname "$LOG_FILE")"
+# The ontology repeats some smn terms itself, so the merged file holds smn only if
+# it has more smn terms than the ontology has.
+"$PYTHON" - "$ONTOLOGY_FILE" "$MERGED_FILE" <<'PY'
+import sys
+from rdflib import RDF, Graph, URIRef
 
-echo "🚀 Starting ROBOT report..."
+def smn_terms(path):
+    subjects = Graph().parse(path, format="turtle").subjects(RDF.type)
+    return {s for s in subjects if isinstance(s, URIRef) and s.startswith("https://w3id.org/smn/")}
+
+alone, merged = len(smn_terms(sys.argv[1])), len(smn_terms(sys.argv[2]))
+counts = f"{sys.argv[1]} holds {alone} smn terms and {sys.argv[2]} holds {merged}"
+if merged <= alone:
+    print(f"❌ {counts}: smn is not in the merged file.")
+    sys.exit(1)
+print(f"📏 {counts}")
+PY
+
+mkdir -p "$REPORT_DIR"
 
 CATALOG_ARGS=()
 if [ -n "$ROBOT_CATALOG" ] && [ -f "$ROBOT_CATALOG" ]; then
@@ -70,95 +102,69 @@ if [ -n "$ROBOT_CATALOG" ] && [ -f "$ROBOT_CATALOG" ]; then
     echo "📚 Using ROBOT catalog for import resolution: $ROBOT_CATALOG"
 fi
 
-# Run ROBOT with custom profile and fail-on ERROR
-# This means:
-# - The custom profile downgrades expected violations to INFO level
-# - ERROR-level violations will still fail the build (genuine issues)
-# - INFO-level violations won't fail the build (expected violations)
+# Run one report with the custom profile. An ERROR-level violation fails the
+# build; INFO and WARN do not. The HTML report is for reading; the log only
+# carries counts, so after a failure the report runs again as TSV to print the
+# failing rows.
+#
+# Call this only as `run_report ... || ...`. That suspends `set -e` inside, which
+# would otherwise end the script at the ROBOT call, before it says what failed.
+run_report() {
+    local input="$1" what="$2" report="$REPORT_DIR/$3" log="$REPORT_DIR/$4" status=0
+    local tsv="${report%.html}.tsv"
 
-# `set -e` is suspended around the ROBOT call on purpose. Under `set -e` a
-# ROBOT exit of 1 (ERROR-level violations found) killed this script on the
-# spot, so the ERROR branch below -- the one that prints which violations
-# failed the build -- was unreachable, and a failing gate printed nothing.
-# Unnoticed until 2026-09-10 because the two-line profile could never
-# produce an ERROR.
-set +e
-if [ -f "$PROFILE_FILE" ]; then
-    echo "📋 Using custom profile: $PROFILE_FILE"
+    echo ""
+    echo "🔍 ROBOT report on $what"
+    echo "📁 File: $input"
     java -jar tools/robot.jar report \
         "${CATALOG_ARGS[@]}" \
-        --input "$ONTOLOGY_FILE" \
+        --input "$input" \
         --profile "$PROFILE_FILE" \
         --fail-on ERROR \
-        --output "$REPORT_FILE" \
-        > "$LOG_FILE" 2>&1
-    EXIT_CODE=$?
-else
-    echo "⚠️  Custom profile not found, using default settings"
-    java -jar tools/robot.jar report \
-        "${CATALOG_ARGS[@]}" \
-        --input "$ONTOLOGY_FILE" \
-        --fail-on ERROR \
-        --output "$REPORT_FILE" \
-        > "$LOG_FILE" 2>&1
-    EXIT_CODE=$?
-fi
-set -e
+        --output "$report" \
+        > "$log" 2>&1 || status=$?
+    echo "📊 Report: $report"
+    echo "📝 Log file: $log"
 
-if [ $EXIT_CODE -eq 0 ]; then
-    echo -e "${GREEN}✅ ROBOT quality check completed successfully${NC}"
-    echo "📊 Report generated: $REPORT_FILE"
-    echo "📝 Log file: $LOG_FILE"
-    
-    # Show summary of violations
-    echo ""
-    echo "📈 Violation Summary:"
-    if [ -f "$LOG_FILE" ]; then
-        grep -E "(ERROR|WARN|INFO)" "$LOG_FILE" | tail -10 || echo "No violations found"
+    if [ "$status" -gt 1 ] || ! grep -q "^ERROR: " "$log"; then
+        echo -e "${RED}❌ ROBOT did not finish the report on $what (exit code $status)${NC}"
+        echo "🔍 Last 20 lines of log:"
+        tail -20 "$log"
+        return 1
     fi
-    
-elif [ $EXIT_CODE -eq 1 ]; then
-    echo -e "${RED}❌ ROBOT found ERROR-level violations${NC}"
-    echo "📊 Report generated: $REPORT_FILE"
-    echo "📝 Log file: $LOG_FILE"
-    echo ""
-    echo "🔍 Check the report for details. ERROR-level violations need attention."
-    
-    # Show ERROR violations. The HTML report is for reading; the log only
-    # carries counts, so re-run the report as TSV to print the failing rows.
-    if [ -f "$LOG_FILE" ]; then
-        echo "❌ ERROR violations found:"
-        grep "ERROR" "$LOG_FILE" || echo "No ERROR violations in log"
+
+    grep -E "^(ERROR|WARN|INFO): " "$log"
+    if [ "$status" -eq 0 ]; then
+        echo -e "${GREEN}✅ No ERROR-level violations in $what${NC}"
+        return 0
     fi
-    TSV_FILE="${REPORT_FILE%.html}.tsv"
+
+    echo -e "${RED}❌ ROBOT found ERROR-level violations in $what${NC}"
     java -jar tools/robot.jar report \
         "${CATALOG_ARGS[@]}" \
-        --input "$ONTOLOGY_FILE" \
+        --input "$input" \
         --profile "$PROFILE_FILE" \
         --fail-on none \
         --format TSV \
-        --output "$TSV_FILE" > /dev/null 2>&1 || true
-    if [ -f "$TSV_FILE" ]; then
-        echo ""
-        echo "   Failing rows ($TSV_FILE):"
-        awk -F'\t' 'NR > 1 && $1 == "ERROR"' "$TSV_FILE" | sed 's/^/   /'
-    fi
-    
-    # Fail the build for ERROR-level violations
-    exit 1
-    
-else
-    echo -e "${RED}❌ ROBOT quality check failed with exit code $EXIT_CODE${NC}"
-    echo "📝 Check log file: $LOG_FILE"
-    
-    if [ -f "$LOG_FILE" ]; then
-        echo "🔍 Last 20 lines of log:"
-        tail -20 "$LOG_FILE"
-    fi
-    
-    exit $EXIT_CODE
-fi
+        --output "$tsv" > /dev/null 2>&1
+    echo "   Failing rows ($tsv):"
+    awk -F'\t' 'NR > 1 && $1 == "ERROR"' "$tsv" | sed 's/^/   /'
+    return 1
+}
 
+failures=0
+run_report "$ONTOLOGY_FILE" "this ontology alone" \
+    robot-quality-report.html robot-quality-check.log || failures=$((failures + 1))
+run_report "$MERGED_FILE" "this ontology together with smn" \
+    robot-quality-report-with-smn.html robot-quality-check-with-smn.log || failures=$((failures + 1))
+
+echo ""
+if [ "$failures" -gt 0 ]; then
+    echo -e "${RED}❌ ROBOT quality check: $failures of 2 reports failed${NC}"
+    echo "   A clash with smn: smn owns its terms, so correct the copy in this ontology, or change smn first."
+    exit 1
+fi
+echo -e "${GREEN}✅ ROBOT quality check: both reports passed${NC}"
 echo ""
 echo "🎯 Expected non-failing rows (INFO/WARN never fail the build):"
 echo "   • missing_label at INFO: SKOS concepts labelled with skos:prefLabel, which ROBOT does not read"
