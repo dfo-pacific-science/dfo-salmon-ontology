@@ -12,15 +12,16 @@ copy here stays as it was, and a reader who loads both files gets two
 definitions or two sets of parents. In December 2026, 17 such differences were
 removed by hand.
 
-The kind, definition, parents, domain, range, inverse, skos:broader and
-skos:inScheme of each repeated term must be in the smn file that the build uses.
+The kind, definition, parents, domain, range, inverse, skos:broader,
+skos:inScheme, skos:hasTopConcept and rdfs:isDefinedBy of each repeated term must
+be in the smn file that the build uses.
 Labels, themes, comments and notes are not compared, because this ontology adds
 its own on purpose. smn can say more than the copy does.
 
 `make quality-check` finds a second definition or a second label too, but only of an
 smn class or property: ROBOT does not read the skos:definition and skos:prefLabel of
 an smn concept. It does not find a different parent, domain, range, inverse, broader
-concept or scheme.
+concept, scheme, top concept or owner.
 
 The check reads a built-in wrong example first, with one fault for each property
 that it compares, so a green result means that it can still fail. Retires if this
@@ -47,6 +48,8 @@ COMPARED = {
     OWL.inverseOf: "inverse",
     SKOS.broader: "broader concept",
     SKOS.inScheme: "scheme",
+    SKOS.hasTopConcept: "top concept",
+    RDFS.isDefinedBy: "owner",
 }
 
 PREFIXES = """
@@ -64,6 +67,7 @@ smn:Class a owl:Class ; iao:0000115 "The words of smn."@en ;
   rdfs:subClassOf ex:Parent, [ a owl:Restriction ; owl:onProperty ex:p ; owl:someValuesFrom ex:Q ] .
 smn:property a owl:ObjectProperty ; rdfs:domain ex:A ; rdfs:range ex:B ; owl:inverseOf ex:back .
 smn:Concept a skos:Concept ; skos:definition "The words of smn."@en ; skos:broader ex:Top ; skos:inScheme ex:Scheme .
+smn:Scheme a skos:ConceptScheme ; skos:hasTopConcept smn:Concept ; rdfs:isDefinedBy <https://w3id.org/smn> .
 """
 EXAMPLE_COPY = PREFIXES + """
 smn:Good a owl:Class ; rdfs:label "Good"@en, "Another label"@en ; iao:0000115 "Same."@en ;
@@ -73,6 +77,7 @@ smn:Class a owl:Class, skos:Concept ; iao:0000115 "Other words."@en ;
   rdfs:subClassOf ex:OtherParent, [ a owl:Restriction ; owl:onProperty ex:p ; owl:someValuesFrom ex:Other ] .
 smn:property a owl:ObjectProperty ; rdfs:subPropertyOf ex:other ; rdfs:domain ex:Other ; rdfs:range ex:Other ; owl:inverseOf ex:other .
 smn:Concept a skos:Concept ; skos:definition "The words of smn."@fr ; skos:broader ex:Other ; skos:inScheme ex:Other .
+smn:Scheme a skos:ConceptScheme ; skos:hasTopConcept ex:Other ; rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 smn:Invented a owl:Class ; iao:0000115 "smn has no such term."@en .
 """
 EXAMPLE_FAULTS = [
@@ -84,6 +89,8 @@ EXAMPLE_FAULTS = [
     "smn:Concept, definition",
     "smn:Concept, scheme",
     "smn:Invented is not declared in smn",
+    "smn:Scheme, owner",
+    "smn:Scheme, top concept",
     "smn:property, domain",
     "smn:property, inverse",
     "smn:property, parent",
