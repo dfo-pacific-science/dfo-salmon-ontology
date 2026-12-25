@@ -311,6 +311,7 @@
   coarse DFO Pacific Region salmon Areas. Without this a reader of the class had
   no way to find the value list, and no warning against the granularity
   confusion that issue #67 turned up.
+- **`smn:MeasurementContextScheme` has the same five members in every file again.** This ontology had put six of its own concepts in that shared list: `gcdfo:RecruitStageContext`, `ManagementReferenceContext`, `DataQualityRatingContext`, `AbundanceDataType`, `AbsoluteAbundanceDataType` and `RelativeIndexDataType`. They are now in a new list of this ontology, `gcdfo:MeasurementContextExtensionScheme`. Their addresses, definitions and `skos:broader` links do not change. **Query change:** a query for the members of `smn:MeasurementContextScheme` no longer returns the six. Ask for both lists, or for every concept that reaches `smn:MeasurementContext` by `skos:broader`.
 - `docs/tech-debt.md`'s 2026-03-15 "WebVOWL churn stabilized" entry no longer
   reads as a standing guarantee. PR #78 rewrote that entry **in place** — new
   mechanism, original date — so the log described `normalize_webvowl_json.py`
