@@ -64,7 +64,7 @@ ROBOT_JAR="${ROBOT_JAR:-tools/robot.jar}"
 ROBOT_CATALOG="${ROBOT_CATALOG:-release/tmp/robot-catalog.xml}"
 CORE_ONTOLOGY="${CORE_ONTOLOGY:-ontology/dfo-salmon.ttl}"
 MODULE_DIR="${MODULE_DIR:-ontology/modules}"
-OUT_DIR="release/tmp/modules"
+OUT_DIR="${OUT_DIR:-release/tmp/modules}"
 
 if ! command -v java >/dev/null 2>&1 || ! java -version >/dev/null 2>&1; then
   echo "❌ Java is required to run ROBOT module checks." >&2

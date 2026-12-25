@@ -1,0 +1,22 @@
+# Deliberately broken: read only by scripts/validation-selftest.sh, which runs
+# scripts/check-modules.sh on this folder. The script must find exactly two faults:
+# a class that neither core nor smn declares (check A1), and two match strengths
+# for one pair (check B). Do not fix this file.
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix ex: <https://example.org/two-faults#> .
+
+<https://w3id.org/gcdfo/salmon/modules/two-faults> a owl:Ontology ;
+  owl:imports <https://w3id.org/gcdfo/salmon> .
+
+# An smn name, because an undeclared gcdfo: class also has no theme, and then the
+# theme check would find it and hide that check A1 no longer works.
+gcdfo:ConservationUnit rdfs:subClassOf smn:NoSuchStratum .
+
+gcdfo:AmberZone skos:exactMatch ex:Amber ; skos:closeMatch ex:Amber .
+
+# Correct: one strength for this pair.
+gcdfo:RedZone skos:exactMatch ex:Red .

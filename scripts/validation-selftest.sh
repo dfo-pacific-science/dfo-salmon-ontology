@@ -66,7 +66,12 @@
 #   9. Rows of single queries. Check 2 only asks that each lint query reports
 #      something. scripts/sparql/missing-label-or-definition.rq must report the
 #      two gcdfo:Lint* terms of lint-violations.ttl that miss one of the two, and
-#      not the complete one. Retires with the query.
+#      not the complete one. scripts/sparql/theme-coverage.rq must report exactly
+#      three of the eight terms of tests/fixtures/robot/theme-violations.ttl.
+#      Retires with the queries.
+#  10. Modules. scripts/check-modules.sh over tests/fixtures/check-modules/ must
+#      find exactly the two faults of its module: a class that core and smn do
+#      not declare, and a pair with two match strengths. Retires with that check.
 
 set -euo pipefail
 
@@ -320,6 +325,36 @@ expect_lint_terms() {
 }
 expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintNoDefinition>	"definition"
 LintNoLabel>	"label"'
+
+themes="$OUT_DIR/theme-violations.tsv"
+rm -f "$themes"
+java -jar "$ROBOT_JAR" query --input "$FIXTURES/robot/theme-violations.ttl" \
+  --query scripts/sparql/theme-coverage.rq "$themes" > "$OUT_DIR/theme-violations.log" 2>&1 \
+  || fail "ROBOT could not run theme-coverage.rq (see $OUT_DIR/theme-violations.log)"
+if [ "$(sed -n 's/.*salmon#//p' "$themes")" = 'NoTheme>	"missing theme"	0
+FourThemes>	"more than 3 themes"	4
+OtherTheme>	"theme not in ThemeScheme"	1' ]; then
+  echo "✅ theme-coverage: reported exactly the terms that it must"
+else
+  fail "theme-coverage did not report exactly the three terms with a theme problem (see $themes)"
+fi
+
+# ------------------------------------------------------------- 10. Modules
+echo ""
+echo "── Module checks vs $FIXTURES/check-modules/"
+modules_log="$OUT_DIR/check-modules.log"
+if MODULE_DIR="$FIXTURES/check-modules" OUT_DIR="$OUT_DIR/check-modules" ROBOT_JAR="$ROBOT_JAR" ROBOT_CATALOG="$ROBOT_CATALOG" \
+  ./scripts/check-modules.sh > "$modules_log" 2>&1; then
+  fail "The module checks PASSED their broken module (see $modules_log)"
+elif [ "$(grep '^❌\|^     <' "$modules_log" | sed 's/ (see .*//')" = '❌ Minted schema terms: the merge declares gcdfo:/smn: classes or properties core does not
+     <https://w3id.org/smn/NoSuchStratum>
+❌ Mapping-strength conflicts in the merged closure
+     <https://w3id.org/gcdfo/salmon#AmberZone>	<http://www.w3.org/2004/02/skos/core#closeMatch>	<http://www.w3.org/2004/02/skos/core#exactMatch>	<https://example.org/two-faults#Amber>
+❌ Module checks found 2 problem(s).' ]; then
+  echo "✅ Module checks rejected the broken module, for its undeclared class and its two match strengths only"
+else
+  fail "The module checks failed the broken module, but not for its two faults alone (see $modules_log)"
+fi
 
 echo ""
 if [ "$failures" -gt 0 ]; then
