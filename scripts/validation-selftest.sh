@@ -133,7 +133,7 @@ fi
 
 lint_log="$OUT_DIR/lint-violations.log"
 lint_count="$(grep -c '^  "scripts/sparql/.*\.rq|' scripts/run-sparql-lint.sh)"
-if OUT_DIR="$OUT_DIR/lint" ROBOT_CATALOG="" ./scripts/run-sparql-lint.sh "$FIXTURES/robot/lint-violations.ttl" > "$lint_log" 2>&1; then
+if OUT_DIR="$OUT_DIR/lint" ./scripts/run-sparql-lint.sh "$FIXTURES/robot/lint-violations.ttl" > "$lint_log" 2>&1; then
   fail "The lint queries PASSED the file of violations (see $lint_log)"
 elif [ "$lint_count" -gt 0 ] && [ "$(grep -c '^❌ .* failed (see ' "$lint_log")" -eq "$lint_count" ]; then
   echo "✅ Each of the $lint_count lint queries reported its violation"

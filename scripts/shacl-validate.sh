@@ -23,8 +23,9 @@
 # vacuous pass; the shapes file explains the core-only idiom it uses instead.
 #
 # A shape whose target class matches no record conforms without checking
-# anything, so each target class is counted first and zero is a failure. The
-# classes are followed down rdfs:subClassOf, as the engine does.
+# anything, so the records in DATA_FILE are counted for each target class first,
+# and zero is a failure. The classes are followed down rdfs:subClassOf, as the
+# engine does.
 #
 # `make validation-selftest` proves this gate rejects
 # tests/fixtures/shacl/invalid-survey-data.ttl and nothing-to-check.ttl.
@@ -59,11 +60,12 @@ import sys
 from rdflib import RDF, RDFS, SH, Graph
 
 shapes = Graph().parse(sys.argv[1], format="turtle")
-data = Graph().parse(sys.argv[2], format="turtle").parse(sys.argv[3], format="turtle")
+data = Graph().parse(sys.argv[3], format="turtle")
+classes = Graph().parse(sys.argv[2], format="turtle") + data
 targets = sorted(set(shapes.objects(None, SH.targetClass)))
 empty = not targets
 for target in targets:
-    kinds = set(data.transitive_subjects(RDFS.subClassOf, target))
+    kinds = set(classes.transitive_subjects(RDFS.subClassOf, target))
     count = len({s for kind in kinds for s in data.subjects(RDF.type, kind)})
     print(f"   {count} record(s) of {target}")
     empty = empty or count == 0
