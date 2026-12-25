@@ -1338,10 +1338,10 @@ dfo:GeneticSample rdfs:subClassOf dwc:MaterialEntity ;
 
 ### 5.2 Validation Steps
 
-**Logical Consistency:**
+**Kinds of Term and Hierarchy:**
 
-- [ ] Run reasoner to check for unsatisfiable classes
-- [ ] Verify no classes appear under `owl:Nothing`
+- [ ] Run `make term-kinds`: no IRI is two kinds of term
+- [ ] Run `make observed-target`: no class is both an observed value and a target or limit
 - [ ] Check for circular dependencies in hierarchies
 - [ ] Validate domain/range restrictions are appropriate
 
@@ -1448,6 +1448,8 @@ SELECT ?method ?stock ?event WHERE {
 
 #### 6.2.1 Logical Consistency Issues
 
+A reasoner is a tool to see inferred relationships, not a check. Today it reports success even when a new term is wrong, because neither this ontology nor smn declares disjoint classes ([ROBOT_SETUP.md](ROBOT_SETUP.md#basic-quality-checks)). The first problem below can only appear after you add a disjointness axiom or load another ontology that has one.
+
 **Problem: Term appears under owl:Nothing**
 
 - **Cause**: Logical inconsistency (e.g., conflicting restrictions, disjoint classes)
@@ -1531,16 +1533,7 @@ SELECT ?method ?stock ?event WHERE {
   3. Test with simpler queries first
   4. Check that namespaces are properly declared
 
-#### 6.2.4 Known Tool Warnings
-
-**Problem: JFact datatype warning for EstimateType**
-
-- **Warning**: `ERROR uk.ac.manchester.cs.jfact.datatypes.DatatypeFactory - A known datatype for https://w3id.org/gcdfo/salmon#EstimateType cannot be found; literal will be replaced with rdfs:Literal`
-- **Root Cause**: `EstimateType` is correctly modeled as `skos:Concept` (not a datatype). JFact's datatype checking system is confused by SKOS concept usage as object property ranges.
-- **Impact**: None - all reasoners (ELK, HermiT, JFact) produce identical results (2183 lines). Ontology is logically consistent.
-- **Action**: This warning can be safely ignored.
-
-#### 6.2.5 Getting Help
+#### 6.2.4 Getting Help
 
 **When to ask for help:**
 
@@ -2020,7 +2013,7 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
 
 2. **Technical validation**
 
-   - Run reasoner to check for logical consistency
+   - Run `make term-kinds` and `make observed-target` (`make test` runs both)
    - Validate that all required annotations are present
    - Test with sample data
 
@@ -2105,8 +2098,8 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
 
 1. **Start with competency questions** to guide design
 2. **Use ROBOT for quality control**:
-   - `robot reason` to check logical consistency
-   - `robot validate` to check for common issues
+   - `make term-kinds` and `make observed-target` to check the kinds of term and the class tree
+   - `make quality-check` for the ROBOT report on common issues
    - `robot template` for consistent term creation
 3. **Create terms following core conventions**
 4. **Test with sample data** and competency questions
@@ -2119,11 +2112,14 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
 **ROBOT Commands for DFO Salmon Ontology:**
 
 ```bash
-# Check logical consistency
-robot reason --input dfo-salmon.ttl --reasoner ELK
+# Check that no IRI is two kinds of term
+make term-kinds
 
-# Validate ontology
-robot validate --input dfo-salmon.ttl
+# Check that no class is both an observed value and a target or limit
+make observed-target
+
+# Write the ROBOT report on common issues
+make quality-check
 
 # Convert to other formats
 robot convert --input dfo-salmon.ttl --output dfo-salmon.owl
