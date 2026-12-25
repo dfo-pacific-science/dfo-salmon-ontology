@@ -1,0 +1,44 @@
+@prefix gcdfo:    <https://w3id.org/gcdfo/salmon#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix ro:       <http://purl.obolibrary.org/obo/RO_> .
+@prefix :         <https://w3id.org/gcdfo/salmon/modules/alignment-main#> .
+
+: a owl:Ontology ;
+  rdfs:label "DFO Salmon Ontology Alignment Module (main-candidate)"@en ;
+  rdfs:comment "Conservative upper-level alignment bridges derived from SOSA/I-ADOPT/DwC crosswalk workbooks (files 74, 75, 76, 77). Intended for near-term merge safety."@en ;
+  owl:imports <https://w3id.org/gcdfo/salmon> .
+
+#################################################################
+# DFO class cross-references (annotation only)
+#
+# Only gcdfo: subjects. The rows about smn:, SOSA, I-ADOPT and Darwin Core
+# terms were removed on 2026-12-23 (ADR-008). All but one were copies of
+# smn's own alignment module, which arrives through the import. The other,
+# iadopt:Variable to sosa:Property, gives way to smn's narrower row to
+# sosa:ObservableProperty.
+#
+# rdfs:seeAlso, as in smn 0.0.4: these are OWL classes, and skos:closeMatch
+# is for concepts (docs/CONVENTIONS.md). Promote a row to rdfs:subClassOf or
+# owl:equivalentClass only when the pairing is confirmed.
+#################################################################
+
+gcdfo:ConservationUnit rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
+gcdfo:StockManagementUnit rdfs:seeAlso <http://www.w3.org/ns/sosa/FeatureOfInterest> .
+gcdfo:LowerBiologicalBenchmark rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
+gcdfo:FisheriesReferencePointLower rdfs:seeAlso <https://w3id.org/iadopt/ont/Constraint> .
+
+#################################################################
+# Safe property reuse links
+#################################################################
+
+gcdfo:hasConservationUnit rdfs:subPropertyOf ro:0002351 .
+
+#################################################################
+# SOSA -> PROV links (from the SSN alignment; smn's flat file lacks them)
+#################################################################
+
+<http://www.w3.org/ns/sosa/hasFeatureOfInterest> rdfs:subPropertyOf prov:used .
+<http://www.w3.org/ns/sosa/hasResult> rdfs:subPropertyOf prov:generated .
+<http://www.w3.org/ns/sosa/isSampleOf> rdfs:subPropertyOf prov:wasDerivedFrom .
