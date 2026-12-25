@@ -1,3 +1,5 @@
+Historical. Current work is in GitHub issues and docs/tech-debt.md.
+
 # DFO Salmon Ontology
 
 - **Upcoming:** Run `execplan-add-spsr-terms.md` after column-to-ontology mapping is approved (do not run yet) /Users/brettjohnson/code/dfo-salmon-ontology/docs/notes/spsr-column-to-ontology-mapping.md
