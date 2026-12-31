@@ -52,13 +52,13 @@ A pass says little about a new term. Neither this ontology nor smn 0.0.5 says th
 
 No check runs `make reason-all`; run it when you add a value with the datatype `xsd:date`.
 
-If `make reason` names a class after `unsatisfiable:`, this command writes the statements that clash to `release/tmp/why.md`. If the message is `The ontology is inconsistent`, use `--reasoner JFact --mode inconsistency` in place of `--reasoner HermiT --mode unsatisfiability --unsatisfiable all`. ROBOT cannot explain that one with HermiT, because smn uses the datatype `xsd:gYear`. If the message is `unsatisfiable property:`, the command only writes `No explanations found.`; look for two domains or two ranges of that property, or of its parent properties, that exclude each other, or for one that is `owl:Nothing`.
+If `make reason` names a class after `unsatisfiable:`, this command writes the statements that clash to `release/tmp/why.md`. If the message is `The ontology is inconsistent`, use `--mode inconsistency` in place of `--mode unsatisfiability --unsatisfiable all`. The command uses JFact, because `robot explain` stops with HermiT when the clash touches the datatype `xsd:gYear`, which smn uses, or `xsd:date`. If the message is `unsatisfiable property:`, the command only writes `No explanations found.`; look for two domains or two ranges of that property, or of its parent properties, that exclude each other, or for one that is `owl:Nothing`.
 
 ```bash
 java -jar tools/robot.jar explain \
   --catalog release/tmp/robot-catalog.xml \
   --input ontology/dfo-salmon.ttl \
-  --reasoner HermiT \
+  --reasoner JFact \
   --mode unsatisfiability --unsatisfiable all \
   --explanation release/tmp/why.md
 ```
