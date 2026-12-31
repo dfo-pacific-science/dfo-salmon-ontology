@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Fail if the ontology, read together with the smn file that the ROBOT catalog
-# names, contradicts itself: a class that can have no members, a property that
-# can never be used, or one thing in two classes that exclude each other. ROBOT
-# runs the ELK reasoner, and writes the ontology with the inferred facts to
-# INFERRED_FILE.
+# Fail if the ELK reasoner finds a contradiction in the ontology, read together
+# with the smn file that the ROBOT catalog names: a class that can have no
+# members, an object property that can never be used, or one thing in two classes
+# that exclude each other. ROBOT runs ELK, and writes the ontology with the
+# inferred facts to INFERRED_FILE.
 # Usage: check-logic.sh [ontology.ttl]
 #
 # A pass says little about a new term. Neither core nor smn says that two classes
 # exclude each other, so ELK passes the usual mistakes. check-term-kinds.sh and
 # check-observed-target.sh find two of those. ELK also ignores parts of OWL, such
-# as cardinalities. docs/ROBOT_SETUP.md has the list of what was tested.
+# as cardinalities, properties that exclude each other, and the domain of a
+# datatype property. docs/ROBOT_SETUP.md has the list of what was tested.
 #
 # scripts/validation-selftest.sh proves that this check can fail and that it
 # reads smn. Retires if another reasoner that finds more replaces ELK.
@@ -34,11 +35,13 @@ if ! java -jar "$ROBOT_JAR" query --catalog "$ROBOT_CATALOG" --input "$ONTOLOGY_
   reason --reasoner ELK --output "$INFERRED_FILE"; then
   echo "❌ Logic: ELK did not accept $ONTOLOGY_FILE read together with its imports; the ERROR lines above say why."
   echo "     'unsatisfiable: X' means that no thing can be an X. To see which statements"
-  echo "     clash, use the 'robot explain' command in docs/ROBOT_SETUP.md."
+  echo "     clash, use the 'robot explain' command in docs/ROBOT_SETUP.md. That command finds"
+  echo "     nothing for 'unsatisfiable property: X': look for two domains or two ranges of X,"
+  echo "     or of its parent properties, that exclude each other."
   exit 1
 fi
 
-awk -F'\t' 'NR > 1 { print "     " $2 " classes and " $3 " object properties in " $1; total += $2 + $3 }
-  END { exit total == 0 }' "$run_dir/counts.tsv" \
-  || { echo "❌ Logic: ELK read no class and no object property in $ONTOLOGY_FILE, so it checked nothing"; exit 1; }
+awk -F'\t' 'NR > 1 { print "     " $2 " classes and " $3 " object properties declared or used in " $1; if ($2 + $3 == 0) empty = 1 }
+  END { exit NR < 2 || empty }' "$run_dir/counts.tsv" \
+  || { echo "❌ Logic: ELK read no class and no object property in $ONTOLOGY_FILE or in a file that it imports, so it checked nothing there"; exit 1; }
 echo "✅ Logic: ELK found no contradiction in $ONTOLOGY_FILE read together with its imports ($INFERRED_FILE has the inferred facts)"

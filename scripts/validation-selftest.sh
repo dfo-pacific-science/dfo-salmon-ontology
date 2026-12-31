@@ -79,8 +79,10 @@
 #  11. Logic. scripts/check-logic.sh over tests/fixtures/robot/contradiction.ttl
 #      must fail and must name ex:Bad only. The file contradicts itself only
 #      together with smn, so this also proves that the reasoner reads smn. The
-#      same file without its one wrong line must pass, and a file with no class
-#      must fail. Retires with that check.
+#      same file without its one wrong line must pass. With an object property or
+#      an individual that contradicts itself in place of that line, it must fail
+#      for that one. A file with no class must fail, also when it imports smn.
+#      Retires with that check.
 
 set -euo pipefail
 
@@ -421,11 +423,31 @@ else
   fail "The logic check refused the fixture without its one wrong line (see $OUT_DIR/contradiction-corrected.log)"
 fi
 
-echo '<https://example.org/no-classes> a <http://www.w3.org/2002/07/owl#Ontology> .' > "$OUT_DIR/no-classes.ttl"
+# ROBOT looks at the properties only when every class can have members, and names no
+# class or property when an individual is in two classes that exclude each other. So
+# each of these two needs a file of its own.
+logic_kind() {
+  { cat "$OUT_DIR/contradiction-corrected.ttl"; echo "$2"; } > "$OUT_DIR/contradiction-$1.ttl"
+  if check_logic "contradiction-$1" "$OUT_DIR/contradiction-$1.ttl"; then
+    fail "The logic check PASSED $3 (see $OUT_DIR/contradiction-$1.log)"
+  elif [ "$(grep -o 'unsatisfiable[^:]*: http.*\|The ontology is inconsistent' "$OUT_DIR/contradiction-$1.log")" = "$4" ]; then
+    echo "✅ Logic check rejected $3"
+  else
+    fail "The logic check failed on $3, but for another reason (see $OUT_DIR/contradiction-$1.log)"
+  fi
+}
+logic_kind property 'ex:bad a owl:ObjectProperty ; rdfs:domain ex:Target, smn:CatchAbundance .' \
+  "an object property with two domains that exclude each other" "unsatisfiable property: https://example.org/contradiction#bad"
+grep -qF "look for two domains or two ranges of X" "$OUT_DIR/contradiction-property.log" \
+  || fail "The logic check does not say how to find the cause for a property, and 'robot explain' finds nothing for one"
+logic_kind individual 'ex:bad a owl:NamedIndividual, ex:Target, smn:CatchAbundance .' \
+  "an individual in two classes that exclude each other" "The ontology is inconsistent"
+
+echo '<https://example.org/no-classes> a <http://www.w3.org/2002/07/owl#Ontology> ; <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/smn> .' > "$OUT_DIR/no-classes.ttl"
 if check_logic no-classes "$OUT_DIR/no-classes.ttl"; then
   fail "The logic check PASSED a file with no class and no property (see $OUT_DIR/no-classes.log)"
 elif grep -qF "so it checked nothing" "$OUT_DIR/no-classes.log"; then
-  echo "✅ Logic check refused a file with no class and no property"
+  echo "✅ Logic check refused a file with no class and no property that imports smn"
 else
   fail "The logic check failed on a file with no class, but for another reason (see $OUT_DIR/no-classes.log)"
 fi

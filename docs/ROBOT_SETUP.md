@@ -28,9 +28,9 @@ java -jar tools/robot.jar report \
   --output release/artifacts/robot-quality-report.html
 ```
 
-**The logic check, and what it does not find.** A reasoner is a program that adds the facts that follow from the ontology and reports statements that contradict each other. `make reason` runs the ELK reasoner on `ontology/dfo-salmon.ttl` and the pinned smn release together. `make test` runs it, and therefore `make ci` does too. It fails if a class can have no members, if a property can never be used, or if one thing is in two classes that exclude each other. It prints how many classes and object properties it read, and it fails if it read none. It does not read `ontology/modules/`.
+**The logic check, and what it does not find.** A reasoner is a program that adds the facts that follow from the ontology and reports statements that contradict each other. `make reason` runs the ELK reasoner on `ontology/dfo-salmon.ttl` and the pinned smn release together. `make test` runs it, and therefore `make ci` does too. It fails if ELK finds a class that can have no members, an object property that can never be used, or one thing in two classes that exclude each other. ELK does not find every case of these three; the table below lists what was tested. The check prints how many classes and object properties each file declares or uses, and it fails if a file has none. It does not read `ontology/modules/`.
 
-A pass says little about a new term. Neither this ontology nor smn 0.0.5 says that two classes or properties exclude each other, so there is nothing that a wrong statement could contradict. Today the check can find a contradiction only if a change here, or a new smn release, adds such a statement. These results are from 2026-12-30, with each mistake planted alone in a copy of `ontology/dfo-salmon.ttl`:
+A pass says little about a new term. Neither this ontology nor smn 0.0.5 says that two classes exclude each other, so there is nothing that a wrong statement could contradict. Today the check can find a contradiction only if a change here, or a new smn release, says that something is excluded in a way that ELK reads, for example with `owl:disjointWith`, `owl:complementOf` or `owl:Nothing`. ELK ignores a statement that two properties exclude each other (`owl:propertyDisjointWith`), so the check does not enforce that one. These results are from 2026-12-30, with each mistake planted alone in a copy of `ontology/dfo-salmon.ttl`:
 
 | Planted mistake | ELK (`make reason`) | What finds it |
 |---|---|---|
@@ -39,13 +39,18 @@ A pass says little about a new term. Neither this ontology nor smn 0.0.5 says th
 | A class under two parents that have nothing in common, such as a stock and a survey event | passes | nothing in `make ci`; a reviewer must see it |
 | Two classes that are each a subclass of the other | passes | nothing in `make ci`; a reviewer must see it |
 | A class under `owl:Nothing`, under two disjoint classes, or under a class and its complement | refuses | `make reason` |
-| An individual in two disjoint classes, or a property with two disjoint domains | refuses | `make reason` |
+| An individual in two disjoint classes, or an object property with two disjoint domains or two disjoint ranges | refuses | `make reason` |
+| An individual that is in the second of two disjoint classes only because of the domain of a datatype property | passes | HermiT, in `make reason-all` |
+| A datatype property that can never be used, because it has two disjoint domains or the domain `owl:Nothing` | passes | nothing in `make ci` or `make reason-all`; a reviewer must see it |
 | A class that needs at least 2 and at most 1 value of the same property | passes | HermiT, in `make reason-all` |
-| A clash that depends on `owl:allValuesFrom`, `owl:unionOf`, `owl:FunctionalProperty`, `owl:inverseOf` or the datatype of a value | passes | HermiT, in `make reason-all` |
+| A clash that depends on `owl:allValuesFrom`, `owl:unionOf`, `owl:FunctionalProperty`, `owl:inverseOf`, `owl:propertyDisjointWith`, `owl:IrreflexiveProperty`, `owl:AsymmetricProperty` or `owl:NegativePropertyAssertion` | passes | HermiT, in `make reason-all` |
+| A value of the wrong datatype, for a property with the range `xsd:integer`, `xsd:decimal`, `xsd:double`, `xsd:string`, `xsd:boolean`, `xsd:dateTime` or `xsd:anyURI` | passes | HermiT, in `make reason-all` |
+| A value of the wrong datatype, for a property with the range `xsd:date` | passes | only JFact, in `make reason-all` |
+| A value of the wrong datatype, for a property with the range `xsd:gYear`, which all three datatype properties of smn have | passes | no reasoner in `make reason-all`; a reviewer must see it |
 
-No check runs `make reason-all`; run it when you add one of the statements in the last two rows.
+No check runs `make reason-all`; run it when you add a statement that a row with HermiT or JFact names.
 
-If `make reason` names a class after `unsatisfiable:`, this command writes the statements that clash to `release/tmp/why.md`. If the message is `The ontology is inconsistent`, use `--mode inconsistency` in place of `--mode unsatisfiability --unsatisfiable all`.
+If `make reason` names a class after `unsatisfiable:`, this command writes the statements that clash to `release/tmp/why.md`. If the message is `The ontology is inconsistent`, use `--mode inconsistency` in place of `--mode unsatisfiability --unsatisfiable all`. If the message is `unsatisfiable property:`, the command only writes `No explanations found.`; look for two domains or two ranges of that property, or of its parent properties, that exclude each other.
 
 ```bash
 java -jar tools/robot.jar explain \
