@@ -81,10 +81,10 @@
 #      find exactly the three faults of its module: a class that core and smn do
 #      not declare, a pair with two match strengths, and a concept with no
 #      definition. Retires with that check.
-#  11. Nothing to judge. scripts/check_declared_terms.py and
-#      scripts/run-sparql-lint.sh over tests/fixtures/declared-terms/
-#      nothing-to-judge.ttl must fail and say that they judged no term. Retires with
-#      those checks.
+#  11. Declared terms. scripts/check_declared_terms.py over tests/fixtures/
+#      declared-terms/wrong-prefix.ttl must fail with exactly its one fault and the
+#      name of the file. It and scripts/run-sparql-lint.sh over nothing-to-judge.ttl
+#      must fail and say that they judged no term. Retires with those checks.
 
 set -euo pipefail
 
@@ -421,7 +421,21 @@ else
   fail "The module checks failed the broken module, but not for its three faults alone (see $modules_log)"
 fi
 
-# ---------------------------------------------------- 11. Nothing to judge
+# ------------------------------------------------------ 11. Declared terms
+echo ""
+echo "── Declared terms vs $FIXTURES/declared-terms/wrong-prefix.ttl"
+# The script compares its known-bad files itself. This run proves that a fault also makes it fail.
+wrong_prefix="$FIXTURES/declared-terms/wrong-prefix.ttl"
+wrong_prefix_log="$OUT_DIR/wrong-prefix.log"
+if ROBOT_CATALOG="$ROBOT_CATALOG" "$PYTHON" scripts/check_declared_terms.py "$wrong_prefix" > "$wrong_prefix_log" 2>&1; then
+  fail "The declared-terms check PASSED a file with a wrong prefix (see $wrong_prefix_log)"
+elif [ "$(head -n 1 "$wrong_prefix_log")" = "❌ https://w3id.org/gdcfo/salmon#: the prefix gcdfo stands for https://w3id.org/gcdfo/salmon# (in $wrong_prefix)" ] &&
+  grep -qF "1 new fault(s)" "$wrong_prefix_log"; then
+  echo "✅ The declared-terms check failed on its one fault and named the file"
+else
+  fail "The declared-terms check failed, but not for the wrong prefix alone (see $wrong_prefix_log)"
+fi
+
 echo ""
 echo "── Checks that need a term vs $FIXTURES/declared-terms/nothing-to-judge.ttl"
 # Run the command $3... on the file. It must fail and say $2.

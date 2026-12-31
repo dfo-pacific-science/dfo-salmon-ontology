@@ -1088,7 +1088,7 @@ gcdfo:TissueSample rdfs:subClassOf dwc:MaterialEntity .
 - **Methods are vocabulary terms** - Use SKOS for enumeration methods, estimate methods, and downgrade criteria
 - **Events carry the data** - OWL classes for survey events with rich metadata properties
 - **Metadata on instances** - Observer efficiency, coverage, visibility are properties of specific surveys (the ontology declares no property for these yet)
- - **Classification (current)** - Estimate types are manually assigned based on criteria; SHACL flags inconsistencies. Automated classification is deferred (see 2.5).
+ - **Classification (current)** - A person assigns the estimate type from the criteria. No SHACL rule checks it yet. Automated classification is deferred (see 2.5).
 
 #### 2.4.1 Keep SKOS Concepts Separate from OWL Classes
 
