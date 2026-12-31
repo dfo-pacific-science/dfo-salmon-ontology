@@ -37,7 +37,7 @@ If a synonym is missing, or the textual definition of a term needs clarification
 **For new term requests, please include:**
 - proposed **name/label**
 - **definition**
-- **definition source**
+- **definition source**: the document, paper or standard that the definition comes from. The review needs it, although a source is optional on the term itself (`iao:0000119` or `dcterms:source`)
 - expected **position in hierarchy** or concept scheme
 - expected **relationships** to other terms
 - synonyms or alternate labels, if applicable

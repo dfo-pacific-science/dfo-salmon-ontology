@@ -1,0 +1,27 @@
+# curie_map:
+#   gcdfo: "https://w3id.org/gcdfo/salmon#"
+#   smn: "https://w3id.org/smn/"
+#   skos: "http://www.w3.org/2004/02/skos/core#"
+#   semapv: "https://w3id.org/semapv/vocab/"
+# mapping_set_id: "https://example.org/broken-mapping-set-retired-terms"
+# mapping_set_description: "Broken on purpose. scripts/verify_mappings.py reads this file first, with ontology.ttl beside it. It must accept the first four rows and refuse each of the others for the reason in its comment, and object_source_version, because it names no commit. Do not fix this file."
+# license: "https://creativecommons.org/licenses/by/4.0/"
+# mapping_set_version: "0.1.1"
+# subject_source: "https://w3id.org/gcdfo/salmon"
+# subject_source_version: "0.0.8+s9-step3 (release 0.0.8 commit c7a5425 plus the 2026-08-13 boundary cleanup)"
+# object_source: "https://w3id.org/smn"
+# object_source_version: "no commit"
+# mapping_date: "2026-12-25"
+# sssom_version: "1.1"
+subject_id	subject_label	predicate_id	object_id	object_label	mapping_justification	mapping_date	comment
+gcdfo:SameMeaning	Same meaning	skos:exactMatch	smn:AgeBasis	Age basis	semapv:ManualMappingCuration	2026-12-25	Right: the ontology says dcterms:isReplacedBy.
+gcdfo:CloseMeaning	Close meaning	skos:closeMatch	smn:CatchYearBasis	Catch year basis	semapv:ManualMappingCuration	2026-12-25	Right: the ontology says rdfs:seeAlso.
+gcdfo:CloseMeaning	Close meaning	skos:relatedMatch	smn:catchYear	catch year (datatype property)	semapv:ManualMappingCuration	2026-12-25	Right: a related match needs no pointer.
+gcdfo:InUse	In use	skos:closeMatch	smn:AgeBasis	Age basis	semapv:ManualMappingCuration	2026-12-25	Right: a term in use needs no pointer.
+gcdfo:InUse	In use	skos:exactMatch	smn:AgeBasis	Age basis	semapv:ManualMappingCuration	2026-12-25	The pair has two rows.
+gcdfo:PointsToClose	Points to close	skos:exactMatch	smn:YearBasis	Year basis	semapv:ManualMappingCuration	2026-12-25	The ontology says rdfs:seeAlso.
+gcdfo:PointsToSame	Points to same	skos:closeMatch	smn:AgeDimension	Age dimension	semapv:ManualMappingCuration	2026-12-25	The ontology says dcterms:isReplacedBy.
+gcdfo:PointsToNothing	Points to nothing	skos:broadMatch	smn:AgeNotation	Age notation	semapv:ManualMappingCuration	2026-12-25	The ontology has no pointer.
+gcdfo:PointsTwice	Points twice	skos:exactMatch	smn:AgeClassValue	Age class value	semapv:ManualMappingCuration	2026-12-25	The ontology says dcterms:isReplacedBy and rdfs:seeAlso.
+gcdfo:RelatedAndSame	Related and same	skos:relatedMatch	smn:broodYear	brood year (datatype property)	semapv:ManualMappingCuration	2026-12-25	The ontology says dcterms:isReplacedBy.
+gcdfo:SecondPointer	Second pointer	skos:closeMatch	smn:YearBasis	Year basis	semapv:ManualMappingCuration	2026-12-25	The ontology also points to smn:BroodYearBasis, which has no row.

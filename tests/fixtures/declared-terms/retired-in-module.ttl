@@ -1,0 +1,35 @@
+# Deliberately WRONG links to retired terms, in a module. scripts/check_declared_terms.py
+# reads this file first, by the rules for ontology/modules/, and must refuse exactly the
+# names below. Do not fix it.
+#
+# A concept in use has a retired broader concept:
+# expect: https://w3id.org/gcdfo/salmon#AgeNotation | retired in gcdfo
+# A concept in use has a link to a concept that this file retires:
+# expect: https://w3id.org/gcdfo/salmon#RetiredByThisFile | retired in gcdfo
+# A term that this file retires, and that the ontology has in use:
+# expect: https://w3id.org/gcdfo/salmon#AmberZone | retired here, but in use in another file
+# A term that this file retires, and that another module has in use:
+# expect: https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea1-1 | retired here, but in use in another file
+# A term that this file retires, and that smn has in use:
+# expect: https://w3id.org/smn/Abundance | retired here, but in use in another file
+
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix ex: <https://example.org/retired-in-module#> .
+
+ex:InUse a skos:Concept ;
+    skos:broader gcdfo:AgeNotation ;
+    skos:related gcdfo:RetiredByThisFile .
+
+gcdfo:RetiredByThisFile a skos:Concept ; owl:deprecated true .
+gcdfo:AmberZone owl:deprecated true .
+gcdfo:PacificFisheryManagementSubarea1-1 owl:deprecated true .
+smn:Abundance owl:deprecated true .
+
+# Controls: a concept that this file retires keeps its declaration and its links, also a
+# link to another retired term (ontology/modules/README.md, check F).
+gcdfo:AgeBasis a skos:Concept ; owl:deprecated true ;
+    skos:prefLabel "Age basis"@en ;
+    skos:broader gcdfo:IntegratedStatusBinary .

@@ -139,7 +139,7 @@ The `ontology/dfo-salmon.ttl` file must contain **schema elements only** - no in
 **What Goes in the Ontology File (`ontology/dfo-salmon.ttl`):**
 
 - **OWL Classes**: `EscapementSurveyEvent`, `Stock`, `Measurement`
-- **OWL Properties**: `usesEnumerationMethod`, `aboutStock`, `hasCountValue`
+- **OWL Properties**: `hasConservationUnit`, `hasYearBasis`
 - **SKOS Concepts**: `SnorkelSurvey`, `Type2`, `VISITS`
 - **Axioms and Rules**: Class restrictions and equivalence axioms (SHACL shapes are maintained in `ontology/shapes/`)
 - **Metadata**: Labels, definitions, sources, examples
@@ -173,9 +173,7 @@ The `ontology/dfo-salmon.ttl` file must contain **schema elements only** - no in
 
 # IN survey-data-2022.ttl (Instance Data Only)
 :SkeenaSnorkel2022_001 a :EscapementSurveyEvent ;
-    dfo:usesEnumerationMethod :SnorkelSurvey ;
-    dfo:measuredVisits 6 ;
-    dfo:measuredReachCoverage 0.85 ;
+    sosa:usedProcedure :SnorkelSurvey ;
     dwc:eventDate "2022-08-15"^^xsd:date .
 ```
 
@@ -324,7 +322,7 @@ Do not use `rdfs:seeAlso` for semantic alignment: it makes no claim about meanin
 
 - **Type declaration:** `a skos:Concept`
 - **Label:** `skos:prefLabel "Human Name"@en` - A human-readable name (required, ≤1 per language)
-- **Scheme membership:** `skos:inScheme :SchemeName` - The concept scheme this concept belongs to (required)
+- **Scheme membership:** `skos:inScheme :SchemeName` - The concept scheme this concept belongs to (required). Two concepts have none, because no scheme here holds things of their kind: `gcdfo:ExpansionFactor` is a number that an estimate method uses, and `gcdfo:WSPRapidStatusAssessmentMethod` is a method that makes status metrics from abundance.
 - **Definition:** `skos:definition "1–2 sentence definition."@en` - A clear explanation (required, 1×)
 - **Source attribution:** `rdfs:isDefinedBy <owning ontology IRI>` - Required. Use the ontology that owns the concept IRI (`gcdfo:` → `https://w3id.org/gcdfo/salmon`, shared `smn:` → `https://w3id.org/smn`).
 
@@ -1086,15 +1084,7 @@ gcdfo:TissueSample rdfs:subClassOf dwc:MaterialEntity .
 # Layer 4: Event Instance with Metadata
 :SkeenaSnorkel2022_001 a :EscapementSurveyEvent ;
     rdfs:label "Skeena Snorkel Survey 2022-001"@en ;
-    dfo:usesEnumerationMethod :SnorkelSurvey ;
-    dfo:usesEstimateMethod :AreaUnderCurve ;
-    dfo:measuredVisits 6 ;
-    dfo:measuredReachCoverage 0.85 ;
-    dfo:measuredVisibility :Good ;
-    dfo:measuredObserverEfficiency 0.8 ;
-    dfo:percentRiverSwam 0.75 ;
-    dfo:hasDocumentation :SIL_2022_001 ;
-    dfo:hasQAReport :QA_2022_001 ;
+    sosa:usedProcedure :SnorkelSurvey, :AreaUnderCurve ;
     dfo:downgradeCriteriaMet :VISIBILITY, :REACH_COVERAGE ;
     dwc:eventDate "2022-08-15"^^xsd:date ;
     dwc:samplingProtocol :DFOSnorkelProtocol ;
@@ -1105,8 +1095,8 @@ gcdfo:TissueSample rdfs:subClassOf dwc:MaterialEntity .
 
 - **Methods are vocabulary terms** - Use SKOS for enumeration methods, estimate methods, and downgrade criteria
 - **Events carry the data** - OWL classes for survey events with rich metadata properties
-- **Metadata on instances** - Observer efficiency, coverage, visibility are properties of specific surveys
- - **Classification (current)** - Estimate types are manually assigned based on criteria; SHACL flags inconsistencies. Automated classification is deferred (see 2.5).
+- **Metadata on instances** - Observer efficiency, coverage, visibility are properties of specific surveys (the ontology declares no property for these yet)
+ - **Classification (current)** - A person assigns the estimate type from the criteria. No SHACL rule checks it yet. Automated classification is deferred (see 2.5).
 
 #### 2.4.1 Keep SKOS Concepts Separate from OWL Classes
 
@@ -1122,7 +1112,7 @@ What not to do (anti-pattern):
 # ❌ Do NOT use a SKOS concept as if it were an OWL class in restrictions
 :EscapementSurveyEvent rdfs:subClassOf [
   a owl:Restriction ;
-  owl:onProperty dfo:usesEnumerationMethod ;
+  owl:onProperty sosa:usedProcedure ;
   owl:allValuesFrom :RedZone  # :RedZone should be a skos:Concept, not a class
 ] .
 ```
@@ -1149,41 +1139,37 @@ Why: Per SKOS and OWL best practices (W3C SKOS Reference) and community guidance
 
 **Note:** Estimate types are manually assigned based on the updated NuSEDS guidance, which was developed from Hyatt 1997. Automated classification is deferred to post-MVP.
 
-**A rule for every survey** targets the class. This one applies to each escapement survey event:
+**A rule for every survey** targets the class. This one is in `ontology/shapes/dfo-salmon-shapes.ttl`, with a second one for the estimate method:
 
 ```turtle
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
 @prefix smn: <https://w3id.org/smn/> .
 @prefix sh: <http://www.w3.org/ns/shacl#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
 
 gcdfo:SurveyEventShape a sh:NodeShape ;
     sh:targetClass smn:EscapementSurveyEvent ;
     sh:property [
-        sh:path gcdfo:measuredVisits ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 1 ;
-        sh:message "Number of visits must be a positive integer"
+        sh:path sosa:usedProcedure ;
+        sh:qualifiedValueShape [ sh:property [ sh:path skos:inScheme ; sh:hasValue gcdfo:EnumerationMethodScheme ] ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "Survey must specify an enumeration method: a sosa:usedProcedure from gcdfo:EnumerationMethodScheme"
     ] .
 ```
 
-**A rule for one method** needs a condition. SHACL has no "if", so write "not this method, or this method and its rules" with `sh:or`:
+A survey names all its methods with the one property `sosa:usedProcedure`. The list that a method is in says which kind it is, so `sh:qualifiedValueShape` counts only the methods from one list. The engine must read the ontology and the data as one graph; `scripts/shacl-validate.sh` does that.
+
+**A rule for one method** needs a condition. SHACL has no "if", so write "not this method, or the rules of this method" with `sh:or`. No such rule exists today. `ex:observerEfficiency` stands for a property that the ontology must declare first:
 
 ```turtle
 gcdfo:SnorkelSurveyShape a sh:NodeShape ;
     sh:targetClass smn:EscapementSurveyEvent ;
     sh:message "Snorkel survey: observer efficiency must be a decimal between 0.0 and 1.0" ;
     sh:or (
+        [ sh:not [ sh:property [ sh:path sosa:usedProcedure ; sh:hasValue gcdfo:VisualSnorkelCount ] ] ]
         [ sh:property [
-            sh:path gcdfo:usesEnumerationMethod ;
-            sh:not [ sh:hasValue gcdfo:VisualSnorkelCount ]
-        ] ]
-        [ sh:property [
-            sh:path gcdfo:usesEnumerationMethod ;
-            sh:hasValue gcdfo:VisualSnorkelCount
-        ] ;
-          sh:property [
-            sh:path gcdfo:measuredObserverEfficiency ;
+            sh:path ex:observerEfficiency ;
             sh:datatype xsd:decimal ;
             sh:minInclusive 0.0 ;
             sh:maxInclusive 1.0
@@ -1193,7 +1179,7 @@ gcdfo:SnorkelSurveyShape a sh:NodeShape ;
 
 Do not put `sh:hasValue gcdfo:VisualSnorkelCount` directly under the target class. That says that every survey must be a snorkel survey, and two such shapes for two methods reject all data. This guide taught that pattern until December 2026.
 
-The full shapes are in `ontology/shapes/dfo-salmon-shapes.ttl`. The `gcdfo:` properties in these examples are not declared in the ontology yet; `docs/tech-debt.md` has the list. `make declared-terms` refuses any other undeclared name in the shapes.
+Write a rule only for a declared property. A rule for a property that nobody uses checks nothing, and `make declared-terms` refuses an undeclared `gcdfo:` or `smn:` name in the shapes.
 
 **Implementation Pipeline:**
 
@@ -1339,7 +1325,7 @@ dfo:GeneticSample rdfs:subClassOf dwc:MaterialEntity ;
 
 - [ ] Can you answer relevant competency questions with this term?
 - [ ] Does the term follow established design patterns?
-- [ ] Are all required annotations present (label, definition, source)?
+- [ ] Are all required annotations present (label, definition, `rdfs:isDefinedBy`, and `skos:inScheme` for a concept)? The source of the definition (`iao:0000119` or `dcterms:source`) is optional here, but a request for a new term must give one ([CONTRIBUTING.md](../CONTRIBUTING.md))
 - [ ] Does the term integrate properly with existing hierarchy?
 - [ ] Have you tested the term with sample data?
 - [ ] Is the term name consistent with naming conventions?
@@ -1868,7 +1854,7 @@ dfo:EscapementMeasurement a owl:Class ;
 #### 6.7.2 Versioning
 
 **Ontology versioning:**
-- Use `owl:versionInfo` for version numbers; between releases it is the next version with `-dev`, for example `"0.0.10-dev"`
+- Use `owl:versionInfo` for version numbers; between releases it is the next version with `-dev`, for example `"0.1.0-dev"`
 - Use `owl:versionIRI` for version-specific IRIs; only a release has one
 - Use `owl:priorVersion` for the immediate previous version (previous version means the last published release)
 - Tag releases in GitHub
@@ -1898,7 +1884,7 @@ An address keeps its meaning. A new meaning gets a new address, and the old term
 An address that a release published must keep giving an answer, so do not delete the term. Rules 1 to 3 are the pattern that Brett Johnson ruled for smn on 2026-12-24 (smn `CONVENTIONS.md`, section 9). Rule 4 departs from it for OWL classes only, because the ROBOT report here refuses what that pattern keeps.
 
 1. Keep the term in its file with the same IRI, kind, label, definition and parents, and mark it `owl:deprecated "true"^^xsd:boolean`.
-2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`.
+2. Point to the term to use now: `dcterms:isReplacedBy` only when the meaning is the same, otherwise `rdfs:seeAlso`. If the term has a row in `mappings/gcdfo-to-smn.sssom.tsv`, change both together: `skos:exactMatch` goes with `dcterms:isReplacedBy`, and a close, broad or narrow match with `rdfs:seeAlso`. `make verify-mappings` fails if they disagree.
 3. Put the notice in a note, never in the definition: `rdfs:comment` for an OWL term, `skos:note` for a SKOS term. It begins with "Deprecated." and says which term to use, or that there is none.
 4. For an OWL class, remove the parents (ROBOT rule `deprecated_class_reference`). If a term in use has the same `rdfs:label`, here or in smn, start the label of the class with "obsolete" (ROBOT rule `duplicate_label`).
 
