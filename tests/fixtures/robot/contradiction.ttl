@@ -1,7 +1,8 @@
 # Broken on purpose, for scripts/validation-selftest.sh. Not part of the
 # ontology. Nothing can be both an ex:Target and an smn:ObservedRateOrAbundance, but
 # ex:Bad is under both. That smn:CatchAbundance is an observed value is in smn, so
-# the reasoner refuses this file only if it loads smn as well. Without the line
+# the reasoner refuses this file only if it loads smn as well. If a new smn release gives
+# smn:CatchAbundance another parent, take another observed value here. Without the line
 # marked THE FAULT the file is correct, and the self-test proves that too.
 @prefix ex:   <https://example.org/contradiction#> .
 @prefix owl:  <http://www.w3.org/2002/07/owl#> .

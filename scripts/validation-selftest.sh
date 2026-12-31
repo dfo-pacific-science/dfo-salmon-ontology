@@ -92,11 +92,12 @@
 #      file. Without the line that imports smn it must fail, for that reason. With an
 #      object property or an individual that contradicts itself in place of the wrong
 #      line, it must fail for that one. A file with no class and no object property
-#      must fail, also when it imports smn. A file that only adds a statement about
-#      smn classes must pass, and so must one that has only object properties. The
-#      check must stop if the ROBOT catalog is missing, and it must read the smn that
-#      the catalog names, not the live one. If ROBOT stops for another reason, the
-#      check must not say that there is a contradiction.
+#      must fail, also when it imports smn, and so must an smn file with no term. A
+#      check that fails must keep the inferred file of an earlier run. A file that only
+#      adds a statement about smn classes must pass, and so must one that has only
+#      object properties. The check must stop if the ROBOT catalog is missing, and it
+#      must read the smn that the catalog names, not the live one. If ROBOT stops for
+#      another reason, the check must not say that there is a contradiction.
 #      Retires with that check.
 
 set -euo pipefail
@@ -571,6 +572,17 @@ if check_logic stub-smn "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/stub-catal
   echo "✅ Logic check read the smn that the ROBOT catalog names"
 else
   fail "The logic check did not read the smn that the ROBOT catalog names (see $OUT_DIR/stub-smn.log)"
+fi
+
+echo '<https://w3id.org/smn> a <http://www.w3.org/2002/07/owl#Ontology> .' > "$OUT_DIR/empty-smn.ttl"
+smn_catalog empty-smn.ttl empty-smn-catalog.xml
+echo "of an earlier run" > "$OUT_DIR/empty-smn-inferred.ttl"
+if check_logic empty-smn "$OUT_DIR/contradiction-corrected.ttl" "$OUT_DIR/empty-smn-catalog.xml"; then
+  fail "The logic check PASSED although the smn file has no term (see $OUT_DIR/empty-smn.log)"
+elif grep -qF "so it checked nothing" "$OUT_DIR/empty-smn.log" && [ "$(cat "$OUT_DIR/empty-smn-inferred.ttl")" = "of an earlier run" ]; then
+  echo "✅ Logic check refused an smn file with no term, and kept the inferred file of an earlier run"
+else
+  fail "The logic check gave the wrong reason for an smn file with no term, or replaced the inferred file (see $OUT_DIR/empty-smn.log)"
 fi
 
 smn_catalog no-such-smn.ttl no-smn-catalog.xml

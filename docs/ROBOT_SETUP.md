@@ -38,19 +38,20 @@ A pass says little about a new term. Neither this ontology nor smn 0.0.5 says th
 | A class that is both an observed value and a target | passes | `make observed-target` |
 | A class under two parents that have nothing in common, such as a stock and a survey event | passes | nothing in `make ci`; a reviewer must see it |
 | Two classes that are each a subclass of the other | passes | nothing in `make ci`; a reviewer must see it |
-| A class under `owl:Nothing`, under two disjoint classes, or under a class and its complement | refuses | `make reason` |
-| An individual in two disjoint classes, or an object property with two disjoint domains or two disjoint ranges | refuses | `make reason` |
+| A class, or a union that has the class as a member, under `owl:Nothing`, under two disjoint classes, or under a class and its complement | refuses | `make reason` |
+| An individual in two disjoint classes, or an object property with two disjoint domains or two disjoint ranges, or with one that is `owl:Nothing` | refuses | `make reason` |
 | An individual that is in the second of two disjoint classes only because of the domain of a datatype property | passes | HermiT, in `make reason-all` |
 | A datatype property that can never be used, because it has two disjoint domains or the domain `owl:Nothing` | passes | nothing in `make ci` or `make reason-all`; a reviewer must see it |
 | A class that needs at least 2 and at most 1 value of the same property | passes | HermiT, in `make reason-all` |
-| A clash that depends on `owl:allValuesFrom`, `owl:unionOf`, `owl:FunctionalProperty`, `owl:inverseOf`, `owl:propertyDisjointWith`, `owl:IrreflexiveProperty`, `owl:AsymmetricProperty` or `owl:NegativePropertyAssertion` | passes | HermiT, in `make reason-all` |
+| A class under a union, such as "every C is an A or a B", that excludes each member of the union | passes | HermiT, in `make reason-all` |
+| A clash that depends on `owl:allValuesFrom`, `owl:FunctionalProperty`, `owl:inverseOf`, `owl:propertyDisjointWith`, `owl:IrreflexiveProperty`, `owl:AsymmetricProperty` or `owl:NegativePropertyAssertion` | passes | HermiT, in `make reason-all` |
 | A value of the wrong datatype, for a property with the range `xsd:integer`, `xsd:decimal`, `xsd:double`, `xsd:string`, `xsd:boolean`, `xsd:dateTime` or `xsd:anyURI` | passes | HermiT, in `make reason-all` |
 | A value of the wrong datatype, for a property with the range `xsd:date` | passes | only JFact, in `make reason-all` |
 | A value of the wrong datatype, for a property with the range `xsd:gYear`, which all three datatype properties of smn have | passes | no reasoner in `make reason-all`; a reviewer must see it |
 
 No check runs `make reason-all`; run it when you add a statement that a row with HermiT or JFact names.
 
-If `make reason` names a class after `unsatisfiable:`, this command writes the statements that clash to `release/tmp/why.md`. If the message is `The ontology is inconsistent`, use `--mode inconsistency` in place of `--mode unsatisfiability --unsatisfiable all`. If the message is `unsatisfiable property:`, the command only writes `No explanations found.`; look for two domains or two ranges of that property, or of its parent properties, that exclude each other.
+If `make reason` names a class after `unsatisfiable:`, this command writes the statements that clash to `release/tmp/why.md`. If the message is `The ontology is inconsistent`, use `--mode inconsistency` in place of `--mode unsatisfiability --unsatisfiable all`. If the message is `unsatisfiable property:`, the command only writes `No explanations found.`; look for two domains or two ranges of that property, or of its parent properties, that exclude each other, or for one that is `owl:Nothing`.
 
 ```bash
 java -jar tools/robot.jar explain \

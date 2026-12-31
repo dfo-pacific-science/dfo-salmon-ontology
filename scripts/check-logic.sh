@@ -2,8 +2,8 @@
 # Fail if the ELK reasoner finds a contradiction in the ontology, read together
 # with the smn file that the ROBOT catalog names: a class that can have no
 # members, an object property that can never be used, or one thing in two classes
-# that exclude each other. ROBOT runs ELK, and writes the ontology with the
-# inferred facts to INFERRED_FILE.
+# that exclude each other. ROBOT runs ELK. If the check passes, it writes the
+# ontology with the inferred facts to INFERRED_FILE.
 # Usage: check-logic.sh [ontology.ttl]
 #
 # A pass says little about a new term. Neither core nor smn says that two classes
@@ -33,7 +33,7 @@ trap 'rm -rf "$run_dir"' EXIT
 # One ROBOT call, so that the counts are of the files that the reasoner reads.
 if ! java -jar "$ROBOT_JAR" query --catalog "$ROBOT_CATALOG" --input "$ONTOLOGY_FILE" \
   --use-graphs true --query scripts/sparql/classes-and-properties-per-file.rq "$run_dir/counts.tsv" \
-  reason --reasoner ELK --output "$INFERRED_FILE" 2>&1 | tee "$run_dir/robot.log"; then
+  reason --reasoner ELK --output "$run_dir/inferred.ttl" 2>&1 | tee "$run_dir/robot.log"; then
   if ! grep -qE 'unsatisfiable|The ontology is inconsistent' "$run_dir/robot.log"; then
     echo "❌ Logic: ROBOT stopped before ELK had an answer for $ONTOLOGY_FILE; the lines above say why."
     exit 1
@@ -42,7 +42,7 @@ if ! java -jar "$ROBOT_JAR" query --catalog "$ROBOT_CATALOG" --input "$ONTOLOGY_
   echo "     'unsatisfiable: X' means that no thing can be an X. To see which statements"
   echo "     clash, use the 'robot explain' command in docs/ROBOT_SETUP.md. That command finds"
   echo "     nothing for 'unsatisfiable property: X': look for two domains or two ranges of X,"
-  echo "     or of its parent properties, that exclude each other."
+  echo "     or of its parent properties, that exclude each other, or for one that is owl:Nothing."
   exit 1
 fi
 
@@ -52,4 +52,6 @@ awk -F'\t' 'NR > 1 { print "     " $2 " classes and " $3 " object properties dec
 # ROBOT reads smn only because the ontology imports it, and says nothing when that line is gone.
 grep -q $'^<https://w3id.org/smn>\t' "$run_dir/counts.tsv" \
   || { echo "❌ Logic: ELK did not read smn, so a statement that contradicts smn would pass. $ONTOLOGY_FILE must have 'owl:imports <https://w3id.org/smn>', and the smn file must have that name."; exit 1; }
+# Only now, so that a run that failed does not replace the file of an earlier one.
+mv "$run_dir/inferred.ttl" "$INFERRED_FILE"
 echo "✅ Logic: ELK found no contradiction in $ONTOLOGY_FILE read together with its imports ($INFERRED_FILE has the inferred facts)"
