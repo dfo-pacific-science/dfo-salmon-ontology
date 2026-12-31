@@ -19,8 +19,10 @@ an smn: term in the pinned smn file. This ontology restates some smn terms, so a
 smn: term is never accepted because it appears here. A retired term is refused,
 and so is a salmon address under a wrong namespace. A term of a standard
 vocabulary is refused if rdflib's closed copy of that vocabulary does not have it.
-Other names (Darwin Core, units, taxa, version addresses, URNs, example records) are
-counted and not judged.
+Other names (Darwin Core, units, taxa, URNs, example records) are counted and not
+judged. So is the address of a namespace or of an ontology version, but only where one
+belongs: in a prefix line, in the text of a filter, and as the value of the four
+properties in ADDRESS_LINKS. As the value of any other property it is refused.
 
 Two rules are different for the ontology and its modules. They may name a term that
 only a module declares, because core points readers to the lists in the modules. And
@@ -45,7 +47,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from rdflib import OWL, RDF, Graph, Literal, URIRef
-from rdflib.namespace import DCTERMS, FOAF, PROV, RDFS, SH, SKOS, SOSA, XSD
+from rdflib.namespace import DCTERMS, FOAF, PROV, RDFS, SH, SKOS, SOSA, VANN, XSD
 
 ROOT = Path(__file__).resolve().parents[1]
 GCDFO = "https://w3id.org/gcdfo/salmon#"
@@ -69,7 +71,9 @@ DEFAULT_GLOBS = [
 STANDARD = [DCTERMS, FOAF, OWL, PROV, RDF, RDFS, SH, SKOS, SOSA, XSD]
 # Any address that looks like a salmon vocabulary, right or wrong.
 SALMON_LIKE = re.compile(r"^https?://(www\.)?w3id\.org/(gcdfo|smn|salmon|dfo)\b", re.I)
-VERSION_ADDRESS = re.compile(r"https://w3id\.org/gcdfo/salmon/[0-9]+\.[0-9]+\.[0-9]+")
+# The address of a namespace or of a version of this ontology, and the properties that ask for one.
+ADDRESS = re.compile(r".*[#/]|https://w3id\.org/gcdfo/salmon/[0-9]+\.[0-9]+\.[0-9]+")
+ADDRESS_LINKS = {OWL.imports, OWL.priorVersion, OWL.versionIRI, VANN.preferredNamespaceUri}
 
 # SPARQL tokens. The order matters: an IRI or a string can hold a '#'.
 TOKEN = re.compile(
@@ -95,42 +99,46 @@ def declared(graph):
 
 
 def names_in_turtle(path):
+    """The names in the file, and the addresses in a place that asks for one."""
     graph = Graph().parse(path, format="turtle")
     # A shapes file declares its own shapes and its own document.
     own = {s for kind in (SH.NodeShape, SH.PropertyShape, OWL.Ontology) for s in graph.subjects(RDF.type, kind)}
-    names = set()
-    for triple in graph:
-        for node in triple:
+    names, addresses = set(), set()
+    for subject, link, value in graph:
+        for node in (subject, link, value):
             if isinstance(node, URIRef) and node not in own:
-                names.add(str(node))
+                allowed = node is value and link in ADDRESS_LINKS and ADDRESS.fullmatch(node)
+                (addresses if allowed else names).add(str(node))
             elif isinstance(node, Literal) and node.datatype:
                 names.add(str(node.datatype))
-    return names
+    return names, addresses
 
 
 def names_in_sparql(path):
+    """The names in the file, and the addresses in its prefix lines and strings."""
     tokens = [m for m in TOKEN.finditer(path.read_text(encoding="utf-8")) if m.lastgroup != "comment" and not m["comment"]]
-    prefixes, names = {}, set()
-    for token, following in zip(tokens, tokens[1:] + [None]):
+    prefixes, names, addresses = {}, set(), set()
+    for previous, token in zip([None] + tokens, tokens):
         if token["iri"]:
-            names.add(token["iri"][1:-1])
+            iri = token["iri"][1:-1]
+            if previous is not None and previous["pname"] and previous["local"] is None:
+                # `gcdfo: <https://...>` declares a prefix.
+                prefixes[previous["prefix"] or ""] = iri
+                addresses.add(iri)
+            else:
+                names.add(iri)
         elif token["string"]:
-            names.update(re.findall(r"https?://[^\s\"'\\]+", token["string"]))
-        elif token["local"] is None:
-            # `gcdfo: <https://...>` declares a prefix.
-            if following is not None and following["iri"]:
-                prefixes[token["prefix"] or ""] = following["iri"][1:-1]
-        else:
+            for iri in re.findall(r"https?://[^\s\"'\\]+", token["string"]):
+                (addresses if ADDRESS.fullmatch(iri) else names).add(iri)
+        elif token["local"] is not None:
             prefix = token["prefix"] or ""
             names.add(prefixes[prefix] + token["local"] if prefix in prefixes else token["pname"])
-    return names
+    return names, addresses
 
 
 def problem(name, vocabularies):
     """Say what is wrong with one name; None if nothing is, '' if it is not judged."""
-    if name.endswith(("#", "/")):  # a namespace, in a prefix line or a filter
-        return ""
-    if name.startswith("urn:") or VERSION_ADDRESS.fullmatch(name):
+    if name.startswith("urn:"):
         return ""
     for start, (names, retired, where) in vocabularies.items():
         if name.startswith(start) or name == start.rstrip("#/"):
@@ -152,9 +160,10 @@ def check(paths, vocabularies_for):
     faults, judged, skipped = {}, set(), set()
     for path in paths:
         vocabularies = vocabularies_for(path)
-        names = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
+        names, addresses = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
         if not names:
             raise SystemExit(f"❌ {path}: no names found, so the check cannot judge it.")
+        skipped |= addresses
         for name in names:
             fault = problem(name, vocabularies)
             if fault == "":

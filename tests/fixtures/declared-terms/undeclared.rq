@@ -7,6 +7,8 @@
 # Written in full, and inside a string:
 # expect: https://w3id.org/smn/NoSuchClass | not declared in the pinned smn
 # expect: https://w3id.org/gcdfo/salmon#NoSuchTheme | not declared in gcdfo
+# A term that ends in "/":
+# expect: https://w3id.org/smn/NoSuchTerm/ | not declared in the pinned smn
 # With a prefix that the file does not declare:
 # expect: other:Thing | its prefix is not declared in the file
 #
@@ -18,7 +20,8 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT ?unit WHERE {
   ?unit a gcdfo:ManagementUnit ; # gcdfo:AlsoInAComment
         (gcdfo:hasConservationUnit|gcdfo:hasMember)+ ?part .
-  ?part a <https://w3id.org/smn/NoSuchClass> , other:Thing .
+  ?part a <https://w3id.org/smn/NoSuchClass> , <https://w3id.org/smn/NoSuchTerm/> , other:Thing .
   FILTER(STR(?part) != "https://w3id.org/gcdfo/salmon#NoSuchTheme")
+  # A namespace in a filter must pass.
   FILTER(STRSTARTS(STR(?part), "https://w3id.org/gcdfo/salmon#"))
 }
