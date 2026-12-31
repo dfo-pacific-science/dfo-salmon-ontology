@@ -27,7 +27,8 @@ properties in ADDRESS_LINKS. As the value of any other property it is refused.
 Two rules are different for the ontology and its modules. They may name a term that
 only a module declares, because core points readers to the lists in the modules. And
 the ontology may name its own retired terms, because it keeps them (docs/CONVENTIONS.md,
-section 6.7.3); a module may not.
+section 6.7.3). In a module only a term that the module itself retires may do that,
+because it keeps its statements; a term in use may not.
 
 Terms that stay undeclared for a stated reason are in
 scripts/config/undeclared-terms.known.tsv, each with the files that may name it. In
@@ -54,8 +55,8 @@ GCDFO = "https://w3id.org/gcdfo/salmon#"
 SMN = "https://w3id.org/smn/"
 KNOWN = ROOT / "scripts/config/undeclared-terms.known.tsv"
 KNOWN_BAD = ROOT / "tests/fixtures/declared-terms"
-# These two are read as the shapes are, and the third as the ontology is.
-KNOWN_BAD_FILES = ["undeclared.rq", "undeclared.ttl", "undeclared-in-ontology.ttl"]
+# The first two are read as the shapes are, the third as the ontology is, and the last as a module.
+KNOWN_BAD_FILES = ["undeclared.rq", "undeclared.ttl", "undeclared-in-ontology.ttl", "retired-in-module.ttl"]
 ONTOLOGY = "ontology/dfo-salmon.ttl"
 MODULES = "ontology/modules/*.ttl"
 DEFAULT_GLOBS = [
@@ -99,23 +100,26 @@ def declared(graph):
 
 
 def names_in_turtle(path):
-    """The names in the file, and the addresses in a place that asks for one."""
+    """The names in the file, the addresses in a place that asks for one, and the names that
+    are only in statements about a term that the file itself retires."""
     graph = Graph().parse(path, format="turtle")
     # A shapes file declares its own shapes and its own document.
     own = {s for kind in (SH.NodeShape, SH.PropertyShape, OWL.Ontology) for s in graph.subjects(RDF.type, kind)}
-    names, addresses = set(), set()
+    retired = declared(graph)[1]
+    names, addresses, kept = set(), set(), set()
     for subject, link, value in graph:
+        found = kept if str(subject) in retired else names
         for node in (subject, link, value):
             if isinstance(node, URIRef) and node not in own:
                 allowed = node is value and link in ADDRESS_LINKS and ADDRESS.fullmatch(node)
-                (addresses if allowed else names).add(str(node))
+                (addresses if allowed else found).add(str(node))
             elif isinstance(node, Literal) and node.datatype:
-                names.add(str(node.datatype))
-    return names, addresses
+                found.add(str(node.datatype))
+    return names | kept, addresses, kept - names
 
 
 def names_in_sparql(path):
-    """The names in the file, and the addresses in its prefix lines and strings."""
+    """The names in the file, and the addresses in its prefix lines and strings. A query retires nothing."""
     tokens = [m for m in TOKEN.finditer(path.read_text(encoding="utf-8")) if m.lastgroup != "comment" and not m["comment"]]
     prefixes, names, addresses = {}, set(), set()
     for previous, token in zip([None] + tokens, tokens):
@@ -133,10 +137,10 @@ def names_in_sparql(path):
         elif token["local"] is not None:
             prefix = token["prefix"] or ""
             names.add(prefixes[prefix] + token["local"] if prefix in prefixes else token["pname"])
-    return names, addresses
+    return names, addresses, set()
 
 
-def problem(name, vocabularies):
+def problem(name, vocabularies, may_be_retired):
     """Say what is wrong with one name; None if nothing is, '' if it is not judged."""
     if name.startswith("urn:"):
         return ""
@@ -144,7 +148,7 @@ def problem(name, vocabularies):
         if name.startswith(start) or name == start.rstrip("#/"):
             if name not in names:
                 return f"not declared in {where}"
-            return f"retired in {where}" if name in retired else None
+            return f"retired in {where}" if name in retired and not may_be_retired else None
     if SALMON_LIKE.match(name):
         return "not in the gcdfo or smn namespace"
     if "://" not in name:
@@ -160,12 +164,12 @@ def check(paths, vocabularies_for):
     faults, judged, skipped = {}, set(), set()
     for path in paths:
         vocabularies = vocabularies_for(path)
-        names, addresses = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
+        names, addresses, kept = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
         if not names:
             raise SystemExit(f"❌ {path}: no names found, so the check cannot judge it.")
         skipped |= addresses
         for name in names:
-            fault = problem(name, vocabularies)
+            fault = problem(name, vocabularies, name in kept)
             if fault == "":
                 skipped.add(name)
                 continue
@@ -222,7 +226,7 @@ def main(arguments):
     def vocabularies_for(path):
         if path in (ontology, KNOWN_BAD / "undeclared-in-ontology.ttl"):
             return in_ontology
-        return in_module if path in modules else elsewhere
+        return in_module if path in modules or path == KNOWN_BAD / "retired-in-module.ttl" else elsewhere
 
     allowed = exceptions()
 
