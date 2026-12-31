@@ -30,15 +30,18 @@ mkdir -p release/tmp "$(dirname "$INFERRED_FILE")"
 run_dir="$(mktemp -d release/tmp/logic.XXXXXX)"
 trap 'rm -rf "$run_dir"' EXIT
 
-# One ROBOT call, so that the counts are of the files that the reasoner reads. ROBOT would
-# get an import that the catalog does not name from the web, so all its connections go to a
-# proxy on a port where nothing listens.
-if ! java -DsocksProxyHost=127.0.0.1 -DsocksProxyPort=9 -jar "$ROBOT_JAR" query --catalog "$ROBOT_CATALOG" --input "$ONTOLOGY_FILE" \
+# ROBOT would get an import that the catalog does not name from the web, so all its connections
+# go to a proxy on a port where nothing listens. The empty values are for a computer that names
+# its own proxy in JAVA_TOOL_OPTIONS: Java would use that one first.
+no_web=(-DsocksProxyHost=127.0.0.1 -DsocksProxyPort=9 -Dhttp.proxyHost= -Dhttps.proxyHost= -DproxyHost= -Dhttp.nonProxyHosts=)
+
+# One ROBOT call, so that the counts are of the files that the reasoner reads.
+if ! java "${no_web[@]}" -jar "$ROBOT_JAR" query --catalog "$ROBOT_CATALOG" --input "$ONTOLOGY_FILE" \
   --use-graphs true --query scripts/sparql/classes-and-properties-per-file.rq "$run_dir/counts.tsv" \
   reason --reasoner ELK --output "$run_dir/inferred.ttl" 2>&1 | tee "$run_dir/robot.log"; then
   if ! grep -qE 'ReasonerHelper - .*(unsatisfiable|The ontology is inconsistent)' "$run_dir/robot.log"; then
     echo "❌ Logic: ROBOT stopped before ELK had an answer for $ONTOLOGY_FILE; the lines above say why."
-    echo "     'Connection refused' means that $ROBOT_CATALOG does not name that import. This check reads nothing from the web."
+    echo "     'Connection refused' means that $ROBOT_CATALOG does not name that import, or names a web address for it. This check reads nothing from the web."
     exit 1
   fi
   echo "❌ Logic: ELK found a contradiction in $ONTOLOGY_FILE read together with its imports; the ERROR lines above say where."

@@ -605,14 +605,23 @@ else
   fail "The logic check failed with another file in the place of smn, but for another reason (see $OUT_DIR/not-smn.log)"
 fi
 
+# $1 names the catalog. The Java options are like those of a computer behind a company proxy. Without
+# the options of check-logic.sh, Java would use this proxy, or read smn from the web.
+expect_no_web() {
+  local log="$OUT_DIR/$1.log" options="-DproxyHost=proxy.invalid -Dhttp.proxyHost=proxy.invalid -Dhttps.proxyHost=proxy.invalid"
+  if JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} $options -Dhttp.nonProxyHosts=* -DsocksNonProxyHosts=*" \
+    check_logic "$1" "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/$1-catalog.xml"; then
+    fail "The logic check PASSED although the ROBOT catalog $2 (see $log)"
+  elif grep -qF "imported ontology: <https://w3id.org/smn> Cause: Connection refused" "$log"; then
+    echo "✅ Logic check read nothing from the web when the ROBOT catalog $2"
+  else
+    fail "The logic check did not stop at the import when the ROBOT catalog $2 (see $log)"
+  fi
+}
 echo '<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog"/>' > "$OUT_DIR/unnamed-smn-catalog.xml"
-if check_logic unnamed-smn "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/unnamed-smn-catalog.xml"; then
-  fail "The logic check PASSED although the ROBOT catalog does not name smn (see $OUT_DIR/unnamed-smn.log)"
-elif grep -qF "imported ontology: <https://w3id.org/smn> Cause: Connection refused" "$OUT_DIR/unnamed-smn.log"; then
-  echo "✅ Logic check read nothing from the web when the ROBOT catalog does not name smn"
-else
-  fail "The logic check did not stop at the import that the ROBOT catalog does not name (see $OUT_DIR/unnamed-smn.log)"
-fi
+expect_no_web unnamed-smn "does not name smn"
+sed 's#/>$#><uri name="https://w3id.org/smn" uri="http://w3id.org/smn"/></catalog>#' "$OUT_DIR/unnamed-smn-catalog.xml" > "$OUT_DIR/web-smn-catalog.xml"
+expect_no_web web-smn "names a web address for smn"
 
 smn_catalog no-such-smn.ttl no-smn-catalog.xml
 if check_logic no-smn "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/no-smn-catalog.xml"; then
