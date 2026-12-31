@@ -2777,8 +2777,8 @@
         <dcterms:source rdf:resource="https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
         <rdfs:label xml:lang="en">Brood year</rdfs:label>
+        <rdfs:seeAlso rdf:resource="http://purl.dataone.org/odo/SALMON_00000520"/>
         <skos:broader rdf:resource="https://w3id.org/gcdfo/salmon#YearBasis"/>
-        <skos:closeMatch rdf:resource="http://purl.dataone.org/odo/SALMON_00000520"/>
         <skos:definition xml:lang="en">The parental year for a group of returning salmon, i.e. the calendar year when the majority of parents of these fish spawned.</skos:definition>
         <skos:inScheme rdf:resource="https://w3id.org/gcdfo/salmon#YearBasisScheme"/>
         <skos:prefLabel xml:lang="en">Brood year</skos:prefLabel>
@@ -5804,10 +5804,12 @@
     <owl:NamedIndividual rdf:about="https://w3id.org/gcdfo/salmon#StockStatusZoneScheme">
         <rdf:type rdf:resource="http://www.w3.org/2004/02/skos/core#ConceptScheme"/>
         <rdfs:isDefinedBy rdf:resource="https://w3id.org/gcdfo/salmon"/>
+        <rdfs:seeAlso rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"/>
+        <owl:deprecated rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:deprecated>
         <skos:altLabel xml:lang="en">Stock Status Zone Scheme</skos:altLabel>
         <skos:definition xml:lang="en">Legacy alias scheme for stock status zones. Use :WSPBiologicalStatusZoneScheme as the canonical scheme for Red/Amber/Green Wild Salmon Policy biological status zones.</skos:definition>
-        <skos:exactMatch rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZoneScheme"/>
         <skos:hasTopConcept rdf:resource="https://w3id.org/gcdfo/salmon#WSPBiologicalStatusZone"/>
+        <skos:note xml:lang="en">Deprecated. For the status zones of the Wild Salmon Policy (Red, Amber, Green), use gcdfo:WSPBiologicalStatusZoneScheme. In releases 0.0.2 and 0.0.999 this list was for the status zones of the Precautionary Approach, which is another policy, and no term replaces it for those zones. Find out which zones old data uses before you change it.</skos:note>
         <skos:prefLabel xml:lang="en">Stock Status Zone Scheme (legacy alias)</skos:prefLabel>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#FisheriesManagementTheme"/>
         <theme rdf:resource="https://w3id.org/gcdfo/salmon#StockAssessmentTheme"/>

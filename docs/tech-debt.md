@@ -23,9 +23,9 @@ Keep it short, specific, and tied to real boundary/publishing risks.
 
 **What**: the question "Find all stock status zones" named `gcdfo:StockStatusZone`. In `draft/dfo-salmon-draft.ttl` that term is the status of a fish stock under the Precautionary Approach: Healthy, Cautious, Critical or uncertain. The ontology does not declare those zones, so the question found nothing. It now finds the Red, Amber and Green zones of the Wild Salmon Policy, the only status zones that the ontology declares.
 
-**The same change in a released term**: in release 0.0.2, `gcdfo:StockStatusZoneScheme` was the "Controlled vocabulary for stock status zones under the Precautionary Approach". Since 2026-02-18 (commit `7ead35e`) it is a legacy alias of `gcdfo:WSPBiologicalStatusZoneScheme`, with `skos:exactMatch` between them.
+**The same change in a released term**: in releases 0.0.2 and 0.0.999, `gcdfo:StockStatusZoneScheme` was the "Controlled vocabulary for stock status zones under the Precautionary Approach". On 2026-02-18 (commit `7ead35e`) it became a legacy alias of `gcdfo:WSPBiologicalStatusZoneScheme`, and releases 0.0.8 and 0.0.9 have `skos:exactMatch` between them. Since 2026-12-25 the list is retired. It points to the Wild Salmon Policy list with `rdfs:seeAlso`, its note names the two policies, and the `skos:exactMatch` is gone. Its label, definition and top concept did not change, so they still describe the alias. The five Precautionary Approach zones in `draft/dfo-salmon-draft.ttl` still name the retired list, so they need another one before they can be published.
 
-**Impact**: the two sets of zones come from different policies. A reader of the question, or of data that used the 0.0.2 meaning of the scheme, can take one for the other.
+**Impact**: the two sets of zones come from different policies. A reader of the question, or of data that used the first meaning of the scheme, can take one for the other. For the scheme, the note now gives a warning.
 
 **Intended fix path**: a decision by Brett Johnson: does the ontology need the Precautionary Approach zones as well? If it does, they need their own scheme and their own question.
 
