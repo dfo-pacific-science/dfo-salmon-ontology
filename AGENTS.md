@@ -130,6 +130,8 @@ Current posture:
 
 - Agents always ask before they open a pull request here.
 - Agents never merge a pull request here without the maintainer's review.
+- Brett Johnson reviews each pull request in which an agent changes a term, a mapping or a check.
+- An agent never approves a term, a mapping or a check that it wrote. The text of the pull request names each changed check and each new exception.
 
 ### Agent Context (agent-maintained)
 

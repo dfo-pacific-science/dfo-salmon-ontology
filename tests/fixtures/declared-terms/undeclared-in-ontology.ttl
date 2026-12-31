@@ -1,0 +1,79 @@
+# Deliberately WRONG links, in the places where the ontology itself can have them.
+# scripts/check_declared_terms.py reads this file first, by the rules for
+# ontology/dfo-salmon.ttl, and must refuse exactly the names below. Do not fix it.
+#
+# Invented parents, one from smn and one from a standard vocabulary:
+# expect: https://w3id.org/smn/RunTimingEarly | not declared in the pinned smn
+# expect: http://www.w3.org/ns/sosa/NoSuchThing | not a term of http://www.w3.org/ns/sosa/
+# An invented broader concept and an invented match:
+# expect: https://w3id.org/gcdfo/salmon#NoSuchBroader | not declared in gcdfo
+# expect: https://w3id.org/smn/NoSuchConcept | not declared in the pinned smn
+# An address that looks like a version and is not one:
+# expect: https://w3id.org/gcdfo/salmon/latest | not in the gcdfo or smn namespace
+# The address of a version, a namespace, and an invented term that ends in "/", each
+# where a term belongs:
+# expect: https://w3id.org/gcdfo/salmon/9.9.9 | not in the gcdfo or smn namespace
+# expect: https://w3id.org/gcdfo/salmon# | not declared in gcdfo
+# expect: https://w3id.org/smn/NoSuchTerm/ | not declared in the pinned smn
+# A term that a module retires (retired-in-module.ttl, beside this file):
+# expect: https://w3id.org/gcdfo/salmon#AmberZone | retired in gcdfo
+# A wrong address in a property that asks for one, and one written as a string:
+# expect: http://w3id.org/smn/ | not the address of the gcdfo or smn ontology
+# expect: http://w3id.org/gcdfo/salmon# | not the address of a namespace
+# The address of an ontology, with no "#" or "/" at the end, where a namespace or a version belongs:
+# expect: https://w3id.org/gcdfo/salmon | not the address of a namespace
+# expect: https://w3id.org/smn | not the address of a namespace
+# expect: https://w3id.org/gcdfo/salmon | not the address of a version
+# expect: https://w3id.org/smn | not the address of a version
+# A namespace where a version or an ontology belongs, and a version where a namespace belongs:
+# expect: https://w3id.org/gcdfo/salmon# | not the address of a version
+# expect: https://w3id.org/gcdfo/salmon# | not the address of the gcdfo or smn ontology
+# expect: https://w3id.org/gcdfo/salmon/0.0.9 | not the address of a namespace
+# An invented datatype, on an address that is right:
+# expect: http://www.w3.org/2001/XMLSchema#noSuchType | not a term of http://www.w3.org/2001/XMLSchema#
+
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://example.org/undeclared#> .
+
+ex:Class a owl:Class ;
+    rdfs:subClassOf smn:RunTimingEarly , sosa:NoSuchThing .
+ex:Concept a skos:Concept ;
+    skos:broader gcdfo:NoSuchBroader ;
+    skos:closeMatch smn:NoSuchConcept ;
+    skos:related <https://w3id.org/gcdfo/salmon/9.9.9> , <https://w3id.org/gcdfo/salmon#> , <https://w3id.org/smn/NoSuchTerm/> ;
+    skos:narrower gcdfo:AmberZone ;
+    dcterms:isPartOf <https://w3id.org/gcdfo/salmon/latest> .
+<https://example.org/undeclared/wrong-import> owl:imports <http://w3id.org/smn/> ;
+    vann:preferredNamespaceUri "http://w3id.org/gcdfo/salmon#" .
+<https://w3id.org/gcdfo/salmon> a owl:Ontology ;
+    owl:imports <https://w3id.org/gcdfo/salmon#> ;
+    owl:priorVersion <https://w3id.org/gcdfo/salmon#> , <https://w3id.org/smn> ;
+    owl:versionIRI <https://w3id.org/gcdfo/salmon> ;
+    vann:preferredNamespaceUri <https://w3id.org/gcdfo/salmon> , "https://w3id.org/smn" ,
+        "https://w3id.org/gcdfo/salmon/0.0.9" , "https://w3id.org/gcdfo/salmon#"^^xsd:noSuchType .
+
+# Controls: the address of an ontology, a version or a namespace in a property that asks for
+# one, declared terms, a list that only a module declares, a retired term, an outside address
+# that ends in "/", a URN, and a prefix line inside a text must pass.
+<https://example.org/undeclared> a owl:Ontology ;
+    rdfs:comment """Not the end: \""" @prefix gcdfo: <https://example.org/> .""" ,
+        '''Not the end: \''' @prefix smn: <https://example.org/> .''' ;
+    owl:imports <https://w3id.org/smn> , <https://w3id.org/smn/> , <https://w3id.org/gcdfo/salmon> , <https://w3id.org/gcdfo/salmon/0.0.9> ;
+    owl:priorVersion <https://w3id.org/gcdfo/salmon/0.0.9> ;
+    owl:versionIRI <https://w3id.org/gcdfo/salmon/0.0.10> ;
+    vann:preferredNamespaceUri "https://w3id.org/gcdfo/salmon#" , "https://w3id.org/smn/" .
+ex:GoodClass a owl:Class ;
+    rdfs:subClassOf smn:SurveyEvent , gcdfo:ConservationUnit , sosa:Procedure .
+ex:GoodConcept a skos:Concept ;
+    rdfs:seeAlso gcdfo:PacificFisheryManagementSubareaScheme ;
+    skos:broader gcdfo:AgeNotation ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:isPartOf <urn:ISBN:0662405382> .

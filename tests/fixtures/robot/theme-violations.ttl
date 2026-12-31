@@ -1,0 +1,20 @@
+# Deliberately WRONG in each way that scripts/sparql/theme-coverage.rq looks for.
+# `make validation-selftest` proves that the query names exactly gcdfo:NoTheme,
+# gcdfo:FourThemes and gcdfo:OtherTheme. Do not fix this file.
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix ex: <https://example.org/theme-violations#> .
+
+<https://example.org/theme-violations> a owl:Ontology .
+
+gcdfo:theme a owl:AnnotationProperty ; gcdfo:theme gcdfo:Theme1 .
+gcdfo:Theme1 a skos:Concept ; skos:inScheme gcdfo:ThemeScheme .
+gcdfo:Theme2 a skos:Concept ; skos:inScheme gcdfo:ThemeScheme .
+gcdfo:Theme3 a skos:Concept ; skos:inScheme gcdfo:ThemeScheme .
+gcdfo:Theme4 a skos:Concept ; skos:inScheme gcdfo:ThemeScheme .
+
+gcdfo:NoTheme a owl:Class .
+gcdfo:FourThemes a owl:Class ; gcdfo:theme gcdfo:Theme1 , gcdfo:Theme2 , gcdfo:Theme3 , gcdfo:Theme4 .
+gcdfo:OtherTheme a skos:Concept ; gcdfo:theme ex:NotATheme .
+gcdfo:ThreeThemes a skos:Concept ; gcdfo:theme gcdfo:Theme1 , gcdfo:Theme2 , gcdfo:Theme3 .

@@ -1,0 +1,13 @@
+# Deliberately WRONG text: the address of an ontology, with no "#" at the end, where its
+# terms are meant. scripts/check_declared_terms.py reads this file first and must refuse
+# exactly the address below. Do not fix it. undeclared.rq has the same two lines the other
+# way round, because one file cannot show both for one address.
+#
+# expect: https://w3id.org/gcdfo/salmon | not the address of a namespace
+
+SELECT ?term WHERE {
+  ?term ?link ?value .
+  FILTER(STRSTARTS(STR(?term), "https://w3id.org/gcdfo/salmon"))
+  # The address of an ontology that is not a text must pass.
+  FILTER(?term != <https://w3id.org/smn>)
+}

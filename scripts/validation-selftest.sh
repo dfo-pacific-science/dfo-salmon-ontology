@@ -27,9 +27,12 @@
 #      is correct data for one of the two target classes. Retires with the
 #      shapes file.
 #   2. Queries. scripts/run-competency-questions.sh must fail over
-#      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error) and
-#      over tests/fixtures/sparql-no-rows/ (a query that finds nothing). Every
-#      query in scripts/run-sparql-lint.sh must report its own violation in
+#      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error),
+#      over tests/fixtures/sparql-no-rows/ (a query that finds nothing) and over
+#      tests/fixtures/sparql-wrong-answer/ (a row of the stored answer that the
+#      query does not find, beside a unit with two labels, which is correct; an
+#      address in another column; and an answer that is a number). Every query in
+#      scripts/run-sparql-lint.sh must report its own violation in
 #      tests/fixtures/robot/lint-violations.ttl. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
 #      ERROR` over tests/fixtures/robot/duplicate-label.ttl must exit 1 with
@@ -50,8 +53,11 @@
 #   6. Published modules. scripts/verify_published_modules.py over
 #      tests/fixtures/modules/ must fail, and must name the concept that no
 #      published file holds, and the module that has no file. It must not name
-#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. Retires with that
-#      check.
+#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse a
+#      page that this script makes, with an entry for each term of docs/gcdfo.ttl
+#      except gcdfo:theme, and the page in tests/fixtures/module-page/, which has no
+#      entry for its list. A comment or a data-id is not an entry, and an id in
+#      single quotes is one. Retires with that check.
 #   7. Version header. scripts/verify_version_header.py must reject each of
 #      four folders in tests/fixtures/version/ for its own reason: a file that
 #      changed after the release that it claims to be, a release that has no
@@ -63,6 +69,23 @@
 #      the file alone, and fail its second, on the file merged with smn, with
 #      exactly the two clashes of the fixture. It must also refuse a merged file
 #      that does not hold smn. Retires with that check.
+#   9. Rows of single queries. Check 2 only asks that each lint query reports
+#      something. scripts/sparql/missing-label-or-definition.rq must report the
+#      nine wrong gcdfo:Lint* terms of lint-violations.ttl (a missing, empty or
+#      untagged text, an address, the properties of another kind, two definitions
+#      in one property or in both), and not the complete one, which has a label in
+#      two languages and the same definition in both properties.
+#      scripts/sparql/theme-coverage.rq must report exactly three of the nine terms
+#      of tests/fixtures/robot/theme-violations.ttl.
+#      Retires with the queries.
+#  10. Modules. scripts/check-modules.sh over tests/fixtures/check-modules/ must
+#      find exactly the three faults of its module: a class that core and smn do
+#      not declare, a pair with two match strengths, and a concept with no
+#      definition. Retires with that check.
+#  11. Declared terms. scripts/check_declared_terms.py over tests/fixtures/
+#      declared-terms/wrong-prefix.ttl must fail with exactly its one fault and the
+#      name of the file. It and scripts/run-sparql-lint.sh over nothing-to-judge.ttl
+#      must fail and say that they judged no term. Retires with those checks.
 
 set -euo pipefail
 
@@ -167,6 +190,20 @@ else
   fail "Competency runner failed, but not because the query found nothing (see $OUT_DIR/competency-no-rows.log)"
 fi
 
+wrong_log="$OUT_DIR/competency-wrong-answer.log"
+if OUT_DIR="$OUT_DIR/competency-wrong-answer" ./scripts/run-competency-questions.sh "$FIXTURES/sparql-wrong-answer" > "$wrong_log" 2>&1; then
+  fail "Competency runner PASSED a query that does not give its stored answer (see $wrong_log)"
+elif [ "$(grep -oE '^❌ [a-z-]+: executed, [0-9]+ row\(s\), but (a row has no address|not the stored answer)|^     [<>].*' "$wrong_log")" = '❌ number: executed, 1 row(s), but a row has no address
+❌ shifted-column: executed, 1 row(s), but not the stored answer
+     < <https://example.org/one>
+     > -	<https://example.org/one>
+❌ wrong-answer: executed, 3 row(s), but not the stored answer
+     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>	-' ]; then
+  echo "✅ Competency runner refused a missing row, an address in another column and an answer that is a number, and named only these"
+else
+  fail "Competency runner failed, but not on the three faults of the stored answers alone (see $wrong_log)"
+fi
+
 lint_log="$OUT_DIR/lint-violations.log"
 lint_count="$(grep -c '^  "scripts/sparql/.*\.rq|' scripts/run-sparql-lint.sh)"
 if OUT_DIR="$OUT_DIR/lint" ./scripts/run-sparql-lint.sh "$FIXTURES/robot/lint-violations.ttl" > "$lint_log" 2>&1; then
@@ -245,14 +282,40 @@ fi
 # ------------------------------------------------ 6. Published modules
 echo ""
 echo "── Published-modules check vs $FIXTURES/modules/"
+# Both runs read a page made here, with an entry for each term of docs/gcdfo.ttl.
+# docs/index.html can be behind docs/gcdfo.ttl after a merge, and "make ci" runs
+# this script before it makes the page again.
+full_page="$OUT_DIR/page-with-all-terms.html"
+"$PYTHON" - > "$full_page" <<'PY'
+from rdflib import RDF, Graph
+base = "https://w3id.org/gcdfo/salmon#"
+for term in sorted({str(s) for s in Graph().parse("docs/gcdfo.ttl", format="turtle").subjects(RDF.type, None)}):
+    if term.startswith(base):
+        print(f'<div id="{term[len(base):]}"></div>')
+PY
 published_log="$OUT_DIR/published-modules.log"
-if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/modules" > "$published_log" 2>&1; then
+if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/modules" "$full_page" > "$published_log" 2>&1; then
   fail "The published-modules check PASSED its broken fixture (see $published_log)."
 elif [ "$(grep '^ - ' "$published_log")" = " - unpublished-term.ttl: no published file docs/modules/unpublished-term.ttl
  - unpublished-term.ttl: in no published file: gcdfo:FixtureUnpublishedConcept" ]; then
   echo "✅ Published-modules check rejected the fixture, and named only the missing file and gcdfo:FixtureUnpublishedConcept"
 else
   fail "The published-modules check failed, but not on the two faults of the fixture alone (see $published_log)"
+fi
+
+page="$OUT_DIR/page-without-theme.html"
+page_log="$OUT_DIR/page-without-theme.log"
+{
+  sed -e 's/ id="theme"/ data-id="theme"/' -e "s/ id=\"ConservationUnit\"/ id='ConservationUnit'/" "$full_page"
+  echo '<!-- <div id="theme"></div> -->'
+} > "$page"
+if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/module-page" "$page" "$FIXTURES/module-page" > "$page_log" 2>&1; then
+  fail "The published-modules check PASSED two web pages that each miss an entry (see $page_log)."
+elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme
+ - fixture-list.ttl: not on its page $FIXTURES/module-page/fixture-list.html: gcdfo:FixtureList" ]; then
+  echo "✅ Published-modules check refused two web pages, for the missing entry of gcdfo:theme and of a list in a module only"
+else
+  fail "The published-modules check failed, but not on the missing entries for gcdfo:theme and gcdfo:FixtureList alone (see $page_log)"
 fi
 
 # --------------------------------------------------- 7. Version header
@@ -302,6 +365,94 @@ elif grep -qF "smn is not in the merged file" "$OUT_DIR/no-smn.log"; then
 else
   fail "The quality check failed on a merged file without smn, but for another reason (see $OUT_DIR/no-smn.log)"
 fi
+
+# --------------------------------------------- 9. Rows of single queries
+echo ""
+echo "── Rows of single queries vs $FIXTURES/robot/lint-violations.ttl"
+# Compare the rows of the file $1 that name a gcdfo:Lint* term with $2.
+expect_lint_terms() {
+  if [ "$(grep -o 'Lint[A-Za-z]*>.*' "$1")" = "$2" ]; then
+    echo "✅ $(basename "$1" .tsv): reported exactly the terms that it must"
+  else
+    fail "$(basename "$1" .tsv) did not report exactly the gcdfo:Lint* terms that it must (see $1)"
+  fi
+}
+expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintAddress>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintClassLikeConcept>	<http://purl.obolibrary.org/obo/IAO_0000115>	"no text with a language tag"
+LintClassLikeConcept>	<http://www.w3.org/2000/01/rdf-schema#label>	"no text with a language tag"
+LintConceptLikeClass>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintConceptLikeClass>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintEmpty>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintNoDefinition>	<http://purl.obolibrary.org/obo/IAO_0000115>	"no text with a language tag"
+LintNoLabel>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintNoLanguage>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintTwoDefinitions>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"
+LintTwoTexts>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"'
+
+themes="$OUT_DIR/theme-violations.tsv"
+rm -f "$themes"
+java -jar "$ROBOT_JAR" query --input "$FIXTURES/robot/theme-violations.ttl" \
+  --query scripts/sparql/theme-coverage.rq "$themes" > "$OUT_DIR/theme-violations.log" 2>&1 \
+  || fail "ROBOT could not run theme-coverage.rq (see $OUT_DIR/theme-violations.log)"
+if [ "$(sed -n 's/.*salmon#//p' "$themes")" = 'NoTheme>	"missing theme"	0
+FourThemes>	"more than 3 themes"	4
+OtherTheme>	"theme not in ThemeScheme"	1' ]; then
+  echo "✅ theme-coverage: reported exactly the terms that it must"
+else
+  fail "theme-coverage did not report exactly the three terms with a theme problem (see $themes)"
+fi
+
+# ------------------------------------------------------------- 10. Modules
+echo ""
+echo "── Module checks vs $FIXTURES/check-modules/"
+modules_log="$OUT_DIR/check-modules.log"
+if MODULE_DIR="$FIXTURES/check-modules" OUT_DIR="$OUT_DIR/check-modules" ROBOT_JAR="$ROBOT_JAR" ROBOT_CATALOG="$ROBOT_CATALOG" \
+  ./scripts/check-modules.sh > "$modules_log" 2>&1; then
+  fail "The module checks PASSED their broken module (see $modules_log)"
+elif [ "$(grep '^❌\|^     <' "$modules_log" | sed 's/ (see .*//')" = '❌ Minted schema terms: the merge declares gcdfo:/smn: classes or properties core does not
+     <https://w3id.org/smn/NoSuchStratum>
+❌ Mapping-strength conflicts in the merged closure
+     <https://w3id.org/gcdfo/salmon#AmberZone>	<http://www.w3.org/2004/02/skos/core#closeMatch>	<http://www.w3.org/2004/02/skos/core#exactMatch>	<https://example.org/three-faults#Amber>
+❌ Labels and definitions: the merged closure has gcdfo: terms with a wrong label or definition
+     <https://w3id.org/gcdfo/salmon#NoDefinition>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+❌ Module checks found 3 problem(s).' ]; then
+  echo "✅ Module checks rejected the broken module, for its undeclared class, its two match strengths and its missing definition only"
+else
+  fail "The module checks failed the broken module, but not for its three faults alone (see $modules_log)"
+fi
+
+# ------------------------------------------------------ 11. Declared terms
+echo ""
+echo "── Declared terms vs $FIXTURES/declared-terms/wrong-prefix.ttl"
+# The script compares its known-bad files itself. This run proves that a fault also makes it fail.
+wrong_prefix="$FIXTURES/declared-terms/wrong-prefix.ttl"
+wrong_prefix_log="$OUT_DIR/wrong-prefix.log"
+if ROBOT_CATALOG="$ROBOT_CATALOG" "$PYTHON" scripts/check_declared_terms.py "$wrong_prefix" > "$wrong_prefix_log" 2>&1; then
+  fail "The declared-terms check PASSED a file with a wrong prefix (see $wrong_prefix_log)"
+elif [ "$(head -n 1 "$wrong_prefix_log")" = "❌ https://w3id.org/gdcfo/salmon#: the prefix gcdfo stands for https://w3id.org/gcdfo/salmon# (in $wrong_prefix)" ] &&
+  grep -qF "1 new fault(s)" "$wrong_prefix_log"; then
+  echo "✅ The declared-terms check failed on its one fault and named the file"
+else
+  fail "The declared-terms check failed, but not for the wrong prefix alone (see $wrong_prefix_log)"
+fi
+
+echo ""
+echo "── Checks that need a term vs $FIXTURES/declared-terms/nothing-to-judge.ttl"
+# Run the command $3... on the file. It must fail and say $2.
+expect_nothing_judged() {
+  local log="$OUT_DIR/nothing-to-judge-$1.log" says="$2"
+  if "${@:3}" "$FIXTURES/declared-terms/nothing-to-judge.ttl" > "$log" 2>&1; then
+    fail "$1 PASSED a file in which it judged no term (see $log)"
+  elif grep -qF -- "$says" "$log"; then
+    echo "✅ $1 refused a file in which it judged no term"
+  else
+    fail "$1 failed, but did not say '$says' (see $log)"
+  fi
+}
+expect_nothing_judged declared-terms "judged 0 terms" \
+  env ROBOT_CATALOG="$ROBOT_CATALOG" "$PYTHON" scripts/check_declared_terms.py
+expect_nothing_judged sparql-lint "has no gcdfo: term" \
+  env OUT_DIR="$OUT_DIR/lint-nothing" ROBOT_CATALOG="$ROBOT_CATALOG" ./scripts/run-sparql-lint.sh
 
 echo ""
 if [ "$failures" -gt 0 ]; then

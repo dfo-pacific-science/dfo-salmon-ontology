@@ -1,0 +1,5 @@
+# Finds the address in its second column, and its stored answer has it in the first.
+# scripts/run-competency-questions.sh must refuse it. `make validation-selftest`
+# proves it. Do not fix it.
+
+SELECT ?first ?second WHERE { BIND(<https://example.org/one> AS ?second) }

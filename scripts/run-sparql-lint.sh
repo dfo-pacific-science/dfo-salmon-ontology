@@ -42,6 +42,7 @@ checks=(
   "scripts/sparql/no-legacy-variablehas.rq|$OUT_DIR/no-legacy-variablehas.tsv|No legacy variableHas* properties in canonical ontology"
   "scripts/sparql/skos-match-on-owl-properties.rq|$OUT_DIR/skos-match-on-owl-properties.tsv|No skos:*Match on OWL properties"
   "scripts/sparql/skos-match-on-owl-classes.rq|$OUT_DIR/skos-match-on-owl-classes.tsv|No skos:*Match on OWL classes"
+  "scripts/sparql/missing-label-or-definition.rq|$OUT_DIR/missing-label-or-definition.tsv|Every gcdfo: term has a label and a definition"
   "scripts/sparql/spawner-abundance-hierarchy.rq|$OUT_DIR/spawner-abundance-hierarchy.tsv|Relative spawner metrics are not counts"
 )
 
@@ -70,9 +71,20 @@ for check in "${checks[@]}"; do
   fi
 done
 
+terms_file="$OUT_DIR/gcdfo-term-count.tsv"
+java -jar "$ROBOT_JAR" query \
+  "${ROBOT_CATALOG_ARGS[@]}" \
+  --input "$ONTOLOGY_FILE" \
+  --query scripts/sparql/gcdfo-term-count.rq "$terms_file"
+terms="$(tail -n 1 "$terms_file")"
+if [ "$terms" -eq 0 ]; then
+  echo "❌ $ONTOLOGY_FILE has no gcdfo: term, so these checks prove nothing about it"
+  failures=$((failures + 1))
+fi
+
 if [ "$failures" -gt 0 ]; then
   echo "❌ SPARQL lint checks found $failures issue set(s)."
   exit 1
 fi
 
-echo "✅ All SPARQL lint checks passed."
+echo "✅ All SPARQL lint checks passed, over $terms gcdfo: terms."

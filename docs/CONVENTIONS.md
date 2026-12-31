@@ -16,6 +16,8 @@ The conventions here are **practical starting points**, not immutable rules. As 
 - ADRs are for: why decisions were made, alternatives considered, high‑level strategy, technology/structural choices.
 - Standards compliance: We strictly adhere to OWL 2 DL, and support SKOS 1.2 and RDF 1.2.
 
+Many names in the examples are invented. Take an address from `ontology/dfo-salmon.ttl` or from smn, never from this guide.
+
 ---
 
 ## 🚀 Quick Start Cheatsheet
@@ -37,16 +39,16 @@ This checklist is canonical for “what must be on a term”; other summary sect
 
 - **Preferred label**: `skos:prefLabel "Human Name"@en`
 - **Scheme membership**: `skos:inScheme :SchemeName`
-- **Definition (recommended)**: `skos:definition "1–2 sentence definition."@en`
+- **Definition**: `skos:definition "1–2 sentence definition."@en`
 - **Defined by**: `rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon>`
 - **Code (optional)**: `skos:notation "CODE"^^ex:YourCodeSystemDatatype`
 - **Definition provenance (optional)**: `iao:0000119 "Citation text here."@en` and/or `dcterms:source <https://doi.org/...>`
 
 ### Naming Conventions
 
-- **Classes**: PascalCase (e.g., `EscapementMeasurement`)
-- **Properties**: lowerCamelCase (e.g., `aboutStock`, `usesMethod`)
-- **SKOS Concepts**: PascalCase (e.g., `SonarCounting`)
+- **Classes**: PascalCase (e.g., `ConservationUnit`)
+- **Properties**: lowerCamelCase (e.g., `hasConservationUnit`)
+- **SKOS Concepts**: PascalCase (e.g., `VisualSnorkelCount`)
 
 ### Core Patterns
 
@@ -323,7 +325,7 @@ Do not use `rdfs:seeAlso` for semantic alignment: it makes no claim about meanin
 - **Type declaration:** `a skos:Concept`
 - **Label:** `skos:prefLabel "Human Name"@en` - A human-readable name (required, ≤1 per language)
 - **Scheme membership:** `skos:inScheme :SchemeName` - The concept scheme this concept belongs to (required)
-- **Definition:** `skos:definition "1–2 sentence definition."@en` - A clear explanation (recommended, 1×)
+- **Definition:** `skos:definition "1–2 sentence definition."@en` - A clear explanation (required, 1×)
 - **Source attribution:** `rdfs:isDefinedBy <owning ontology IRI>` - Required. Use the ontology that owns the concept IRI (`gcdfo:` → `https://w3id.org/gcdfo/salmon`, shared `smn:` → `https://w3id.org/smn`).
 
 **Optional elements:**
@@ -538,7 +540,7 @@ ex:DFOEscMethodCode a rdfs:Datatype .
 :SonarCounting a skos:Concept ;
   skos:inScheme :EscMethodScheme ;             # required
   skos:prefLabel "Sonar counting"@en ;         # required, ≤1 per lang
-  skos:definition "Counting fish via active acoustics …"@en ;  # recommended
+  skos:definition "Counting fish via active acoustics …"@en ;  # required
   skos:notation "ESC-001"^^ex:DFOEscMethodCode ;  # optional, typed code
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;  # required
   dcterms:source <https://doi.org/10.xxxx/zzz> ;   # optional (IRI)
@@ -1194,9 +1196,9 @@ The full shapes are in `ontology/shapes/dfo-salmon-shapes.ttl`. The `gcdfo:` pro
 
 ### 2.6 Naming Conventions
 
-**Classes:** Use PascalCase (e.g., `EscapementMeasurement`, `GeneticSample`)
-**Properties:** Use lowerCamelCase (e.g., `aboutStock`, `usesMethod`, `hasConservationUnit`)
-**SKOS Concepts:** Use PascalCase (e.g., `SonarCounting`, `MicrosatelliteAssay`)
+**Classes:** Use PascalCase (e.g., `ConservationUnit`, `StockManagementUnit`)
+**Properties:** Use lowerCamelCase (e.g., `hasConservationUnit`, `conservationUnitOf`)
+**SKOS Concepts:** Use PascalCase (e.g., `VisualSnorkelCount`, `AreaUnderTheCurve`)
 **Instances:** Use PascalCase with descriptive names (e.g., `SkeenaSockeye`, `FraserCoho`)
 
 **Why consistent naming matters:** It makes the ontology easier to read, understand, and maintain. It also helps prevent confusion when multiple people are contributing.
@@ -1329,11 +1331,11 @@ dfo:GeneticSample rdfs:subClassOf dwc:MaterialEntity ;
 
 - [ ] Can you answer relevant competency questions with this term?
 - [ ] Does the term follow established design patterns?
-- [ ] Are all required annotations present (label, definition, source)?
+- [ ] Are all required annotations present (label, definition, `rdfs:isDefinedBy`, and `skos:inScheme` for a concept)? The source of the definition (`iao:0000119` or `dcterms:source`) is optional here, but a request for a new term must give one ([CONTRIBUTING.md](../CONTRIBUTING.md))
 - [ ] Does the term integrate properly with existing hierarchy?
 - [ ] Have you tested the term with sample data?
 - [ ] Is the term name consistent with naming conventions?
-- [ ] Are all relationships properly typed (domain/range)?
+- [ ] Is each domain or range always true? If not, leave it out and use a SHACL shape
 - [ ] Does the term avoid duplicating existing functionality?
 
 ### 5.2 Validation Steps
@@ -1881,6 +1883,10 @@ dfo:EscapementMeasurement a owl:Class ;
 
 #### 6.7.3 Retiring a published term
 
+An address keeps its meaning. A new meaning gets a new address, and the old term stays, marked as replaced. If a definition described the intended meaning wrongly, correct it at the same address and say in the changelog what was wrong.
+
+`make released-terms` prints the terms whose definition differs from the last release. It does not fail on them, because only a person can say if a new text is a correction or a new meaning.
+
 An address that a release published must keep giving an answer, so do not delete the term. Rules 1 to 3 are the pattern that Brett Johnson ruled for smn on 2026-12-24 (smn `CONVENTIONS.md`, section 9). Rule 4 departs from it for OWL classes only, because the ROBOT report here refuses what that pattern keeps.
 
 1. Keep the term in its file with the same IRI, kind, label, definition and parents, and mark it `owl:deprecated "true"^^xsd:boolean`.
@@ -2040,7 +2046,7 @@ BFO → IAO → PROV-O → SOSA/SSN → I-ADOPT → Darwin Core → `gcdfo:` (sa
    - Include tests and examples
 
 3. **Community Review**
-   - At least two reviewers must approve
+   - Brett Johnson or the maintainer named in `GOVERNANCE.md` approves
    - Address all feedback and concerns
    - Ensure quality and consistency
 

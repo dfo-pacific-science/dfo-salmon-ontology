@@ -7,18 +7,37 @@
 # Written in full, and inside a string:
 # expect: https://w3id.org/smn/NoSuchClass | not declared in the pinned smn
 # expect: https://w3id.org/gcdfo/salmon#NoSuchTheme | not declared in gcdfo
+# A term that ends in "/":
+# expect: https://w3id.org/smn/NoSuchTerm/ | not declared in the pinned smn
+# A namespace in a filter that starts with http:
+# expect: http://w3id.org/gcdfo/salmon# | not in the gcdfo or smn namespace
+# The address of an ontology in a filter, with no "/" at the end:
+# expect: https://w3id.org/smn | not the address of a namespace
+# A prefix with no "/" at the end, and a name after it:
+# expect: https://w3id.org/smn | the prefix smn stands for https://w3id.org/smn/
+# expect: https://w3id.org/smnPopulation | not in the gcdfo or smn namespace
+# After a prefix that stands alone, an address in full is a name and not a prefix line:
+# expect: https://w3id.org/gcdfo/salmon#noSuchProperty | not declared in gcdfo
+# expect: https://w3id.org/gcdfo/salmon#NoSuchUnit | not declared in gcdfo
 # With a prefix that the file does not declare:
 # expect: other:Thing | its prefix is not declared in the file
 #
 # Not used, only mentioned: gcdfo:OnlyInAComment
 
 PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> PREFIX # two on one line
+  smn: # and a comment in each gap
+  <https://w3id.org/smn>
 
 SELECT ?unit WHERE {
   ?unit a gcdfo:ManagementUnit ; # gcdfo:AlsoInAComment
         (gcdfo:hasConservationUnit|gcdfo:hasMember)+ ?part .
-  ?part a <https://w3id.org/smn/NoSuchClass> , other:Thing .
+  ?part a <https://w3id.org/smn/NoSuchClass> , <https://w3id.org/smn/NoSuchTerm/> , other:Thing , smn:Population .
   FILTER(STR(?part) != "https://w3id.org/gcdfo/salmon#NoSuchTheme")
+  FILTER(STRSTARTS(STR(?part), "http://w3id.org/gcdfo/salmon#"))
+  FILTER(STRSTARTS(STR(?part), STR(gcdfo:))) ?part <https://w3id.org/gcdfo/salmon#noSuchProperty> gcdfo:NoSuchUnit .
+  FILTER(STRSTARTS(STR(?part), "https://w3id.org/smn"))
+  # A namespace in a filter, and the address of an ontology that is not a text, must pass.
   FILTER(STRSTARTS(STR(?part), "https://w3id.org/gcdfo/salmon#"))
+  FILTER(?part != <https://w3id.org/gcdfo/salmon>)
 }

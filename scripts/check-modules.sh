@@ -18,7 +18,7 @@
 #   * a VOCABULARY MODULE enumerates the members of one SKOS concept scheme, so
 #     declaring individuals is its entire job.
 #
-# Seven checks per module, each of which states what would retire it:
+# Eight checks per module, each of which states what would retire it:
 #
 #   A1. Minted schema terms — the merge must not declare any gcdfo:/smn: class
 #       or property that the core closure does not already declare. This is the
@@ -57,6 +57,9 @@
 #       longer sees one. It reads the module file and not the merge, because
 #       core itself names them. It has to report a known-bad module correctly
 #       first. Retires if retired terms leave core again.
+#   G.  Labels and definitions in the merged closure, using the same query `make
+#       alpha-lint` runs over core, for the same reason as D. Retires if a term may
+#       have no label or no definition.
 
 set -euo pipefail
 
@@ -64,7 +67,7 @@ ROBOT_JAR="${ROBOT_JAR:-tools/robot.jar}"
 ROBOT_CATALOG="${ROBOT_CATALOG:-release/tmp/robot-catalog.xml}"
 CORE_ONTOLOGY="${CORE_ONTOLOGY:-ontology/dfo-salmon.ttl}"
 MODULE_DIR="${MODULE_DIR:-ontology/modules}"
-OUT_DIR="release/tmp/modules"
+OUT_DIR="${OUT_DIR:-release/tmp/modules}"
 
 if ! command -v java >/dev/null 2>&1 || ! java -version >/dev/null 2>&1; then
   echo "❌ Java is required to run ROBOT module checks." >&2
@@ -287,6 +290,28 @@ for module in "${modules[@]}"; do
     failures=$((failures + 1))
   else
     echo "✅ Retired terms: none in use"
+  fi
+
+  # G. Labels and definitions.
+  bare="$OUT_DIR/$name-missing-label-or-definition.tsv"
+  terms_file="$OUT_DIR/$name-gcdfo-term-count.tsv"
+  java -jar "$ROBOT_JAR" query \
+    --input "$merged" \
+    --query scripts/sparql/missing-label-or-definition.rq "$bare" \
+    --query scripts/sparql/gcdfo-term-count.rq "$terms_file"
+  terms="$(tail -n 1 "$terms_file")"
+
+  if [ "$terms" -eq 0 ]; then
+    echo "❌ Labels and definitions: the merged closure has no gcdfo: term to judge"
+    failures=$((failures + 1))
+  elif [ -s "$bare" ]; then
+    echo "❌ Labels and definitions: the merged closure has gcdfo: terms with a wrong label or definition (see $bare)"
+    tail -n +2 "$bare" | head -n 20 | sed 's/^/     /'
+    echo "     Same rule as core: a class or property has rdfs:label and iao:0000115, a"
+    echo "     concept or scheme has skos:prefLabel and skos:definition, each with a language."
+    failures=$((failures + 1))
+  else
+    echo "✅ Labels and definitions: each of the $terms gcdfo: terms has both"
   fi
 done
 

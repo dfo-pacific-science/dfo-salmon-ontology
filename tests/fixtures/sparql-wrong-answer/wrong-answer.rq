@@ -1,0 +1,16 @@
+# Finds two units, but its stored answer in wrong-answer.expected.tsv has a third.
+# scripts/run-competency-questions.sh must refuse it and name that one only. One unit
+# has a label in two languages, so it gives two rows, and that is not a fault.
+# `make validation-selftest` proves both. Do not fix it.
+
+PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT ?unit ?label WHERE {
+  VALUES (?unit ?label) {
+    (gcdfo:ConservationUnit "Conservation Unit"@en)
+    (gcdfo:ConservationUnit "Unité de conservation"@fr)
+    (gcdfo:StockManagementUnit "Stock Management Unit"@en)
+  }
+  ?unit a owl:Class .
+}

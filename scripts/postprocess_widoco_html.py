@@ -156,6 +156,9 @@ def patch_html(path: Path) -> None:
             '<script src="resources/gcdfo-enhancements.js" defer></script>\n</head>',
         )
 
+    # WIDOCO gives this heading the id of the division around it.
+    content = content.replace('<h3 id="annotationproperties" ', '<h3 id="annotationproperties-heading" ')
+
     # Stabilize WIDOCO changelog list ordering across regenerations.
     content = _canonicalize_change_lists(content)
 

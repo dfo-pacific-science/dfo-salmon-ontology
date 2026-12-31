@@ -97,7 +97,7 @@ If a term is clearly **cross-organization, policy-neutral, and reusable**, it pr
 5. **Use Protégé Desktop** to edit `ontology/dfo-salmon.ttl` with OntoGraf for visualization.
 6. **Use project targets for quality control**: `make term-kinds` (or `make quality-check` for the full ROBOT report, on this ontology alone and together with smn).
 7. **Discuss changes** in GitHub Issues before creating PRs.
-8. **Run validations**: run `make theme-coverage` (smoke), `make alpha-lint` (alpha migration lints), or `make test` (mapping-set structure + released terms + release checksums + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms in the shapes, example data and queries + repeated smn terms + SHACL shapes over the example data + competency questions + a self-test that proves each gate can fail); use `make quality-check` for the full ROBOT report. Note: if using `devenv`/`nix` (optional), prefix commands with `devenv shell`.
+8. **Run validations**: run `make theme-coverage` (smoke), `make alpha-lint` (alpha migration lints), or `make test` (mapping-set structure + released terms + release checksums + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms in the ontology, modules, shapes, example data and queries + repeated smn terms + SHACL shapes over the example data + competency questions + a self-test that proves each gate can fail); use `make quality-check` for the full ROBOT report. Note: if using `devenv`/`nix` (optional), prefix commands with `devenv shell`.
 9. **Single local+CI entrypoint**: `make ci` (runs tests, ROBOT quality-check, and `make docs-refresh` so that ontology + docs + serializations stay in sync).
 
 ### For Users

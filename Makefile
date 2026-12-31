@@ -31,21 +31,21 @@ help:
 	@echo ""
 	@echo "Quality & Validation:"
 	@echo "  quality-check    Run the ROBOT report on this ontology, alone and together with smn"
-	@echo "  released-terms  Check that no published term vanished or changed kind without a record"
+	@echo "  released-terms  Check that no published term vanished or changed kind without a record, and list the changed definitions"
 	@echo "  release-checksums  Check that each release in docs/releases/ agrees with its MANIFEST.sha256"
 	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
 	@echo "  observed-target Check that no class is both an observed value and a target, with smn loaded"
 	@echo "  reason          Write the ELK-inferred ontology to release/artifacts/ (an output, not a check)"
 	@echo "  reason-all      Run all available reasoners (ELK, HermiT, JFact)"
 	@echo "  theme-coverage  Run gcdfo:theme coverage SPARQL check (writes release/tmp/theme-coverage.tsv)"
-	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint)"
+	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint) and check that every term has a label and a definition"
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
-	@echo "  declared-terms  Check that the shapes, example data and queries name only declared gcdfo: and smn: terms"
+	@echo "  declared-terms  Check that the ontology, modules, shapes, example data and queries name only declared gcdfo: and smn: terms"
 	@echo "  repeated-smn-terms  Check that smn says everything that this ontology repeats about smn terms"
-	@echo "  published-modules  Check that every gcdfo: term a module uses is in a published file"
+	@echo "  published-modules  Check that every gcdfo: term a module uses is in a published file, and that the web page has an entry for every gcdfo: term"
 	@echo "  version-header  Check that docs/gcdfo.ttl does not claim to be a release that it differs from"
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
-	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail if one does not parse or finds nothing"
+	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail if one does not parse, finds nothing or does not give its stored answer"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
 	@echo "  test            Run fast validation bundle: released-terms + release-checksums + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + declared-terms + repeated-smn-terms + shacl-validate + competency-questions + validation-selftest"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
@@ -187,10 +187,11 @@ released-terms: prepare-import-catalog
 release-checksums:
 	@python3 scripts/verify_release_checksums.py
 
-# The optional overlays in ontology/modules/ are not imported by core, so every
-# other target in this file loads core without them. This one merges each overlay
-# with core the way ontology/modules/README.md tells contributors to, and checks
-# what that merge produces. It is part of `test` on purpose: before it existed,
+# The optional modules in ontology/modules/ are not imported by core, so most
+# targets in this file load core without them. This one merges each module with
+# core the way ontology/modules/README.md tells contributors to, and checks what
+# that merge produces. declared-terms, released-terms and published-modules read
+# the module files alone. It is part of `test` on purpose: before it existed,
 # the overlays were excluded from validation and a defect in them could not fail
 # any build.
 check-modules: check-robot prepare-import-catalog
@@ -359,6 +360,7 @@ docs-widoco: check-widoco docs-widoco-input
 			-ontFile $(WIDOCO_ONTOLOGY_INPUT) \
 			-outFolder "$$OUT" \
 			-ignoreIndividuals \
+			-includeAnnotationProperties \
 			-uniteSections \
 			-webVowl \
 			-rewriteAll \
@@ -399,7 +401,7 @@ docs-postprocess:
 docs-refresh: docs-widoco docs-serializations docs-skos docs-postprocess
 	@echo "✅ Docs refresh complete."
 
-# Runs last in `make ci` and not in `make test`, because it reads what
+# Runs in `make ci` after docs-refresh, and not in `make test`, because it reads what
 # docs-refresh has just written: before that, a new module has no published file.
 published-modules:
 	@python3 scripts/verify_published_modules.py
