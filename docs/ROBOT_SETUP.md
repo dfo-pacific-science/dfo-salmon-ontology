@@ -61,9 +61,9 @@ The lint runner (`scripts/run-sparql-lint.sh`) executes:
 - `scripts/sparql/no-legacy-variablehas.rq` (blocks reintroduction of legacy `gcdfo:variableHas*` properties)
 - `scripts/sparql/skos-match-on-owl-properties.rq` (blocks `skos:*Match` on OWL/RDF properties)
 - `scripts/sparql/skos-match-on-owl-classes.rq` (blocks `skos:*Match` on OWL/RDFS classes)
-- `scripts/sparql/missing-label-or-definition.rq` (refuses a `gcdfo:` term with no label or no definition, which the ROBOT report only gives as INFO; `make check-modules` runs it on the modules)
+- `scripts/sparql/missing-label-or-definition.rq` (refuses a `gcdfo:` term that has no label or no definition in the properties of its kind, an empty text or one with no language tag, or two definitions; the ROBOT report gives a missing label or definition only as INFO; `make check-modules` runs it on the modules)
 
-Output files are written to `release/tmp/*.tsv`; non-empty output fails the lint step.
+Output files are written to `release/tmp/*.tsv`; non-empty output fails the lint step. So does a file with no `gcdfo:` term, in which most of these queries find nothing: `scripts/sparql/gcdfo-term-count.rq` counts the terms, and the last line prints the number.
 
 ### CI/CD Configuration
 

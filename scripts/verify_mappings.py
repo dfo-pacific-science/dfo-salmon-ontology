@@ -14,7 +14,9 @@ authored. This CI check keeps the byte and structure contract from decaying:
 - required metadata fields present (the superset metasalmon requires)
 - fixed column set; every row fully populated
 - one row for each pair of subject and object, so a pair has one match strength
-- every CURIE prefix used is declared in the curie_map
+- every CURIE prefix used is declared in the curie_map, and gcdfo, smn and skos stand
+  for their real namespaces there
+- at least one row
 - predicates limited to the reviewed tier vocabulary
 
 It also keeps the two sides true:
@@ -34,7 +36,7 @@ It also keeps the two sides true:
   every smn: term that it points to has one. A retired term with no row is not
   compared, because many have none.
 
-The check reads two known-bad mapping sets first, with a small ontology of their
+The check reads three known-bad mapping sets first, with a small ontology of their
 own, so a green result means that it can still fail.
 """
 
@@ -43,7 +45,7 @@ import csv
 import io
 from pathlib import Path
 
-from rdflib import DCTERMS, OWL, RDF, RDFS, Graph, URIRef
+from rdflib import DCTERMS, OWL, RDF, RDFS, SKOS, Graph, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "mappings" / "gcdfo-to-smn.sssom.tsv"
@@ -51,6 +53,7 @@ ONTOLOGY = ROOT / "ontology" / "dfo-salmon.ttl"
 KNOWN_BAD = ROOT / "tests" / "fixtures" / "sssom"
 GCDFO = "https://w3id.org/gcdfo/salmon#"
 SMN = "https://w3id.org/smn/"
+NAMESPACES = {"gcdfo": GCDFO, "smn": SMN, "skos": str(SKOS)}
 REQUIRED_METADATA = [
     "curie_map:",
     "mapping_set_id:",
@@ -123,7 +126,7 @@ def check(path: Path, gcdfo_terms: set[str], retired: dict[str, set[tuple[str, s
     if smn_pin not in object_version:
         failures.append(f"object_source_version does not name the pinned smn commit {smn_pin}")
 
-    prefixes = set()
+    prefixes: dict[str, str] = {}
     in_map = False
     for line in meta:
         if line.startswith("# curie_map:"):
@@ -132,9 +135,13 @@ def check(path: Path, gcdfo_terms: set[str], retired: dict[str, set[tuple[str, s
         if in_map:
             stripped = line[2:]
             if stripped.startswith("  ") and ":" in stripped:
-                prefixes.add(stripped.strip().split(":")[0])
+                prefix, address = stripped.split(":", 1)
+                prefixes[prefix.strip()] = address.strip().strip('"')
             else:
                 in_map = False
+    for prefix, namespace in NAMESPACES.items():
+        if prefixes.get(prefix) != namespace:
+            failures.append(f"curie_map: {prefix} is {prefixes.get(prefix)} and must be {namespace}")
 
     table = [l for l in text.splitlines() if not l.startswith("#")]
     reader = csv.reader(io.StringIO("\n".join(table)), delimiter="\t")
@@ -184,7 +191,9 @@ def check(path: Path, gcdfo_terms: set[str], retired: dict[str, set[tuple[str, s
             if (subject, target) not in seen:
                 failures.append(f"{subject}: the ontology says {name} {target}, but the table has rows "
                                 "for this term and none for this pair")
-    if not compared:
+    if not seen:
+        failures.append("the table has no rows")
+    elif not compared:
         failures.append("no row of a retired term was compared with the ontology")
     return failures, len(seen), compared
 
@@ -205,7 +214,14 @@ def main() -> None:
             "row 4: gcdfo:NoSuchSubject is not declared in ontology/dfo-salmon.ttl",
             "row 5: dfo:InUse is not declared in ontology/dfo-salmon.ttl",
             "row 5: salmon:AgeDimension is not in the pinned smn release",
+            "row 6: smn:AgeBasis is not declared in ontology/dfo-salmon.ttl",
+            "row 6: gcdfo:InUse is not in the pinned smn release",
             "no row of a retired term was compared with the ontology",
+        ],
+        "no-rows.sssom.tsv": [
+            no_commit,
+            f"curie_map: gcdfo is https://w3id.org/gcdfo/salmonTypo# and must be {GCDFO}",
+            "the table has no rows",
         ],
         "retired-terms.sssom.tsv": [
             no_commit,

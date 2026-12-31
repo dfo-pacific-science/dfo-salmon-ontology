@@ -66,7 +66,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlparse
 from xml.etree import ElementTree
 
-from rdflib import Graph, URIRef
+from rdflib import Graph, Literal, URIRef
 from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -244,13 +244,13 @@ def check_links(build: Graph, smn: Graph) -> list[str]:
 
 
 def changed_definitions(release: Graph, now: Graph) -> tuple[list[str], int]:
-    """The gcdfo: terms whose definition is not the text of the release, and how many were compared."""
-    texts: list[dict[URIRef, set[str]]] = [{}, {}]
+    """The gcdfo: terms whose definition, with its language, is not that of the release, and how many were compared."""
+    texts: list[dict[URIRef, set[Literal]]] = [{}, {}]
     for graph, found in zip((release, now), texts):
         for predicate in DEFINITIONS:
             for term, text in graph.subject_objects(predicate):
                 if str(term).startswith(GCDFO):
-                    found.setdefault(term, set()).add(str(text))
+                    found.setdefault(term, set()).add(text)
     before, after = texts
     # A term that is gone is a removal, which the rest of this check reports.
     compared = [term for term in before if (term, RDF.type, None) in now]
@@ -306,17 +306,22 @@ FIXTURE_BAD_LINKS = [
     "gcdfo:BadFive sends readers to smn:Invented, which is not declared",
 ]
 # The definitions of the last release and of now: one is the same, one moved to the
-# other property, two changed, one is gone from a term that stays, and one term is gone.
+# other property, two changed, one is gone from a term that stays, one is now in another
+# language, one lost its language, and one term is gone.
 FIXTURE_DEFINITIONS = ("""
     gcdfo:Same skos:definition "A river."@en . gcdfo:OtherProperty skos:definition "A lake."@en .
     gcdfo:ChangedClass iao:0000115 "A group of units."@en . gcdfo:ChangedConcept skos:definition "A risk."@en .
-    gcdfo:Undefined skos:definition "A count."@en . gcdfo:Vanished skos:definition "A boat."@en .""", """
+    gcdfo:Undefined skos:definition "A count."@en . gcdfo:Vanished skos:definition "A boat."@en .
+    gcdfo:French skos:definition "A site."@en . gcdfo:NoLanguage skos:definition "A crew."@en .""", """
     gcdfo:Same a skos:Concept ; skos:definition "A river."@en .
     gcdfo:OtherProperty a owl:Class ; iao:0000115 "A lake."@en .
     gcdfo:ChangedClass a owl:Class ; iao:0000115 "A fishing vessel."@en .
     gcdfo:ChangedConcept a skos:Concept ; skos:definition "A probability."@en .
+    gcdfo:French a skos:Concept ; skos:definition "A site."@fr .
+    gcdfo:NoLanguage a skos:Concept ; skos:definition "A crew." .
     gcdfo:Undefined a skos:Concept . gcdfo:New a skos:Concept ; skos:definition "A net."@en .""")
-FIXTURE_CHANGED_DEFINITIONS = (["gcdfo:ChangedClass", "gcdfo:ChangedConcept", "gcdfo:Undefined"], 5)
+FIXTURE_CHANGED_DEFINITIONS = (
+    ["gcdfo:ChangedClass", "gcdfo:ChangedConcept", "gcdfo:French", "gcdfo:NoLanguage", "gcdfo:Undefined"], 7)
 FIXTURE_ROWS = """term,change,release,replacement
 gcdfo:RecordedRemoval,removed,0.0.999,none
 gcdfo:RecordedRetype,class to concept,0.0.10,gcdfo:RecordedRetype"""

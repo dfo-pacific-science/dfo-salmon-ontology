@@ -1317,7 +1317,7 @@ dfo:GeneticSample rdfs:subClassOf dwc:MaterialEntity ;
 
 - [ ] Can you answer relevant competency questions with this term?
 - [ ] Does the term follow established design patterns?
-- [ ] Are all required annotations present (label, definition, source)?
+- [ ] Are all required annotations present (label, definition, `rdfs:isDefinedBy`, and `skos:inScheme` for a concept)? The source of the definition (`iao:0000119` or `dcterms:source`) is optional here, but a request for a new term must give one ([CONTRIBUTING.md](../CONTRIBUTING.md))
 - [ ] Does the term integrate properly with existing hierarchy?
 - [ ] Have you tested the term with sample data?
 - [ ] Is the term name consistent with naming conventions?

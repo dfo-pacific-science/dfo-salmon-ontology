@@ -1,0 +1,6 @@
+# Deliberately useless: read only by scripts/validation-selftest.sh. It holds no
+# gcdfo: term and no name that scripts/check_declared_terms.py judges, so that check
+# and scripts/run-sparql-lint.sh must both refuse it. Do not add a term to this file.
+@prefix ex: <https://example.org/nothing-to-judge#> .
+
+ex:thing ex:link ex:other .
