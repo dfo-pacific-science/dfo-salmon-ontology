@@ -1,0 +1,18 @@
+# Broken on purpose, for scripts/validation-selftest.sh. Not part of the
+# ontology. Nothing can be both an ex:Target and an smn:ObservedRateOrAbundance, but
+# ex:Bad is under both. That smn:CatchAbundance is an observed value is in smn, so
+# the reasoner refuses this file only if it loads smn as well. Without the line
+# marked THE FAULT the file is correct, and the self-test proves that too.
+@prefix ex:   <https://example.org/contradiction#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix smn:  <https://w3id.org/smn/> .
+
+<https://example.org/contradiction> a owl:Ontology ;
+  owl:imports <https://w3id.org/smn> .
+
+ex:Target a owl:Class ; owl:disjointWith smn:ObservedRateOrAbundance .
+ex:GoodTarget a owl:Class ; rdfs:subClassOf ex:Target .
+ex:GoodObserved a owl:Class ; rdfs:subClassOf smn:CatchAbundance .
+ex:Bad a owl:Class ; rdfs:subClassOf smn:CatchAbundance .
+ex:Bad rdfs:subClassOf ex:Target .  # THE FAULT

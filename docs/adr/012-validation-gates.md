@@ -68,6 +68,8 @@ competing option worth recording.
 
 6. **The ontology, its modules, the shapes, the example data and the queries may name only declared terms.** `scripts/check_declared_terms.py` (`make declared-terms`, inside `make test`) looks up each `gcdfo:` name in this ontology and each `smn:` name in the pinned smn. `scripts/config/undeclared-terms.known.tsv` lists the exceptions, with the reason for each and the files that it covers.
 
+7. **The ELK reasoner is a check again, since 2026-12-30.** `make test`, and therefore `make ci`, runs `make reason` (`scripts/check-logic.sh`), so a contradiction between the statements of this ontology and smn stops a pull request. ELK had left the bundle earlier in December 2026, because neither ontology says that two classes exclude each other and ELK passed all ten planted mistakes. That has not changed: today a pass says little about a new term, and `make term-kinds` and `make observed-target` stay because they find mistakes that ELK passes. The check is there for the first change here, or the first smn release, that adds such a statement. HermiT also finds clashes that ELK ignores, such as at least 2 and at most 1 value of the same property; it stays a manual step (`make reason-all`). `docs/ROBOT_SETUP.md` lists what was tested.
+
 ## Consequences
 
 ### Positive

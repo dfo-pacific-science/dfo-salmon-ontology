@@ -76,6 +76,11 @@
 #      find exactly the three faults of its module: a class that core and smn do
 #      not declare, a pair with two match strengths, and a concept with no
 #      definition. Retires with that check.
+#  11. Logic. scripts/check-logic.sh over tests/fixtures/robot/contradiction.ttl
+#      must fail and must name ex:Bad only. The file contradicts itself only
+#      together with smn, so this also proves that the reasoner reads smn. The
+#      same file without its one wrong line must pass, and a file with no class
+#      must fail. Retires with that check.
 
 set -euo pipefail
 
@@ -392,6 +397,37 @@ elif [ "$(grep '^❌\|^     <' "$modules_log" | sed 's/ (see .*//')" = '❌ Mint
   echo "✅ Module checks rejected the broken module, for its undeclared class, its two match strengths and its missing definition only"
 else
   fail "The module checks failed the broken module, but not for its three faults alone (see $modules_log)"
+fi
+
+# --------------------------------------------------------------- 11. Logic
+echo ""
+echo "── Logic check vs $FIXTURES/robot/contradiction.ttl"
+check_logic() {
+  INFERRED_FILE="$OUT_DIR/$1-inferred.ttl" ROBOT_JAR="$ROBOT_JAR" ROBOT_CATALOG="$ROBOT_CATALOG" \
+    ./scripts/check-logic.sh "$2" > "$OUT_DIR/$1.log" 2>&1
+}
+if check_logic contradiction "$FIXTURES/robot/contradiction.ttl"; then
+  fail "The logic check PASSED its broken fixture (see $OUT_DIR/contradiction.log). It may not be loading smn."
+elif [ "$(grep -o 'unsatisfiable.*: http.*' "$OUT_DIR/contradiction.log")" = "unsatisfiable: https://example.org/contradiction#Bad" ]; then
+  echo "✅ Logic check rejected the fixture, because nothing can be an ex:Bad, and named no other class"
+else
+  fail "The logic check failed, but not on ex:Bad alone (see $OUT_DIR/contradiction.log)"
+fi
+
+sed '/# THE FAULT$/d' "$FIXTURES/robot/contradiction.ttl" > "$OUT_DIR/contradiction-corrected.ttl"
+if check_logic contradiction-corrected "$OUT_DIR/contradiction-corrected.ttl"; then
+  echo "✅ Logic check passed the fixture without its one wrong line"
+else
+  fail "The logic check refused the fixture without its one wrong line (see $OUT_DIR/contradiction-corrected.log)"
+fi
+
+echo '<https://example.org/no-classes> a <http://www.w3.org/2002/07/owl#Ontology> .' > "$OUT_DIR/no-classes.ttl"
+if check_logic no-classes "$OUT_DIR/no-classes.ttl"; then
+  fail "The logic check PASSED a file with no class and no property (see $OUT_DIR/no-classes.log)"
+elif grep -qF "so it checked nothing" "$OUT_DIR/no-classes.log"; then
+  echo "✅ Logic check refused a file with no class and no property"
+else
+  fail "The logic check failed on a file with no class, but for another reason (see $OUT_DIR/no-classes.log)"
 fi
 
 echo ""

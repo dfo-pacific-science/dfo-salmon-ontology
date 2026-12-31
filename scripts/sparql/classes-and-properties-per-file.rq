@@ -1,0 +1,14 @@
+# Count the classes and object properties that each loaded ontology file declares.
+# scripts/check-logic.sh runs it on what the reasoner reads, with one graph per file.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT ?file (COUNT(DISTINCT ?class) AS ?classes) (COUNT(DISTINCT ?property) AS ?properties)
+WHERE {
+  GRAPH ?file {
+    { ?class a owl:Class . FILTER(isIRI(?class)) }
+    UNION
+    { ?property a owl:ObjectProperty . FILTER(isIRI(?property)) }
+  }
+}
+GROUP BY ?file
+ORDER BY ?file
