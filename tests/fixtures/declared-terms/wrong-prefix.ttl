@@ -1,0 +1,10 @@
+# Deliberately WRONG prefix: two letters are exchanged, so no name after it looks like a
+# salmon term. scripts/check_declared_terms.py reads this file first and must refuse exactly
+# the address below. Do not fix it.
+#
+# expect: https://w3id.org/gdcfo/salmon# | the prefix gcdfo stands for https://w3id.org/gcdfo/salmon#
+
+@prefix gcdfo: <https://w3id.org/gdcfo/salmon#> .
+@prefix ex: <https://example.org/wrong-prefix#> .
+
+ex:Unit a gcdfo:NoSuchUnit .

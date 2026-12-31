@@ -456,9 +456,24 @@
     h2.insertAdjacentElement("afterend", details);
   }
 
-  function goToEntry() {
-    var entry = document.getElementById(window.location.hash.slice(1));
-    if (entry) entry.scrollIntoView();
+  // The browser goes to the entry of the address first. Then init() makes the page shorter, and
+  // on a first visit the contents panel changes its width for some frames more. So go to the
+  // entry again each time the height changes, until the reader does something or the height has
+  // stayed the same for 120 frames. Frames and not seconds, because a busy computer can need
+  // more than a second for one.
+  function stayAtEntry() {
+    var still = 0;
+    var height = new ResizeObserver(function () {
+      still = 0;
+      var entry = document.querySelector(":target");
+      if (entry) entry.scrollIntoView();
+    });
+    height.observe(document.body);
+    (function frame() {
+      still += 1;
+      if (readerActed || still > 120) height.disconnect();
+      else window.requestAnimationFrame(frame);
+    })();
   }
 
   function init() {
@@ -470,19 +485,21 @@
     enhanceWebVowlControls();
     collapseChangelog();
 
-    // The browser goes to the entry of the address first. Then the steps above make the page
-    // shorter, and on a first visit the contents panel changes its width for some frames more.
-    // Go to the entry again each time the height changes, until the reader does something. A
-    // time limit is not enough: on a busy computer the last change came after two seconds.
     // The back button is left to the browser: a reader who had scrolled would lose the old place.
     var arrival = performance.getEntriesByType("navigation")[0];
-    if (arrival && arrival.type === "back_forward") return;
-    var settling = new ResizeObserver(goToEntry);
-    settling.observe(document.body);
-    ["wheel", "touchstart", "pointerdown", "keydown", "resize"].forEach(function (action) {
-      window.addEventListener(action, function () { settling.disconnect(); }, { once: true, passive: true });
-    });
+    if (!arrival || arrival.type !== "back_forward") stayAtEntry();
   }
+
+  // Listen from the start, because the reader can act before the page has loaded. A key that was
+  // already down does not count: with Ctrl+R, some systems repeat Ctrl in the new page.
+  var readerActed = false;
+  ["wheel", "touchstart", "pointerdown", "click", "keydown"].forEach(function (action) {
+    window.addEventListener(action, function (event) {
+      if (!event.repeat) readerActed = true;
+    }, { passive: true });
+  });
+  // A link in the page, such as one in the contents panel, gives a new entry to stay at.
+  window.addEventListener("hashchange", function () { readerActed = false; });
 
   forwardToModulePage();
   window.addEventListener("hashchange", forwardToModulePage);
