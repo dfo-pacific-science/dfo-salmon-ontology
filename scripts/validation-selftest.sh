@@ -496,7 +496,7 @@ fi
 sed '/^ *owl:imports /d; s/ a owl:Ontology ;$/ a owl:Ontology ./' "$FIXTURES/robot/contradiction.ttl" > "$OUT_DIR/no-import.ttl"
 if check_logic no-import "$OUT_DIR/no-import.ttl"; then
   fail "The logic check PASSED a file that does not import smn (see $OUT_DIR/no-import.log)"
-elif grep -qF "ELK did not read smn" "$OUT_DIR/no-import.log"; then
+elif grep -qF "ELK did not read smn beside it" "$OUT_DIR/no-import.log"; then
   echo "✅ Logic check refused a file that does not import smn"
 else
   fail "The logic check failed on a file that does not import smn, but for another reason (see $OUT_DIR/no-import.log)"
@@ -561,7 +561,7 @@ else
   fail "The logic check failed without a ROBOT catalog, but for another reason (see $OUT_DIR/no-catalog.log)"
 fi
 
-# An smn with no terms, in which nothing contradicts the fixture. A check that reads
+# An smn with one class, in which nothing contradicts the fixture. A check that reads
 # another smn than the one the catalog names refuses the fixture.
 smn_catalog() {
   echo "<catalog prefer=\"public\" xmlns=\"urn:oasis:names:tc:entity:xmlns:xml:catalog\"><uri name=\"https://w3id.org/smn\" uri=\"$1\"/></catalog>" > "$OUT_DIR/$2"
@@ -583,6 +583,35 @@ elif grep -qF "so it checked nothing" "$OUT_DIR/empty-smn.log" && [ "$(cat "$OUT
   echo "✅ Logic check refused an smn file with no term, and kept the inferred file of an earlier run"
 else
   fail "The logic check gave the wrong reason for an smn file with no term, or replaced the inferred file (see $OUT_DIR/empty-smn.log)"
+fi
+
+# ROBOT reads only one file when the ontology has the name of smn.
+sed 's#^<https://example.org/contradiction> #<https://w3id.org/smn> #' "$OUT_DIR/contradiction-corrected.ttl" > "$OUT_DIR/named-smn.ttl"
+if check_logic named-smn "$OUT_DIR/named-smn.ttl"; then
+  fail "The logic check PASSED a file that has the name of smn, so it did not read smn (see $OUT_DIR/named-smn.log)"
+elif grep -qF "ELK did not read smn beside it" "$OUT_DIR/named-smn.log"; then
+  echo "✅ Logic check refused a file that has the name of smn"
+else
+  fail "The logic check failed on a file that has the name of smn, but for another reason (see $OUT_DIR/named-smn.log)"
+fi
+
+sed 's#<https://w3id.org/smn> a#<https://example.org/not-smn> a#' "$OUT_DIR/stub-smn.ttl" > "$OUT_DIR/not-smn.ttl"
+smn_catalog not-smn.ttl not-smn-catalog.xml
+if check_logic not-smn "$OUT_DIR/contradiction-corrected.ttl" "$OUT_DIR/not-smn-catalog.xml"; then
+  fail "The logic check PASSED with another file in the place of smn (see $OUT_DIR/not-smn.log)"
+elif grep -qF "ELK did not read smn beside it" "$OUT_DIR/not-smn.log"; then
+  echo "✅ Logic check refused another file in the place of smn"
+else
+  fail "The logic check failed with another file in the place of smn, but for another reason (see $OUT_DIR/not-smn.log)"
+fi
+
+echo '<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog"/>' > "$OUT_DIR/unnamed-smn-catalog.xml"
+if check_logic unnamed-smn "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/unnamed-smn-catalog.xml"; then
+  fail "The logic check PASSED although the ROBOT catalog does not name smn (see $OUT_DIR/unnamed-smn.log)"
+elif grep -qF "imported ontology: <https://w3id.org/smn> Cause: Connection refused" "$OUT_DIR/unnamed-smn.log"; then
+  echo "✅ Logic check read nothing from the web when the ROBOT catalog does not name smn"
+else
+  fail "The logic check did not stop at the import that the ROBOT catalog does not name (see $OUT_DIR/unnamed-smn.log)"
 fi
 
 smn_catalog no-such-smn.ttl no-smn-catalog.xml
