@@ -498,8 +498,13 @@
       if (!event.repeat) readerActed = true;
     }, { passive: true });
   });
-  // A link in the page, such as one in the contents panel, gives a new entry to stay at.
-  window.addEventListener("hashchange", function () { readerActed = false; });
+  // A link in the page, such as one in the contents panel, gives a new entry to stay at. Going
+  // back does not: the browser returns the reader to the old place. So mark each place.
+  window.history.replaceState({ seen: true }, "");
+  window.addEventListener("hashchange", function () {
+    readerActed = Boolean(window.history.state);
+    window.history.replaceState({ seen: true }, "");
+  });
 
   forwardToModulePage();
   window.addEventListener("hashchange", forwardToModulePage);

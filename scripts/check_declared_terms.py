@@ -22,9 +22,9 @@ vocabulary is refused if rdflib's closed copy of that vocabulary does not have i
 Other names (Darwin Core, units, taxa, URNs, example records) are counted and not
 judged. So is the address of a namespace or of an ontology version, but only where one
 belongs: in a prefix line, in the text of a filter, and as the value of the four
-properties in ADDRESS_LINKS. As the value of any other property it is refused. In a
-filter or in those four properties, an address that looks like a salmon vocabulary must
-be the real one, and the prefixes gcdfo: and smn: must stand for it.
+properties in ADDRESS_LINKS. There, one that looks like a salmon vocabulary must be the
+real one, and as the value of any other property it is refused. The prefixes gcdfo: and
+smn: must stand for their real addresses.
 
 Two rules are different for the ontology and its modules. They may name a term that
 only a module declares, because core points readers to the lists in the modules. And
@@ -83,12 +83,12 @@ SALMON_LIKE = re.compile(r"https?://(www\.)?w3id\.org/(gcdfo|smn|salmon|dfo)", r
 ADDRESS = re.compile(r".*[#/]")
 VERSION = re.compile(r"https://w3id\.org/gcdfo/salmon/[0-9]+\.[0-9]+\.[0-9]+")
 ADDRESS_LINKS = {OWL.imports, OWL.priorVersion, OWL.versionIRI, VANN.preferredNamespaceUri}
-# The same line in Turtle and in SPARQL.
-PREFIX_LINE = re.compile(r"^\s*@?(?i:prefix)\s+(gcdfo|smn):\s*<([^>]*)>", re.M)
 
-# SPARQL tokens. The order matters: an IRI or a string can hold a '#'.
+# SPARQL tokens. The order matters: an IRI or a string can hold a '#'. A prefix line is one
+# token, and it is the same in Turtle.
 TOKEN = re.compile(
-    r'(?P<iri><[^<>"{}|^`\\\x00-\x20]*>)'
+    r"(?P<line>(?<![\w:?$-])@?(?i:prefix)\s+(?P<name>[A-Za-z][\w-]*)?:(?:\s|#[^\n]*\n)*<(?P<address>[^>]*)>)"
+    r'|(?P<iri><[^<>"{}|^`\\\x00-\x20]*>)'
     r"|(?P<string>\"\"\"[\s\S]*?\"\"\"|'''[\s\S]*?'''|\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*')"
     r"|(?P<comment>#[^\n]*)"
     r"|(?P<pname>(?<![\w:?$@])(?P<prefix>[A-Za-z][\w-]*)?:(?P<local>\w(?:[\w.-]*[\w-])?)?)"
@@ -130,6 +130,8 @@ def names_in_turtle(path):
             if isinstance(node, URIRef) and node not in own:
                 allowed = node is value and link in ADDRESS_LINKS and is_address(str(node))
                 (addresses if allowed else found).add(str(node))
+            elif isinstance(node, Literal) and link in ADDRESS_LINKS:
+                (addresses if is_address(str(node)) else found).add(str(node))
             elif isinstance(node, Literal) and node.datatype:
                 found.add(str(node.datatype))
     return names | kept, addresses, kept - names, retired
@@ -137,17 +139,13 @@ def names_in_turtle(path):
 
 def names_in_sparql(path):
     """The names in the file, and the addresses in its prefix lines and strings. A query retires nothing."""
-    tokens = [m for m in TOKEN.finditer(path.read_text(encoding="utf-8")) if m.lastgroup != "comment" and not m["comment"]]
     prefixes, names, addresses = {}, set(), set()
-    for previous, token in zip([None] + tokens, tokens):
-        if token["iri"]:
-            iri = token["iri"][1:-1]
-            if previous is not None and previous["pname"] and previous["local"] is None:
-                # `gcdfo: <https://...>` declares a prefix.
-                prefixes[previous["prefix"] or ""] = iri
-                addresses.add(iri)
-            else:
-                names.add(iri)
+    for token in TOKEN.finditer(path.read_text(encoding="utf-8")):
+        if token["line"]:
+            prefixes[token["name"] or ""] = token["address"]
+            addresses.add(token["address"])
+        elif token["iri"]:
+            names.add(token["iri"][1:-1])
         elif token["string"]:
             for iri in re.findall(r"https?://[^\s\"'\\]+", token["string"]):
                 (addresses if is_address(iri) else names).add(iri)
@@ -186,7 +184,7 @@ def check(paths, vocabularies_for, in_use_elsewhere):
             raise SystemExit(f"❌ {path}: no names found, so the check cannot judge it.")
         skipped |= addresses
         not_its_own = retired & in_use_elsewhere(path)
-        prefixes = PREFIX_LINE.findall(path.read_text(encoding="utf-8"))
+        prefixes = [(token["name"], token["address"]) for token in TOKEN.finditer(path.read_text(encoding="utf-8")) if token["name"] in NAMESPACES]
         verdicts = [(address, f"the prefix {prefix} stands for {NAMESPACES[prefix]}") for prefix, address in prefixes if address != NAMESPACES[prefix]]
         for name in names:
             verdicts.append((name, "retired here, but in use in another file" if name in not_its_own else problem(name, vocabularies, name in kept)))
@@ -263,8 +261,10 @@ def main(arguments):
     vocabularies_for, in_use_elsewhere = rules(core, core_retired, smn, ontology, modules)
     allowed = exceptions()
 
-    # For the known-bad files, one of them is a module too.
-    with_bad_module = {**modules, KNOWN_BAD_MODULE: declared(Graph().parse(KNOWN_BAD_MODULE, format="turtle"))}
+    # For the known-bad files, one of them is a module too. What the real modules retire does not
+    # count there: a fault in a real module must not look like a fault in a known-bad file.
+    with_bad_module = {path: (names, set()) for path, (names, _) in modules.items()}
+    with_bad_module[KNOWN_BAD_MODULE] = declared(Graph().parse(KNOWN_BAD_MODULE, format="turtle"))
     broken = known_bad_is_refused(*rules(core, core_retired, smn, ontology, with_bad_module), allowed)
     if broken:
         print(f"❌ Declared terms: the check does not report a known-bad file correctly, so its result cannot be trusted. {broken}", file=sys.stderr)
