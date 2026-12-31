@@ -177,7 +177,7 @@ def check(paths, vocabularies_for, in_use_elsewhere):
                 continue
             judged.add(name)
             if fault:
-                faults.setdefault(name, (fault, []))[1].append(path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path))
+                faults.setdefault((name, fault), []).append(path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path))
     if not judged:
         raise SystemExit(f"❌ Declared terms: read {len(paths)} files and judged 0 terms, so the check proves nothing.")
     return faults, judged, skipped
@@ -196,8 +196,8 @@ def exceptions():
 
 def refused(faults, allowed):
     """Keep the faults, and the files of each, that no exception covers."""
-    left = {name: (fault, [f for f in files if (name, f) not in allowed]) for name, (fault, files) in faults.items()}
-    return {name: (fault, files) for name, (fault, files) in left.items() if files}
+    left = {(name, fault): [f for f in files if (name, f) not in allowed] for (name, fault), files in faults.items()}
+    return {key: files for key, files in left.items() if files}
 
 
 def known_bad_is_refused(vocabularies_for, in_use_elsewhere, allowed):
@@ -205,8 +205,8 @@ def known_bad_is_refused(vocabularies_for, in_use_elsewhere, allowed):
     for path in (KNOWN_BAD / name for name in KNOWN_BAD_FILES):
         if not path.is_file():
             return f"{path} is missing"
-        expected = dict(re.findall(r"^# expect: (\S+) \| (.+)$", path.read_text(encoding="utf-8"), re.M))
-        found = {name: fault for name, (fault, _) in refused(check([path], vocabularies_for, in_use_elsewhere)[0], allowed).items()}
+        expected = set(re.findall(r"^# expect: (\S+) \| (.+)$", path.read_text(encoding="utf-8"), re.M))
+        found = set(refused(check([path], vocabularies_for, in_use_elsewhere)[0], allowed))
         if not expected or found != expected:
             return f"{path}: expected {expected}, found {found}"
     return None
@@ -234,7 +234,7 @@ def main(arguments):
 
     def in_use_elsewhere(path):
         files = {ontology: (core, core_retired), **modules}
-        return set().union(*(names - gone for file, (names, gone) in files.items() if file != path))
+        return (smn[0] - smn[1]).union(*(names - gone for file, (names, gone) in files.items() if file != path))
 
     allowed = exceptions()
 
@@ -254,10 +254,10 @@ def main(arguments):
     faults, judged, skipped = check(paths, vocabularies_for, in_use_elsewhere)
 
     new = refused(faults, allowed)
-    found = {(name, file) for name, (_, files) in faults.items() for file in files}
+    found = {(name, file) for (name, _), files in faults.items() for file in files}
     # An exception is out of date only against the full set of files.
     stale = [] if arguments else sorted(set(allowed) - found)
-    for name, (fault, files) in sorted(new.items()):
+    for (name, fault), files in sorted(new.items()):
         print(f"❌ {name}: {fault} (in {', '.join(files)})")
     for name, file in stale:
         print(f"❌ {name}: is now declared, or {file} does not name it. Take that file out of its line in {KNOWN.relative_to(ROOT)}, or delete the line.")
@@ -268,7 +268,7 @@ def main(arguments):
     waiting = len({name for name, file in found if allowed[name, file] == "awaiting-decision"})
     print(
         f"✅ Declared terms: read {len(paths)} files and judged {len(judged)} terms; no new undeclared or retired term. "
-        f"{waiting} still wait for a decision, {len(faults) - waiting} are named so that a query can refuse them, "
+        f"{waiting} still wait for a decision, {len({name for name, _ in found}) - waiting} are named so that a query can refuse them, "
         f"{len(skipped)} other names were not judged."
     )
     return 0

@@ -472,15 +472,16 @@
 
     // The browser goes to the entry of the address first. Then the steps above make the page
     // shorter, and on a first visit the contents panel changes its width for some frames more.
-    // Go to the entry again each time the height changes, until the page has settled.
-    // After a reload or the back button, the browser returns the reader to the old place itself.
+    // Go to the entry again each time the height changes, until the reader does something. A
+    // time limit is not enough: on a busy computer the last change came after two seconds.
+    // The back button is left to the browser: a reader who had scrolled would lose the old place.
     var arrival = performance.getEntriesByType("navigation")[0];
-    if (arrival && arrival.type !== "navigate") return;
+    if (arrival && arrival.type === "back_forward") return;
     var settling = new ResizeObserver(goToEntry);
     settling.observe(document.body);
-    window.setTimeout(function () {
-      settling.disconnect();
-    }, 2000);
+    ["wheel", "touchstart", "pointerdown", "keydown", "resize"].forEach(function (action) {
+      window.addEventListener(action, function () { settling.disconnect(); }, { once: true, passive: true });
+    });
   }
 
   forwardToModulePage();
