@@ -314,14 +314,13 @@
 
       var parent = h3.closest(".scheme, .entity");
       if (!parent || parent.querySelector(".gcdfo-legacy-note")) return;
+      // A deprecated term already has a notice from the ontology, which says what to use.
+      var notice = parent.querySelector("p.markdown > strong");
+      if (notice && (notice.textContent || "").indexOf("Deprecated.") === 0) return;
 
       var note = document.createElement("p");
       note.className = "gcdfo-legacy-note";
-      if ((parent.id || "") === "StockStatusZoneScheme" || text.indexOf("stock status zone scheme") !== -1) {
-        note.innerHTML = 'Legacy compatibility term. Prefer <a href="#WSPBiologicalStatusZoneScheme">WSPBiologicalStatusZoneScheme</a> for current WSP Red/Amber/Green zone modeling.';
-      } else {
-        note.textContent = "Legacy compatibility term retained for backward compatibility.";
-      }
+      note.textContent = "Legacy compatibility term retained for backward compatibility.";
       parent.insertBefore(note, parent.children[1] || null);
     });
   }
