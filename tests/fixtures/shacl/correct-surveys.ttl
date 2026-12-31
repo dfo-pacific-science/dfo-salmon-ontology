@@ -1,0 +1,14 @@
+# Correct data that is not the example data. scripts/shacl-validate.sh must pass this
+# file, and `make validation-selftest` proves that it does.
+
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix smn: <https://w3id.org/smn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ex: <https://example.org/gcdfo-survey-data#> .
+
+ex:AerialSurvey a smn:EscapementSurveyEvent ;
+    sosa:usedProcedure gcdfo:AerialSurveyCount, gcdfo:PeakCountAnalysis .
+
+# The two list headings are in the lists too, for a method that has no closer entry.
+ex:SurveyWithOtherMethods a smn:EscapementSurveyEvent ;
+    sosa:usedProcedure gcdfo:EnumerationMethod, gcdfo:EstimateMethod .

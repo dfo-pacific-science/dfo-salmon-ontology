@@ -17,15 +17,12 @@
 # Each check states what would retire it.
 #
 #   1. SHACL. scripts/shacl-validate.sh over tests/fixtures/shacl/
-#      invalid-survey-data.ttl must fail, must report every message that
-#      fixture documents, and must NOT report the control node whose
-#      violation is snorkel-specific but whose method is aerial. That last
-#      assertion is what proves the conditional shapes are conditional and
-#      not merely non-contradictory. It must also refuse nothing-to-check.ttl,
-#      whose one record no shape targets, and the example data when a shape
-#      targets a class that no record has. It must pass surveys-only.ttl, which
-#      is correct data for one of the two target classes. Retires with the
-#      shapes file.
+#      invalid-survey-data.ttl must fail, and must report exactly the
+#      violations that the fixture documents, so also not the correct control
+#      record. It must also refuse nothing-to-check.ttl, whose one record no
+#      shape targets, and the example data when a shape targets a class that no
+#      record has. It must pass correct-surveys.ttl. Retires with the shapes
+#      file.
 #   2. Queries. scripts/run-competency-questions.sh must fail over
 #      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error),
 #      over tests/fixtures/sparql-no-rows/ (a query that finds nothing) and over
@@ -33,7 +30,8 @@
 #      query does not find, beside a unit with two labels, which is correct; an
 #      address in another column; and an answer that is a number). Every query in
 #      scripts/run-sparql-lint.sh must report its own violation in
-#      tests/fixtures/robot/lint-violations.ttl. Retires with the runners.
+#      tests/fixtures/robot/lint-violations.ttl, and the year-basis query must
+#      report no more than its two. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
 #      ERROR` over tests/fixtures/robot/duplicate-label.ttl must exit 1 with
 #      duplicate_label as its only ERROR rule -- a rule the pre-2026-09-10
@@ -59,10 +57,11 @@
 #      entry for its list. A comment or a data-id is not an entry, and an id in
 #      single quotes is one. Retires with that check.
 #   7. Version header. scripts/verify_version_header.py must reject each of
-#      four folders in tests/fixtures/version/ for its own reason: a file that
+#      five folders in tests/fixtures/version/ for its own reason: a file that
 #      changed after the release that it claims to be, a release that has no
-#      snapshot, a development version with a version IRI, and one that is not
-#      later than the last release.
+#      snapshot, a development version with a version IRI, one that is not higher
+#      than the last release, and one that is higher than the last release but not
+#      higher than 0.0.999.
 #      Retires with that check.
 #   8. ROBOT report with smn. scripts/robot-quality-check.sh over
 #      tests/fixtures/robot/clash-with-smn.ttl must pass its first report, on
@@ -119,28 +118,20 @@ if REPORT_FILE="$shacl_report" ./scripts/shacl-validate.sh "$FIXTURES/shacl/inva
   fail "SHACL gate PASSED the invalid fixture (see $OUT_DIR/shacl-invalid.log). The shapes are vacuous."
 else
   echo "✅ SHACL gate rejected the invalid fixture"
-  # Every message the fixture documents must be present, and the aerial
-  # control node must be absent.
-  expected_messages=(
-    "Measurement must be about a stock"
-    "Measurement must be observed during a survey event"
-    "Count value must be a non-negative integer"
-    "Count unit must be a valid IRI"
-    "violates a snorkel-specific constraint"
-    "Survey must specify an enumeration method"
-    "Visibility must be one of: Excellent, Good, Fair, Poor"
-  )
-  for msg in "${expected_messages[@]}"; do
-    if grep -qF -- "$msg" "$shacl_report"; then
-      echo "   ✅ reported: $msg"
-    else
-      fail "SHACL report is missing the expected violation: $msg (see $shacl_report)"
-    fi
-  done
-  if grep -qF -- "ControlAerial" "$shacl_report"; then
-    fail "SHACL report names the ControlAerial node: the snorkel-specific constraint fired on an aerial survey, so the conditional shape is not conditional (see $shacl_report)"
+  # The report must hold the violations that the fixture documents, and no other.
+  reported="$(awk '/^\tFocus Node: /{node=$3} /^\tMessage: /{sub(/^\tMessage: /, ""); sub(/:.*/, ""); print node " | " $0}' "$shacl_report" | LC_ALL=C sort)"
+  expected="$(printf '%s\n' \
+    "ex:FactorAsMethod | Survey must specify an estimate method" \
+    "ex:NoMethod | Survey must specify an enumeration method" \
+    "ex:NoMethod | Survey must specify an estimate method" \
+    "ex:OnlyEstimateMethod | Survey must specify an enumeration method" \
+    "ex:StatusMethodAsEstimate | Survey must specify an estimate method" \
+    "ex:TwoEnumerationMethods | Survey must specify an estimate method" | LC_ALL=C sort)"
+  if [ "$reported" = "$expected" ]; then
+    echo "✅ SHACL report holds exactly the $(printf '%s\n' "$expected" | wc -l | tr -d ' ') documented violations, and does not name ControlAerial"
   else
-    echo "   ✅ not reported: ControlAerial (snorkel-specific constraint stayed snorkel-specific)"
+    fail "SHACL report does not hold exactly the documented violations (see $shacl_report). It holds:"
+    printf '%s\n' "$reported" | sed 's/^/     /'
   fi
 fi
 
@@ -152,9 +143,10 @@ else
   fail "SHACL gate failed on nothing-to-check.ttl, but not because the shapes had nothing to check (see $OUT_DIR/shacl-nothing.log)"
 fi
 
-# The real shapes with one target class misnamed, over the real example data.
+# The real shapes and one more, whose target class no record has, over the real
+# example data.
 misnamed_shapes="$OUT_DIR/misnamed-target-shapes.ttl"
-sed 's/sh:targetClass smn:EscapementEstimate /sh:targetClass smn:NoSuchEstimate /' ontology/shapes/dfo-salmon-shapes.ttl > "$misnamed_shapes"
+{ cat ontology/shapes/dfo-salmon-shapes.ttl; echo ':MisnamedShape a sh:NodeShape ; sh:targetClass smn:NoSuchEstimate .'; } > "$misnamed_shapes"
 if SHAPES_FILE="$misnamed_shapes" REPORT_FILE="$OUT_DIR/shacl-misnamed-report.txt" ./scripts/shacl-validate.sh > "$OUT_DIR/shacl-misnamed.log" 2>&1; then
   fail "SHACL gate PASSED the example data although one shape has no record to check (see $OUT_DIR/shacl-misnamed.log)"
 elif grep -qF "a shape has no record to check in the example data" "$OUT_DIR/shacl-misnamed.log"; then
@@ -163,10 +155,10 @@ else
   fail "SHACL gate failed on the misnamed target class, but not because a shape had nothing to check (see $OUT_DIR/shacl-misnamed.log)"
 fi
 
-if REPORT_FILE="$OUT_DIR/shacl-surveys-only-report.txt" ./scripts/shacl-validate.sh "$FIXTURES/shacl/surveys-only.ttl" > "$OUT_DIR/shacl-surveys-only.log" 2>&1; then
-  echo "✅ SHACL gate passed a correct file that holds surveys and no estimates"
+if REPORT_FILE="$OUT_DIR/shacl-correct-report.txt" ./scripts/shacl-validate.sh "$FIXTURES/shacl/correct-surveys.ttl" > "$OUT_DIR/shacl-correct.log" 2>&1; then
+  echo "✅ SHACL gate passed a correct file"
 else
-  fail "SHACL gate refused a correct file because it holds surveys and no estimates (see $OUT_DIR/shacl-surveys-only.log)"
+  fail "SHACL gate refused a correct file (see $OUT_DIR/shacl-correct.log)"
 fi
 
 # --------------------------------------------------- 2. Queries
@@ -212,6 +204,13 @@ elif [ "$lint_count" -gt 0 ] && [ "$(grep -c '^❌ .* failed (see ' "$lint_log")
   echo "✅ Each of the $lint_count lint queries reported its violation"
 else
   fail "Not every lint query reported its violation in $FIXTURES/robot/lint-violations.ttl (see $lint_log)"
+fi
+
+year_basis_tsv="$OUT_DIR/lint/missing-year-basis.tsv"
+if [ "$(grep -o 'lint-violations#[A-Za-z]*' "$year_basis_tsv" | sort -u | tr '\n' ' ')" = "lint-violations#RateNoBasis lint-violations#RateOldBasis " ]; then
+  echo "✅ The year-basis query refused smn:Stock and the retired gcdfo:ReturnYear, and accepted smn:ReturnYearBasis"
+else
+  fail "The year-basis query did not report exactly ex:RateNoBasis and ex:RateOldBasis (see $year_basis_tsv)"
 fi
 
 # ------------------------------------------------------ 3. ROBOT report
@@ -334,7 +333,8 @@ expect_version_failure() {
 expect_version_failure changed-after-release "differs from release 0.0.2"
 expect_version_failure release-without-snapshot "has no docs/releases/0.0.3/"
 expect_version_failure dev-with-version-iri "must have no owl:versionIRI"
-expect_version_failure dev-not-later "is not later than the last release"
+expect_version_failure dev-not-later "is not higher than 0.0.2"
+expect_version_failure dev-below-0.0.999 "is not higher than 0.0.999"
 
 # --------------------------------------------- 8. ROBOT report with smn
 echo ""

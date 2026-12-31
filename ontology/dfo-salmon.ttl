@@ -72,8 +72,8 @@ gcdfo:ThemeScheme a skos:ConceptScheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 gcdfo:StockAssessmentTheme a skos:Concept ;
-  skos:prefLabel "Stock Assessment"@en ;
-  rdfs:label "Stock Assessment"@en ;
+  skos:prefLabel "Stock Assessment Models and Metrics"@en ;
+  rdfs:label "Stock Assessment Models and Metrics"@en ;
   skos:inScheme gcdfo:ThemeScheme ;
   skos:definition "Stock assessment models, benchmarks, status determinations, and performance metrics for salmon units."@en ;
   gcdfo:theme gcdfo:DataModelProvenanceTheme ;
@@ -194,11 +194,11 @@ xsd:anyURI   a rdfs:Datatype .
   vann:preferredNamespaceUri "https://w3id.org/gcdfo/salmon#" ;
   vann:preferredNamespacePrefix "gcdfo" ;
   dcterms:created "2025-09-06"^^xsd:date ;
-  dcterms:modified "2026-12-24"^^xsd:date ;
+  dcterms:modified "2026-12-25"^^xsd:date ;
   dcterms:description "OWL + SKOS ontology for DFO salmon data: stocks/CUs/MUs, survey events, escapement measurements, and GSI constructs; aligns to DwC via rdfs:subClassOf; hybrid approach with SKOS for methods and OWL for events."@en ;
   schema:codeRepository <https://github.com/dfo-pacific-science/dfo-salmon-ontology> ;
   rdfs:seeAlso <https://github.com/dfo-pacific-science/dfo-salmon-ontology> ;
-  owl:versionInfo "0.0.10-dev" ;
+  owl:versionInfo "0.1.0-dev" ;
   owl:priorVersion <https://w3id.org/gcdfo/salmon/0.0.9> ;
   owl:imports <https://w3id.org/smn> ;
   rdfs:comment "Migration note (2026-03-15): overlapping shared terms now use `smn:` IRIs directly in this ontology; DFO-specific semantics remain only where no shared replacement exists."@en ;
@@ -555,6 +555,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Age notation scheme"@en ;
   skos:definition "Controlled vocabulary for salmon age notation systems (for example, Gilbert-Rich and European notation)."@en ;
   skos:hasTopConcept gcdfo:AgeNotation ;
+  skos:note "Deprecated. Use smn:AgeNotationScheme, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeNotationScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -562,6 +565,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Age basis scheme"@en ;
   skos:definition "Controlled vocabulary for the reference event used by an age value (for example, age at return)."@en ;
   skos:hasTopConcept gcdfo:AgeBasis ;
+  skos:note "Deprecated. Use smn:AgeBasisScheme, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeBasisScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -569,6 +575,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Year basis scheme"@en ;
   skos:definition "Controlled vocabulary for year-basis references used to contextualize salmon measurements and rates (for example, brood year, catch year, return year)."@en ;
   skos:hasTopConcept gcdfo:YearBasis ;
+  skos:note "Deprecated. For new data, use smn:YearBasisScheme. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:YearBasisScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -576,6 +585,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Age dimension scheme"@en ;
   skos:definition "Controlled vocabulary for which age component is represented (total age, freshwater years, or ocean years)."@en ;
   skos:hasTopConcept gcdfo:AgeDimension ;
+  skos:note "Deprecated. Use smn:AgeDimensionScheme, which has the same meaning."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  dcterms:isReplacedBy smn:AgeDimensionScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -583,6 +595,9 @@ gcdfo:PopulationEnhancementStatusScheme a skos:ConceptScheme ;
   skos:prefLabel "Age class value scheme"@en ;
   skos:definition "Controlled vocabulary for integer-like age class values used as constraints on salmon measurements."@en ;
   skos:hasTopConcept gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValueScheme. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValueScheme ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -592,6 +607,13 @@ smn:MeasurementContextScheme a skos:ConceptScheme ;
   skos:hasTopConcept smn:MeasurementContext ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
+
+:MeasurementContextExtensionScheme a skos:ConceptScheme ;
+  skos:prefLabel "DFO measurement context scheme"@en ;
+  skos:definition "Controlled vocabulary for the measurement context qualifiers that this ontology adds to those in smn:MeasurementContextScheme (for example, recruit stage context, data quality rating context)."@en ;
+  rdfs:seeAlso smn:MeasurementContextScheme ;
+  gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 smn:LifePhaseScheme a skos:ConceptScheme ;
   skos:prefLabel "Life phase scheme"@en ;
@@ -634,6 +656,9 @@ gcdfo:GilbertRichAgeNotation a skos:Concept ;
   skos:inScheme :AgeNotationScheme ;
   skos:broader gcdfo:AgeNotation ;
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/docs/archiv-reports-rapports/indigenous-autochtone/2010FrasRvrChkInformDoc.htm> ;
+  skos:note "Deprecated. For new data, use smn:GilbertRichAgeNotation. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:GilbertRichAgeNotation ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -645,6 +670,9 @@ gcdfo:EuropeanAgeNotation a skos:Concept ;
   skos:inScheme :AgeNotationScheme ;
   skos:broader gcdfo:AgeNotation ;
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/fraser/docs/archiv-reports-rapports/indigenous-autochtone/2010FrasRvrChkInformDoc.htm> ;
+  skos:note "Deprecated. For new data, use smn:EuropeanAgeNotation. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:EuropeanAgeNotation ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -666,6 +694,9 @@ gcdfo:AgeAtReturnBasis a skos:Concept ;
   skos:definition "Age measured at return migration (adult return timing)."@en ;
   skos:inScheme :AgeBasisScheme ;
   skos:broader gcdfo:AgeBasis ;
+  skos:note "Deprecated. For new data, use smn:AgeAtReturnBasis. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeAtReturnBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -675,6 +706,9 @@ gcdfo:AgeAtMaturityBasis a skos:Concept ;
   skos:definition "Age measured at maturity."@en ;
   skos:inScheme :AgeBasisScheme ;
   skos:broader gcdfo:AgeBasis ;
+  skos:note "Deprecated. For new data, use smn:AgeAtMaturityBasis. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeAtMaturityBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -684,6 +718,9 @@ gcdfo:AgeAtSamplingBasis a skos:Concept ;
   skos:definition "Age measured at the time of sampling or observation."@en ;
   skos:inScheme :AgeBasisScheme ;
   skos:broader gcdfo:AgeBasis ;
+  skos:note "Deprecated. For new data, use smn:AgeAtSamplingBasis. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeAtSamplingBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -705,6 +742,9 @@ gcdfo:TotalAgeDimension a skos:Concept ;
   skos:definition "Age value represents total age in years."@en ;
   skos:inScheme :AgeDimensionScheme ;
   skos:broader gcdfo:AgeDimension ;
+  skos:note "Deprecated. For new data, use smn:TotalAgeDimension. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:TotalAgeDimension ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -714,6 +754,9 @@ gcdfo:FreshwaterAgeDimension a skos:Concept ;
   skos:definition "Age value represents years spent in freshwater."@en ;
   skos:inScheme :AgeDimensionScheme ;
   skos:broader gcdfo:AgeDimension ;
+  skos:note "Deprecated. For new data, use smn:FreshwaterAgeDimension. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:FreshwaterAgeDimension ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -724,6 +767,9 @@ gcdfo:OceanAgeDimension a skos:Concept ;
   skos:definition "Age value represents years spent in the marine environment."@en ;
   skos:inScheme :AgeDimensionScheme ;
   skos:broader gcdfo:AgeDimension ;
+  skos:note "Deprecated. For new data, use smn:OceanAgeDimension. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:OceanAgeDimension ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -732,6 +778,9 @@ gcdfo:AgeClassValue a skos:Concept ;
   rdfs:label "Age class value"@en ;
   skos:definition "An integer-like age class value used as a compositional constraint in salmon measurements."@en ;
   skos:inScheme :AgeClassValueScheme ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -742,6 +791,9 @@ gcdfo:Age1YearClass a skos:Concept ;
   skos:definition "Age class value 1 year."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue1. It is an age value of 1 year, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue1 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -752,6 +804,9 @@ gcdfo:Age2YearClass a skos:Concept ;
   skos:definition "Age class value 2 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue2. It is an age value of 2 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue2 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -762,6 +817,9 @@ gcdfo:Age3YearClass a skos:Concept ;
   skos:definition "Age class value 3 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue3. It is an age value of 3 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue3 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -772,6 +830,9 @@ gcdfo:Age4YearClass a skos:Concept ;
   skos:definition "Age class value 4 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue4. It is an age value of 4 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue4 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -782,6 +843,9 @@ gcdfo:Age5YearClass a skos:Concept ;
   skos:definition "Age class value 5 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue5. It is an age value of 5 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue5 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -792,6 +856,9 @@ gcdfo:Age6YearClass a skos:Concept ;
   skos:definition "Age class value 6 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue6. It is an age value of 6 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue6 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -802,6 +869,9 @@ gcdfo:Age7YearClass a skos:Concept ;
   skos:definition "Age class value 7 years."@en ;
   skos:inScheme :AgeClassValueScheme ;
   skos:broader gcdfo:AgeClassValue ;
+  skos:note "Deprecated. For new data, use smn:AgeClassValue7. It is an age value of 7 years, and not a year class (the fish of one brood year)."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:AgeClassValue7 ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -844,7 +914,7 @@ gcdfo:RecruitStageContext a skos:Concept ;
   skos:prefLabel "Recruit stage context"@en ;
   rdfs:label "Recruit stage context"@en ;
   skos:definition "Measurement context indicating values refer to recruits."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader smn:MeasurementContext ;
   gcdfo:theme gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -862,7 +932,7 @@ gcdfo:ManagementReferenceContext a skos:Concept ;
   skos:prefLabel "Management reference context"@en ;
   rdfs:label "Management reference context"@en ;
   skos:definition "Measurement context indicating values are management benchmarks or reference-oriented metrics."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader smn:MeasurementContext ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:PolicyGovernanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -871,7 +941,7 @@ gcdfo:DataQualityRatingContext a skos:Concept ;
   skos:prefLabel "Data quality rating context"@en ;
   rdfs:label "Data quality rating context"@en ;
   skos:definition "Measurement context indicating categorical or ordinal quality ratings."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader smn:MeasurementContext ;
   gcdfo:theme gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
@@ -1069,7 +1139,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/smn> .
 
-:FixedSiteCensusManual a skos:Concept ;
+:FixedSiteCensusManual a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fixed Site Census (Manual)"@en ;
   rdfs:label "Fixed Site Census (Manual)"@en ;
   skos:definition "Salmon are guided through a controlled opening in a fence/weir where trained observers visually tally each passage event on a continuous or daily schedule. Counting chambers/windows and SIL/SEN daily logs document coverage; bypass routes are monitored and closed where possible."@en ;
@@ -1079,7 +1149,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:FixedSiteCensusElectronic a skos:Concept ;
+:FixedSiteCensusElectronic a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fixed Site Census (Electronic)"@en ;
   rdfs:label "Fixed Site Census (Electronic)"@en ;
   skos:definition "Automated counting at a constrained opening using electronic/optical counters, resistivity counters, or video/camera systems. QA review of automated events, cross-section coverage, and uptime/coverage are documented."@en ;
@@ -1089,7 +1159,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:VisualGroundCount a skos:Concept ;
+:VisualGroundCount a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Visual Ground Count"@en ;
   rdfs:label "Visual Ground Count"@en ;
   skos:definition "Visual surveys conducted by stream or bank walk, boat or float, with documented visit schedule, reach coverage, timing, and visibility conditions."@en ;
@@ -1100,7 +1170,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:VisualSnorkelCount a skos:Concept ;
+:VisualSnorkelCount a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Visual Snorkel Count"@en ;
   rdfs:label "Visual Snorkel Count"@en ;
   skos:definition "Two or more trained snorkelers conduct standardized passes within defined segments, tallying live/dead by species. Field forms capture visibility class, segment boundaries, and repeat-visit schedule; counts are aggregated across observers/passes."@en ;
@@ -1110,7 +1180,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:AerialSurveyCount a skos:Concept ;
+:AerialSurveyCount a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Aerial Survey Count"@en ;
   rdfs:label "Aerial Survey Count"@en ;
   skos:definition "Overflights (helicopter, fixed wing, or drone) with documented flight lines, coverage, visibility, and sensor settings. Imagery may be reviewed post-flight."@en ;
@@ -1120,7 +1190,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:HydroacousticSonarCount a skos:Concept ;
+:HydroacousticSonarCount a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Hydroacoustic Sonar Count"@en ;
   rdfs:label "Hydroacoustic Sonar Count"@en ;
   skos:definition "Sonar detections (ARIS, DIDSON, or other hydroacoustic systems) with documented coverage, visibility/noise conditions, and uptime. Raw detections require processing through a modelling/classification pipeline."@en ;
@@ -1130,7 +1200,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:TrapCount a skos:Concept ;
+:TrapCount a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Trap Count"@en ;
   rdfs:label "Trap Count"@en ;
   skos:definition "Trap-based counts from non-spanning traps with documented emptying schedule, efficiency measurements, and coverage information."@en ;
@@ -1140,7 +1210,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:ReddCount a skos:Concept ;
+:ReddCount a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Redd Count"@en ;
   rdfs:label "Redd Count"@en ;
   skos:definition "Redd counts with documentation of detectability, timing, and reach coverage. Conversion to spawner estimates requires spawners-per-redd factors handled in analysis."@en ;
@@ -1150,7 +1220,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:ElectrofishingCount a skos:Concept ;
+:ElectrofishingCount a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Electrofishing Count"@en ;
   rdfs:label "Electrofishing Count"@en ;
   skos:definition "Effort-standardized electrofishing passes used to generate catch-per-unit-effort (CPUE) indices."@en ;
@@ -1160,7 +1230,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:MarkRecaptureFieldProgram a skos:Concept ;
+:MarkRecaptureFieldProgram a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Mark-Recapture Field Program"@en ;
   rdfs:label "Mark-Recapture Field Program"@en ;
   skos:definition "Field program involving marking and subsequent recapture/recovery of tagged fish with documented assumptions and recovery coverage."@en ;
@@ -1174,7 +1244,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
 # SKOS Estimate Methods
 #################################################################
 
-:FixedStationTally a skos:Concept ;
+:FixedStationTally a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Fixed‑Station Tally"@en ;
   rdfs:label "Fixed‑Station Tally"@en ;
   skos:definition "Seasonal total = roll‑up of daily/continuous counts from a fixed (non‑sonar) station; simple arithmetic with documented coverage."@en ;
@@ -1183,7 +1253,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:MonitoringFieldWorkTheme, gcdfo:StockAssessmentTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:AreaUnderTheCurve a skos:Concept ;
+:AreaUnderTheCurve a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Area Under the Curve"@en ;
   rdfs:label "Area Under the Curve"@en ;
   skos:altLabel "AUC"@en ;
@@ -1193,7 +1263,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:PeakCountAnalysis a skos:Concept ;
+:PeakCountAnalysis a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Peak Count Analysis"@en ;
   rdfs:label "Peak Count Analysis"@en ;
   skos:definition "Uses the peak survey (live ± dead variants) as the season estimate/index."@en ;
@@ -1203,7 +1273,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:HydroacousticModelling a skos:Concept ;
+:HydroacousticModelling a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Hydroacoustic Modelling"@en ;
   rdfs:label "Hydroacoustic Modelling"@en ;
   skos:definition "Model pipeline converts sonar detections to passage totals; sets range/angle/blind zones; species/size attribution rules documented."@en ;
@@ -1213,7 +1283,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:ExpansionMathematicalOperations a skos:Concept ;
+:ExpansionMathematicalOperations a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Expansion/Mathematical Operations"@en ;
   rdfs:label "Expansion/Mathematical Operations"@en ;
   skos:definition "Applies expansion factors or arithmetic transforms to a base count/index."@en ;
@@ -1223,7 +1293,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:CalibratedTimeSeries a skos:Concept ;
+:CalibratedTimeSeries a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Calibrated Time Series"@en ;
   rdfs:label "Calibrated Time Series"@en ;
   skos:definition "Regression/state-space model calibrated to a Type-1/2 series converts a lower-precision index to abundance."@en ;
@@ -1233,7 +1303,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:MarkRecaptureAnalysis a skos:Concept ;
+:MarkRecaptureAnalysis a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Mark-Recapture Analysis"@en ;
   rdfs:label "Mark-Recapture Analysis"@en ;
   skos:definition "Capture-recapture estimators (Petersen, Jolly-Seber, open/Bayesian models) applied to field marks/recoveries."@en ;
@@ -1243,7 +1313,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:TrapModelAnalysis a skos:Concept ;
+:TrapModelAnalysis a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Trap Model Analysis"@en ;
   rdfs:label "Trap Model Analysis"@en ;
   skos:definition "Trap-based counts adjusted with efficiency/coverage models to estimate total passage."@en ;
@@ -1253,7 +1323,7 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-:ReddExpansionAnalysis a skos:Concept ;
+:ReddExpansionAnalysis a skos:Concept, sosa:Procedure ;
   skos:prefLabel "Redd Expansion Analysis"@en ;
   rdfs:label "Redd Expansion Analysis"@en ;
   skos:definition "Converts redd counts to spawner estimates using spawners-per-redd expansion factors."@en ;
@@ -1272,13 +1342,11 @@ smn:EnumerationMethod a skos:Concept, sosa:Procedure ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:MonitoringFieldWorkTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
-gcdfo:WSPRapidStatusAssessmentMethod a skos:Concept ;
+gcdfo:WSPRapidStatusAssessmentMethod a skos:Concept, sosa:Procedure ;
   skos:prefLabel "WSP rapid-status assessment method"@en ;
   rdfs:label "WSP rapid-status assessment method"@en ;
   skos:altLabel "WSP rapid status method"@en ;
   skos:definition "The analytical method used to produce rapid-status metrics under the Wild Salmon Policy rapid-status approach."@en ;
-  skos:inScheme :EstimateMethodScheme ;
-  skos:broader :EstimateMethod ;
   iao:0000119 "Pestal, G., MacDonald, B.L., Grant, S.C.H., and Holt, C.A. 2023. State of the salmon: rapid status assessment approach for Pacific salmon under Canada's Wild Salmon Policy. Canadian Technical Report of Fisheries and Aquatic Sciences 3570."@en ;
   dcterms:source <https://publications.gc.ca/site/eng/9.928944/publication.html> ;
   gcdfo:theme gcdfo:WildSalmonPolicyTheme, gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
@@ -1688,9 +1756,8 @@ gcdfo:isTargetOrLimitForObservedExploitationRate a owl:ObjectProperty ;
 gcdfo:hasYearBasis a owl:ObjectProperty ;
   rdfs:label "has year basis"@en ;
   iao:0000115 "Links a measurement or rate to the year basis (e.g., brood year, catch year, or return year) it is reported against."@en ; # definition
-  rdfs:domain [ owl:unionOf ( smn:ExploitationRate gcdfo:ObservedExploitationRate gcdfo:TargetOrLimitExploitationRate smn:TotalExploitationRate gcdfo:SpawnerAbundance smn:EscapementEstimate ) ] ;
   rdfs:range skos:Concept ;
-  rdfs:comment "Expected values are concepts in :YearBasisScheme (for example, gcdfo:BroodYear, gcdfo:CatchYear, and gcdfo:ReturnYear)."@en ;
+  rdfs:comment "Expected values are smn:BroodYearBasis, smn:CatchYearBasis and smn:ReturnYearBasis, from smn:YearBasisScheme."@en ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme .
 
@@ -1799,6 +1866,9 @@ gcdfo:YearBasis a skos:Concept ;
   skos:definition "A year-based temporal reference used to contextualize measurements or rates (e.g., brood year, catch year, or return year)."@en ;
   iao:0000115 "A year-based temporal reference used to contextualize measurements or rates (e.g., brood year, catch year, or return year)."@en ; # definition
   skos:inScheme :YearBasisScheme ;
+  skos:note "Deprecated. For new data, use smn:YearBasis. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:YearBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1812,6 +1882,9 @@ gcdfo:BroodYear a skos:Concept ;
   iao:0000119 "Fisheries and Oceans Canada. Pacific Salmon - Glossary (Pacific Region). https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html."@en ; # definition source
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
   rdfs:seeAlso odo:SALMON_00000520 ; # "Brood Year" from NCEAS Salmon Ontology (ODO), which is a class there
+  skos:note "Deprecated. For new data, use smn:BroodYearBasis as the year basis of a measurement, and smn:broodYear for a column that holds the year. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:BroodYearBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -1822,6 +1895,9 @@ gcdfo:CatchYear a skos:Concept ;
   iao:0000115 "The calendar year in which returning salmon are caught in fisheries (as opposed to the brood year in which the cohort was spawned)."@en ; # definition
   skos:inScheme :YearBasisScheme ;
   skos:broader gcdfo:YearBasis ;
+  skos:note "Deprecated. For new data, use smn:CatchYearBasis as the year basis of a measurement, and smn:catchYear for a column that holds the year. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:CatchYearBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -2186,7 +2262,7 @@ gcdfo:AbundanceDataType a skos:Concept ;
   skos:definition "A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows)."@en ;
   iao:0000115 "A categorical attribute indicating whether an abundance time series is recorded as absolute abundance or as a relative index (used by rapid-status workflows)."@en ;
   skos:scopeNote "In SPSR rapid-status workflows, this field distinguishes absolute abundance vs relative index inputs (often abbreviated in code as 'Abs_Abd' and 'RelIdx')."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader smn:MeasurementContext ;
   iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -2198,7 +2274,7 @@ gcdfo:AbsoluteAbundanceDataType a skos:Concept ;
   rdfs:label "Absolute abundance data type"@en ;
   skos:definition "An abundance data type value indicating that an abundance series is recorded as absolute abundance rather than as a relative index."@en ;
   iao:0000115 "An abundance data type value indicating that an abundance series is recorded as absolute abundance rather than as a relative index."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader gcdfo:AbundanceDataType ;
   iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO's Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -2210,7 +2286,7 @@ gcdfo:RelativeIndexDataType a skos:Concept ;
   rdfs:label "Relative index data type"@en ;
   skos:definition "An abundance data type value indicating that an abundance series is recorded as a relative index rather than as absolute abundance."@en ;
   iao:0000115 "An abundance data type value indicating that an abundance series is recorded as a relative index rather than as absolute abundance."@en ;
-  skos:inScheme smn:MeasurementContextScheme ;
+  skos:inScheme :MeasurementContextExtensionScheme ;
   skos:broader gcdfo:AbundanceDataType ;
   iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO's Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -2238,7 +2314,7 @@ gcdfo:GenerationalAverageAbundance a skos:Concept ;
   skos:broader gcdfo:RapidStatusMetric ;
   gcdfo:iadoptProperty smn:Abundance ;
   gcdfo:iadoptEntity gcdfo:ConservationUnit ;
-  gcdfo:iadoptConstraint gcdfo:ReturnYear, smn:SpawnerStageContext ;
+  gcdfo:iadoptConstraint smn:ReturnYearBasis, smn:SpawnerStageContext ;
   gcdfo:usedProcedure gcdfo:WSPRapidStatusAssessmentMethod ;
   iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations for Pacific Salmon Derived from Integrated Expert Assessments under DFO’s Wild Salmon Policy. CSAS Pacific Region Science Response 2024/004."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
@@ -2650,6 +2726,9 @@ gcdfo:ReturnYear a skos:Concept ;
   skos:broader gcdfo:YearBasis ;
   iao:0000119 "Fisheries and Oceans Canada. Pacific Salmon Glossary (Pacific Region web page)."@en ;
   dcterms:source <https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html> ;
+  skos:note "Deprecated. For new data, use smn:ReturnYearBasis as the year basis of a measurement, and smn:returnYear for a column that holds the year. The two definitions differ, so compare them before you change old data."@en ;
+  owl:deprecated "true"^^xsd:boolean ;
+  rdfs:seeAlso smn:ReturnYearBasis ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:WildSalmonPolicyTheme, gcdfo:FisheriesManagementTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
@@ -2670,8 +2749,7 @@ gcdfo:ExpansionFactor a skos:Concept ;
   rdfs:label "Expansion factor"@en ;
   skos:definition "A multiplicative factor used to expand observed counts or detections from a sampled subset (e.g., indicator sites, PIT detections) to an estimated total abundance or escapement."@en ;
   iao:0000115 "A multiplicative factor used to expand observed counts or detections from a sampled subset (e.g., indicator sites, PIT detections) to an estimated total abundance or escapement."@en ;
-  skos:inScheme :EstimateMethodScheme ;
-  skos:broader :ExpansionMathematicalOperations ;
+  skos:related :ExpansionMathematicalOperations ;
   iao:0000119 "Fisheries and Oceans Canada. 2021. Marine Survival Forecast of Southern British Columbia Coho (describes applying expansion factors to PIT detections to estimate total escapement)."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/Library/40978680.pdf> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:DataModelProvenanceTheme ;
@@ -2913,6 +2991,116 @@ gcdfo:RelativeHatcherySpawnerAbundancePercentile a owl:Class ;
   iao:0000119 "Fisheries and Oceans Canada. 2024. Rapid Status Approximations… CSAS Science Response 2024/004 (percentile benchmarks discussion)."@en ;
   dcterms:source <https://waves-vagues.dfo-mpo.gc.ca/library-bibliotheque/41225260.pdf> ;
   gcdfo:theme gcdfo:StockAssessmentTheme, gcdfo:SalmonEnhancementHatcheriesTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+#################################################################
+# SKOS COSEWIC Status Categories
+#
+# Each definition is the text of COSEWIC, word for word. The addresses and the
+# labels name COSEWIC, because the Species at Risk Act and the Wild Salmon Policy
+# use some of the same words for their own statuses.
+#################################################################
+
+gcdfo:COSEWICStatusCategory a skos:Concept ;
+  skos:prefLabel "COSEWIC status category"@en ;
+  rdfs:label "COSEWIC status category"@en ;
+  skos:definition "A category that the Committee on the Status of Endangered Wildlife in Canada (COSEWIC) gives to a wildlife species when it assesses the species' risk of extinction or extirpation."@en ;
+  skos:scopeNote "A COSEWIC status is advice to governments. It is not legal protection: the Species at Risk Act applies only to the wildlife species on the official list of the Act."@en ;
+  skos:inScheme :COSEWICStatusScheme ;
+  iao:0000119 "Composed from COSEWIC. COSEWIC Assessment Process, Categories and Guidelines, approved by COSEWIC in November 2025, page 1 and Table 5; and COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Status assessment'. Scope note: the first of these, page 1, and COSEWIC. About us."@en ;
+  dcterms:source <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf>, <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html>, <https://cosewic.ca/index.php/en/about-us.html> ;
+  gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:COSEWICExtinct a skos:Concept ;
+  skos:prefLabel "Extinct (COSEWIC)"@en ;
+  rdfs:label "Extinct (COSEWIC)"@en ;
+  skos:altLabel "Extinct"@en ;
+  skos:notation "X"^^xsd:string ;
+  skos:definition "A wildlife species that no longer exists."@en ;
+  skos:inScheme :COSEWICStatusScheme ;
+  skos:broader gcdfo:COSEWICStatusCategory ;
+  iao:0000119 "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Extinct (X)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+  dcterms:source <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html>, <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ;
+  gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:COSEWICExtirpated a skos:Concept ;
+  skos:prefLabel "Extirpated (COSEWIC)"@en ;
+  rdfs:label "Extirpated (COSEWIC)"@en ;
+  skos:altLabel "Extirpated"@en ;
+  skos:notation "XT"^^xsd:string ;
+  skos:definition "A wildlife species that no longer exists in the wild in Canada, but exists elsewhere."@en ;
+  skos:inScheme :COSEWICStatusScheme ;
+  skos:broader gcdfo:COSEWICStatusCategory ;
+  iao:0000119 "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Extirpated (XT)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+  dcterms:source <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html>, <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ;
+  gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:COSEWICEndangered a skos:Concept ;
+  skos:prefLabel "Endangered (COSEWIC)"@en ;
+  rdfs:label "Endangered (COSEWIC)"@en ;
+  skos:altLabel "Endangered"@en ;
+  skos:notation "E"^^xsd:string ;
+  skos:definition "A wildlife species facing imminent extirpation or extinction."@en ;
+  skos:inScheme :COSEWICStatusScheme ;
+  skos:broader gcdfo:COSEWICStatusCategory ;
+  iao:0000119 "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Endangered (E)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+  dcterms:source <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html>, <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ;
+  gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:COSEWICThreatened a skos:Concept ;
+  skos:prefLabel "Threatened (COSEWIC)"@en ;
+  rdfs:label "Threatened (COSEWIC)"@en ;
+  skos:altLabel "Threatened"@en ;
+  skos:notation "T"^^xsd:string ;
+  skos:definition "A wildlife species that is likely to become endangered if nothing is done to reverse the factors leading to its extirpation or extinction."@en ;
+  skos:inScheme :COSEWICStatusScheme ;
+  skos:broader gcdfo:COSEWICStatusCategory ;
+  iao:0000119 "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Threatened (T)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+  dcterms:source <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html>, <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ;
+  gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:COSEWICSpecialConcern a skos:Concept ;
+  skos:prefLabel "Special Concern (COSEWIC)"@en ;
+  rdfs:label "Special Concern (COSEWIC)"@en ;
+  skos:altLabel "Special Concern"@en ;
+  skos:notation "SC"^^xsd:string ;
+  skos:definition "A wildlife species that may become threatened or endangered because of a combination of biological characteristics and identified threats."@en ;
+  skos:inScheme :COSEWICStatusScheme ;
+  skos:broader gcdfo:COSEWICStatusCategory ;
+  iao:0000119 "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Special Concern (SC)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+  dcterms:source <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html>, <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ;
+  gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:COSEWICDataDeficient a skos:Concept ;
+  skos:prefLabel "Data Deficient (COSEWIC)"@en ;
+  rdfs:label "Data Deficient (COSEWIC)"@en ;
+  skos:altLabel "Data Deficient"@en ;
+  skos:notation "DD"^^xsd:string ;
+  skos:definition "A category that applies when the available information is insufficient (a) to resolve a wildlife species' eligibility for assessment or (b) to permit an assessment of the wildlife species' risk of extinction."@en ;
+  skos:inScheme :COSEWICStatusScheme ;
+  skos:broader gcdfo:COSEWICStatusCategory ;
+  iao:0000119 "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Data deficient (DD)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+  dcterms:source <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html>, <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ;
+  gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme ;
+  rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:COSEWICNotAtRisk a skos:Concept ;
+  skos:prefLabel "Not at Risk (COSEWIC)"@en ;
+  rdfs:label "Not at Risk (COSEWIC)"@en ;
+  skos:altLabel "Not at Risk"@en ;
+  skos:notation "NAR"^^xsd:string ;
+  skos:definition "A wildlife species that has been evaluated and found to be not at risk of extinction given the current circumstances."@en ;
+  skos:inScheme :COSEWICStatusScheme ;
+  skos:broader gcdfo:COSEWICStatusCategory ;
+  iao:0000119 "COSEWIC. COSEWIC definitions and abbreviations, approved by COSEWIC in November 2023, entry 'Not at Risk (NAR)'. The category is also in Table 5 of COSEWIC Assessment Process, Categories and Guidelines, approved in November 2025."@en ;
+  dcterms:source <https://cosewic.ca/index.php/en/about-us/definitions-abbreviations.html>, <https://cosewic.ca/images/cosewic/pdf/Assessment_process_criteria_Nov_2025_en.pdf> ;
+  gcdfo:theme gcdfo:SpeciesAtRiskRecoveryTheme ;
   rdfs:isDefinedBy <https://w3id.org/gcdfo/salmon> .
 
 #################################################################
