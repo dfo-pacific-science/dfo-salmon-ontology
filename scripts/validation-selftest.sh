@@ -80,6 +80,10 @@
 #      find exactly the three faults of its module: a class that core and smn do
 #      not declare, a pair with two match strengths, and a concept with no
 #      definition. Retires with that check.
+#  11. Nothing to judge. scripts/check_declared_terms.py and
+#      scripts/run-sparql-lint.sh over tests/fixtures/declared-terms/
+#      nothing-to-judge.ttl must fail and say that they judged no term. Retires with
+#      those checks.
 
 set -euo pipefail
 
@@ -409,6 +413,25 @@ elif [ "$(grep '^❌\|^     <' "$modules_log" | sed 's/ (see .*//')" = '❌ Mint
 else
   fail "The module checks failed the broken module, but not for its three faults alone (see $modules_log)"
 fi
+
+# ---------------------------------------------------- 11. Nothing to judge
+echo ""
+echo "── Checks that need a term vs $FIXTURES/declared-terms/nothing-to-judge.ttl"
+# Run the command $3... on the file. It must fail and say $2.
+expect_nothing_judged() {
+  local log="$OUT_DIR/nothing-to-judge-$1.log" says="$2"
+  if "${@:3}" "$FIXTURES/declared-terms/nothing-to-judge.ttl" > "$log" 2>&1; then
+    fail "$1 PASSED a file in which it judged no term (see $log)"
+  elif grep -qF -- "$says" "$log"; then
+    echo "✅ $1 refused a file in which it judged no term"
+  else
+    fail "$1 failed, but did not say '$says' (see $log)"
+  fi
+}
+expect_nothing_judged declared-terms "judged 0 terms" \
+  env ROBOT_CATALOG="$ROBOT_CATALOG" "$PYTHON" scripts/check_declared_terms.py
+expect_nothing_judged sparql-lint "has no gcdfo: term" \
+  env OUT_DIR="$OUT_DIR/lint-nothing" ROBOT_CATALOG="$ROBOT_CATALOG" ./scripts/run-sparql-lint.sh
 
 echo ""
 if [ "$failures" -gt 0 ]; then

@@ -176,6 +176,8 @@ def check(paths, vocabularies_for):
             judged.add(name)
             if fault:
                 faults.setdefault(name, (fault, []))[1].append(path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path))
+    if not judged:
+        raise SystemExit(f"❌ Declared terms: read {len(paths)} files and judged 0 terms, so the check proves nothing.")
     return faults, judged, skipped
 
 
