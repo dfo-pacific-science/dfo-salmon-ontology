@@ -8,28 +8,31 @@ WIDOCO_VERSION := 1.4.25
 WIDOCO_JAR := tools/widoco.jar
 WIDOCO_URL := https://github.com/dgarijo/Widoco/releases/download/v$(WIDOCO_VERSION)/widoco-$(WIDOCO_VERSION)-jar-with-dependencies_JDK-17.jar
 DSU_ONTOLOGY_DIR ?= ../data-stewardship-unit/data/ontology
-SMN_FLAT_TTL ?= ../salmon-domain-ontology/salmon-domain-ontology.ttl
-# Pinned smn commit used when no sibling checkout exists (was: silent
-# remote-latest resolution, which made provenance uncitable). Bump
-# deliberately; the SSSOM mapping set's object_source_version cites it.
+# Every target reads the smn release in SMN_PIN. To build against another smn
+# file, name it: make SMN_FLAT_TTL=../salmon-domain-ontology/salmon-domain-ontology.ttl test
+# Do not commit generated files from such a build, because CI uses SMN_PIN. Until
+# December 2026 a neighbouring smn checkout was used without asking.
+SMN_FLAT_TTL ?=
 # Pinned to an smn RELEASE, not an intermediate commit: a downstream that
 # resolves this closure must be able to point at a tagged, immutable artifact.
+# Bump deliberately; the SSSOM mapping set's object_source_version cites it.
 SMN_PIN ?= d2bf2f153212184744a36429e3778121fe561d9e
-# The smn release file. verify-mappings always reads this one, because a sibling
-# checkout can hold terms that no smn release has.
+# The smn release file. verify-mappings always reads this one, because the file in
+# SMN_FLAT_TTL can hold terms that no smn release has.
 SMN_PINNED_TTL := release/tmp/smn-$(SMN_PIN).ttl
 ROBOT_CATALOG := release/tmp/robot-catalog.xml
 WIDOCO_ONTOLOGY_INPUT := release/tmp/dfo-salmon-docs-input.ttl
 
-.PHONY: help quality-check reason released-terms term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules declared-terms shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
+.PHONY: help quality-check reason released-terms release-checksums term-kinds observed-target convert clean install-robot install-widoco theme-coverage alpha-lint check-modules declared-terms repeated-smn-terms shacl-validate competency-questions validation-selftest test ci-sync-artifacts docs-refresh docs-widoco docs-widoco-input docs-serializations docs-skos docs-postprocess published-modules version-header prepare-import-catalog release-snapshot
 
 # Default target
 help:
 	@echo "DFO Salmon Ontology - Available Commands:"
 	@echo ""
 	@echo "Quality & Validation:"
-	@echo "  quality-check    Run ROBOT quality check with proper configuration"
+	@echo "  quality-check    Run the ROBOT report on this ontology, alone and together with smn"
 	@echo "  released-terms  Check that no published term vanished or changed kind without a record"
+	@echo "  release-checksums  Check that each release in docs/releases/ agrees with its MANIFEST.sha256"
 	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
 	@echo "  observed-target Check that no class is both an observed value and a target, with smn loaded"
 	@echo "  reason          Write the ELK-inferred ontology to release/artifacts/ (an output, not a check)"
@@ -38,12 +41,13 @@ help:
 	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint)"
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
 	@echo "  declared-terms  Check that the shapes, example data and queries name only declared gcdfo: and smn: terms"
+	@echo "  repeated-smn-terms  Check that smn says everything that this ontology repeats about smn terms"
 	@echo "  published-modules  Check that every gcdfo: term a module uses is in a published file"
 	@echo "  version-header  Check that docs/gcdfo.ttl does not claim to be a release that it differs from"
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
 	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail if one does not parse or finds nothing"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
-	@echo "  test            Run fast validation bundle: released-terms + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + declared-terms + shacl-validate + competency-questions + validation-selftest"
+	@echo "  test            Run fast validation bundle: released-terms + release-checksums + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + declared-terms + repeated-smn-terms + shacl-validate + competency-questions + validation-selftest"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
 	@echo ""
 	@echo "Format Conversion:"
@@ -84,9 +88,9 @@ prepare-import-catalog: $(if $(wildcard $(SMN_FLAT_TTL)),,$(SMN_PINNED_TTL))
 			"  <uri name=\"https://w3id.org/gcdfo/salmon\" uri=\"$$GCDFO_URI\"/>" \
 			'</catalog>' \
 			> "$(ROBOT_CATALOG)"; \
-		echo "✅ ROBOT catalog maps smn import to flat root file: $(SMN_FLAT_TTL)"; \
+		echo "⚠️  ROBOT catalog maps smn import to $(SMN_FLAT_TTL), not to the pinned release; do not commit files that this build generates"; \
 	else \
-		echo "Flat SMN sibling not found; using pinned smn commit $(SMN_PIN)"; \
+		if [ -n "$$SMN_FILE" ]; then echo "No file at SMN_FLAT_TTL=$$SMN_FILE; using the pinned smn release instead"; fi; \
 		SMN_URI=$$(python3 -c 'import pathlib,sys; print(pathlib.Path(sys.argv[1]).resolve().as_uri())' $(SMN_PINNED_TTL)); \
 		printf '%s\n' \
 			'<?xml version="1.0" encoding="UTF-8"?>' \
@@ -99,13 +103,14 @@ prepare-import-catalog: $(if $(wildcard $(SMN_FLAT_TTL)),,$(SMN_PINNED_TTL))
 		echo "✅ ROBOT catalog maps smn import to pinned commit $(SMN_PIN)"; \
 	fi
 
-# Quality checking with proper ROBOT configuration
-quality-check: prepare-import-catalog
+# Quality checking with proper ROBOT configuration. docs-widoco-input writes this
+# ontology and smn to one file, which the second of the two reports reads.
+quality-check: docs-widoco-input
 	@echo "🔍 Running ROBOT quality check..."
 	@ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/robot-quality-check.sh
 
-# OWL reasoning. These targets write inferred files. They are not a check: no
-# axiom in core or smn can clash, so the reasoner reports no error on any input.
+# OWL reasoning. These targets write inferred files. They are not a check: core
+# and smn declare nothing disjoint, so a reasoner passes the usual mistakes.
 reason: prepare-import-catalog
 	@echo "🧠 Running OWL reasoner (ELK)..."
 	@mkdir -p release/artifacts
@@ -179,6 +184,9 @@ verify-mappings: $(SMN_PINNED_TTL)
 released-terms: prepare-import-catalog
 	@python3 scripts/verify_released_terms.py --catalog $(ROBOT_CATALOG)
 
+release-checksums:
+	@python3 scripts/verify_release_checksums.py
+
 # The optional overlays in ontology/modules/ are not imported by core, so every
 # other target in this file loads core without them. This one merges each overlay
 # with core the way ontology/modules/README.md tells contributors to, and checks
@@ -198,6 +206,12 @@ check-modules: check-robot prepare-import-catalog
 declared-terms: prepare-import-catalog
 	@ROBOT_CATALOG=$(ROBOT_CATALOG) python3 scripts/check_declared_terms.py
 
+# quality-check finds a second definition or label of an smn class or property. This
+# one also reads smn concepts, and it also finds another kind, parent, domain, range,
+# inverse, broader concept or scheme. It does not compare labels.
+repeated-smn-terms: prepare-import-catalog
+	@ROBOT_CATALOG=$(ROBOT_CATALOG) python3 scripts/check_repeated_smn_terms.py
+
 shacl-validate:
 	@./scripts/shacl-validate.sh
 
@@ -207,8 +221,8 @@ competency-questions: check-robot prepare-import-catalog
 validation-selftest: check-robot prepare-import-catalog
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/validation-selftest.sh
 
-test: verify-mappings released-terms theme-coverage alpha-lint term-kinds observed-target check-modules declared-terms shacl-validate competency-questions validation-selftest
-	@echo "✅ Test bundle completed (mapping-set structure + released terms + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + SHACL + competency questions + validation self-test)."
+test: verify-mappings released-terms release-checksums theme-coverage alpha-lint term-kinds observed-target check-modules declared-terms repeated-smn-terms shacl-validate competency-questions validation-selftest
+	@echo "✅ Test bundle completed (mapping-set structure + released terms + release checksums + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + repeated smn terms + SHACL + competency questions + validation self-test)."
 
 ci:
 	@echo "🔁 Running full CI bundle (tests, quality, docs)..."
@@ -231,6 +245,9 @@ ci:
 # it. `docs/resources/gcdfo-*.{css,js}` are repo-authored overrides that live
 # inside a generated tree; they are staged too when edited, which is intended,
 # since they ship as part of the same docs build.
+#
+# `.gitattributes` marks these paths as generated, except docs/resources, so that
+# GitHub folds them in a review. A new path here needs a line there too.
 CI_ARTIFACT_PATHS := \
 	docs/gcdfo.ttl docs/gcdfo.owl docs/gcdfo.jsonld \
 	docs/index.html docs/index-en.html \
@@ -416,6 +433,8 @@ release-snapshot: docs-refresh
 		cp docs/gcdfo.jsonld "$$DEST/gcdfo.jsonld"; \
 		mkdir -p "$$DEST/modules"; \
 		cp docs/modules/*.ttl "$$DEST/modules/"; \
+		if command -v sha256sum >/dev/null 2>&1; then SHA256="sha256sum"; else SHA256="shasum -a 256"; fi; \
+		(cd "$$DEST" && $$SHA256 gcdfo.ttl gcdfo.owl gcdfo.jsonld modules/*.ttl > MANIFEST.sha256); \
 		MODULE_LINKS="$$(cd docs/modules && for f in *.ttl; do printf '      <li><a href="modules/%s">Module %s (TTL)</a></li>\n' "$$f" "$${f%.ttl}"; done)"; \
 		printf '%s\n' \
 			'<!DOCTYPE html>' \
@@ -446,7 +465,7 @@ release-snapshot: docs-refresh
 			'</body>' \
 			'</html>' \
 			> "$$DEST/index.html"
-	@echo "✅ Wrote snapshot: docs/releases/$(VERSION)/ (index.html + gcdfo.{ttl,owl,jsonld} + modules/*.ttl)"
+	@echo "✅ Wrote snapshot: docs/releases/$(VERSION)/ (index.html + gcdfo.{ttl,owl,jsonld} + modules/*.ttl + MANIFEST.sha256)"
 
 # Check if ROBOT is installed
 check-robot:

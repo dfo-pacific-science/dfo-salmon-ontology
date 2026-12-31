@@ -58,6 +58,11 @@
 #      snapshot, a development version with a version IRI, and one that is not
 #      later than the last release.
 #      Retires with that check.
+#   8. ROBOT report with smn. scripts/robot-quality-check.sh over
+#      tests/fixtures/robot/clash-with-smn.ttl must pass its first report, on
+#      the file alone, and fail its second, on the file merged with smn, with
+#      exactly the two clashes of the fixture. It must also refuse a merged file
+#      that does not hold smn. Retires with that check.
 
 set -euo pipefail
 
@@ -267,6 +272,36 @@ expect_version_failure changed-after-release "differs from release 0.0.2"
 expect_version_failure release-without-snapshot "has no docs/releases/0.0.3/"
 expect_version_failure dev-with-version-iri "must have no owl:versionIRI"
 expect_version_failure dev-not-later "is not later than the last release"
+
+# --------------------------------------------- 8. ROBOT report with smn
+echo ""
+echo "── ROBOT quality check vs $FIXTURES/robot/clash-with-smn.ttl"
+clash="$FIXTURES/robot/clash-with-smn.ttl"
+clash_merged="$OUT_DIR/clash-with-smn-merged.ttl"
+clash_log="$OUT_DIR/clash-with-smn.log"
+java -jar "$ROBOT_JAR" merge --catalog "$ROBOT_CATALOG" --input "$clash" \
+  --collapse-import-closure true --output "$clash_merged" > "$OUT_DIR/clash-with-smn-merge.log" 2>&1 \
+  || fail "ROBOT could not merge the clash fixture with smn (see $OUT_DIR/clash-with-smn-merge.log)"
+rm -f "$OUT_DIR"/robot-quality-report*
+if ONTOLOGY_FILE="$clash" MERGED_FILE="$clash_merged" REPORT_DIR="$OUT_DIR" ./scripts/robot-quality-check.sh > "$clash_log" 2>&1; then
+  fail "The quality check PASSED a file that clashes with smn (see $clash_log). It may not be reading smn."
+elif ! grep -qF "No ERROR-level violations in this ontology alone" "$clash_log"; then
+  fail "The quality check failed the clash fixture without smn, so it does not prove that smn is read (see $clash_log)"
+elif [ "$(awk -F'\t' '$1 == "ERROR" { print $2, $3 }' "$OUT_DIR/robot-quality-report-with-smn.tsv" | LC_ALL=C sort -u)" = "duplicate_label https://example.org/clash-with-smn#SecondDeme
+duplicate_label https://w3id.org/smn/Deme
+multiple_definitions https://w3id.org/smn/Stock" ]; then
+  echo "✅ Quality check passed the fixture alone and rejected it together with smn, for its second definition and its repeated label"
+else
+  fail "The quality check failed the clash fixture, but not on its two clashes alone (see $clash_log)"
+fi
+
+if ONTOLOGY_FILE="$clash" MERGED_FILE="$clash" REPORT_DIR="$OUT_DIR" ./scripts/robot-quality-check.sh > "$OUT_DIR/no-smn.log" 2>&1; then
+  fail "The quality check PASSED a merged file that does not hold smn (see $OUT_DIR/no-smn.log)"
+elif grep -qF "smn is not in the merged file" "$OUT_DIR/no-smn.log"; then
+  echo "✅ Quality check refused a merged file that does not hold smn"
+else
+  fail "The quality check failed on a merged file without smn, but for another reason (see $OUT_DIR/no-smn.log)"
+fi
 
 echo ""
 if [ "$failures" -gt 0 ]; then

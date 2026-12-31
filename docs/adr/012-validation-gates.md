@@ -6,7 +6,7 @@ Accepted (2026-09-10)
 
 ## Context
 
-`docs/ADR.md` (ADR-005, ADR-009, ADR-010 there) describes a quality-assurance
+`docs/attic/ADR-2025.md` (ADR-005, ADR-009, ADR-010 there) describes a quality-assurance
 framework of ROBOT report, SHACL validation and SPARQL competency-question
 tests. On 2026-08-10 a read-only verification in the metasalmon hub (queue
 item B-44) found all three inert: the SHACL shapes had never been executed
@@ -105,5 +105,5 @@ competing option worth recording.
 - [ADR-007](007-webvowl-duplicate-node-disambiguation.md) — the previous
   placebo gate in this repo, and the lesson that a gate needs a test it can
   fail.
-- `docs/ADR.md` ADR-005, ADR-009, ADR-010 — the framework these gates
+- `docs/attic/ADR-2025.md` ADR-005, ADR-009, ADR-010 — the framework these gates
   implement.

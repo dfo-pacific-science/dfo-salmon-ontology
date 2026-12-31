@@ -39,7 +39,7 @@
 #       stops doing that.
 #   C.  Term kinds — no IRI in the merge is both a class or property and a SKOS
 #       concept or scheme (scripts/check-term-kinds.sh). This replaced an ELK
-#       consistency check that could not fail. Retires if the punning policy in
+#       consistency check that passed this mistake. Retires if the punning policy in
 #       docs/CONVENTIONS.md does.
 #   D.  Theme coverage of the merged closure, using the same query `make
 #       theme-coverage` runs over core. A term that leaves core for a module

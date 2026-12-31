@@ -18128,7 +18128,6 @@
       "baseIri" : "https://w3id.org/gcdfo/salmon",
       "instances" : 0,
       "annotations" : {
-        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
         "IAO_0000115" : [
           {
             "identifier" : "IAO_0000115",
@@ -18146,10 +18145,8 @@
           }
         ],
         "altLabel" : [ { "identifier" : "altLabel", "language" : "en", "value" : "Escapement (count)", "type" : "label" } ],
-        "theme" : [
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
-          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
-        ],
+        "isDefinedBy" : [ { "identifier" : "isDefinedBy", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon", "type" : "iri" } ],
+        "seeAlso" : [ { "identifier" : "seeAlso", "language" : "undefined", "value" : "https://w3id.org/smn/Abundance", "type" : "iri" } ],
         "source" : [
           {
             "identifier" : "source",
@@ -18157,9 +18154,16 @@
             "value" : "https://www.pac.dfo-mpo.gc.ca/fm-gp/salmon-saumon/gloss-eng.html",
             "type" : "iri"
           }
+        ],
+        "theme" : [
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#StockAssessmentTheme", "type" : "iri" },
+          { "identifier" : "theme", "language" : "undefined", "value" : "https://w3id.org/gcdfo/salmon#WildSalmonPolicyTheme", "type" : "iri" }
         ]
       },
       "label" : { "IRI-based" : "SpawnerAbundance", "en" : "Spawner abundance" },
+      "comment" : {
+        "en" : "This term is a whole measured variable, and smn:Abundance is its property, the thing that is measured. The two are separate on purpose, so a search for the kinds of smn:Abundance does not find this term. In a Salmon Data Package, a column of spawner counts has this term as its term_iri and smn:Abundance as its property_iri."
+      },
       "id" : "187",
       "superClasses" : [ "36" ]
     },

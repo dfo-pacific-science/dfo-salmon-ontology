@@ -1,0 +1,14 @@
+# Files that `make docs-refresh` and `make release-snapshot` write. GitHub folds
+# them in a review, so that the hand-written changes are easy to find. They stay
+# in git because the website is served from docs/ on main.
+#
+# docs/resources/ is not here: it also holds the hand-written gcdfo-custom.css
+# and gcdfo-enhancements.js. When CI_ARTIFACT_PATHS in the Makefile gets a new
+# path, add it here too.
+docs/gcdfo.*          linguist-generated=true
+docs/index.html       linguist-generated=true
+docs/index-en.html    linguist-generated=true
+docs/modules/**       linguist-generated=true
+docs/provenance/**    linguist-generated=true
+docs/webvowl/**       linguist-generated=true
+docs/releases/**      linguist-generated=true

@@ -1,0 +1,26 @@
+# Broken on purpose, for scripts/validation-selftest.sh. Not part of the
+# ontology. This file is clean alone and wrong only together with smn: it gives
+# smn:Stock a second definition, and ex:SecondDeme has the label of smn:Deme. The
+# ROBOT report finds both only if it reads smn too.
+@prefix ex:      <https://example.org/clash-with-smn#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix iao:     <http://purl.obolibrary.org/obo/IAO_> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix smn:     <https://w3id.org/smn/> .
+
+<https://example.org/clash-with-smn> a owl:Ontology ;
+  owl:imports <https://w3id.org/smn> ;
+  dcterms:title "Self-test fixture: clash with smn"@en ;
+  dcterms:description "A small ontology that is wrong only together with smn."@en ;
+  dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+smn:Stock a owl:Class ;
+  rdfs:label "Stock"@en ;
+  iao:0000115 "A second definition, which smn does not have."@en .
+ex:SecondDeme a owl:Class ;
+  rdfs:label "Deme"@en ;
+  iao:0000115 "A class with the label of an smn class."@en .
+ex:Good a owl:Class ;
+  rdfs:label "Control class of the clash fixture"@en ;
+  iao:0000115 "A class that clashes with nothing."@en .
