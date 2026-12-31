@@ -35,8 +35,8 @@ help:
 	@echo "  release-checksums  Check that each release in docs/releases/ agrees with its MANIFEST.sha256"
 	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
 	@echo "  observed-target Check that no class is both an observed value and a target, with smn loaded"
-	@echo "  reason          Check with the ELK reasoner that the ontology and smn do not contradict each other, and write the inferred ontology to release/artifacts/"
-	@echo "  reason-all      Run all available reasoners (ELK, HermiT, JFact)"
+	@echo "  reason          Check with the HermiT reasoner that the ontology and smn do not contradict each other, and write the inferred ontology to release/artifacts/"
+	@echo "  reason-all      Run the logic check, and then the JFact reasoner"
 	@echo "  theme-coverage  Run gcdfo:theme coverage SPARQL check (writes release/tmp/theme-coverage.tsv)"
 	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint) and check that every term has a label and a definition"
 	@echo "  check-modules   Merge each ontology/modules/ overlay with core and check the result"
@@ -113,24 +113,18 @@ quality-check: docs-widoco-input
 # who want to read it. It passes the usual mistakes, because core and smn declare
 # nothing disjoint; term-kinds and observed-target find two of those.
 reason: prepare-import-catalog
-	@echo "🧠 Running OWL reasoner (ELK)..."
+	@echo "🧠 Running OWL reasoner (HermiT)..."
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/check-logic.sh ontology/dfo-salmon.ttl
 
-# HermiT and JFact also read what ELK ignores, such as cardinalities. No check runs them.
+# JFact also reads the datatype xsd:date, which HermiT ignores. No check runs it.
 reason-all: reason
-	@echo "🧠 Running HermiT reasoner..."
-	@java -jar $(ROBOT_JAR) reason \
-		--catalog $(ROBOT_CATALOG) \
-		--input ontology/dfo-salmon.ttl \
-		--reasoner HermiT \
-		--output release/artifacts/hermit-inferred.ttl
 	@echo "🧠 Running JFact reasoner..."
 	@java -jar $(ROBOT_JAR) reason \
 		--catalog $(ROBOT_CATALOG) \
 		--input ontology/dfo-salmon.ttl \
 		--reasoner JFact \
 		--output release/artifacts/jfact-inferred.ttl
-	@echo "✅ All reasoners completed."
+	@echo "✅ Both reasoners completed."
 
 # Format conversion
 convert-owl: prepare-import-catalog

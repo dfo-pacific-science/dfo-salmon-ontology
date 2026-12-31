@@ -1436,7 +1436,7 @@ SELECT ?method ?stock ?event WHERE {
 
 #### 6.2.1 Logical Consistency Issues
 
-`make reason` runs the ELK reasoner, and a contradiction that ELK finds fails `make test` and `make ci`. A pass says little about a new term: today a reasoner reports success for the usual mistakes, because neither this ontology nor smn declares disjoint classes ([ROBOT_SETUP.md](ROBOT_SETUP.md#basic-quality-checks)). The first problem below can still appear, for example when the restrictions of a term conflict, or after you add or load a disjointness axiom.
+`make reason` runs the HermiT reasoner, and a contradiction that HermiT finds fails `make test` and `make ci`. A pass says little about a new term: today a reasoner reports success for the usual mistakes, because neither this ontology nor smn declares disjoint classes ([ROBOT_SETUP.md](ROBOT_SETUP.md#basic-quality-checks)). The first problem below can still appear, for example when the restrictions of a term conflict, or after you add or load a disjointness axiom.
 
 **Problem: Term appears under owl:Nothing**
 

@@ -5,9 +5,9 @@
 # Usage: check-term-kinds.sh [ontology.ttl]
 #
 # This replaced the ELK consistency gate. Core and smn declare no disjointness,
-# so ELK passed the usual mistakes (10 of 10 that were planted). ELK is a check
-# again since 2026-12-30 (check-logic.sh), but it still passes the mistakes that
-# this check finds.
+# so ELK passed the usual mistakes (10 of 10 that were planted). A reasoner is a
+# check again since 2026-12-31 (HermiT, in check-logic.sh), but it still passes the
+# mistakes that this check finds.
 #
 # The query runs on a known-bad file first, so a green result means that the
 # check can still fail.

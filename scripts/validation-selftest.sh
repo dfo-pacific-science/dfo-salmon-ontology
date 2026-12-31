@@ -478,7 +478,7 @@ check_logic() {
 if check_logic contradiction "$FIXTURES/robot/contradiction.ttl"; then
   fail "The logic check PASSED its broken fixture (see $OUT_DIR/contradiction.log). It may not be loading smn."
 elif [ "$(grep -o 'unsatisfiable.*: http.*' "$OUT_DIR/contradiction.log")" = "unsatisfiable: https://example.org/contradiction#Bad" ] \
-  && grep -qF "ELK found a contradiction in" "$OUT_DIR/contradiction.log"; then
+  && grep -qF "HermiT found a contradiction in" "$OUT_DIR/contradiction.log"; then
   echo "✅ Logic check rejected the fixture, because nothing can be an ex:Bad, and named no other class"
 else
   fail "The logic check failed, but not on ex:Bad alone (see $OUT_DIR/contradiction.log)"
@@ -492,11 +492,11 @@ else
   fail "The logic check refused the fixture without its one wrong line, or wrote no inferred file (see $OUT_DIR/contradiction-corrected.log)"
 fi
 
-# With the fault and without the import, ELK finds nothing, because the clash needs smn.
+# With the fault and without the import, HermiT finds nothing, because the clash needs smn.
 sed '/^ *owl:imports /d; s/ a owl:Ontology ;$/ a owl:Ontology ./' "$FIXTURES/robot/contradiction.ttl" > "$OUT_DIR/no-import.ttl"
 if check_logic no-import "$OUT_DIR/no-import.ttl"; then
   fail "The logic check PASSED a file that does not import smn (see $OUT_DIR/no-import.log)"
-elif grep -qF "ELK did not read smn beside it" "$OUT_DIR/no-import.log"; then
+elif grep -qF "HermiT did not read smn beside it" "$OUT_DIR/no-import.log"; then
   echo "✅ Logic check refused a file that does not import smn"
 else
   fail "The logic check failed on a file that does not import smn, but for another reason (see $OUT_DIR/no-import.log)"
@@ -504,13 +504,13 @@ fi
 
 # ROBOT looks at the properties only when every class can have members, and names no
 # class or property when an individual is in two classes that exclude each other. So
-# each of these two needs a file of its own.
+# each of these needs a file of its own.
 logic_kind() {
   { cat "$OUT_DIR/contradiction-corrected.ttl"; echo "$2"; } > "$OUT_DIR/contradiction-$1.ttl"
   if check_logic "contradiction-$1" "$OUT_DIR/contradiction-$1.ttl"; then
     fail "The logic check PASSED $3 (see $OUT_DIR/contradiction-$1.log)"
   elif [ "$(grep -o 'unsatisfiable[^:]*: http.*\|The ontology is inconsistent' "$OUT_DIR/contradiction-$1.log")" = "$4" ] \
-    && grep -qF "ELK found a contradiction in" "$OUT_DIR/contradiction-$1.log"; then
+    && grep -qF "HermiT found a contradiction in" "$OUT_DIR/contradiction-$1.log"; then
     echo "✅ Logic check rejected $3"
   else
     fail "The logic check failed on $3, but for another reason (see $OUT_DIR/contradiction-$1.log)"
@@ -522,6 +522,11 @@ grep -qF "look for two domains or two ranges of X" "$OUT_DIR/contradiction-prope
   || fail "The logic check does not say how to find the cause for a property, and 'robot explain' finds nothing for one"
 logic_kind individual 'ex:bad a owl:NamedIndividual, ex:Target, smn:CatchAbundance .' \
   "an individual in two classes that exclude each other" "The ontology is inconsistent"
+# The ELK reasoner passes these two, so they also prove that HermiT runs.
+logic_kind number 'ex:part a owl:ObjectProperty . ex:Number a owl:Class ; rdfs:subClassOf [ a owl:Restriction ; owl:onProperty ex:part ; owl:minCardinality 2 ], [ a owl:Restriction ; owl:onProperty ex:part ; owl:maxCardinality 1 ] .' \
+  "a class that needs at least 2 and at most 1 value of one property" "unsatisfiable: https://example.org/contradiction#Number"
+logic_kind disjoint-properties 'ex:p a owl:ObjectProperty ; owl:propertyDisjointWith ex:q . ex:q a owl:ObjectProperty . ex:a ex:p ex:b ; ex:q ex:b .' \
+  "one link of two properties that exclude each other" "The ontology is inconsistent"
 
 # The second file has no ontology name, and ROBOT treats such a file differently.
 for subject in '<https://example.org/no-classes>' '[]'; do
@@ -589,7 +594,7 @@ fi
 sed 's#^<https://example.org/contradiction> #<https://w3id.org/smn> #' "$OUT_DIR/contradiction-corrected.ttl" > "$OUT_DIR/named-smn.ttl"
 if check_logic named-smn "$OUT_DIR/named-smn.ttl"; then
   fail "The logic check PASSED a file that has the name of smn, so it did not read smn (see $OUT_DIR/named-smn.log)"
-elif grep -qF "ELK did not read smn beside it" "$OUT_DIR/named-smn.log"; then
+elif grep -qF "HermiT did not read smn beside it" "$OUT_DIR/named-smn.log"; then
   echo "✅ Logic check refused a file that has the name of smn"
 else
   fail "The logic check failed on a file that has the name of smn, but for another reason (see $OUT_DIR/named-smn.log)"
@@ -599,7 +604,7 @@ sed 's#<https://w3id.org/smn> a#<https://example.org/not-smn> a#' "$OUT_DIR/stub
 smn_catalog not-smn.ttl not-smn-catalog.xml
 if check_logic not-smn "$OUT_DIR/contradiction-corrected.ttl" "$OUT_DIR/not-smn-catalog.xml"; then
   fail "The logic check PASSED with another file in the place of smn (see $OUT_DIR/not-smn.log)"
-elif grep -qF "ELK did not read smn beside it" "$OUT_DIR/not-smn.log"; then
+elif grep -qF "HermiT did not read smn beside it" "$OUT_DIR/not-smn.log"; then
   echo "✅ Logic check refused another file in the place of smn"
 else
   fail "The logic check failed with another file in the place of smn, but for another reason (see $OUT_DIR/not-smn.log)"
@@ -626,7 +631,7 @@ expect_no_web web-smn "names a web address for smn"
 smn_catalog no-such-smn.ttl no-smn-catalog.xml
 if check_logic no-smn "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/no-smn-catalog.xml"; then
   fail "The logic check PASSED although ROBOT could not read smn (see $OUT_DIR/no-smn.log)"
-elif grep -qF "ROBOT stopped before ELK had an answer" "$OUT_DIR/no-smn.log" && ! grep -q "contradiction in" "$OUT_DIR/no-smn.log"; then
+elif grep -qF "ROBOT stopped before HermiT had an answer" "$OUT_DIR/no-smn.log" && ! grep -q "contradiction in" "$OUT_DIR/no-smn.log"; then
   echo "✅ Logic check said that ROBOT stopped when smn cannot be read, and did not call it a contradiction"
 else
   fail "The logic check gave the wrong reason when smn cannot be read (see $OUT_DIR/no-smn.log)"
