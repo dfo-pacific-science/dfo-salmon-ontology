@@ -314,14 +314,13 @@
 
       var parent = h3.closest(".scheme, .entity");
       if (!parent || parent.querySelector(".gcdfo-legacy-note")) return;
+      // A deprecated term already has a notice from the ontology, which says what to use.
+      var notice = parent.querySelector("p.markdown > strong");
+      if (notice && (notice.textContent || "").indexOf("Deprecated.") === 0) return;
 
       var note = document.createElement("p");
       note.className = "gcdfo-legacy-note";
-      if ((parent.id || "") === "StockStatusZoneScheme" || text.indexOf("stock status zone scheme") !== -1) {
-        note.innerHTML = 'Legacy compatibility term. Prefer <a href="#WSPBiologicalStatusZoneScheme">WSPBiologicalStatusZoneScheme</a> for current WSP Red/Amber/Green zone modeling.';
-      } else {
-        note.textContent = "Legacy compatibility term retained for backward compatibility.";
-      }
+      note.textContent = "Legacy compatibility term retained for backward compatibility.";
       parent.insertBefore(note, parent.children[1] || null);
     });
   }
@@ -456,6 +455,11 @@
     h2.insertAdjacentElement("afterend", details);
   }
 
+  function goToEntry() {
+    var entry = document.getElementById(window.location.hash.slice(1));
+    if (entry) entry.scrollIntoView();
+  }
+
   function init() {
     enhanceQuickJumps();
     enhanceTocPersistence();
@@ -464,6 +468,18 @@
     collapseExternalImports();
     enhanceWebVowlControls();
     collapseChangelog();
+
+    // The browser goes to the entry of the address first. Then the steps above make the page
+    // shorter, and on a first visit the contents panel changes its width for some frames more.
+    // Go to the entry again each time the height changes, until the page has settled.
+    // After a reload or the back button, the browser returns the reader to the old place itself.
+    var arrival = performance.getEntriesByType("navigation")[0];
+    if (arrival && arrival.type !== "navigate") return;
+    var settling = new ResizeObserver(goToEntry);
+    settling.observe(document.body);
+    window.setTimeout(function () {
+      settling.disconnect();
+    }, 2000);
   }
 
   forwardToModulePage();

@@ -13,6 +13,7 @@ We will use:
 - **Dereferenceability**: W3ID redirects resolve version IRIs to immutable GitHub Pages snapshots (an immutable snapshot is a versioned copy that never changes)
 - **Stability**: No breaking changes to existing IRIs
 - **Between releases** (added 2026-12-24): `owl:versionInfo` is the next version with `-dev`, a Semantic Versioning pre-release, and there is no `owl:versionIRI`, because a version IRI resolves to an immutable snapshot and `docs/gcdfo.ttl` on `main` is not one
+- **Order** (added 2026-12-25): a new version is higher than every version in `docs/releases/`. That includes `0.0.999`, an abandoned numbering of January 2026 that stays published, so the release after `0.0.9` is `0.1.0`. Its `owl:priorVersion` is `0.0.9`, the release before it in time
 
 ## Rationale
 
@@ -53,7 +54,7 @@ We will use:
 ## Implementation
 
 - Base IRI: `https://w3id.org/gcdfo/salmon#`
-- Version IRIs: `https://w3id.org/gcdfo/salmon/0.0.999` (example)
+- Version IRIs: `https://w3id.org/gcdfo/salmon/0.0.9` (example)
 - GitHub releases with semantic versioning
 - W3ID redirect configuration for stable resolution (content negotiation means serving HTML vs RDF based on the HTTP `Accept` header)
 - GitHub Pages release snapshots at `https://dfo-pacific-science.github.io/dfo-salmon-ontology/releases/<version>/`

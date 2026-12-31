@@ -92,14 +92,14 @@ make alpha-lint
 
 The lint runner (`scripts/run-sparql-lint.sh`) executes:
 
-- `scripts/sparql/missing-year-basis.rq` (checks SKOS `YearBasisScheme` assumptions once present)
+- `scripts/sparql/missing-year-basis.rq` (accepts only the three smn year bases as a `gcdfo:hasYearBasis` value)
 - `scripts/sparql/missing-variable-decomposition.rq` (requires `gcdfo:iadoptEntity` + `gcdfo:iadoptProperty` on variable concepts)
 - `scripts/sparql/no-legacy-variablehas.rq` (blocks reintroduction of legacy `gcdfo:variableHas*` properties)
 - `scripts/sparql/skos-match-on-owl-properties.rq` (blocks `skos:*Match` on OWL/RDF properties)
 - `scripts/sparql/skos-match-on-owl-classes.rq` (blocks `skos:*Match` on OWL/RDFS classes)
-- `scripts/sparql/missing-label-or-definition.rq` (refuses a `gcdfo:` term with no label or no definition, which the ROBOT report only gives as INFO; `make check-modules` runs it on the modules)
+- `scripts/sparql/missing-label-or-definition.rq` (refuses a `gcdfo:` term that has no label or no definition in the properties of its kind, an empty text or one with no language tag, or two definitions; the ROBOT report gives a missing label or definition only as INFO; `make check-modules` runs it on the modules)
 
-Output files are written to `release/tmp/*.tsv`; non-empty output fails the lint step.
+Output files are written to `release/tmp/*.tsv`; non-empty output fails the lint step. So does a file with no `gcdfo:` term, in which most of these queries find nothing: `scripts/sparql/gcdfo-term-count.rq` counts the terms, and the last line prints the number.
 
 ### CI/CD Configuration
 
@@ -227,7 +227,7 @@ historical context too, not as a contract.
 
 ### ERROR Level (0)
 
-None, on this ontology alone and, since 2026-12-25, together with smn (0 ERROR, 15 WARN and 159 INFO with smn 0.0.5). The first run of the restored profile found two `duplicate_label` rows:
+None, on this ontology alone and, since 2026-12-25, together with smn (0 ERROR and 35 WARN with smn 0.0.5). The first run of the restored profile found two `duplicate_label` rows:
 `gcdfo:WildSalmonPolicy` and `gcdfo:WildSalmonPolicyTheme` shared a label. The
 theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
 `make quality-check`, and therefore `make ci`; fix the term, not the profile.
@@ -240,7 +240,7 @@ theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
   `gcdfo:IntegratedStatusFiveCategoryAlias` and
   `gcdfo:IntegratedStatusThreeCategory` lack the OBO `obsolete ` label prefix;
   an OBO convention this repo has not adopted, kept at WARN rather than
-  downgraded so the choice stays visible. On 2026-12-24 there were 13, because a
+  downgraded so the choice stays visible. On 2026-12-25 there were 33, because a
   retired term keeps its label unless a term in use has the same one
   (`docs/CONVENTIONS.md`, section 6.7.3)
 

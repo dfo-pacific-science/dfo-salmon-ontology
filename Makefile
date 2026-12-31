@@ -183,10 +183,11 @@ released-terms: prepare-import-catalog
 release-checksums:
 	@python3 scripts/verify_release_checksums.py
 
-# The optional overlays in ontology/modules/ are not imported by core, so every
-# other target in this file loads core without them. This one merges each overlay
-# with core the way ontology/modules/README.md tells contributors to, and checks
-# what that merge produces. It is part of `test` on purpose: before it existed,
+# The optional modules in ontology/modules/ are not imported by core, so most
+# targets in this file load core without them. This one merges each module with
+# core the way ontology/modules/README.md tells contributors to, and checks what
+# that merge produces. declared-terms, released-terms and published-modules read
+# the module files alone. It is part of `test` on purpose: before it existed,
 # the overlays were excluded from validation and a defect in them could not fail
 # any build.
 check-modules: check-robot prepare-import-catalog
@@ -396,7 +397,7 @@ docs-postprocess:
 docs-refresh: docs-widoco docs-serializations docs-skos docs-postprocess
 	@echo "✅ Docs refresh complete."
 
-# Runs last in `make ci` and not in `make test`, because it reads what
+# Runs in `make ci` after docs-refresh, and not in `make test`, because it reads what
 # docs-refresh has just written: before that, a new module has no published file.
 published-modules:
 	@python3 scripts/verify_published_modules.py
@@ -411,11 +412,11 @@ version-header:
 # Snapshots are treated as immutable: by default, the target refuses to overwrite an existing folder.
 #
 # Usage:
-#   make release-snapshot VERSION=0.0.999
-#   make release-snapshot VERSION=0.0.999 FORCE=1   # overwrite (not recommended)
+#   make release-snapshot VERSION=0.1.0
+#   make release-snapshot VERSION=0.1.0 FORCE=1   # overwrite (not recommended)
 release-snapshot: docs-refresh
 	@if [ -z "$(VERSION)" ]; then \
-		echo "❌ VERSION is required (e.g., make release-snapshot VERSION=0.0.999)"; \
+		echo "❌ VERSION is required (e.g., make release-snapshot VERSION=0.1.0)"; \
 		exit 1; \
 	fi
 	@set -e; \
