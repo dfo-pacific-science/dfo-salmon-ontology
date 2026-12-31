@@ -71,9 +71,10 @@
 #      that does not hold smn. Retires with that check.
 #   9. Rows of single queries. Check 2 only asks that each lint query reports
 #      something. scripts/sparql/missing-label-or-definition.rq must report the
-#      eight wrong gcdfo:Lint* terms of lint-violations.ttl (a missing, empty or
-#      untagged text, an address, the properties of another kind, two definitions),
-#      and not the complete one, which has a label in two languages.
+#      nine wrong gcdfo:Lint* terms of lint-violations.ttl (a missing, empty or
+#      untagged text, an address, the properties of another kind, two definitions
+#      in one property or in both), and not the complete one, which has a label in
+#      two languages and the same definition in both properties.
 #      scripts/sparql/theme-coverage.rq must report exactly three of the nine terms
 #      of tests/fixtures/robot/theme-violations.ttl.
 #      Retires with the queries.
@@ -385,7 +386,8 @@ LintEmpty>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a lang
 LintNoDefinition>	<http://purl.obolibrary.org/obo/IAO_0000115>	"no text with a language tag"
 LintNoLabel>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
 LintNoLanguage>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
-LintTwoDefinitions>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"'
+LintTwoDefinitions>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"
+LintTwoTexts>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"'
 
 themes="$OUT_DIR/theme-violations.tsv"
 rm -f "$themes"
