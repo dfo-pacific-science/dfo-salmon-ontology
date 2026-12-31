@@ -35,7 +35,7 @@ help:
 	@echo "  release-checksums  Check that each release in docs/releases/ agrees with its MANIFEST.sha256"
 	@echo "  term-kinds      Check that no IRI is both a class or property and a SKOS concept"
 	@echo "  observed-target Check that no class is both an observed value and a target, with smn loaded"
-	@echo "  reason          Write the ELK-inferred ontology to release/artifacts/ (an output, not a check)"
+	@echo "  reason          Check with the ELK reasoner that the ontology and smn do not contradict each other, and write the inferred ontology to release/artifacts/"
 	@echo "  reason-all      Run all available reasoners (ELK, HermiT, JFact)"
 	@echo "  theme-coverage  Run gcdfo:theme coverage SPARQL check (writes release/tmp/theme-coverage.tsv)"
 	@echo "  alpha-lint      Run alpha migration SPARQL lints (year-basis scheme, variable decomposition, skos:*Match property lint) and check that every term has a label and a definition"
@@ -47,7 +47,7 @@ help:
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
 	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail if one does not parse, finds nothing or does not give its stored answer"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
-	@echo "  test            Run fast validation bundle: released-terms + release-checksums + theme-coverage + alpha-lint + term-kinds + observed-target + check-modules + declared-terms + repeated-smn-terms + shacl-validate + competency-questions + validation-selftest"
+	@echo "  test            Run fast validation bundle: verify-mappings + released-terms + release-checksums + theme-coverage + alpha-lint + term-kinds + observed-target + reason + check-modules + declared-terms + repeated-smn-terms + shacl-validate + competency-questions + validation-selftest"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
 	@echo ""
 	@echo "Format Conversion:"
@@ -109,18 +109,14 @@ quality-check: docs-widoco-input
 	@echo "🔍 Running ROBOT quality check..."
 	@ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/robot-quality-check.sh
 
-# OWL reasoning. These targets write inferred files. They are not a check: core
-# and smn declare nothing disjoint, so a reasoner passes the usual mistakes.
+# The logic check, and a part of `test`. It also writes the inferred file, for people
+# who want to read it. It passes the usual mistakes, because core and smn declare
+# nothing disjoint; term-kinds and observed-target find two of those.
 reason: prepare-import-catalog
 	@echo "🧠 Running OWL reasoner (ELK)..."
-	@mkdir -p release/artifacts
-	@java -jar $(ROBOT_JAR) reason \
-		--catalog $(ROBOT_CATALOG) \
-		--input ontology/dfo-salmon.ttl \
-		--reasoner ELK \
-		--output release/artifacts/elk-inferred.ttl
-	@echo "✅ Reasoning completed. Output: release/artifacts/elk-inferred.ttl"
+	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/check-logic.sh ontology/dfo-salmon.ttl
 
+# HermiT and JFact also read what ELK ignores, such as cardinalities. No check runs them.
 reason-all: reason
 	@echo "🧠 Running HermiT reasoner..."
 	@java -jar $(ROBOT_JAR) reason \
@@ -222,8 +218,8 @@ competency-questions: check-robot prepare-import-catalog
 validation-selftest: check-robot prepare-import-catalog
 	@ROBOT_JAR=$(ROBOT_JAR) ROBOT_CATALOG=$(ROBOT_CATALOG) ./scripts/validation-selftest.sh
 
-test: verify-mappings released-terms release-checksums theme-coverage alpha-lint term-kinds observed-target check-modules declared-terms repeated-smn-terms shacl-validate competency-questions validation-selftest
-	@echo "✅ Test bundle completed (mapping-set structure + released terms + release checksums + theme coverage + alpha-lint + term kinds + observed and target + module overlays + declared terms + repeated smn terms + SHACL + competency questions + validation self-test)."
+test: verify-mappings released-terms release-checksums theme-coverage alpha-lint term-kinds observed-target reason check-modules declared-terms repeated-smn-terms shacl-validate competency-questions validation-selftest
+	@echo "✅ Test bundle completed (mapping-set structure + released terms + release checksums + theme coverage + alpha-lint + term kinds + observed and target + logic + module overlays + declared terms + repeated smn terms + SHACL + competency questions + validation self-test)."
 
 ci:
 	@echo "🔁 Running full CI bundle (tests, quality, docs)..."

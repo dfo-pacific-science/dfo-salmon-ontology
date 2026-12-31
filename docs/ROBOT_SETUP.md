@@ -13,6 +13,9 @@ make term-kinds
 # Check that no class is both an observed value and a target, with smn loaded (canonical)
 make observed-target
 
+# Check that this ontology and smn do not contradict each other (canonical)
+make reason
+
 # Generate both quality reports: this ontology alone, and together with smn (canonical)
 make quality-check
 
@@ -25,7 +28,41 @@ java -jar tools/robot.jar report \
   --output release/artifacts/robot-quality-report.html
 ```
 
-**A reasoner is not a check here.** A reasoner is a program that adds the facts that follow from the ontology and reports statements that contradict each other. Neither this ontology nor smn declares disjoint classes or properties, so a reasoner reports success for the usual mistakes in a new term. On 2026-12-25 it passed a class that was also a SKOS concept, and a class that was both an observed value and a target; the two checks above refused them. The two checks do not see restrictions that conflict, such as at least 2 and at most 1 value of the same property. `make reason-all` reports that conflict, and `make reason` alone does not. `make reason` and `make reason-all` write the inferred ontology to `release/artifacts/` for people who want to read it. Add a reasoner check only when this ontology or smn declares disjoint classes or properties (see `scripts/check-term-kinds.sh`).
+**The logic check, and what it does not find.** A reasoner is a program that adds the facts that follow from the ontology and reports statements that contradict each other. `make reason` runs the ELK reasoner on `ontology/dfo-salmon.ttl` and the pinned smn release together. `make test` runs it, and therefore `make ci` does too. It fails if ELK finds a class that can have no members, an object property that can never be used, or one thing in two classes that exclude each other. ELK does not find every case of these three; the table below lists what was tested. The check prints how many classes and object properties each file declares or uses, and it fails if one of the files has neither, or if smn is not one of the files because the ontology no longer imports it. It reads nothing from the web, so it also fails if the ontology imports a file that the ROBOT catalog does not name. It does not read `ontology/modules/`.
+
+A pass says little about a new term. Neither this ontology nor smn 0.0.5 says that two classes exclude each other, so there is nothing that a wrong statement could contradict. Today the check can find a contradiction only if a change here, or a new smn release, says that something is excluded in a way that ELK reads, for example with `owl:disjointWith`, `owl:complementOf` or `owl:Nothing`. ELK ignores a statement that two properties exclude each other (`owl:propertyDisjointWith`), so the check does not enforce that one. These results are from 2026-12-30, with each mistake planted alone in a copy of `ontology/dfo-salmon.ttl`:
+
+| Planted mistake | ELK (`make reason`) | What finds it |
+|---|---|---|
+| A class that is also a SKOS concept | passes | `make term-kinds` |
+| A class that is both an observed value and a target | passes | `make observed-target` |
+| A class under two parents that have nothing in common, such as a stock and a survey event | passes | nothing in `make ci`; a reviewer must see it |
+| Two classes that are each a subclass of the other | passes | nothing in `make ci`; a reviewer must see it |
+| A class, or a union that has the class as a member, under `owl:Nothing`, under two disjoint classes, or under a class and its complement | refuses | `make reason` |
+| An individual in two disjoint classes, or an object property with two disjoint domains or two disjoint ranges, or with one that is `owl:Nothing` | refuses | `make reason` |
+| An individual that is in the second of two disjoint classes only because of the domain of a datatype property | passes | HermiT, in `make reason-all` |
+| A datatype property that can never be used, because it has two disjoint domains or the domain `owl:Nothing` | passes | nothing in `make ci` or `make reason-all`; a reviewer must see it |
+| A class that needs at least 2 and at most 1 value of the same property | passes | HermiT, in `make reason-all` |
+| A class under a union, such as "every C is an A or a B", that excludes each member of the union | passes | HermiT, in `make reason-all` |
+| A clash that depends on `owl:allValuesFrom`, `owl:FunctionalProperty`, `owl:inverseOf`, `owl:propertyDisjointWith`, `owl:IrreflexiveProperty`, `owl:AsymmetricProperty` or `owl:NegativePropertyAssertion` | passes | HermiT, in `make reason-all` |
+| A value of the wrong datatype, for a property with the range `xsd:integer`, `xsd:decimal`, `xsd:double`, `xsd:string`, `xsd:boolean`, `xsd:dateTime` or `xsd:anyURI` | passes | HermiT, in `make reason-all` |
+| A value of the wrong datatype, for a property with the range `xsd:date` | passes | only JFact, in `make reason-all` |
+| A value of the wrong datatype, for a property with the range `xsd:gYear`, which all three datatype properties of smn have | passes | no reasoner in `make reason-all`; a reviewer must see it |
+
+No check runs `make reason-all`; run it when you add a statement that a row with HermiT or JFact names.
+
+If `make reason` names a class after `unsatisfiable:`, this command writes the statements that clash to `release/tmp/why.md`. If the message is `The ontology is inconsistent`, use `--mode inconsistency` in place of `--mode unsatisfiability --unsatisfiable all`. If the message is `unsatisfiable property:`, the command only writes `No explanations found.`; look for two domains or two ranges of that property, or of its parent properties, that exclude each other, or for one that is `owl:Nothing`.
+
+```bash
+java -jar tools/robot.jar explain \
+  --catalog release/tmp/robot-catalog.xml \
+  --input ontology/dfo-salmon.ttl \
+  --reasoner ELK \
+  --mode unsatisfiability --unsatisfiable all \
+  --explanation release/tmp/why.md
+```
+
+`make reason` and `make reason-all` also write the inferred ontology to `release/artifacts/` for people who want to read it. Git ignores that folder.
 
 **Import-resolution note:** local make targets call `make prepare-import-catalog` first, which writes `release/tmp/robot-catalog.xml` and maps `https://w3id.org/smn` to the smn release pinned as `SMN_PIN` in the Makefile. A neighbouring smn checkout is used only if `SMN_FLAT_TTL` names its file.
 
@@ -246,7 +283,7 @@ theme is now labelled "Wild Salmon Policy Assessment". An ERROR row fails
 
 ### Automated Checks
 
-Use canonical project targets (`make test`, which runs `make term-kinds` and `make observed-target`, and `make quality-check`) for consistent quality checking.
+Use canonical project targets (`make test`, which runs `make term-kinds`, `make observed-target` and `make reason`, and `make quality-check`) for consistent quality checking.
 
 ### Regression Detection
 
@@ -281,5 +318,5 @@ Before submitting changes:
 
 ---
 
-_Last updated: 2026-12-25_
+_Last updated: 2026-12-30_
 _ROBOT version: 1.9.8_

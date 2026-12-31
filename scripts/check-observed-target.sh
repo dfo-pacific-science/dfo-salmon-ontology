@@ -6,8 +6,8 @@
 # Until smn 0.0.4, smn put smn:ExploitationRate under targets and limits while
 # this ontology put gcdfo:ObservedExploitationRate under it. Each file was clean
 # alone, so the check reads both. scripts/validation-selftest.sh proves that it
-# can fail. Retires if core or smn declares the two classes disjoint and a
-# reasoner check runs.
+# can fail. Retires if core or smn declares the two classes disjoint, because
+# check-logic.sh then finds the same mistake.
 
 set -euo pipefail
 

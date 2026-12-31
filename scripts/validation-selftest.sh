@@ -85,6 +85,20 @@
 #      declared-terms/wrong-prefix.ttl must fail with exactly its one fault and the
 #      name of the file. It and scripts/run-sparql-lint.sh over nothing-to-judge.ttl
 #      must fail and say that they judged no term. Retires with those checks.
+#  12. Logic. scripts/check-logic.sh over tests/fixtures/robot/contradiction.ttl
+#      must fail and must name ex:Bad only. The file contradicts itself only
+#      together with smn, so this also proves that the reasoner reads smn. The
+#      same file without its one wrong line must pass, and must give the inferred
+#      file. Without the line that imports smn it must fail, for that reason. With an
+#      object property or an individual that contradicts itself in place of the wrong
+#      line, it must fail for that one. A file with no class and no object property
+#      must fail, also when it imports smn, and so must an smn file with no term. A
+#      check that fails must keep the inferred file of an earlier run. A file that only
+#      adds a statement about smn classes must pass, and so must one that has only
+#      object properties. The check must stop if the ROBOT catalog is missing, and it
+#      must read the smn that the catalog names, not the live one. If ROBOT stops for
+#      another reason, the check must not say that there is a contradiction.
+#      Retires with that check.
 
 set -euo pipefail
 
@@ -453,6 +467,170 @@ expect_nothing_judged declared-terms "judged 0 terms" \
   env ROBOT_CATALOG="$ROBOT_CATALOG" "$PYTHON" scripts/check_declared_terms.py
 expect_nothing_judged sparql-lint "has no gcdfo: term" \
   env OUT_DIR="$OUT_DIR/lint-nothing" ROBOT_CATALOG="$ROBOT_CATALOG" ./scripts/run-sparql-lint.sh
+
+# --------------------------------------------------------------- 12. Logic
+echo ""
+echo "── Logic check vs $FIXTURES/robot/contradiction.ttl"
+check_logic() {
+  INFERRED_FILE="$OUT_DIR/$1-inferred.ttl" ROBOT_JAR="$ROBOT_JAR" ROBOT_CATALOG="${3:-$ROBOT_CATALOG}" \
+    ./scripts/check-logic.sh "$2" > "$OUT_DIR/$1.log" 2>&1
+}
+if check_logic contradiction "$FIXTURES/robot/contradiction.ttl"; then
+  fail "The logic check PASSED its broken fixture (see $OUT_DIR/contradiction.log). It may not be loading smn."
+elif [ "$(grep -o 'unsatisfiable.*: http.*' "$OUT_DIR/contradiction.log")" = "unsatisfiable: https://example.org/contradiction#Bad" ] \
+  && grep -qF "ELK found a contradiction in" "$OUT_DIR/contradiction.log"; then
+  echo "✅ Logic check rejected the fixture, because nothing can be an ex:Bad, and named no other class"
+else
+  fail "The logic check failed, but not on ex:Bad alone (see $OUT_DIR/contradiction.log)"
+fi
+
+sed '/# THE FAULT$/d' "$FIXTURES/robot/contradiction.ttl" > "$OUT_DIR/contradiction-corrected.ttl"
+rm -f "$OUT_DIR/contradiction-corrected-inferred.ttl"
+if check_logic contradiction-corrected "$OUT_DIR/contradiction-corrected.ttl" && [ -s "$OUT_DIR/contradiction-corrected-inferred.ttl" ]; then
+  echo "✅ Logic check passed the fixture without its one wrong line, and wrote the inferred file"
+else
+  fail "The logic check refused the fixture without its one wrong line, or wrote no inferred file (see $OUT_DIR/contradiction-corrected.log)"
+fi
+
+# With the fault and without the import, ELK finds nothing, because the clash needs smn.
+sed '/^ *owl:imports /d; s/ a owl:Ontology ;$/ a owl:Ontology ./' "$FIXTURES/robot/contradiction.ttl" > "$OUT_DIR/no-import.ttl"
+if check_logic no-import "$OUT_DIR/no-import.ttl"; then
+  fail "The logic check PASSED a file that does not import smn (see $OUT_DIR/no-import.log)"
+elif grep -qF "ELK did not read smn beside it" "$OUT_DIR/no-import.log"; then
+  echo "✅ Logic check refused a file that does not import smn"
+else
+  fail "The logic check failed on a file that does not import smn, but for another reason (see $OUT_DIR/no-import.log)"
+fi
+
+# ROBOT looks at the properties only when every class can have members, and names no
+# class or property when an individual is in two classes that exclude each other. So
+# each of these two needs a file of its own.
+logic_kind() {
+  { cat "$OUT_DIR/contradiction-corrected.ttl"; echo "$2"; } > "$OUT_DIR/contradiction-$1.ttl"
+  if check_logic "contradiction-$1" "$OUT_DIR/contradiction-$1.ttl"; then
+    fail "The logic check PASSED $3 (see $OUT_DIR/contradiction-$1.log)"
+  elif [ "$(grep -o 'unsatisfiable[^:]*: http.*\|The ontology is inconsistent' "$OUT_DIR/contradiction-$1.log")" = "$4" ] \
+    && grep -qF "ELK found a contradiction in" "$OUT_DIR/contradiction-$1.log"; then
+    echo "✅ Logic check rejected $3"
+  else
+    fail "The logic check failed on $3, but for another reason (see $OUT_DIR/contradiction-$1.log)"
+  fi
+}
+logic_kind property 'ex:bad a owl:ObjectProperty ; rdfs:domain ex:Target, smn:CatchAbundance .' \
+  "an object property with two domains that exclude each other" "unsatisfiable property: https://example.org/contradiction#bad"
+grep -qF "look for two domains or two ranges of X" "$OUT_DIR/contradiction-property.log" \
+  || fail "The logic check does not say how to find the cause for a property, and 'robot explain' finds nothing for one"
+logic_kind individual 'ex:bad a owl:NamedIndividual, ex:Target, smn:CatchAbundance .' \
+  "an individual in two classes that exclude each other" "The ontology is inconsistent"
+
+# The second file has no ontology name, and ROBOT treats such a file differently.
+for subject in '<https://example.org/no-classes>' '[]'; do
+  echo "$subject a <http://www.w3.org/2002/07/owl#Ontology> ; <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/smn> ." > "$OUT_DIR/no-classes.ttl"
+  if check_logic no-classes "$OUT_DIR/no-classes.ttl"; then
+    fail "The logic check PASSED a file ($subject) with no class and no object property (see $OUT_DIR/no-classes.log)"
+  elif grep -qF "so it checked nothing" "$OUT_DIR/no-classes.log"; then
+    echo "✅ Logic check refused a file ($subject) with no class and no object property that imports smn"
+  else
+    fail "The logic check failed on a file ($subject) with no class and no object property, but for another reason (see $OUT_DIR/no-classes.log)"
+  fi
+done
+
+echo '<https://example.org/smn-only> a <http://www.w3.org/2002/07/owl#Ontology> ; <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/smn> .
+<https://w3id.org/smn/ObservedRateOrAbundance> <http://www.w3.org/2002/07/owl#disjointWith> <https://w3id.org/smn/TargetOrLimitRateOrAbundance> .' > "$OUT_DIR/smn-only.ttl"
+if check_logic smn-only "$OUT_DIR/smn-only.ttl" && grep -qF "2 classes and 0 object properties declared or used in <https://example.org/smn-only>" "$OUT_DIR/smn-only.log"; then
+  echo "✅ Logic check passed a file that only adds a statement about two smn classes, and counted both"
+else
+  fail "The logic check refused, or did not count, a file that only adds a statement about two smn classes (see $OUT_DIR/smn-only.log)"
+fi
+
+# One property that the file declares, one that it only uses as a link, and one that is only the value of a link.
+echo '@prefix smn: <https://w3id.org/smn/> . @prefix ex: <https://example.org/properties#> .
+<https://example.org/properties> a <http://www.w3.org/2002/07/owl#Ontology> ; <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/smn> .
+ex:p a <http://www.w3.org/2002/07/owl#ObjectProperty> ; <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> smn:hasDeme . ex:a smn:hasPopulation ex:b .' > "$OUT_DIR/properties.ttl"
+if check_logic properties "$OUT_DIR/properties.ttl" && grep -qF "0 classes and 3 object properties declared or used in <https://example.org/properties>" "$OUT_DIR/properties.log"; then
+  echo "✅ Logic check passed a file with object properties and no class, and counted all three"
+else
+  fail "The logic check refused, or did not count, a file with object properties and no class (see $OUT_DIR/properties.log)"
+fi
+
+if check_logic no-catalog "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/no-such-catalog.xml"; then
+  fail "The logic check PASSED without a ROBOT catalog (see $OUT_DIR/no-catalog.log)"
+elif grep -qF "no ROBOT catalog" "$OUT_DIR/no-catalog.log"; then
+  echo "✅ Logic check stopped because the ROBOT catalog is missing"
+else
+  fail "The logic check failed without a ROBOT catalog, but for another reason (see $OUT_DIR/no-catalog.log)"
+fi
+
+# An smn with one class, in which nothing contradicts the fixture. A check that reads
+# another smn than the one the catalog names refuses the fixture.
+smn_catalog() {
+  echo "<catalog prefer=\"public\" xmlns=\"urn:oasis:names:tc:entity:xmlns:xml:catalog\"><uri name=\"https://w3id.org/smn\" uri=\"$1\"/></catalog>" > "$OUT_DIR/$2"
+}
+echo '<https://w3id.org/smn> a <http://www.w3.org/2002/07/owl#Ontology> . <https://w3id.org/smn/Stub> a <http://www.w3.org/2002/07/owl#Class> .' > "$OUT_DIR/stub-smn.ttl"
+smn_catalog stub-smn.ttl stub-catalog.xml
+if check_logic stub-smn "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/stub-catalog.xml"; then
+  echo "✅ Logic check read the smn that the ROBOT catalog names"
+else
+  fail "The logic check did not read the smn that the ROBOT catalog names (see $OUT_DIR/stub-smn.log)"
+fi
+
+echo '<https://w3id.org/smn> a <http://www.w3.org/2002/07/owl#Ontology> .' > "$OUT_DIR/empty-smn.ttl"
+smn_catalog empty-smn.ttl empty-smn-catalog.xml
+echo "of an earlier run" > "$OUT_DIR/empty-smn-inferred.ttl"
+if check_logic empty-smn "$OUT_DIR/contradiction-corrected.ttl" "$OUT_DIR/empty-smn-catalog.xml"; then
+  fail "The logic check PASSED although the smn file has no term (see $OUT_DIR/empty-smn.log)"
+elif grep -qF "so it checked nothing" "$OUT_DIR/empty-smn.log" && [ "$(cat "$OUT_DIR/empty-smn-inferred.ttl")" = "of an earlier run" ]; then
+  echo "✅ Logic check refused an smn file with no term, and kept the inferred file of an earlier run"
+else
+  fail "The logic check gave the wrong reason for an smn file with no term, or replaced the inferred file (see $OUT_DIR/empty-smn.log)"
+fi
+
+# ROBOT reads only one file when the ontology has the name of smn.
+sed 's#^<https://example.org/contradiction> #<https://w3id.org/smn> #' "$OUT_DIR/contradiction-corrected.ttl" > "$OUT_DIR/named-smn.ttl"
+if check_logic named-smn "$OUT_DIR/named-smn.ttl"; then
+  fail "The logic check PASSED a file that has the name of smn, so it did not read smn (see $OUT_DIR/named-smn.log)"
+elif grep -qF "ELK did not read smn beside it" "$OUT_DIR/named-smn.log"; then
+  echo "✅ Logic check refused a file that has the name of smn"
+else
+  fail "The logic check failed on a file that has the name of smn, but for another reason (see $OUT_DIR/named-smn.log)"
+fi
+
+sed 's#<https://w3id.org/smn> a#<https://example.org/not-smn> a#' "$OUT_DIR/stub-smn.ttl" > "$OUT_DIR/not-smn.ttl"
+smn_catalog not-smn.ttl not-smn-catalog.xml
+if check_logic not-smn "$OUT_DIR/contradiction-corrected.ttl" "$OUT_DIR/not-smn-catalog.xml"; then
+  fail "The logic check PASSED with another file in the place of smn (see $OUT_DIR/not-smn.log)"
+elif grep -qF "ELK did not read smn beside it" "$OUT_DIR/not-smn.log"; then
+  echo "✅ Logic check refused another file in the place of smn"
+else
+  fail "The logic check failed with another file in the place of smn, but for another reason (see $OUT_DIR/not-smn.log)"
+fi
+
+# $1 names the catalog. The Java options are like those of a computer behind a company proxy. Without
+# the options of check-logic.sh, Java would use this proxy, or read smn from the web.
+expect_no_web() {
+  local log="$OUT_DIR/$1.log" options="-DproxyHost=proxy.invalid -Dhttp.proxyHost=proxy.invalid -Dhttps.proxyHost=proxy.invalid"
+  if JAVA_TOOL_OPTIONS="${JAVA_TOOL_OPTIONS:-} $options -Dhttp.nonProxyHosts=* -DsocksNonProxyHosts=*" \
+    check_logic "$1" "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/$1-catalog.xml"; then
+    fail "The logic check PASSED although the ROBOT catalog $2 (see $log)"
+  elif grep -qF "imported ontology: <https://w3id.org/smn> Cause: Connection refused" "$log"; then
+    echo "✅ Logic check read nothing from the web when the ROBOT catalog $2"
+  else
+    fail "The logic check did not stop at the import when the ROBOT catalog $2 (see $log)"
+  fi
+}
+echo '<catalog prefer="public" xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog"/>' > "$OUT_DIR/unnamed-smn-catalog.xml"
+expect_no_web unnamed-smn "does not name smn"
+sed 's#/>$#><uri name="https://w3id.org/smn" uri="http://w3id.org/smn"/></catalog>#' "$OUT_DIR/unnamed-smn-catalog.xml" > "$OUT_DIR/web-smn-catalog.xml"
+expect_no_web web-smn "names a web address for smn"
+
+smn_catalog no-such-smn.ttl no-smn-catalog.xml
+if check_logic no-smn "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/no-smn-catalog.xml"; then
+  fail "The logic check PASSED although ROBOT could not read smn (see $OUT_DIR/no-smn.log)"
+elif grep -qF "ROBOT stopped before ELK had an answer" "$OUT_DIR/no-smn.log" && ! grep -q "contradiction in" "$OUT_DIR/no-smn.log"; then
+  echo "✅ Logic check said that ROBOT stopped when smn cannot be read, and did not call it a contradiction"
+else
+  fail "The logic check gave the wrong reason when smn cannot be read (see $OUT_DIR/no-smn.log)"
+fi
 
 echo ""
 if [ "$failures" -gt 0 ]; then
