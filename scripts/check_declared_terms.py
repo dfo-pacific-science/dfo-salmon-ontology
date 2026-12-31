@@ -21,11 +21,11 @@ and so is a salmon address under a wrong namespace. A term of a standard
 vocabulary is refused if rdflib's closed copy of that vocabulary does not have it.
 Other names (Darwin Core, units, taxa, URNs, example records) are counted and not
 judged. So is the address of a namespace or of an ontology version, but only where one
-belongs: in a prefix line, in the text of a filter, and as the value of the four
+belongs: in a prefix line, in a text of a query, and as the value of the four
 properties in ADDRESS_LINKS. There, one that looks like a salmon vocabulary must be the
 real one, and as the value of any other property it is refused. The address of an ontology
 has no "#" or "/" at the end, so it is not the address of its terms. Of the four, only
-owl:imports may have it, and the text of a filter may not. The prefixes gcdfo: and smn:
+owl:imports may have it, and a text of a query may not. The prefixes gcdfo: and smn:
 must stand for their real addresses.
 
 Two rules are different for the ontology and its modules. They may name a term that
@@ -62,8 +62,8 @@ SMN = "https://w3id.org/smn/"
 NAMESPACES = {"gcdfo": GCDFO, "smn": SMN}
 KNOWN = ROOT / "scripts/config/undeclared-terms.known.tsv"
 KNOWN_BAD = ROOT / "tests/fixtures/declared-terms"
-# The first three are read as the shapes are, the next as the ontology is, and the last as a module.
-KNOWN_BAD_FILES = ["undeclared.rq", "undeclared.ttl", "wrong-prefix.ttl", "undeclared-in-ontology.ttl", "retired-in-module.ttl"]
+# The first four are read as the shapes are, the next as the ontology is, and the last as a module.
+KNOWN_BAD_FILES = ["undeclared.rq", "ontology-address.rq", "undeclared.ttl", "wrong-prefix.ttl", "undeclared-in-ontology.ttl", "retired-in-module.ttl"]
 KNOWN_BAD_MODULE = KNOWN_BAD / "retired-in-module.ttl"
 ONTOLOGY = "ontology/dfo-salmon.ttl"
 MODULES = "ontology/modules/*.ttl"
@@ -90,7 +90,7 @@ ONTOLOGIES = {GCDFO.rstrip("#"), SMN.rstrip("/")}
 IMPORT = re.compile(rf"https://w3id\.org/(gcdfo/salmon|smn/?)|{VERSION.pattern}")
 NAMESPACE = re.compile(r"https://w3id\.org/(gcdfo/salmon#|smn/)")
 ADDRESS_LINKS = {
-    OWL.imports: ("an ontology", IMPORT),
+    OWL.imports: ("the gcdfo or smn ontology", IMPORT),
     OWL.priorVersion: ("a version", VERSION),
     OWL.versionIRI: ("a version", VERSION),
     VANN.preferredNamespaceUri: ("a namespace", NAMESPACE),
