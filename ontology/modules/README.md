@@ -132,10 +132,7 @@ paragraph.
 make check-modules
 ```
 
-This is the entrypoint for these files, and it runs as part of `make test`. Every other target
-loads `ontology/dfo-salmon.ttl` alone, which imports neither overlay and so reports nothing
-about them; `check-modules` merges each overlay with core the way this README tells you to use
-them, and checks what that merge produces.
+This is the entrypoint for these files, and it runs as part of `make test`. Most targets load `ontology/dfo-salmon.ttl` alone, which imports no module and so reports nothing about them; `check-modules` merges each module with core the way this README tells you to use them, and checks what that merge produces. Three other targets read the module files, each for one question: `make declared-terms` refuses a name that nobody declares, `make released-terms` refuses a published term that vanished, and `make published-modules`, in `make ci`, refuses a module that is not on the website.
 
 It matters because the merge is where these files can fail silently. The OWL API supplies a
 declaration for any otherwise-untyped IRI used in class or property position, so an overlay
