@@ -1,0 +1,20 @@
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+# How many gcdfo: terms missing-label-or-definition.rq judges. That query finds
+# nothing in a correct file, and also in a file with no gcdfo: term. The scripts that
+# run it print this number and fail when it is 0.
+SELECT (COUNT(DISTINCT ?term) AS ?terms)
+WHERE {
+  VALUES ?type {
+    owl:Class
+    owl:ObjectProperty
+    owl:DatatypeProperty
+    owl:AnnotationProperty
+    skos:Concept
+    skos:ConceptScheme
+  }
+
+  ?term a ?type .
+  FILTER(STRSTARTS(STR(?term), "https://w3id.org/gcdfo/salmon#"))
+}

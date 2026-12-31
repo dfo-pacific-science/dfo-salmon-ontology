@@ -3,6 +3,7 @@
 # Do not fix this file.
 
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix iao: <http://purl.obolibrary.org/obo/IAO_> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
@@ -39,7 +40,14 @@ ex:Class a owl:Class ; skos:exactMatch sosa:Observation .
 # spawner-abundance-hierarchy: gcdfo:SpawnerAbundance has no parent here.
 gcdfo:SpawnerAbundance a owl:Class .
 
-# missing-label-or-definition: it must name the first two, and not the third.
+# missing-label-or-definition: it must name each of these but the last one.
 gcdfo:LintNoLabel a skos:Concept ; skos:definition "A concept with no label."@en .
 gcdfo:LintNoDefinition a owl:Class ; rdfs:label "Class with no definition"@en .
-gcdfo:LintComplete a skos:Concept ; skos:prefLabel "Complete"@en ; skos:definition "A concept with both."@en .
+gcdfo:LintConceptLikeClass a skos:Concept ; rdfs:label "Concept"@en ; iao:0000115 "The properties of a class."@en .
+gcdfo:LintClassLikeConcept a owl:Class ; skos:prefLabel "Class"@en ; skos:definition "The properties of a concept."@en .
+gcdfo:LintAddress a skos:Concept ; skos:prefLabel "Address"@en ; skos:definition ex:Definition .
+gcdfo:LintNoLanguage a skos:Concept ; skos:prefLabel "No language" ; skos:definition "A label with no language."@en .
+gcdfo:LintEmpty a skos:Concept ; skos:prefLabel "Empty"@en ; skos:definition " "@en .
+gcdfo:LintTwoDefinitions a skos:Concept ; skos:prefLabel "Two"@en ; skos:definition "One."@en , "Another."@en .
+gcdfo:LintTwoTexts a skos:Concept ; skos:prefLabel "Two texts"@en ; skos:definition "One."@en ; iao:0000115 "Another."@en .
+gcdfo:LintComplete a skos:Concept ; skos:prefLabel "Complete"@en , "Complet"@fr ; skos:definition "A concept with both."@en ; iao:0000115 "A concept with both."@en .

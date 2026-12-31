@@ -27,8 +27,9 @@
 #      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error),
 #      over tests/fixtures/sparql-no-rows/ (a query that finds nothing) and over
 #      tests/fixtures/sparql-wrong-answer/ (a row of the stored answer that the
-#      query does not find, beside a unit with two labels, which is correct). Every
-#      query in scripts/run-sparql-lint.sh must report its own violation in
+#      query does not find, beside a unit with two labels, which is correct; an
+#      address in another column; and an answer that is a number). Every query in
+#      scripts/run-sparql-lint.sh must report its own violation in
 #      tests/fixtures/robot/lint-violations.ttl, and the year-basis query must
 #      report no more than its two. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
@@ -52,7 +53,9 @@
 #      published file holds, and the module that has no file. It must not name
 #      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse a
 #      page that this script makes, with an entry for each term of docs/gcdfo.ttl
-#      except gcdfo:theme, for that alone. Retires with that check.
+#      except gcdfo:theme, and the page in tests/fixtures/module-page/, which has no
+#      entry for its list. A comment or a data-id is not an entry, and an id in
+#      single quotes is one. Retires with that check.
 #   7. Version header. scripts/verify_version_header.py must reject each of
 #      five folders in tests/fixtures/version/ for its own reason: a file that
 #      changed after the release that it claims to be, a release that has no
@@ -67,14 +70,21 @@
 #      that does not hold smn. Retires with that check.
 #   9. Rows of single queries. Check 2 only asks that each lint query reports
 #      something. scripts/sparql/missing-label-or-definition.rq must report the
-#      two gcdfo:Lint* terms of lint-violations.ttl that miss one of the two, and
-#      not the complete one. scripts/sparql/theme-coverage.rq must report exactly
-#      three of the nine terms of tests/fixtures/robot/theme-violations.ttl.
+#      nine wrong gcdfo:Lint* terms of lint-violations.ttl (a missing, empty or
+#      untagged text, an address, the properties of another kind, two definitions
+#      in one property or in both), and not the complete one, which has a label in
+#      two languages and the same definition in both properties.
+#      scripts/sparql/theme-coverage.rq must report exactly three of the nine terms
+#      of tests/fixtures/robot/theme-violations.ttl.
 #      Retires with the queries.
 #  10. Modules. scripts/check-modules.sh over tests/fixtures/check-modules/ must
 #      find exactly the three faults of its module: a class that core and smn do
 #      not declare, a pair with two match strengths, and a concept with no
 #      definition. Retires with that check.
+#  11. Nothing to judge. scripts/check_declared_terms.py and
+#      scripts/run-sparql-lint.sh over tests/fixtures/declared-terms/
+#      nothing-to-judge.ttl must fail and say that they judged no term. Retires with
+#      those checks.
 
 set -euo pipefail
 
@@ -175,11 +185,15 @@ fi
 wrong_log="$OUT_DIR/competency-wrong-answer.log"
 if OUT_DIR="$OUT_DIR/competency-wrong-answer" ./scripts/run-competency-questions.sh "$FIXTURES/sparql-wrong-answer" > "$wrong_log" 2>&1; then
   fail "Competency runner PASSED a query that does not give its stored answer (see $wrong_log)"
-elif grep -q "wrong-answer: executed, 3 row(s), but not the stored answer" "$wrong_log" \
-  && [ "$(grep '^     [<>]' "$wrong_log")" = "     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>" ]; then
-  echo "✅ Competency runner refused the query that does not give its stored answer, and named only the missing row"
+elif [ "$(grep -oE '^❌ [a-z-]+: executed, [0-9]+ row\(s\), but (a row has no address|not the stored answer)|^     [<>].*' "$wrong_log")" = '❌ number: executed, 1 row(s), but a row has no address
+❌ shifted-column: executed, 1 row(s), but not the stored answer
+     < <https://example.org/one>
+     > -	<https://example.org/one>
+❌ wrong-answer: executed, 3 row(s), but not the stored answer
+     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>	-' ]; then
+  echo "✅ Competency runner refused a missing row, an address in another column and an answer that is a number, and named only these"
 else
-  fail "Competency runner failed, but not on the one missing row of the stored answer (see $wrong_log)"
+  fail "Competency runner failed, but not on the three faults of the stored answers alone (see $wrong_log)"
 fi
 
 lint_log="$OUT_DIR/lint-violations.log"
@@ -290,13 +304,17 @@ fi
 
 page="$OUT_DIR/page-without-theme.html"
 page_log="$OUT_DIR/page-without-theme.log"
-sed 's/ id="theme"/ id="taken-out"/' "$full_page" > "$page"
-if "$PYTHON" scripts/verify_published_modules.py ontology/modules "$page" > "$page_log" 2>&1; then
-  fail "The published-modules check PASSED a web page with no entry for gcdfo:theme (see $page_log)."
-elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme" ]; then
-  echo "✅ Published-modules check refused a web page with no entry for gcdfo:theme"
+{
+  sed -e 's/ id="theme"/ data-id="theme"/' -e "s/ id=\"ConservationUnit\"/ id='ConservationUnit'/" "$full_page"
+  echo '<!-- <div id="theme"></div> -->'
+} > "$page"
+if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/module-page" "$page" "$FIXTURES/module-page" > "$page_log" 2>&1; then
+  fail "The published-modules check PASSED two web pages that each miss an entry (see $page_log)."
+elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme
+ - fixture-list.ttl: not on its page $FIXTURES/module-page/fixture-list.html: gcdfo:FixtureList" ]; then
+  echo "✅ Published-modules check refused two web pages, for the missing entry of gcdfo:theme and of a list in a module only"
 else
-  fail "The published-modules check failed, but not on the missing entry for gcdfo:theme alone (see $page_log)"
+  fail "The published-modules check failed, but not on the missing entries for gcdfo:theme and gcdfo:FixtureList alone (see $page_log)"
 fi
 
 # --------------------------------------------------- 7. Version header
@@ -359,8 +377,17 @@ expect_lint_terms() {
     fail "$(basename "$1" .tsv) did not report exactly the gcdfo:Lint* terms that it must (see $1)"
   fi
 }
-expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintNoDefinition>	"definition"
-LintNoLabel>	"label"'
+expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintAddress>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintClassLikeConcept>	<http://purl.obolibrary.org/obo/IAO_0000115>	"no text with a language tag"
+LintClassLikeConcept>	<http://www.w3.org/2000/01/rdf-schema#label>	"no text with a language tag"
+LintConceptLikeClass>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintConceptLikeClass>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintEmpty>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintNoDefinition>	<http://purl.obolibrary.org/obo/IAO_0000115>	"no text with a language tag"
+LintNoLabel>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintNoLanguage>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintTwoDefinitions>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"
+LintTwoTexts>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"'
 
 themes="$OUT_DIR/theme-violations.tsv"
 rm -f "$themes"
@@ -386,13 +413,32 @@ elif [ "$(grep '^❌\|^     <' "$modules_log" | sed 's/ (see .*//')" = '❌ Mint
      <https://w3id.org/smn/NoSuchStratum>
 ❌ Mapping-strength conflicts in the merged closure
      <https://w3id.org/gcdfo/salmon#AmberZone>	<http://www.w3.org/2004/02/skos/core#closeMatch>	<http://www.w3.org/2004/02/skos/core#exactMatch>	<https://example.org/three-faults#Amber>
-❌ Labels and definitions: the merged closure has gcdfo: terms with no label or no definition
-     <https://w3id.org/gcdfo/salmon#NoDefinition>	"definition"
+❌ Labels and definitions: the merged closure has gcdfo: terms with a wrong label or definition
+     <https://w3id.org/gcdfo/salmon#NoDefinition>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
 ❌ Module checks found 3 problem(s).' ]; then
   echo "✅ Module checks rejected the broken module, for its undeclared class, its two match strengths and its missing definition only"
 else
   fail "The module checks failed the broken module, but not for its three faults alone (see $modules_log)"
 fi
+
+# ---------------------------------------------------- 11. Nothing to judge
+echo ""
+echo "── Checks that need a term vs $FIXTURES/declared-terms/nothing-to-judge.ttl"
+# Run the command $3... on the file. It must fail and say $2.
+expect_nothing_judged() {
+  local log="$OUT_DIR/nothing-to-judge-$1.log" says="$2"
+  if "${@:3}" "$FIXTURES/declared-terms/nothing-to-judge.ttl" > "$log" 2>&1; then
+    fail "$1 PASSED a file in which it judged no term (see $log)"
+  elif grep -qF -- "$says" "$log"; then
+    echo "✅ $1 refused a file in which it judged no term"
+  else
+    fail "$1 failed, but did not say '$says' (see $log)"
+  fi
+}
+expect_nothing_judged declared-terms "judged 0 terms" \
+  env ROBOT_CATALOG="$ROBOT_CATALOG" "$PYTHON" scripts/check_declared_terms.py
+expect_nothing_judged sparql-lint "has no gcdfo: term" \
+  env OUT_DIR="$OUT_DIR/lint-nothing" ROBOT_CATALOG="$ROBOT_CATALOG" ./scripts/run-sparql-lint.sh
 
 echo ""
 if [ "$failures" -gt 0 ]; then

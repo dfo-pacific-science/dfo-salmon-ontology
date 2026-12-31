@@ -71,9 +71,20 @@ for check in "${checks[@]}"; do
   fi
 done
 
+terms_file="$OUT_DIR/gcdfo-term-count.tsv"
+java -jar "$ROBOT_JAR" query \
+  "${ROBOT_CATALOG_ARGS[@]}" \
+  --input "$ONTOLOGY_FILE" \
+  --query scripts/sparql/gcdfo-term-count.rq "$terms_file"
+terms="$(tail -n 1 "$terms_file")"
+if [ "$terms" -eq 0 ]; then
+  echo "❌ $ONTOLOGY_FILE has no gcdfo: term, so these checks prove nothing about it"
+  failures=$((failures + 1))
+fi
+
 if [ "$failures" -gt 0 ]; then
   echo "❌ SPARQL lint checks found $failures issue set(s)."
   exit 1
 fi
 
-echo "✅ All SPARQL lint checks passed."
+echo "✅ All SPARQL lint checks passed, over $terms gcdfo: terms."

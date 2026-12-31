@@ -10,6 +10,11 @@
 # expect: https://w3id.org/smn/NoSuchConcept | not declared in the pinned smn
 # An address that looks like a version and is not one:
 # expect: https://w3id.org/gcdfo/salmon/latest | not in the gcdfo or smn namespace
+# The address of a version, a namespace, and an invented term that ends in "/", each
+# where a term belongs:
+# expect: https://w3id.org/gcdfo/salmon/9.9.9 | not in the gcdfo or smn namespace
+# expect: https://w3id.org/gcdfo/salmon# | not declared in gcdfo
+# expect: https://w3id.org/smn/NoSuchTerm/ | not declared in the pinned smn
 
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
 @prefix smn: <https://w3id.org/smn/> .
@@ -25,13 +30,20 @@ ex:Class a owl:Class ;
 ex:Concept a skos:Concept ;
     skos:broader gcdfo:NoSuchBroader ;
     skos:closeMatch smn:NoSuchConcept ;
+    skos:related <https://w3id.org/gcdfo/salmon/9.9.9> , <https://w3id.org/gcdfo/salmon#> , <https://w3id.org/smn/NoSuchTerm/> ;
     dcterms:isPartOf <https://w3id.org/gcdfo/salmon/latest> .
 
-# Controls: declared terms, a list that only a module declares, a retired term, the
-# address of a version and a URN must pass.
+# Controls: the address of a version or a namespace in a property that asks for one,
+# declared terms, a list that only a module declares, a retired term, an outside address
+# that ends in "/" and a URN must pass.
+<https://example.org/undeclared> a owl:Ontology ;
+    owl:imports <https://w3id.org/smn/> ;
+    owl:priorVersion <https://w3id.org/gcdfo/salmon/0.0.9> ;
+    owl:versionIRI <https://w3id.org/gcdfo/salmon/0.0.10> .
 ex:GoodClass a owl:Class ;
     rdfs:subClassOf smn:SurveyEvent , gcdfo:ConservationUnit , sosa:Procedure .
 ex:GoodConcept a skos:Concept ;
     rdfs:seeAlso gcdfo:PacificFisheryManagementSubareaScheme ;
     skos:broader gcdfo:AgeNotation ;
-    dcterms:isPartOf <urn:ISBN:0662405382> , <https://w3id.org/gcdfo/salmon/0.0.9> .
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:isPartOf <urn:ISBN:0662405382> .
