@@ -52,9 +52,11 @@
 #   6. Published modules. scripts/verify_published_modules.py over
 #      tests/fixtures/modules/ must fail, and must name the concept that no
 #      published file holds, and the module that has no file. It must not name
-#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse the
-#      real web page with the entry of gcdfo:theme taken out, for that alone.
-#      Retires with that check.
+#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse a
+#      page that this script makes, with an entry for each term of docs/gcdfo.ttl
+#      except gcdfo:theme, and the page in tests/fixtures/module-page/, which has no
+#      entry for its list. A comment or a data-id is not an entry, and an id in
+#      single quotes is one. Retires with that check.
 #   7. Version header. scripts/verify_version_header.py must reject each of
 #      four folders in tests/fixtures/version/ for its own reason: a file that
 #      changed after the release that it claims to be, a release that has no
@@ -291,13 +293,17 @@ fi
 
 page="$OUT_DIR/page-without-theme.html"
 page_log="$OUT_DIR/page-without-theme.log"
-sed 's/ id="theme"/ id="taken-out"/' "$full_page" > "$page"
-if "$PYTHON" scripts/verify_published_modules.py ontology/modules "$page" > "$page_log" 2>&1; then
-  fail "The published-modules check PASSED a web page with no entry for gcdfo:theme (see $page_log)."
-elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme" ]; then
-  echo "✅ Published-modules check refused a web page with no entry for gcdfo:theme"
+{
+  sed -e 's/ id="theme"/ data-id="theme"/' -e "s/ id=\"ConservationUnit\"/ id='ConservationUnit'/" "$full_page"
+  echo '<!-- <div id="theme"></div> -->'
+} > "$page"
+if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/module-page" "$page" "$FIXTURES/module-page" > "$page_log" 2>&1; then
+  fail "The published-modules check PASSED two web pages that each miss an entry (see $page_log)."
+elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme
+ - fixture-list.ttl: not on its page $FIXTURES/module-page/fixture-list.html: gcdfo:FixtureList" ]; then
+  echo "✅ Published-modules check refused two web pages, for the missing entry of gcdfo:theme and of a list in a module only"
 else
-  fail "The published-modules check failed, but not on the missing entry for gcdfo:theme alone (see $page_log)"
+  fail "The published-modules check failed, but not on the missing entries for gcdfo:theme and gcdfo:FixtureList alone (see $page_log)"
 fi
 
 # --------------------------------------------------- 7. Version header

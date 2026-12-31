@@ -10,12 +10,15 @@ modules and the files that the website serves for the current version
 1. each module has its file, docs/modules/<last part of its ontology IRI>.ttl;
 2. each gcdfo: IRI that a module uses is declared, with an rdf:type, in at least
    one of the published files;
-3. each concept that a module declares is an anchor in the module's page, so that
-   a person who opens the address of the concept finds it;
+3. each concept and each scheme that a module declares is an anchor in the module's
+   page, so that a person who opens its address finds it;
 4. each gcdfo: term that docs/gcdfo.ttl declares is an anchor in docs/index.html,
    for the same reason. Until 2026-12-25 five annotation properties were not.
 
-Usage: verify_published_modules.py [module directory [web page]]
+An anchor is the id of a real start tag. A comment, or an attribute such as data-id, is
+not one.
+
+Usage: verify_published_modules.py [module directory [web page [published modules]]]
 
 scripts/validation-selftest.sh proves that it can fail. If core imports the
 modules, docs/gcdfo.ttl holds everything and only 4 is still necessary.
@@ -23,8 +26,8 @@ modules, docs/gcdfo.ttl holds everything and only 4 is still necessary.
 
 from __future__ import annotations
 
-import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 from rdflib import Graph, URIRef
@@ -41,15 +44,28 @@ def names(iris: set[str]) -> str:
     return ", ".join(listed[:10]) + more
 
 
+class Anchors(HTMLParser):
+    """Collect the id of each start tag."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.ids: set[str | None] = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.ids.update(value for name, value in attrs if name == "id")
+
+
 def absent(iris: set[str], page: Path) -> set[str]:
     """The gcdfo: IRIs that are not an anchor in the page."""
-    anchors = set(re.findall(r'\bid="([^"]+)"', page.read_text(encoding="utf-8")))
-    return {iri for iri in iris if iri[len(GCDFO):] not in anchors}
+    anchors = Anchors()
+    anchors.feed(page.read_text(encoding="utf-8"))
+    return {iri for iri in iris if iri[len(GCDFO):] not in anchors.ids}
 
 
 def main() -> int:
     module_dir = Path(sys.argv[1]) if len(sys.argv) > 1 else MODULE_SOURCE_DIR
     index = Path(sys.argv[2]) if len(sys.argv) > 2 else INDEX_PATH
+    docs_dir = Path(sys.argv[3]).resolve() if len(sys.argv) > 3 else MODULE_DOCS_DIR
     sources = sorted(module_dir.glob("*.ttl"))
     if not sources:
         print(f"❌ No modules found in {module_dir}.")
@@ -57,7 +73,7 @@ def main() -> int:
 
     core = {str(s) for s in Graph().parse(INDEX_PATH.with_name("gcdfo.ttl"), format="turtle").subjects(RDF.type, None)}
     published = set(core)
-    for path in sorted(MODULE_DOCS_DIR.glob("*.ttl")):
+    for path in sorted(docs_dir.glob("*.ttl")):
         published |= {str(s) for s in Graph().parse(path, format="turtle").subjects(RDF.type, None)}
 
     problems: list[str] = []
@@ -70,7 +86,7 @@ def main() -> int:
     for source in sources:
         module = Graph().parse(source, format="turtle")
         name = module_name(module, source)
-        target = MODULE_DOCS_DIR / f"{name}.ttl"
+        target = docs_dir / f"{name}.ttl"
         if not target.exists():
             problems.append(f"{source.name}: no published file {target.relative_to(ROOT)}")
 
@@ -79,12 +95,13 @@ def main() -> int:
         if used - published:
             problems.append(f"{source.name}: in no published file: {names(used - published)}")
 
-        concepts = {str(c) for c in module.subjects(RDF.type, SKOS.Concept) if str(c).startswith(GCDFO)}
+        entries = {str(term) for kind in (SKOS.Concept, SKOS.ConceptScheme)
+                   for term in module.subjects(RDF.type, kind) if str(term).startswith(GCDFO)}
         page = target.with_suffix(".html")
-        if concepts and page.exists():
-            if no_entry := absent(concepts, page):
+        if entries and page.exists():
+            if no_entry := absent(entries, page):
                 problems.append(f"{source.name}: not on its page {page.relative_to(ROOT)}: {names(no_entry)}")
-        elif concepts and target.exists():
+        elif entries and target.exists():
             problems.append(f"{source.name}: no published page {page.relative_to(ROOT)}")
 
     if problems:
