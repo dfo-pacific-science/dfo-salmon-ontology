@@ -473,6 +473,9 @@
     // The browser goes to the entry of the address first. Then the steps above make the page
     // shorter, and on a first visit the contents panel changes its width for some frames more.
     // Go to the entry again each time the height changes, until the page has settled.
+    // After a reload or the back button, the browser returns the reader to the old place itself.
+    var arrival = performance.getEntriesByType("navigation")[0];
+    if (arrival && arrival.type !== "navigate") return;
     var settling = new ResizeObserver(goToEntry);
     settling.observe(document.body);
     window.setTimeout(function () {
