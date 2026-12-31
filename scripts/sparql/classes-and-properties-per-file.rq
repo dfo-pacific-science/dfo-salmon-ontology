@@ -1,17 +1,22 @@
 # Count the classes and object properties that each loaded ontology file declares or
-# uses. ROBOT adds a declaration for a term that a file uses without one, so a count can
-# be higher than the number of declarations in the file. A file with none gives 0 and 0.
+# uses. A name counts if the file has it in any place and a loaded file says that it is
+# a class or an object property. A file with none gives 0 and 0.
 # scripts/check-logic.sh runs it on what the reasoner reads, with one graph per file.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 
 SELECT ?file (COUNT(DISTINCT ?class) AS ?classes) (COUNT(DISTINCT ?property) AS ?properties)
 WHERE {
-  GRAPH ?file {
-    ?file a owl:Ontology .
-    OPTIONAL {
-      { ?class a owl:Class . FILTER(isIRI(?class)) }
-      UNION
-      { ?property a owl:ObjectProperty . FILTER(isIRI(?property)) }
+  # ROBOT gives a file with no ontology name a graph name of its own, and a blank node here.
+  GRAPH ?file { [] a owl:Ontology . }
+  OPTIONAL {
+    {
+      GRAPH ?file { { ?class ?p ?o } UNION { ?s ?p ?class } FILTER(isIRI(?class)) }
+      GRAPH ?any { ?class a owl:Class }
+    }
+    UNION
+    {
+      GRAPH ?file { { ?property ?p ?o } UNION { ?s ?property ?o } UNION { ?s ?p ?property } FILTER(isIRI(?property)) }
+      GRAPH ?any { ?property a owl:ObjectProperty }
     }
   }
 }

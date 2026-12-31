@@ -47,7 +47,7 @@ help:
 	@echo "  shacl-validate  Run the SHACL shapes over ontology/examples/sample-survey-data.ttl (pyshacl)"
 	@echo "  competency-questions  Execute each ontology/sparql/competency/*.rq separately; fail if one does not parse, finds nothing or does not give its stored answer"
 	@echo "  validation-selftest   Prove every gate fails on its broken fixture under tests/fixtures/"
-	@echo "  test            Run fast validation bundle: released-terms + release-checksums + theme-coverage + alpha-lint + term-kinds + observed-target + reason + check-modules + declared-terms + repeated-smn-terms + shacl-validate + competency-questions + validation-selftest"
+	@echo "  test            Run fast validation bundle: verify-mappings + released-terms + release-checksums + theme-coverage + alpha-lint + term-kinds + observed-target + reason + check-modules + declared-terms + repeated-smn-terms + shacl-validate + competency-questions + validation-selftest"
 	@echo "  ci-sync-artifacts Run make ci, then stage every docs/ artifact it regenerates"
 	@echo ""
 	@echo "Format Conversion:"

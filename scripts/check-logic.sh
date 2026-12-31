@@ -22,6 +22,7 @@ ROBOT_JAR="${ROBOT_JAR:-tools/robot.jar}"
 ROBOT_CATALOG="${ROBOT_CATALOG:-release/tmp/robot-catalog.xml}"
 INFERRED_FILE="${INFERRED_FILE:-release/artifacts/elk-inferred.ttl}"
 
+[ -f "$ROBOT_JAR" ] || { echo "❌ Logic: no ROBOT at $ROBOT_JAR; run 'make install-robot' first." >&2; exit 1; }
 # ROBOT ignores a missing catalog and reads the live smn instead.
 [ -f "$ROBOT_CATALOG" ] || { echo "❌ Logic: no ROBOT catalog at $ROBOT_CATALOG; run 'make prepare-import-catalog' first." >&2; exit 1; }
 
@@ -32,8 +33,12 @@ trap 'rm -rf "$run_dir"' EXIT
 # One ROBOT call, so that the counts are of the files that the reasoner reads.
 if ! java -jar "$ROBOT_JAR" query --catalog "$ROBOT_CATALOG" --input "$ONTOLOGY_FILE" \
   --use-graphs true --query scripts/sparql/classes-and-properties-per-file.rq "$run_dir/counts.tsv" \
-  reason --reasoner ELK --output "$INFERRED_FILE"; then
-  echo "❌ Logic: ELK did not accept $ONTOLOGY_FILE read together with its imports; the ERROR lines above say why."
+  reason --reasoner ELK --output "$INFERRED_FILE" 2>&1 | tee "$run_dir/robot.log"; then
+  if ! grep -qE 'unsatisfiable|The ontology is inconsistent' "$run_dir/robot.log"; then
+    echo "❌ Logic: ROBOT stopped before ELK had an answer for $ONTOLOGY_FILE; the lines above say why."
+    exit 1
+  fi
+  echo "❌ Logic: ELK found a contradiction in $ONTOLOGY_FILE read together with its imports; the ERROR lines above say where."
   echo "     'unsatisfiable: X' means that no thing can be an X. To see which statements"
   echo "     clash, use the 'robot explain' command in docs/ROBOT_SETUP.md. That command finds"
   echo "     nothing for 'unsatisfiable property: X': look for two domains or two ranges of X,"
