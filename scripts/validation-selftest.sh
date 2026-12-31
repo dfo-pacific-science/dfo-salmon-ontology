@@ -30,8 +30,9 @@
 #      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error),
 #      over tests/fixtures/sparql-no-rows/ (a query that finds nothing) and over
 #      tests/fixtures/sparql-wrong-answer/ (a row of the stored answer that the
-#      query does not find, beside a unit with two labels, which is correct). Every
-#      query in scripts/run-sparql-lint.sh must report its own violation in
+#      query does not find, beside a unit with two labels, which is correct; an
+#      address in another column; and an answer that is a number). Every query in
+#      scripts/run-sparql-lint.sh must report its own violation in
 #      tests/fixtures/robot/lint-violations.ttl. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
 #      ERROR` over tests/fixtures/robot/duplicate-label.ttl must exit 1 with
@@ -191,11 +192,15 @@ fi
 wrong_log="$OUT_DIR/competency-wrong-answer.log"
 if OUT_DIR="$OUT_DIR/competency-wrong-answer" ./scripts/run-competency-questions.sh "$FIXTURES/sparql-wrong-answer" > "$wrong_log" 2>&1; then
   fail "Competency runner PASSED a query that does not give its stored answer (see $wrong_log)"
-elif grep -q "wrong-answer: executed, 3 row(s), but not the stored answer" "$wrong_log" \
-  && [ "$(grep '^     [<>]' "$wrong_log")" = "     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>" ]; then
-  echo "✅ Competency runner refused the query that does not give its stored answer, and named only the missing row"
+elif [ "$(grep -oE '^❌ [a-z-]+: executed, [0-9]+ row\(s\), but (a row has no address|not the stored answer)|^     [<>].*' "$wrong_log")" = '❌ number: executed, 1 row(s), but a row has no address
+❌ shifted-column: executed, 1 row(s), but not the stored answer
+     < <https://example.org/one>
+     > -	<https://example.org/one>
+❌ wrong-answer: executed, 3 row(s), but not the stored answer
+     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>	-' ]; then
+  echo "✅ Competency runner refused a missing row, an address in another column and an answer that is a number, and named only these"
 else
-  fail "Competency runner failed, but not on the one missing row of the stored answer (see $wrong_log)"
+  fail "Competency runner failed, but not on the three faults of the stored answers alone (see $wrong_log)"
 fi
 
 lint_log="$OUT_DIR/lint-violations.log"

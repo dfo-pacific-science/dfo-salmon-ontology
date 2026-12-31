@@ -1,0 +1,5 @@
+# Its answer is a number, and its stored answer in number.expected.tsv is a blank row.
+# scripts/run-competency-questions.sh compares only addresses, so it must refuse this
+# query and not call it right. `make validation-selftest` proves it. Do not fix it.
+
+SELECT ?count WHERE { BIND(999 AS ?count) }

@@ -28,11 +28,14 @@
 #
 # The answer must be the stored one. Until 2026-12-25 any row was enough, so
 # question 1 still passed when one of its three zones left the list. The .expected.tsv
-# file holds the addresses of the rows, sorted, and no labels, definitions or dates,
-# so that a text edit does not break the check. Rows with the same addresses count
-# once, because a label in a second language adds a row and not an answer. When a
-# change to the ontology or the example data should change an answer, change that
-# file in the same commit.
+# file holds the rows, sorted, with one column for each variable of the query. A column
+# holds the address, or "-" for a label, definition, date or empty cell, so that a text
+# edit does not break the check. Rows that are then the same count once, because a label
+# in a second language adds a row and not an answer. When a change to the ontology or
+# the example data should change an answer, change that file in the same commit.
+#
+# A row with no address fails, because this script would compare nothing of it. A
+# question whose answer is a text or a number needs its own rule here first.
 
 set -euo pipefail
 
@@ -93,9 +96,13 @@ java -jar "$ROBOT_JAR" merge \
   --collapse-import-closure true \
   --output "$MERGED"
 
-# The different addresses in the rows of a ROBOT result file, sorted, without the header.
+# The different rows of a ROBOT result file, sorted, without the header, and with "-"
+# for each cell that is not an address.
 addresses() {
-  tail -n +2 "$1" | awk -F'\t' '{ row = ""; for (i = 1; i <= NF; i++) if ($i ~ /^<.*>$/) row = row (row == "" ? "" : FS) $i; print row }' | LC_ALL=C sort -u
+  awk -F'\t' '
+    NR == 1 { columns = NF; next }
+    { for (i = 1; i <= columns; i++) printf "%s%s", ($i ~ /^<.*>$/ ? $i : "-"), (i < columns ? FS : "\n") }
+  ' "$1" | LC_ALL=C sort -u
 }
 
 echo "🔎 Running ${#queries[@]} competency question(s) from $QUERY_DIR"
@@ -125,13 +132,18 @@ for query in "${queries[@]}"; do
   fi
 
   expected="${query%.rq}.expected.tsv"
+  answer="$OUT_DIR/$name.answer.tsv"
+  [ "$rows" -eq 0 ] || addresses "$out" > "$answer"
   if [ "$rows" -eq 0 ]; then
     echo "❌ $name: executed, 0 rows -- the query matches nothing in the ontology or the example data. Check the terms that it names, or add an example that answers it."
     failures=$((failures + 1))
-  elif [ ! -f "$expected" ]; then
-    echo "❌ $name: executed, $rows row(s), but its stored answer $expected does not exist. Read the rows in $out, and store their addresses if they are right."
+  elif grep -qv '<' "$answer"; then
+    echo "❌ $name: executed, $rows row(s), but a row has no address (see $out). This script compares only addresses, so a question whose answer is a text or a number needs its own rule here first."
     failures=$((failures + 1))
-  elif ! diff "$expected" <(addresses "$out") > "$OUT_DIR/$name.diff"; then
+  elif [ ! -f "$expected" ]; then
+    echo "❌ $name: executed, $rows row(s), but its stored answer $expected does not exist. Read the rows in $out, and copy $answer if they are right."
+    failures=$((failures + 1))
+  elif ! diff "$expected" "$answer" > "$OUT_DIR/$name.diff"; then
     echo "❌ $name: executed, $rows row(s), but not the stored answer in $expected ('<' is missing, '>' is new):"
     grep '^[<>]' "$OUT_DIR/$name.diff" | sed 's/^/     /'
     failures=$((failures + 1))
