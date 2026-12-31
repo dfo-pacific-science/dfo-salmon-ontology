@@ -8,10 +8,13 @@
 # expect: https://w3id.org/gcdfo/salmon#AgeDimension | retired in gcdfo
 # A term that this file retires, and that the ontology has in use:
 # expect: https://w3id.org/gcdfo/salmon#AmberZone | retired here, but in use in another file
+# A term that this file retires, and that smn has in use:
+# expect: https://w3id.org/smn/Abundance | retired here, but in use in another file
 
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix smn: <https://w3id.org/smn/> .
 @prefix ex: <https://example.org/retired-in-module#> .
 
 ex:InUse a skos:Concept ;
@@ -20,6 +23,7 @@ ex:InUse a skos:Concept ;
 
 gcdfo:AgeDimension a skos:Concept ; owl:deprecated true .
 gcdfo:AmberZone owl:deprecated true .
+smn:Abundance owl:deprecated true .
 
 # Controls: a concept that this file retires keeps its declaration and its links, also a
 # link to another retired term (ontology/modules/README.md, check F).
