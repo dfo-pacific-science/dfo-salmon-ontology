@@ -6,12 +6,14 @@ GitHub Pages serves docs/gcdfo.ttl from main, so each merge changes it. From
 0.0.9, so two different files had one version. The rules (ADR-003):
 
 - Between releases, owl:versionInfo is the next version with "-dev", for example
-  "0.0.10-dev", and there is no owl:versionIRI, because a version IRI names an
+  "0.1.0-dev", and there is no owl:versionIRI, because a version IRI names an
   immutable release.
 - For a release, owl:versionInfo is X.Y.Z and owl:versionIRI ends with it.
   docs/releases/X.Y.Z/ exists, and its gcdfo.{ttl,owl,jsonld} are the same bytes
   as those in docs/.
-- owl:priorVersion is the release before.
+- owl:priorVersion is the release before. Release 0.0.999 is not in that sequence.
+- A new version is higher than every version in docs/releases/, also 0.0.999, so a
+  program that sorts the numbers finds the newest file.
 
 Usage: verify_version_header.py [docs directory]
 
@@ -30,7 +32,8 @@ from rdflib.namespace import OWL
 
 ONTOLOGY = URIRef("https://w3id.org/gcdfo/salmon")
 VERSION = re.compile(r"(\d+)\.(\d+)\.(\d+)(-dev)?")
-# A documented anomaly from an abandoned numbering, older than 0.0.8 (README.md).
+# From an abandoned numbering, older than 0.0.8 (README.md). No release has it as its
+# prior version, but a new version must be higher.
 NOT_IN_SEQUENCE = {"0.0.999"}
 
 
@@ -49,10 +52,8 @@ def check(docs: Path) -> list[str]:
         return [f'owl:versionInfo "{info}" is not X.Y.Z or X.Y.Z-dev']
     version, dev = info.removesuffix("-dev"), bool(match.group(4))
 
-    releases = sorted(
-        (p.name for p in (docs / "releases").iterdir() if VERSION.fullmatch(p.name) and p.name not in NOT_IN_SEQUENCE),
-        key=key,
-    )
+    published = sorted((p.name for p in (docs / "releases").iterdir() if VERSION.fullmatch(p.name)), key=key)
+    releases = [release for release in published if release not in NOT_IN_SEQUENCE]
     problems: list[str] = []
     if dev and version_iri is not None:
         problems.append(f"{info} must have no owl:versionIRI, because it is not a release; it has {version_iri}")
@@ -72,8 +73,8 @@ def check(docs: Path) -> list[str]:
     else:
         if not dev:
             problems.append(f"release {version} has no docs/releases/{version}/; run make release-snapshot VERSION={version}")
-        if releases and key(version) <= key(releases[-1]):
-            problems.append(f"{info} is not later than the last release, {releases[-1]}")
+        if published and key(version) <= key(published[-1]):
+            problems.append(f"{info} is not higher than {published[-1]}, the highest version in docs/releases/")
 
     earlier = [release for release in releases if key(release) < key(version)]
     if earlier and str(prior_iri) != f"{ONTOLOGY}/{earlier[-1]}":

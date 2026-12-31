@@ -1,0 +1,17 @@
+# Read only by scripts/validation-selftest.sh, as a module and as its published file.
+# The module is correct. Its page beside this file has an entry for the concept, and
+# deliberately none for the list. It is here so that the test does not depend on
+# ontology/modules/, where a new module has no published file yet.
+@prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+
+<https://w3id.org/gcdfo/salmon/modules/fixture-list> a owl:Ontology ;
+  owl:imports <https://w3id.org/gcdfo/salmon> .
+
+gcdfo:FixtureList a skos:ConceptScheme ;
+  skos:prefLabel "Fixture list"@en .
+
+gcdfo:FixtureEntry a skos:Concept ;
+  skos:prefLabel "Fixture entry"@en ;
+  skos:inScheme gcdfo:FixtureList .

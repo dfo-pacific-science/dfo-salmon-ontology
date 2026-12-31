@@ -17,27 +17,13 @@ Keep it short, specific, and tied to real boundary/publishing risks.
 
 **Retires when**: the pin moves to smn 0.0.6 and `scripts/config/smn-differences.known.tsv` has only its header line.
 
-### 2026-09-10 — The shapes and the example data use 14 properties that the ontology does not declare
-
-**What**: `ontology/shapes/dfo-salmon-shapes.ttl` checks eleven `gcdfo:` properties that `ontology/dfo-salmon.ttl` does not declare: `usesEnumerationMethod`, `usesEstimateMethod`, `measuredVisits`, `measuredReachCoverage`, `measuredVisibility`, `measuredObserverEfficiency`, `percentRiverSwam`, `aboutStock`, `observedDuring`, `countValue` and `countUnitIRI`. `ontology/examples/sample-survey-data.ttl` uses the same eleven and three more: `taxonIRI`, `hasDocumentation` and `hasQAReport`.
-
-**Where they come from**: all 14 have a label, a definition and a domain in `draft/dfo-salmon-draft.ttl`, the idea bank. They were in the ontology until 2025-12-04, when the publishable core was split out of it (commit `41025c7`), and no release has carried them. An earlier version of this entry said that they had never existed; that was wrong.
-
-**Impact**: the SHACL rules check real classes but these field names. Data that DFO publishes with real terms would not be checked by them.
-
-**Intended fix path**: one decision for each property, by Brett Johnson (metasalmon queue item B-134): declare it in `gcdfo:`, use a term from a standard vocabulary, or delete it with its rule.
-
-**What stops it growing**: `make declared-terms` refuses every undeclared `gcdfo:` or `smn:` name in the shapes, the example data and the queries, except the names in `scripts/config/undeclared-terms.known.tsv`, and those only in the files that the list gives. It also fails when an exception is no longer needed.
-
-**Retires when**: no line in `scripts/config/undeclared-terms.known.tsv` has the status `awaiting-decision`.
-
 ### 2026-12-24 — Competency question 1 asks about other status zones than it was written for
 
 **What**: the question "Find all stock status zones" named `gcdfo:StockStatusZone`. In `draft/dfo-salmon-draft.ttl` that term is the status of a fish stock under the Precautionary Approach: Healthy, Cautious, Critical or uncertain. The ontology does not declare those zones, so the question found nothing. It now finds the Red, Amber and Green zones of the Wild Salmon Policy, the only status zones that the ontology declares.
 
-**The same change in a released term**: in release 0.0.2, `gcdfo:StockStatusZoneScheme` was the "Controlled vocabulary for stock status zones under the Precautionary Approach". Since 2026-02-18 (commit `7ead35e`) it is a legacy alias of `gcdfo:WSPBiologicalStatusZoneScheme`, with `skos:exactMatch` between them.
+**The same change in a released term**: in releases 0.0.2 and 0.0.999, `gcdfo:StockStatusZoneScheme` was the "Controlled vocabulary for stock status zones under the Precautionary Approach". On 2026-02-18 (commit `7ead35e`) it became a legacy alias of `gcdfo:WSPBiologicalStatusZoneScheme`, and releases 0.0.8 and 0.0.9 have `skos:exactMatch` between them. Since 2026-12-25 the list is retired. It points to the Wild Salmon Policy list with `rdfs:seeAlso`, its note names the two policies, and the `skos:exactMatch` is gone. Its label, definition and top concept did not change, so they still describe the alias. The five Precautionary Approach zones in `draft/dfo-salmon-draft.ttl` still name the retired list, so they need another one before they can be published.
 
-**Impact**: the two sets of zones come from different policies. A reader of the question, or of data that used the 0.0.2 meaning of the scheme, can take one for the other.
+**Impact**: the two sets of zones come from different policies. A reader of the question, or of data that used the first meaning of the scheme, can take one for the other. For the scheme, the note now gives a warning.
 
 **Intended fix path**: a decision by Brett Johnson: does the ontology need the Precautionary Approach zones as well? If it does, they need their own scheme and their own question.
 
@@ -164,6 +150,11 @@ someone re-doing the extraction by hand.
 **Retires when**: `curl -I https://w3id.org/gcdfo/salmon/modules/pfma-subarea-vocabulary` returns 303, and core imports the module or the maintainer decides that it never will.
 
 ## Resolved Technical Debt
+
+### 2026-09-10 — The shapes and the example data used 14 properties that the ontology does not declare
+
+**Resolved Date**: 2026-12-25
+**Resolution**: `usesEnumerationMethod` and `usesEstimateMethod` are now `sosa:usedProcedure`. The other twelve have no rule and are not in the example data: `measuredVisits`, `measuredReachCoverage`, `measuredVisibility`, `measuredObserverEfficiency`, `percentRiverSwam`, `aboutStock`, `observedDuring`, `countValue`, `countUnitIRI`, `taxonIRI`, `hasDocumentation` and `hasQAReport`. All 14 have a label and a definition in `draft/dfo-salmon-draft.ttl`. They were in the ontology until 2025-12-04 (commit `41025c7`), and no release has carried them. The deleted rules are in `ontology/shapes/dfo-salmon-shapes.ttl` at commit `8a31d2c`. When a data set needs one of these fields, declare a property or choose a standard one, and then add its rule. `make declared-terms` refuses a rule for an undeclared name.
 
 ### 2026-08-16 — Nothing checks that `docs/releases/<version>/` still matches `docs/`
 

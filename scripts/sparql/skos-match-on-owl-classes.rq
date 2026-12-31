@@ -11,12 +11,6 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 # so SOSA, PROV, I-ADOPT and Darwin Core terms count as classes by namespace.
 SELECT DISTINCT ?term ?termType ?matchPredicate ?matchedTerm ?matchedType
 WHERE {
-  FILTER EXISTS {
-    { gcdfo:iadoptEntity a owl:AnnotationProperty . }
-    UNION
-    { gcdfo:YearBasisScheme a skos:ConceptScheme . }
-  }
-
   VALUES ?matchPredicate {
     skos:exactMatch
     skos:closeMatch

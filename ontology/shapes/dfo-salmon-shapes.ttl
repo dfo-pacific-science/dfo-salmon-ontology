@@ -2,9 +2,9 @@
 @prefix smn:       <https://w3id.org/smn/> .
 @prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix sh:      <http://www.w3.org/ns/shacl#> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa:    <http://www.w3.org/ns/sosa/> .
 @prefix :        <https://w3id.org/gcdfo/salmon#> .
 
 #################################################################
@@ -18,20 +18,15 @@
 # ontology/examples/sample-survey-data.ttl; `make validation-selftest`
 # proves these shapes still reject tests/fixtures/shacl/invalid-survey-data.ttl.
 #
-# Before 2026-09-10 nothing ran this file. The first run found that the
-# two method-specific shapes below contradicted each other: both used
-# sh:targetClass on every escapement survey event, so every event was
-# required to be a snorkel survey AND an aerial survey at once, and the
-# repo's own example data could not conform. They now use a conditional
-# idiom that is SHACL core only. A SPARQL-based target (SHACL-AF) reads
-# more directly, but an engine that does not implement SHACL-AF -- or a
-# pyshacl run without --advanced -- ignores such a target silently and
-# reports a vacuous pass, which is the failure class this file has already
-# exhibited once. See docs/adr/012-validation-gates.md.
+# Every name here must be a declared term; `make declared-terms` checks it. Until
+# 2026-12-25 this file also had rules for nine gcdfo: properties that the ontology
+# does not declare, such as gcdfo:measuredVisits and gcdfo:aboutStock. They are in
+# this file at commit 8a31d2c, and the definitions are in
+# draft/dfo-salmon-draft.ttl. Bring a rule back when a data set needs it, together
+# with a declared property.
 #
-# The two target classes are declared in smn. The eleven gcdfo: properties that
-# the sh:path lines name are not declared yet: docs/tech-debt.md lists them, and
-# `make declared-terms` refuses any other undeclared name in this file.
+# Use SHACL core only. An engine that does not implement SHACL-AF ignores such a
+# rule silently and reports a pass. See docs/adr/012-validation-gates.md.
 #################################################################
 
 <https://w3id.org/gcdfo/salmon/shapes> a owl:Ontology ;
@@ -40,145 +35,26 @@
   owl:imports <https://w3id.org/gcdfo/salmon> .
 
 #################################################################
-# General Survey Event Validation
+# Survey methods
+#
+# One property links a survey to all its methods, and the list that a method is in
+# says which kind it is. sh:qualifiedValueShape counts only the methods from one
+# list, so an enumeration method alone cannot satisfy both rules. The engine must
+# see the ontology and the data as one graph to find the lists;
+# scripts/shacl-validate.sh does that.
 #################################################################
 
 :SurveyEventShape a sh:NodeShape ;
     sh:targetClass smn:EscapementSurveyEvent ;
     sh:property [
-        sh:path gcdfo:usesEnumerationMethod ;
-        sh:minCount 1 ;
-        sh:message "Survey must specify an enumeration method"
+        sh:path sosa:usedProcedure ;
+        sh:qualifiedValueShape [ sh:property [ sh:path skos:inScheme ; sh:hasValue gcdfo:EnumerationMethodScheme ] ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "Survey must specify an enumeration method: a sosa:usedProcedure from gcdfo:EnumerationMethodScheme"
     ] ;
     sh:property [
-        sh:path gcdfo:usesEstimateMethod ;
-        sh:minCount 1 ;
-        sh:message "Survey must specify an estimate method"
-    ] ;
-    sh:property [
-        sh:path gcdfo:measuredVisits ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 1 ;
-        sh:message "Number of visits must be a positive integer"
-    ] ;
-    sh:property [
-        sh:path gcdfo:measuredReachCoverage ;
-        sh:datatype xsd:decimal ;
-        sh:minInclusive 0.0 ;
-        sh:maxInclusive 1.0 ;
-        sh:message "Reach coverage must be between 0.0 and 1.0"
-    ] ;
-    sh:property [
-        sh:path gcdfo:measuredVisibility ;
-        sh:in ( "Excellent" "Good" "Fair" "Poor" ) ;
-        sh:message "Visibility must be one of: Excellent, Good, Fair, Poor"
-    ] .
-
-#################################################################
-# Snorkel Survey Specific Validation
-#
-# Applies only to survey events whose enumeration method is
-# gcdfo:VisualSnorkelCount. Written as an implication in SHACL core: a
-# focus node conforms if it is NOT a snorkel survey (first sh:or branch)
-# OR it meets every snorkel-specific constraint (second branch). Engines
-# report an sh:or failure at the shape level, so the message names every
-# constraint the second branch holds. The constraints themselves are the
-# ones this shape has always carried.
-#################################################################
-
-:SnorkelSurveyShape a sh:NodeShape ;
-    sh:targetClass smn:EscapementSurveyEvent ;
-    sh:message "Snorkel survey (usesEnumerationMethod = VisualSnorkelCount) violates a snorkel-specific constraint: observer efficiency must be a decimal between 0.0 and 1.0, and percent river swam a decimal between 0.0 and 100.0" ;
-    sh:or (
-        [
-            sh:property [
-                sh:path gcdfo:usesEnumerationMethod ;
-                sh:not [ sh:hasValue :VisualSnorkelCount ]
-            ]
-        ]
-        [
-            sh:property [
-                sh:path gcdfo:usesEnumerationMethod ;
-                sh:hasValue :VisualSnorkelCount ;
-                sh:message "Snorkel surveys must use VisualSnorkelCount method"
-            ] ;
-            sh:property [
-                sh:path gcdfo:measuredObserverEfficiency ;
-                sh:datatype xsd:decimal ;
-                sh:minInclusive 0.0 ;
-                sh:maxInclusive 1.0 ;
-                sh:message "Observer efficiency must be between 0.0 and 1.0"
-            ] ;
-            sh:property [
-                sh:path gcdfo:percentRiverSwam ;
-                sh:datatype xsd:decimal ;
-                sh:minInclusive 0.0 ;
-                sh:maxInclusive 100.0 ;
-                sh:message "Percent river swam must be between 0.0 and 100.0"
-            ]
-        ]
-    ) .
-
-#################################################################
-# Aerial Survey Specific Validation
-#
-# Same implication: conforms if the event is not an aerial survey, or if
-# it meets the aerial-specific constraints. The only aerial-specific
-# constraint on record is the method itself, so today this shape cannot
-# fail on well-formed data; it is kept so aerial-specific constraints
-# have a home when they are written.
-#################################################################
-
-:AerialSurveyShape a sh:NodeShape ;
-    sh:targetClass smn:EscapementSurveyEvent ;
-    sh:message "Aerial survey (usesEnumerationMethod = AerialSurveyCount) violates an aerial-specific constraint" ;
-    sh:or (
-        [
-            sh:property [
-                sh:path gcdfo:usesEnumerationMethod ;
-                sh:not [ sh:hasValue :AerialSurveyCount ]
-            ]
-        ]
-        [
-            sh:property [
-                sh:path gcdfo:usesEnumerationMethod ;
-                sh:hasValue :AerialSurveyCount ;
-                sh:message "Aerial surveys must use AerialSurveyCount method"
-            ]
-        ]
-    ) .
-
-#################################################################
-# Measurement Validation
-#################################################################
-
-:MeasurementShape a sh:NodeShape ;
-    sh:targetClass smn:EscapementEstimate ;
-    sh:property [
-        sh:path gcdfo:aboutStock ;
-        sh:minCount 1 ;
-        sh:message "Measurement must be about a stock"
-    ] ;
-    sh:property [
-        sh:path gcdfo:observedDuring ;
-        sh:minCount 1 ;
-        sh:message "Measurement must be observed during a survey event"
-    ] ;
-    sh:property [
-        sh:path gcdfo:countValue ;
-        sh:datatype xsd:integer ;
-        sh:minInclusive 0 ;
-        sh:message "Count value must be a non-negative integer"
-    ] ;
-    # This constraint read `sh:datatype xsd:anyURI` (an IRI as a typed
-    # literal) while ontology/examples/sample-survey-data.ttl gives an IRI
-    # node, and the ontology declares no range for gcdfo:countUnitIRI that
-    # would say which is right. Until it does, either rendering of an IRI
-    # is accepted and anything else (a bare string, a number) is rejected.
-    # Retires when: gcdfo:countUnitIRI is declared with a range, at which
-    # point this narrows to the one branch that matches the declaration.
-    sh:property [
-        sh:path gcdfo:countUnitIRI ;
-        sh:or ( [ sh:nodeKind sh:IRI ] [ sh:datatype xsd:anyURI ] ) ;
-        sh:message "Count unit must be a valid IRI"
+        sh:path sosa:usedProcedure ;
+        sh:qualifiedValueShape [ sh:property [ sh:path skos:inScheme ; sh:hasValue gcdfo:EstimateMethodScheme ] ] ;
+        sh:qualifiedMinCount 1 ;
+        sh:message "Survey must specify an estimate method: a sosa:usedProcedure from gcdfo:EstimateMethodScheme"
     ] .

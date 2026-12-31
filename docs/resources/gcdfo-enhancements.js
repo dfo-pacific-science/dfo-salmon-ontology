@@ -314,14 +314,13 @@
 
       var parent = h3.closest(".scheme, .entity");
       if (!parent || parent.querySelector(".gcdfo-legacy-note")) return;
+      // A deprecated term already has a notice from the ontology, which says what to use.
+      var notice = parent.querySelector("p.markdown > strong");
+      if (notice && (notice.textContent || "").indexOf("Deprecated.") === 0) return;
 
       var note = document.createElement("p");
       note.className = "gcdfo-legacy-note";
-      if ((parent.id || "") === "StockStatusZoneScheme" || text.indexOf("stock status zone scheme") !== -1) {
-        note.innerHTML = 'Legacy compatibility term. Prefer <a href="#WSPBiologicalStatusZoneScheme">WSPBiologicalStatusZoneScheme</a> for current WSP Red/Amber/Green zone modeling.';
-      } else {
-        note.textContent = "Legacy compatibility term retained for backward compatibility.";
-      }
+      note.textContent = "Legacy compatibility term retained for backward compatibility.";
       parent.insertBefore(note, parent.children[1] || null);
     });
   }
@@ -456,6 +455,26 @@
     h2.insertAdjacentElement("afterend", details);
   }
 
+  // The browser goes to the entry of the address first. Then init() makes the page shorter, and
+  // on a first visit the contents panel changes its width for some frames more. So go to the
+  // entry again each time the height changes, until the reader does something or the height has
+  // stayed the same for 120 frames. Frames and not seconds, because a busy computer can need
+  // more than a second for one.
+  function stayAtEntry() {
+    var still = 0;
+    var height = new ResizeObserver(function () {
+      still = 0;
+      var entry = document.querySelector(":target");
+      if (entry) entry.scrollIntoView();
+    });
+    height.observe(document.body);
+    (function frame() {
+      still += 1;
+      if (readerActed || still > 120) height.disconnect();
+      else window.requestAnimationFrame(frame);
+    })();
+  }
+
   function init() {
     enhanceQuickJumps();
     enhanceTocPersistence();
@@ -464,7 +483,28 @@
     collapseExternalImports();
     enhanceWebVowlControls();
     collapseChangelog();
+
+    // The back button is left to the browser: a reader who had scrolled would lose the old place.
+    var arrival = performance.getEntriesByType("navigation")[0];
+    if (!arrival || arrival.type !== "back_forward") stayAtEntry();
   }
+
+  // Listen from the start, because the reader can act before the page has loaded. A key that was
+  // already down does not count: with Ctrl+R, some systems repeat Ctrl in the new page. Ctrl or
+  // Alt alone does not count, as in Alt+Tab, but the End of Ctrl+End does.
+  var readerActed = false;
+  ["wheel", "touchstart", "pointerdown", "click", "keydown"].forEach(function (action) {
+    window.addEventListener(action, function (event) {
+      if (!event.repeat && !["Alt", "Control", "Meta", "Shift"].includes(event.key)) readerActed = true;
+    }, { passive: true });
+  });
+  // A link in the page, such as one in the contents panel, gives a new entry to stay at. Going
+  // back does not: the browser returns the reader to the old place. So mark each place.
+  window.history.replaceState({ seen: true }, "");
+  window.addEventListener("hashchange", function () {
+    readerActed = Boolean(window.history.state);
+    window.history.replaceState({ seen: true }, "");
+  });
 
   forwardToModulePage();
   window.addEventListener("hashchange", forwardToModulePage);

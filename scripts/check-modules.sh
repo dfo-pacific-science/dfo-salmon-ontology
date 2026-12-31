@@ -294,16 +294,24 @@ for module in "${modules[@]}"; do
 
   # G. Labels and definitions.
   bare="$OUT_DIR/$name-missing-label-or-definition.tsv"
+  terms_file="$OUT_DIR/$name-gcdfo-term-count.tsv"
   java -jar "$ROBOT_JAR" query \
     --input "$merged" \
-    --query scripts/sparql/missing-label-or-definition.rq "$bare"
+    --query scripts/sparql/missing-label-or-definition.rq "$bare" \
+    --query scripts/sparql/gcdfo-term-count.rq "$terms_file"
+  terms="$(tail -n 1 "$terms_file")"
 
-  if [ -s "$bare" ]; then
-    echo "❌ Labels and definitions: the merged closure has gcdfo: terms with no label or no definition (see $bare)"
+  if [ "$terms" -eq 0 ]; then
+    echo "❌ Labels and definitions: the merged closure has no gcdfo: term to judge"
+    failures=$((failures + 1))
+  elif [ -s "$bare" ]; then
+    echo "❌ Labels and definitions: the merged closure has gcdfo: terms with a wrong label or definition (see $bare)"
     tail -n +2 "$bare" | head -n 20 | sed 's/^/     /'
+    echo "     Same rule as core: a class or property has rdfs:label and iao:0000115, a"
+    echo "     concept or scheme has skos:prefLabel and skos:definition, each with a language."
     failures=$((failures + 1))
   else
-    echo "✅ Labels and definitions: every gcdfo: term has both"
+    echo "✅ Labels and definitions: each of the $terms gcdfo: terms has both"
   fi
 done
 

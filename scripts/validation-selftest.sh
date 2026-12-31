@@ -17,22 +17,21 @@
 # Each check states what would retire it.
 #
 #   1. SHACL. scripts/shacl-validate.sh over tests/fixtures/shacl/
-#      invalid-survey-data.ttl must fail, must report every message that
-#      fixture documents, and must NOT report the control node whose
-#      violation is snorkel-specific but whose method is aerial. That last
-#      assertion is what proves the conditional shapes are conditional and
-#      not merely non-contradictory. It must also refuse nothing-to-check.ttl,
-#      whose one record no shape targets, and the example data when a shape
-#      targets a class that no record has. It must pass surveys-only.ttl, which
-#      is correct data for one of the two target classes. Retires with the
-#      shapes file.
+#      invalid-survey-data.ttl must fail, and must report exactly the
+#      violations that the fixture documents, so also not the correct control
+#      record. It must also refuse nothing-to-check.ttl, whose one record no
+#      shape targets, and the example data when a shape targets a class that no
+#      record has. It must pass correct-surveys.ttl. Retires with the shapes
+#      file.
 #   2. Queries. scripts/run-competency-questions.sh must fail over
 #      tests/fixtures/sparql/ (an undeclared prefix, which is a parse error),
 #      over tests/fixtures/sparql-no-rows/ (a query that finds nothing) and over
 #      tests/fixtures/sparql-wrong-answer/ (a row of the stored answer that the
-#      query does not find, beside a unit with two labels, which is correct). Every
-#      query in scripts/run-sparql-lint.sh must report its own violation in
-#      tests/fixtures/robot/lint-violations.ttl. Retires with the runners.
+#      query does not find, beside a unit with two labels, which is correct; an
+#      address in another column; and an answer that is a number). Every query in
+#      scripts/run-sparql-lint.sh must report its own violation in
+#      tests/fixtures/robot/lint-violations.ttl, and the year-basis query must
+#      report no more than its two. Retires with the runners.
 #   3. ROBOT report. `robot report --profile robot-profile.yaml --fail-on
 #      ERROR` over tests/fixtures/robot/duplicate-label.ttl must exit 1 with
 #      duplicate_label as its only ERROR rule -- a rule the pre-2026-09-10
@@ -52,14 +51,17 @@
 #   6. Published modules. scripts/verify_published_modules.py over
 #      tests/fixtures/modules/ must fail, and must name the concept that no
 #      published file holds, and the module that has no file. It must not name
-#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse the
-#      real web page with the entry of gcdfo:theme taken out, for that alone.
-#      Retires with that check.
+#      gcdfo:ConservationUnit, which docs/gcdfo.ttl holds. It must also refuse a
+#      page that this script makes, with an entry for each term of docs/gcdfo.ttl
+#      except gcdfo:theme, and the page in tests/fixtures/module-page/, which has no
+#      entry for its list. A comment or a data-id is not an entry, and an id in
+#      single quotes is one. Retires with that check.
 #   7. Version header. scripts/verify_version_header.py must reject each of
-#      four folders in tests/fixtures/version/ for its own reason: a file that
+#      five folders in tests/fixtures/version/ for its own reason: a file that
 #      changed after the release that it claims to be, a release that has no
-#      snapshot, a development version with a version IRI, and one that is not
-#      later than the last release.
+#      snapshot, a development version with a version IRI, one that is not higher
+#      than the last release, and one that is higher than the last release but not
+#      higher than 0.0.999.
 #      Retires with that check.
 #   8. ROBOT report with smn. scripts/robot-quality-check.sh over
 #      tests/fixtures/robot/clash-with-smn.ttl must pass its first report, on
@@ -68,15 +70,22 @@
 #      that does not hold smn. Retires with that check.
 #   9. Rows of single queries. Check 2 only asks that each lint query reports
 #      something. scripts/sparql/missing-label-or-definition.rq must report the
-#      two gcdfo:Lint* terms of lint-violations.ttl that miss one of the two, and
-#      not the complete one. scripts/sparql/theme-coverage.rq must report exactly
-#      three of the nine terms of tests/fixtures/robot/theme-violations.ttl.
+#      nine wrong gcdfo:Lint* terms of lint-violations.ttl (a missing, empty or
+#      untagged text, an address, the properties of another kind, two definitions
+#      in one property or in both), and not the complete one, which has a label in
+#      two languages and the same definition in both properties.
+#      scripts/sparql/theme-coverage.rq must report exactly three of the nine terms
+#      of tests/fixtures/robot/theme-violations.ttl.
 #      Retires with the queries.
 #  10. Modules. scripts/check-modules.sh over tests/fixtures/check-modules/ must
 #      find exactly the three faults of its module: a class that core and smn do
 #      not declare, a pair with two match strengths, and a concept with no
 #      definition. Retires with that check.
-#  11. Comparison with smn. scripts/compare_with_smn.py must report exactly the
+#  11. Declared terms. scripts/check_declared_terms.py over tests/fixtures/
+#      declared-terms/wrong-prefix.ttl must fail with exactly its one fault and the
+#      name of the file. It and scripts/run-sparql-lint.sh over nothing-to-judge.ttl
+#      must fail and say that they judged no term. Retires with those checks.
+#  12. Comparison with smn. scripts/compare_with_smn.py must report exactly the
 #      faults of different-match.sssom.tsv and of different-copy.ttl in
 #      tests/fixtures/compare-with-smn/. It must refuse a list of known differences
 #      whose only fault is a line that is out of date, and a list with a line that
@@ -116,28 +125,20 @@ if REPORT_FILE="$shacl_report" ./scripts/shacl-validate.sh "$FIXTURES/shacl/inva
   fail "SHACL gate PASSED the invalid fixture (see $OUT_DIR/shacl-invalid.log). The shapes are vacuous."
 else
   echo "✅ SHACL gate rejected the invalid fixture"
-  # Every message the fixture documents must be present, and the aerial
-  # control node must be absent.
-  expected_messages=(
-    "Measurement must be about a stock"
-    "Measurement must be observed during a survey event"
-    "Count value must be a non-negative integer"
-    "Count unit must be a valid IRI"
-    "violates a snorkel-specific constraint"
-    "Survey must specify an enumeration method"
-    "Visibility must be one of: Excellent, Good, Fair, Poor"
-  )
-  for msg in "${expected_messages[@]}"; do
-    if grep -qF -- "$msg" "$shacl_report"; then
-      echo "   ✅ reported: $msg"
-    else
-      fail "SHACL report is missing the expected violation: $msg (see $shacl_report)"
-    fi
-  done
-  if grep -qF -- "ControlAerial" "$shacl_report"; then
-    fail "SHACL report names the ControlAerial node: the snorkel-specific constraint fired on an aerial survey, so the conditional shape is not conditional (see $shacl_report)"
+  # The report must hold the violations that the fixture documents, and no other.
+  reported="$(awk '/^\tFocus Node: /{node=$3} /^\tMessage: /{sub(/^\tMessage: /, ""); sub(/:.*/, ""); print node " | " $0}' "$shacl_report" | LC_ALL=C sort)"
+  expected="$(printf '%s\n' \
+    "ex:FactorAsMethod | Survey must specify an estimate method" \
+    "ex:NoMethod | Survey must specify an enumeration method" \
+    "ex:NoMethod | Survey must specify an estimate method" \
+    "ex:OnlyEstimateMethod | Survey must specify an enumeration method" \
+    "ex:StatusMethodAsEstimate | Survey must specify an estimate method" \
+    "ex:TwoEnumerationMethods | Survey must specify an estimate method" | LC_ALL=C sort)"
+  if [ "$reported" = "$expected" ]; then
+    echo "✅ SHACL report holds exactly the $(printf '%s\n' "$expected" | wc -l | tr -d ' ') documented violations, and does not name ControlAerial"
   else
-    echo "   ✅ not reported: ControlAerial (snorkel-specific constraint stayed snorkel-specific)"
+    fail "SHACL report does not hold exactly the documented violations (see $shacl_report). It holds:"
+    printf '%s\n' "$reported" | sed 's/^/     /'
   fi
 fi
 
@@ -149,9 +150,10 @@ else
   fail "SHACL gate failed on nothing-to-check.ttl, but not because the shapes had nothing to check (see $OUT_DIR/shacl-nothing.log)"
 fi
 
-# The real shapes with one target class misnamed, over the real example data.
+# The real shapes and one more, whose target class no record has, over the real
+# example data.
 misnamed_shapes="$OUT_DIR/misnamed-target-shapes.ttl"
-sed 's/sh:targetClass smn:EscapementEstimate /sh:targetClass smn:NoSuchEstimate /' ontology/shapes/dfo-salmon-shapes.ttl > "$misnamed_shapes"
+{ cat ontology/shapes/dfo-salmon-shapes.ttl; echo ':MisnamedShape a sh:NodeShape ; sh:targetClass smn:NoSuchEstimate .'; } > "$misnamed_shapes"
 if SHAPES_FILE="$misnamed_shapes" REPORT_FILE="$OUT_DIR/shacl-misnamed-report.txt" ./scripts/shacl-validate.sh > "$OUT_DIR/shacl-misnamed.log" 2>&1; then
   fail "SHACL gate PASSED the example data although one shape has no record to check (see $OUT_DIR/shacl-misnamed.log)"
 elif grep -qF "a shape has no record to check in the example data" "$OUT_DIR/shacl-misnamed.log"; then
@@ -160,10 +162,10 @@ else
   fail "SHACL gate failed on the misnamed target class, but not because a shape had nothing to check (see $OUT_DIR/shacl-misnamed.log)"
 fi
 
-if REPORT_FILE="$OUT_DIR/shacl-surveys-only-report.txt" ./scripts/shacl-validate.sh "$FIXTURES/shacl/surveys-only.ttl" > "$OUT_DIR/shacl-surveys-only.log" 2>&1; then
-  echo "✅ SHACL gate passed a correct file that holds surveys and no estimates"
+if REPORT_FILE="$OUT_DIR/shacl-correct-report.txt" ./scripts/shacl-validate.sh "$FIXTURES/shacl/correct-surveys.ttl" > "$OUT_DIR/shacl-correct.log" 2>&1; then
+  echo "✅ SHACL gate passed a correct file"
 else
-  fail "SHACL gate refused a correct file because it holds surveys and no estimates (see $OUT_DIR/shacl-surveys-only.log)"
+  fail "SHACL gate refused a correct file (see $OUT_DIR/shacl-correct.log)"
 fi
 
 # --------------------------------------------------- 2. Queries
@@ -190,11 +192,15 @@ fi
 wrong_log="$OUT_DIR/competency-wrong-answer.log"
 if OUT_DIR="$OUT_DIR/competency-wrong-answer" ./scripts/run-competency-questions.sh "$FIXTURES/sparql-wrong-answer" > "$wrong_log" 2>&1; then
   fail "Competency runner PASSED a query that does not give its stored answer (see $wrong_log)"
-elif grep -q "wrong-answer: executed, 3 row(s), but not the stored answer" "$wrong_log" \
-  && [ "$(grep '^     [<>]' "$wrong_log")" = "     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>" ]; then
-  echo "✅ Competency runner refused the query that does not give its stored answer, and named only the missing row"
+elif [ "$(grep -oE '^❌ [a-z-]+: executed, [0-9]+ row\(s\), but (a row has no address|not the stored answer)|^     [<>].*' "$wrong_log")" = '❌ number: executed, 1 row(s), but a row has no address
+❌ shifted-column: executed, 1 row(s), but not the stored answer
+     < <https://example.org/one>
+     > -	<https://example.org/one>
+❌ wrong-answer: executed, 3 row(s), but not the stored answer
+     < <https://w3id.org/gcdfo/salmon#NoSuchUnit>	-' ]; then
+  echo "✅ Competency runner refused a missing row, an address in another column and an answer that is a number, and named only these"
 else
-  fail "Competency runner failed, but not on the one missing row of the stored answer (see $wrong_log)"
+  fail "Competency runner failed, but not on the three faults of the stored answers alone (see $wrong_log)"
 fi
 
 lint_log="$OUT_DIR/lint-violations.log"
@@ -205,6 +211,13 @@ elif [ "$lint_count" -gt 0 ] && [ "$(grep -c '^❌ .* failed (see ' "$lint_log")
   echo "✅ Each of the $lint_count lint queries reported its violation"
 else
   fail "Not every lint query reported its violation in $FIXTURES/robot/lint-violations.ttl (see $lint_log)"
+fi
+
+year_basis_tsv="$OUT_DIR/lint/missing-year-basis.tsv"
+if [ "$(grep -o 'lint-violations#[A-Za-z]*' "$year_basis_tsv" | sort -u | tr '\n' ' ')" = "lint-violations#RateNoBasis lint-violations#RateOldBasis " ]; then
+  echo "✅ The year-basis query refused smn:Stock and the retired gcdfo:ReturnYear, and accepted smn:ReturnYearBasis"
+else
+  fail "The year-basis query did not report exactly ex:RateNoBasis and ex:RateOldBasis (see $year_basis_tsv)"
 fi
 
 # ------------------------------------------------------ 3. ROBOT report
@@ -298,13 +311,17 @@ fi
 
 page="$OUT_DIR/page-without-theme.html"
 page_log="$OUT_DIR/page-without-theme.log"
-sed 's/ id="theme"/ id="taken-out"/' "$full_page" > "$page"
-if "$PYTHON" scripts/verify_published_modules.py ontology/modules "$page" > "$page_log" 2>&1; then
-  fail "The published-modules check PASSED a web page with no entry for gcdfo:theme (see $page_log)."
-elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme" ]; then
-  echo "✅ Published-modules check refused a web page with no entry for gcdfo:theme"
+{
+  sed -e 's/ id="theme"/ data-id="theme"/' -e "s/ id=\"ConservationUnit\"/ id='ConservationUnit'/" "$full_page"
+  echo '<!-- <div id="theme"></div> -->'
+} > "$page"
+if "$PYTHON" scripts/verify_published_modules.py "$FIXTURES/module-page" "$page" "$FIXTURES/module-page" > "$page_log" 2>&1; then
+  fail "The published-modules check PASSED two web pages that each miss an entry (see $page_log)."
+elif [ "$(grep '^ - ' "$page_log")" = " - gcdfo.ttl: no entry on the page page-without-theme.html: gcdfo:theme
+ - fixture-list.ttl: not on its page $FIXTURES/module-page/fixture-list.html: gcdfo:FixtureList" ]; then
+  echo "✅ Published-modules check refused two web pages, for the missing entry of gcdfo:theme and of a list in a module only"
 else
-  fail "The published-modules check failed, but not on the missing entry for gcdfo:theme alone (see $page_log)"
+  fail "The published-modules check failed, but not on the missing entries for gcdfo:theme and gcdfo:FixtureList alone (see $page_log)"
 fi
 
 # --------------------------------------------------- 7. Version header
@@ -323,7 +340,8 @@ expect_version_failure() {
 expect_version_failure changed-after-release "differs from release 0.0.2"
 expect_version_failure release-without-snapshot "has no docs/releases/0.0.3/"
 expect_version_failure dev-with-version-iri "must have no owl:versionIRI"
-expect_version_failure dev-not-later "is not later than the last release"
+expect_version_failure dev-not-later "is not higher than 0.0.2"
+expect_version_failure dev-below-0.0.999 "is not higher than 0.0.999"
 
 # --------------------------------------------- 8. ROBOT report with smn
 echo ""
@@ -366,8 +384,17 @@ expect_lint_terms() {
     fail "$(basename "$1" .tsv) did not report exactly the gcdfo:Lint* terms that it must (see $1)"
   fi
 }
-expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintNoDefinition>	"definition"
-LintNoLabel>	"label"'
+expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintAddress>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintClassLikeConcept>	<http://purl.obolibrary.org/obo/IAO_0000115>	"no text with a language tag"
+LintClassLikeConcept>	<http://www.w3.org/2000/01/rdf-schema#label>	"no text with a language tag"
+LintConceptLikeClass>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintConceptLikeClass>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintEmpty>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintNoDefinition>	<http://purl.obolibrary.org/obo/IAO_0000115>	"no text with a language tag"
+LintNoLabel>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintNoLanguage>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintTwoDefinitions>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"
+LintTwoTexts>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"'
 
 themes="$OUT_DIR/theme-violations.tsv"
 rm -f "$themes"
@@ -393,15 +420,48 @@ elif [ "$(grep '^❌\|^     <' "$modules_log" | sed 's/ (see .*//')" = '❌ Mint
      <https://w3id.org/smn/NoSuchStratum>
 ❌ Mapping-strength conflicts in the merged closure
      <https://w3id.org/gcdfo/salmon#AmberZone>	<http://www.w3.org/2004/02/skos/core#closeMatch>	<http://www.w3.org/2004/02/skos/core#exactMatch>	<https://example.org/three-faults#Amber>
-❌ Labels and definitions: the merged closure has gcdfo: terms with no label or no definition
-     <https://w3id.org/gcdfo/salmon#NoDefinition>	"definition"
+❌ Labels and definitions: the merged closure has gcdfo: terms with a wrong label or definition
+     <https://w3id.org/gcdfo/salmon#NoDefinition>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
 ❌ Module checks found 3 problem(s).' ]; then
   echo "✅ Module checks rejected the broken module, for its undeclared class, its two match strengths and its missing definition only"
 else
   fail "The module checks failed the broken module, but not for its three faults alone (see $modules_log)"
 fi
 
-# ----------------------------------------------- 11. Comparison with smn
+# ------------------------------------------------------ 11. Declared terms
+echo ""
+echo "── Declared terms vs $FIXTURES/declared-terms/wrong-prefix.ttl"
+# The script compares its known-bad files itself. This run proves that a fault also makes it fail.
+wrong_prefix="$FIXTURES/declared-terms/wrong-prefix.ttl"
+wrong_prefix_log="$OUT_DIR/wrong-prefix.log"
+if ROBOT_CATALOG="$ROBOT_CATALOG" "$PYTHON" scripts/check_declared_terms.py "$wrong_prefix" > "$wrong_prefix_log" 2>&1; then
+  fail "The declared-terms check PASSED a file with a wrong prefix (see $wrong_prefix_log)"
+elif [ "$(head -n 1 "$wrong_prefix_log")" = "❌ https://w3id.org/gdcfo/salmon#: the prefix gcdfo stands for https://w3id.org/gcdfo/salmon# (in $wrong_prefix)" ] &&
+  grep -qF "1 new fault(s)" "$wrong_prefix_log"; then
+  echo "✅ The declared-terms check failed on its one fault and named the file"
+else
+  fail "The declared-terms check failed, but not for the wrong prefix alone (see $wrong_prefix_log)"
+fi
+
+echo ""
+echo "── Checks that need a term vs $FIXTURES/declared-terms/nothing-to-judge.ttl"
+# Run the command $3... on the file. It must fail and say $2.
+expect_nothing_judged() {
+  local log="$OUT_DIR/nothing-to-judge-$1.log" says="$2"
+  if "${@:3}" "$FIXTURES/declared-terms/nothing-to-judge.ttl" > "$log" 2>&1; then
+    fail "$1 PASSED a file in which it judged no term (see $log)"
+  elif grep -qF -- "$says" "$log"; then
+    echo "✅ $1 refused a file in which it judged no term"
+  else
+    fail "$1 failed, but did not say '$says' (see $log)"
+  fi
+}
+expect_nothing_judged declared-terms "judged 0 terms" \
+  env ROBOT_CATALOG="$ROBOT_CATALOG" "$PYTHON" scripts/check_declared_terms.py
+expect_nothing_judged sparql-lint "has no gcdfo: term" \
+  env OUT_DIR="$OUT_DIR/lint-nothing" ROBOT_CATALOG="$ROBOT_CATALOG" ./scripts/run-sparql-lint.sh
+
+# ----------------------------------------------- 12. Comparison with smn
 echo ""
 echo "── Comparison with smn vs $FIXTURES/compare-with-smn/"
 # expect_comparison NAME STATUS ONTOLOGY MAPPINGS KNOWN WHAT EXPECTED_LINES

@@ -1,0 +1,8 @@
+# Deliberately broken: read only by scripts/validation-selftest.sh.
+# Development version 0.0.3 comes after release 0.0.2, but its number is lower than
+# 0.0.999, a release that stays published.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+<https://w3id.org/gcdfo/salmon> a owl:Ontology ;
+  owl:versionInfo "0.0.3-dev" ;
+  owl:priorVersion <https://w3id.org/gcdfo/salmon/0.0.2> .
