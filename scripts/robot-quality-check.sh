@@ -9,7 +9,8 @@
 # report, on ontology/dfo-salmon.ttl, cannot see that smn defines the same class
 # or property in other words, or has another one with the same label. The second
 # report reads this ontology and smn in one file. Until December 2026 only the
-# first one ran, and 24 clashes with smn had to be found by hand.
+# first one ran, and 12 clashes with smn (24 rows in the report) had to be found
+# by hand.
 # scripts/validation-selftest.sh proves that the second report can fail.
 #
 # The second report does not see the labels and definitions that smn gives its
