@@ -81,10 +81,10 @@
 #      find exactly the three faults of its module: a class that core and smn do
 #      not declare, a pair with two match strengths, and a concept with no
 #      definition. Retires with that check.
-#  11. Nothing to judge. scripts/check_declared_terms.py and
-#      scripts/run-sparql-lint.sh over tests/fixtures/declared-terms/
-#      nothing-to-judge.ttl must fail and say that they judged no term. Retires with
-#      those checks.
+#  11. Declared terms. scripts/check_declared_terms.py over tests/fixtures/
+#      declared-terms/wrong-prefix.ttl must fail with exactly its one fault and the
+#      name of the file. It and scripts/run-sparql-lint.sh over nothing-to-judge.ttl
+#      must fail and say that they judged no term. Retires with those checks.
 #  12. Logic. scripts/check-logic.sh over tests/fixtures/robot/contradiction.ttl
 #      must fail and must name ex:Bad only. The file contradicts itself only
 #      together with smn, so this also proves that the reasoner reads smn. The
@@ -93,9 +93,10 @@
 #      object property or an individual that contradicts itself in place of the wrong
 #      line, it must fail for that one. A file with no class and no object property
 #      must fail, also when it imports smn. A file that only adds a statement about
-#      smn classes must pass, and so must one that has only object properties. The check must stop if the ROBOT catalog is missing, and it must
-#      read the smn that the catalog names, not the live one. If ROBOT stops for
-#      another reason, the check must not say that there is a contradiction.
+#      smn classes must pass, and so must one that has only object properties. The
+#      check must stop if the ROBOT catalog is missing, and it must read the smn that
+#      the catalog names, not the live one. If ROBOT stops for another reason, the
+#      check must not say that there is a contradiction.
 #      Retires with that check.
 
 set -euo pipefail
@@ -433,7 +434,21 @@ else
   fail "The module checks failed the broken module, but not for its three faults alone (see $modules_log)"
 fi
 
-# ---------------------------------------------------- 11. Nothing to judge
+# ------------------------------------------------------ 11. Declared terms
+echo ""
+echo "── Declared terms vs $FIXTURES/declared-terms/wrong-prefix.ttl"
+# The script compares its known-bad files itself. This run proves that a fault also makes it fail.
+wrong_prefix="$FIXTURES/declared-terms/wrong-prefix.ttl"
+wrong_prefix_log="$OUT_DIR/wrong-prefix.log"
+if ROBOT_CATALOG="$ROBOT_CATALOG" "$PYTHON" scripts/check_declared_terms.py "$wrong_prefix" > "$wrong_prefix_log" 2>&1; then
+  fail "The declared-terms check PASSED a file with a wrong prefix (see $wrong_prefix_log)"
+elif [ "$(head -n 1 "$wrong_prefix_log")" = "❌ https://w3id.org/gdcfo/salmon#: the prefix gcdfo stands for https://w3id.org/gcdfo/salmon# (in $wrong_prefix)" ] &&
+  grep -qF "1 new fault(s)" "$wrong_prefix_log"; then
+  echo "✅ The declared-terms check failed on its one fault and named the file"
+else
+  fail "The declared-terms check failed, but not for the wrong prefix alone (see $wrong_prefix_log)"
+fi
+
 echo ""
 echo "── Checks that need a term vs $FIXTURES/declared-terms/nothing-to-judge.ttl"
 # Run the command $3... on the file. It must fail and say $2.

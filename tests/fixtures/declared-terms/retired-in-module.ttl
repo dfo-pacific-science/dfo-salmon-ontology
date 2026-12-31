@@ -5,9 +5,11 @@
 # A concept in use has a retired broader concept:
 # expect: https://w3id.org/gcdfo/salmon#AgeNotation | retired in gcdfo
 # A concept in use has a link to a concept that this file retires:
-# expect: https://w3id.org/gcdfo/salmon#AgeDimension | retired in gcdfo
+# expect: https://w3id.org/gcdfo/salmon#RetiredByThisFile | retired in gcdfo
 # A term that this file retires, and that the ontology has in use:
 # expect: https://w3id.org/gcdfo/salmon#AmberZone | retired here, but in use in another file
+# A term that this file retires, and that another module has in use:
+# expect: https://w3id.org/gcdfo/salmon#PacificFisheryManagementSubarea1-1 | retired here, but in use in another file
 # A term that this file retires, and that smn has in use:
 # expect: https://w3id.org/smn/Abundance | retired here, but in use in another file
 
@@ -19,10 +21,11 @@
 
 ex:InUse a skos:Concept ;
     skos:broader gcdfo:AgeNotation ;
-    skos:related gcdfo:AgeDimension .
+    skos:related gcdfo:RetiredByThisFile .
 
-gcdfo:AgeDimension a skos:Concept ; owl:deprecated true .
+gcdfo:RetiredByThisFile a skos:Concept ; owl:deprecated true .
 gcdfo:AmberZone owl:deprecated true .
+gcdfo:PacificFisheryManagementSubarea1-1 owl:deprecated true .
 smn:Abundance owl:deprecated true .
 
 # Controls: a concept that this file retires keeps its declaration and its links, also a

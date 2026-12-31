@@ -15,6 +15,11 @@
 # expect: https://w3id.org/gcdfo/salmon/9.9.9 | not in the gcdfo or smn namespace
 # expect: https://w3id.org/gcdfo/salmon# | not declared in gcdfo
 # expect: https://w3id.org/smn/NoSuchTerm/ | not declared in the pinned smn
+# A term that a module retires (retired-in-module.ttl, beside this file):
+# expect: https://w3id.org/gcdfo/salmon#AmberZone | retired in gcdfo
+# A wrong address in a property that asks for one, and one written as a string:
+# expect: http://w3id.org/smn/ | not in the gcdfo or smn namespace
+# expect: http://w3id.org/gcdfo/salmon# | not in the gcdfo or smn namespace
 
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
 @prefix smn: <https://w3id.org/smn/> .
@@ -23,6 +28,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
 @prefix ex: <https://example.org/undeclared#> .
 
 ex:Class a owl:Class ;
@@ -31,7 +37,10 @@ ex:Concept a skos:Concept ;
     skos:broader gcdfo:NoSuchBroader ;
     skos:closeMatch smn:NoSuchConcept ;
     skos:related <https://w3id.org/gcdfo/salmon/9.9.9> , <https://w3id.org/gcdfo/salmon#> , <https://w3id.org/smn/NoSuchTerm/> ;
+    skos:narrower gcdfo:AmberZone ;
     dcterms:isPartOf <https://w3id.org/gcdfo/salmon/latest> .
+<https://example.org/undeclared/wrong-import> owl:imports <http://w3id.org/smn/> ;
+    vann:preferredNamespaceUri "http://w3id.org/gcdfo/salmon#" .
 
 # Controls: the address of a version or a namespace in a property that asks for one,
 # declared terms, a list that only a module declares, a retired term, an outside address
@@ -39,7 +48,8 @@ ex:Concept a skos:Concept ;
 <https://example.org/undeclared> a owl:Ontology ;
     owl:imports <https://w3id.org/smn/> ;
     owl:priorVersion <https://w3id.org/gcdfo/salmon/0.0.9> ;
-    owl:versionIRI <https://w3id.org/gcdfo/salmon/0.0.10> .
+    owl:versionIRI <https://w3id.org/gcdfo/salmon/0.0.10> ;
+    vann:preferredNamespaceUri "https://w3id.org/gcdfo/salmon#" .
 ex:GoodClass a owl:Class ;
     rdfs:subClassOf smn:SurveyEvent , gcdfo:ConservationUnit , sosa:Procedure .
 ex:GoodConcept a skos:Concept ;
