@@ -7,10 +7,10 @@ SHA-256 and its name in the folder. metasalmon and metasalmonpy read it and refu
 a release file that differs from it, or that it does not list. To check a folder
 by hand, run `sha256sum -c MANIFEST.sha256` in it.
 
-The manifest must list gcdfo.ttl, gcdfo.owl, gcdfo.jsonld and each file in
-modules/ that ends in .ttl, each once, and nothing else. A release does not
-change. If a file differs from its line, restore the file; do not write the
-manifest again.
+The manifest must list gcdfo.ttl, gcdfo.owl, gcdfo.jsonld and each other file in
+the folder, each once, and nothing else. The page index.html, which no program
+reads, and hidden files are not listed. A release does not change. If a file
+differs from its line, restore the file; do not write the manifest again.
 
 Usage: verify_release_checksums.py [releases directory]
 
@@ -52,7 +52,11 @@ def check(releases: Path) -> tuple[list[str], int, int]:
                 faults.append(f"{folder.name}: listed twice: {match[2]}")
             else:
                 listed[match[2]] = match[1].lower()
-        published = FILES | {f"modules/{path.name}" for path in folder.glob("modules/*.ttl")}
+        published = FILES | {
+            path.relative_to(folder).as_posix()
+            for path in folder.rglob("*")
+            if path.is_file() and path.name not in {MANIFEST, "index.html"} and not path.name.startswith(".")
+        }
         faults += [f"{folder.name}: listed, but not a release file: {name}" for name in sorted(listed.keys() - published)]
         for name in sorted(published):
             path = folder / name
@@ -75,6 +79,7 @@ def example_is_refused() -> str | None:
         "0.0.3: listed twice: gcdfo.ttl",
         "0.0.3: listed, but not a release file: docs/releases/0.0.3/gcdfo.owl",
         "0.0.3: missing file: gcdfo.jsonld",
+        "0.0.3: not listed: gcdfo.nt",
         "0.0.3: not listed: gcdfo.owl",
         "0.0.3: differs from its checksum: gcdfo.ttl",
         "0.0.3: not listed: modules/new.ttl",
@@ -86,6 +91,8 @@ def example_is_refused() -> str | None:
             (releases / version / "modules").mkdir(parents=True)
             for name in (*FILES, "modules/new.ttl"):
                 (releases / version / name).write_bytes(b"as released")
+        (releases / "0.0.1" / "index.html").write_bytes(b"a page")
+        (releases / "0.0.3" / "gcdfo.nt").write_bytes(b"a new format")
         (releases / "0.0.1" / MANIFEST).write_text("".join(f"{digest}  {name}\n" for name in (*FILES, "modules/new.ttl")))
         (releases / "0.0.3" / "gcdfo.ttl").write_bytes(b"changed after the release")
         (releases / "0.0.3" / "gcdfo.jsonld").unlink()
