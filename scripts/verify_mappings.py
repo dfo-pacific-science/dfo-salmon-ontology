@@ -14,20 +14,24 @@ authored. This CI check keeps the byte and structure contract from decaying:
 - required metadata fields present (the superset metasalmon requires)
 - fixed column set; every row fully populated
 - subject/predicate/object rows unique
-- every CURIE prefix used is declared in the curie_map
+- every CURIE prefix used is declared in the curie_map, and gcdfo, smn and skos stand
+  for their real namespaces there
+- at least one row
 - predicates limited to the reviewed tier vocabulary
 
 It also keeps the two sides true:
 
 - object_source_version names the pinned smn commit
-- every smn: object is declared in the smn release file of that commit. A term that
-  is only in a module that this file leaves out, such as smn's exploratory
-  alignment-research, is refused. A request to the address of a term proves
-  nothing: it answers 200 for any name.
-- every gcdfo: subject is declared in ontology/dfo-salmon.ttl. A retired term is
-  declared there too, so it can keep its row.
+- every object is an smn: term that the smn release file of that commit declares.
+  A term that is only in a module that this file leaves out, such as smn's
+  exploratory alignment-research, is refused. A request to the address of a term
+  proves nothing: it answers 200 for any name.
+- every subject is a gcdfo: term that ontology/dfo-salmon.ttl declares. A retired
+  term is declared there too, so it can keep its row.
+- a row with another prefix than these two is refused, also if that prefix stands
+  for the same namespace
 
-The check reads a known-bad mapping set first, so a green result means that it can
+The check reads two known-bad mapping sets first, so a green result means that it can
 still fail.
 """
 
@@ -36,14 +40,15 @@ import csv
 import io
 from pathlib import Path
 
-from rdflib import RDF, Graph, URIRef
+from rdflib import RDF, SKOS, Graph, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
 PATH = ROOT / "mappings" / "gcdfo-to-smn.sssom.tsv"
 ONTOLOGY = ROOT / "ontology" / "dfo-salmon.ttl"
-KNOWN_BAD = ROOT / "tests" / "fixtures" / "sssom" / "undeclared-terms.sssom.tsv"
+KNOWN_BAD = ROOT / "tests" / "fixtures" / "sssom"
 GCDFO = "https://w3id.org/gcdfo/salmon#"
 SMN = "https://w3id.org/smn/"
+NAMESPACES = {"gcdfo": GCDFO, "smn": SMN, "skos": str(SKOS)}
 REQUIRED_METADATA = [
     "curie_map:",
     "mapping_set_id:",
@@ -99,7 +104,7 @@ def check(path: Path, gcdfo_terms: set[str], smn_terms: set[str], smn_pin: str) 
     if smn_pin not in object_version:
         failures.append(f"object_source_version does not name the pinned smn commit {smn_pin}")
 
-    prefixes = set()
+    prefixes: dict[str, str] = {}
     in_map = False
     for line in meta:
         if line.startswith("# curie_map:"):
@@ -108,9 +113,13 @@ def check(path: Path, gcdfo_terms: set[str], smn_terms: set[str], smn_pin: str) 
         if in_map:
             stripped = line[2:]
             if stripped.startswith("  ") and ":" in stripped:
-                prefixes.add(stripped.strip().split(":")[0])
+                prefix, address = stripped.split(":", 1)
+                prefixes[prefix.strip()] = address.strip().strip('"')
             else:
                 in_map = False
+    for prefix, namespace in NAMESPACES.items():
+        if prefixes.get(prefix) != namespace:
+            failures.append(f"curie_map: {prefix} is {prefixes.get(prefix)} and must be {namespace}")
 
     table = [l for l in text.splitlines() if not l.startswith("#")]
     reader = csv.reader(io.StringIO("\n".join(table)), delimiter="\t")
@@ -137,10 +146,12 @@ def check(path: Path, gcdfo_terms: set[str], smn_terms: set[str], smn_pin: str) 
             prefix = value.split(":", 1)[0]
             if prefix not in prefixes:
                 failures.append(f"row {i}: prefix '{prefix}' not in curie_map ({value})")
-        if rec["subject_id"].startswith("gcdfo:") and rec["subject_id"] not in gcdfo_terms:
+        if rec["subject_id"] not in gcdfo_terms:
             failures.append(f"row {i}: {rec['subject_id']} is not declared in ontology/dfo-salmon.ttl")
-        if rec["object_id"].startswith("smn:") and rec["object_id"] not in smn_terms:
+        if rec["object_id"] not in smn_terms:
             failures.append(f"row {i}: {rec['object_id']} is not in the pinned smn release")
+    if not seen:
+        failures.append("the table has no rows")
     return failures, len(seen)
 
 
@@ -153,16 +164,29 @@ def main() -> None:
     gcdfo_terms = declared_terms(ONTOLOGY, "gcdfo:", GCDFO)
     smn_terms = declared_terms(args.smn, "smn:", SMN)
 
-    expected = [
-        f"object_source_version does not name the pinned smn commit {args.smn_pin}",
-        "row 3: smn:InventedTermXyz123 is not in the pinned smn release",
-        "row 4: gcdfo:NoSuchSubject is not declared in ontology/dfo-salmon.ttl",
-    ]
-    reported, _ = check(KNOWN_BAD, gcdfo_terms, smn_terms, args.smn_pin)
-    if reported != expected:
-        print(f"The check does not report {KNOWN_BAD.relative_to(ROOT)} correctly, "
-              "so its result cannot be trusted. It reported:", *reported, sep="\n")
-        raise SystemExit(1)
+    no_commit = f"object_source_version does not name the pinned smn commit {args.smn_pin}"
+    known_bad = {
+        "undeclared-terms.sssom.tsv": [
+            no_commit,
+            "row 3: smn:InventedTermXyz123 is not in the pinned smn release",
+            "row 4: gcdfo:NoSuchSubject is not declared in ontology/dfo-salmon.ttl",
+            "row 5: dfo:AgeBasis is not declared in ontology/dfo-salmon.ttl",
+            "row 5: salmon:AgeDimension is not in the pinned smn release",
+            "row 6: smn:AgeBasis is not declared in ontology/dfo-salmon.ttl",
+            "row 6: gcdfo:AgeBasis is not in the pinned smn release",
+        ],
+        "no-rows.sssom.tsv": [
+            no_commit,
+            f"curie_map: gcdfo is https://w3id.org/gcdfo/salmonTypo# and must be {GCDFO}",
+            "the table has no rows",
+        ],
+    }
+    for name, expected in known_bad.items():
+        reported, _ = check(KNOWN_BAD / name, gcdfo_terms, smn_terms, args.smn_pin)
+        if reported != expected:
+            print(f"The check does not report {(KNOWN_BAD / name).relative_to(ROOT)} correctly, "
+                  "so its result cannot be trusted. It reported:", *reported, sep="\n")
+            raise SystemExit(1)
 
     failures, row_count = check(PATH, gcdfo_terms, smn_terms, args.smn_pin)
     if failures:
