@@ -9,6 +9,11 @@
 # expect: https://w3id.org/gcdfo/salmon#NoSuchTheme | not declared in gcdfo
 # A term that ends in "/":
 # expect: https://w3id.org/smn/NoSuchTerm/ | not declared in the pinned smn
+# A namespace in a filter that starts with http:
+# expect: http://w3id.org/gcdfo/salmon# | not in the gcdfo or smn namespace
+# A prefix with no "/" at the end, and a name after it:
+# expect: https://w3id.org/smn | the prefix smn stands for https://w3id.org/smn/
+# expect: https://w3id.org/smnPopulation | not in the gcdfo or smn namespace
 # With a prefix that the file does not declare:
 # expect: other:Thing | its prefix is not declared in the file
 #
@@ -16,12 +21,14 @@
 
 PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX smn: <https://w3id.org/smn>
 
 SELECT ?unit WHERE {
   ?unit a gcdfo:ManagementUnit ; # gcdfo:AlsoInAComment
         (gcdfo:hasConservationUnit|gcdfo:hasMember)+ ?part .
-  ?part a <https://w3id.org/smn/NoSuchClass> , <https://w3id.org/smn/NoSuchTerm/> , other:Thing .
+  ?part a <https://w3id.org/smn/NoSuchClass> , <https://w3id.org/smn/NoSuchTerm/> , other:Thing , smn:Population .
   FILTER(STR(?part) != "https://w3id.org/gcdfo/salmon#NoSuchTheme")
+  FILTER(STRSTARTS(STR(?part), "http://w3id.org/gcdfo/salmon#"))
   # A namespace in a filter must pass.
   FILTER(STRSTARTS(STR(?part), "https://w3id.org/gcdfo/salmon#"))
 }

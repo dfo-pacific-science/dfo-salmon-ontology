@@ -22,14 +22,17 @@ vocabulary is refused if rdflib's closed copy of that vocabulary does not have i
 Other names (Darwin Core, units, taxa, URNs, example records) are counted and not
 judged. So is the address of a namespace or of an ontology version, but only where one
 belongs: in a prefix line, in the text of a filter, and as the value of the four
-properties in ADDRESS_LINKS. As the value of any other property it is refused.
+properties in ADDRESS_LINKS. As the value of any other property it is refused. In a
+filter or in those four properties, an address that looks like a salmon vocabulary must
+be the real one, and the prefixes gcdfo: and smn: must stand for it.
 
 Two rules are different for the ontology and its modules. They may name a term that
 only a module declares, because core points readers to the lists in the modules. And
 the ontology may name its own retired terms, because it keeps them (docs/CONVENTIONS.md,
 section 6.7.3). In a module only a term that the module itself retires may do that,
 because it keeps its statements; a term in use may not. No file may retire a term that
-the ontology or another module has in use.
+the ontology or another module has in use, and the ontology may not name a term that only
+a module retires.
 
 Terms that stay undeclared for a stated reason are in
 scripts/config/undeclared-terms.known.tsv, each with the files that may name it. In
@@ -54,10 +57,12 @@ from rdflib.namespace import DCTERMS, FOAF, PROV, RDFS, SH, SKOS, SOSA, VANN, XS
 ROOT = Path(__file__).resolve().parents[1]
 GCDFO = "https://w3id.org/gcdfo/salmon#"
 SMN = "https://w3id.org/smn/"
+NAMESPACES = {"gcdfo": GCDFO, "smn": SMN}
 KNOWN = ROOT / "scripts/config/undeclared-terms.known.tsv"
 KNOWN_BAD = ROOT / "tests/fixtures/declared-terms"
-# The first two are read as the shapes are, the third as the ontology is, and the last as a module.
-KNOWN_BAD_FILES = ["undeclared.rq", "undeclared.ttl", "undeclared-in-ontology.ttl", "retired-in-module.ttl"]
+# The first three are read as the shapes are, the next as the ontology is, and the last as a module.
+KNOWN_BAD_FILES = ["undeclared.rq", "undeclared.ttl", "wrong-prefix.ttl", "undeclared-in-ontology.ttl", "retired-in-module.ttl"]
+KNOWN_BAD_MODULE = KNOWN_BAD / "retired-in-module.ttl"
 ONTOLOGY = "ontology/dfo-salmon.ttl"
 MODULES = "ontology/modules/*.ttl"
 DEFAULT_GLOBS = [
@@ -72,11 +77,15 @@ DEFAULT_GLOBS = [
     "tests/fixtures/shacl/correct-surveys.ttl",
 ]
 STANDARD = [DCTERMS, FOAF, OWL, PROV, RDF, RDFS, SH, SKOS, SOSA, XSD]
-# Any address that looks like a salmon vocabulary, right or wrong.
-SALMON_LIKE = re.compile(r"^https?://(www\.)?w3id\.org/(gcdfo|smn|salmon|dfo)\b", re.I)
+# Any address that looks like a salmon vocabulary, right or wrong. With no "/" or "#" at the
+# end of a prefix, the name of a term comes directly after it.
+SALMON_LIKE = re.compile(r"https?://(www\.)?w3id\.org/(gcdfo|smn|salmon|dfo)", re.I)
 # The address of a namespace or of a version of this ontology, and the properties that ask for one.
-ADDRESS = re.compile(r".*[#/]|https://w3id\.org/gcdfo/salmon/[0-9]+\.[0-9]+\.[0-9]+")
+ADDRESS = re.compile(r".*[#/]")
+VERSION = re.compile(r"https://w3id\.org/gcdfo/salmon/[0-9]+\.[0-9]+\.[0-9]+")
 ADDRESS_LINKS = {OWL.imports, OWL.priorVersion, OWL.versionIRI, VANN.preferredNamespaceUri}
+# The same line in Turtle and in SPARQL.
+PREFIX_LINE = re.compile(r"^\s*@?(?i:prefix)\s+(gcdfo|smn):\s*<([^>]*)>", re.M)
 
 # SPARQL tokens. The order matters: an IRI or a string can hold a '#'.
 TOKEN = re.compile(
@@ -101,6 +110,13 @@ def declared(graph):
     return names, retired
 
 
+def is_address(iri):
+    """Is this the address of a namespace or of a version, and a real one if it looks like ours?"""
+    if SALMON_LIKE.match(iri):
+        return iri in (GCDFO, SMN) or bool(VERSION.fullmatch(iri))
+    return bool(ADDRESS.fullmatch(iri))
+
+
 def names_in_turtle(path):
     """The names in the file, the addresses in a place that asks for one, the names that are
     only in statements about a term that the file itself retires, and those terms."""
@@ -113,7 +129,7 @@ def names_in_turtle(path):
         found = kept if str(subject) in retired else names
         for node in (subject, link, value):
             if isinstance(node, URIRef) and node not in own:
-                allowed = node is value and link in ADDRESS_LINKS and ADDRESS.fullmatch(node)
+                allowed = node is value and link in ADDRESS_LINKS and is_address(str(node))
                 (addresses if allowed else found).add(str(node))
             elif isinstance(node, Literal) and node.datatype:
                 found.add(str(node.datatype))
@@ -135,7 +151,7 @@ def names_in_sparql(path):
                 names.add(iri)
         elif token["string"]:
             for iri in re.findall(r"https?://[^\s\"'\\]+", token["string"]):
-                (addresses if ADDRESS.fullmatch(iri) else names).add(iri)
+                (addresses if is_address(iri) else names).add(iri)
         elif token["local"] is not None:
             prefix = token["prefix"] or ""
             names.add(prefixes[prefix] + token["local"] if prefix in prefixes else token["pname"])
@@ -171,8 +187,11 @@ def check(paths, vocabularies_for, in_use_elsewhere):
             raise SystemExit(f"❌ {path}: no names found, so the check cannot judge it.")
         skipped |= addresses
         not_its_own = retired & in_use_elsewhere(path)
+        prefixes = PREFIX_LINE.findall(path.read_text(encoding="utf-8"))
+        verdicts = [(address, f"the prefix {prefix} stands for {NAMESPACES[prefix]}") for prefix, address in prefixes if address != NAMESPACES[prefix]]
         for name in names:
-            fault = "retired here, but in use in another file" if name in not_its_own else problem(name, vocabularies, name in kept)
+            verdicts.append((name, "retired here, but in use in another file" if name in not_its_own else problem(name, vocabularies, name in kept)))
+        for name, fault in verdicts:
             if fault == "":
                 skipped.add(name)
                 continue
@@ -191,7 +210,7 @@ def exceptions():
         for row in csv.DictReader(handle, delimiter="\t"):
             prefix, local = row["term"].split(":", 1)
             for file in row["files"].split():
-                allowed[{"gcdfo": GCDFO, "smn": SMN}[prefix] + local, file] = row["status"]
+                allowed[NAMESPACES[prefix] + local, file] = row["status"]
     return allowed
 
 
@@ -199,6 +218,26 @@ def refused(faults, allowed):
     """Keep the faults, and the files of each, that no exception covers."""
     left = {(name, fault): [f for f in files if (name, f) not in allowed] for (name, fault), files in faults.items()}
     return {key: files for key, files in left.items() if files}
+
+
+def rules(core, core_retired, smn, ontology, modules):
+    """Say what each file may name, and which terms the other files have in use."""
+    everything = core.union(*(names for names, _ in modules.values()))
+    retired = core_retired.union(*(names for _, names in modules.values()))
+    in_ontology = {GCDFO: (everything, retired - core_retired, "gcdfo"), SMN: smn}
+    in_module = {GCDFO: (everything, retired, "gcdfo"), SMN: smn}
+    elsewhere = {GCDFO: (core, core_retired, "gcdfo"), SMN: smn}
+
+    def vocabularies_for(path):
+        if path in (ontology, KNOWN_BAD / "undeclared-in-ontology.ttl"):
+            return in_ontology
+        return in_module if path in modules else elsewhere
+
+    def in_use_elsewhere(path):
+        files = {ontology: (core, core_retired), **modules}
+        return (smn[0] - smn[1]).union(*(names - gone for file, (names, gone) in files.items() if file != path))
+
+    return vocabularies_for, in_use_elsewhere
 
 
 def known_bad_is_refused(vocabularies_for, in_use_elsewhere, allowed):
@@ -222,24 +261,12 @@ def main(arguments):
     core, core_retired = declared(Graph().parse(ontology, format="turtle"))
     smn = (*declared(Graph().parse(smn_file(catalog), format="turtle")), "the pinned smn")
     modules = {path: declared(Graph().parse(path, format="turtle")) for path in ROOT.glob(MODULES)}
-    everything = core.union(*(names for names, _ in modules.values()))
-    retired = core_retired.union(*(names for _, names in modules.values()))
-    in_ontology = {GCDFO: (everything, set(), "gcdfo"), SMN: smn}
-    in_module = {GCDFO: (everything, retired, "gcdfo"), SMN: smn}
-    elsewhere = {GCDFO: (core, core_retired, "gcdfo"), SMN: smn}
-
-    def vocabularies_for(path):
-        if path in (ontology, KNOWN_BAD / "undeclared-in-ontology.ttl"):
-            return in_ontology
-        return in_module if path in modules or path == KNOWN_BAD / "retired-in-module.ttl" else elsewhere
-
-    def in_use_elsewhere(path):
-        files = {ontology: (core, core_retired), **modules}
-        return (smn[0] - smn[1]).union(*(names - gone for file, (names, gone) in files.items() if file != path))
-
+    vocabularies_for, in_use_elsewhere = rules(core, core_retired, smn, ontology, modules)
     allowed = exceptions()
 
-    broken = known_bad_is_refused(vocabularies_for, in_use_elsewhere, allowed)
+    # For the known-bad files, one of them is a module too.
+    with_bad_module = {**modules, KNOWN_BAD_MODULE: declared(Graph().parse(KNOWN_BAD_MODULE, format="turtle"))}
+    broken = known_bad_is_refused(*rules(core, core_retired, smn, ontology, with_bad_module), allowed)
     if broken:
         print(f"❌ Declared terms: the check does not report a known-bad file correctly, so its result cannot be trusted. {broken}", file=sys.stderr)
         return 1
