@@ -299,8 +299,10 @@ for module in "${modules[@]}"; do
     --query scripts/sparql/missing-label-or-definition.rq "$bare"
 
   if [ -s "$bare" ]; then
-    echo "❌ Labels and definitions: the merged closure has gcdfo: terms with no label or no definition (see $bare)"
+    echo "❌ Labels and definitions: the merged closure has gcdfo: terms with a wrong label or definition (see $bare)"
     tail -n +2 "$bare" | head -n 20 | sed 's/^/     /'
+    echo "     Same rule as core: a class or property has rdfs:label and iao:0000115, a"
+    echo "     concept or scheme has skos:prefLabel and skos:definition, each with a language."
     failures=$((failures + 1))
   else
     echo "✅ Labels and definitions: every gcdfo: term has both"

@@ -70,9 +70,11 @@
 #      that does not hold smn. Retires with that check.
 #   9. Rows of single queries. Check 2 only asks that each lint query reports
 #      something. scripts/sparql/missing-label-or-definition.rq must report the
-#      two gcdfo:Lint* terms of lint-violations.ttl that miss one of the two, and
-#      not the complete one. scripts/sparql/theme-coverage.rq must report exactly
-#      three of the nine terms of tests/fixtures/robot/theme-violations.ttl.
+#      eight wrong gcdfo:Lint* terms of lint-violations.ttl (a missing, empty or
+#      untagged text, an address, the properties of another kind, two definitions),
+#      and not the complete one, which has a label in two languages.
+#      scripts/sparql/theme-coverage.rq must report exactly three of the nine terms
+#      of tests/fixtures/robot/theme-violations.ttl.
 #      Retires with the queries.
 #  10. Modules. scripts/check-modules.sh over tests/fixtures/check-modules/ must
 #      find exactly the three faults of its module: a class that core and smn do
@@ -365,8 +367,16 @@ expect_lint_terms() {
     fail "$(basename "$1" .tsv) did not report exactly the gcdfo:Lint* terms that it must (see $1)"
   fi
 }
-expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintNoDefinition>	"definition"
-LintNoLabel>	"label"'
+expect_lint_terms "$OUT_DIR/lint/missing-label-or-definition.tsv" 'LintAddress>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintClassLikeConcept>	<http://purl.obolibrary.org/obo/IAO_0000115>	"no text with a language tag"
+LintClassLikeConcept>	<http://www.w3.org/2000/01/rdf-schema#label>	"no text with a language tag"
+LintConceptLikeClass>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintConceptLikeClass>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintEmpty>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
+LintNoDefinition>	<http://purl.obolibrary.org/obo/IAO_0000115>	"no text with a language tag"
+LintNoLabel>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintNoLanguage>	<http://www.w3.org/2004/02/skos/core#prefLabel>	"no text with a language tag"
+LintTwoDefinitions>	<http://www.w3.org/2004/02/skos/core#definition>	"more than one definition"'
 
 themes="$OUT_DIR/theme-violations.tsv"
 rm -f "$themes"
@@ -392,8 +402,8 @@ elif [ "$(grep '^❌\|^     <' "$modules_log" | sed 's/ (see .*//')" = '❌ Mint
      <https://w3id.org/smn/NoSuchStratum>
 ❌ Mapping-strength conflicts in the merged closure
      <https://w3id.org/gcdfo/salmon#AmberZone>	<http://www.w3.org/2004/02/skos/core#closeMatch>	<http://www.w3.org/2004/02/skos/core#exactMatch>	<https://example.org/three-faults#Amber>
-❌ Labels and definitions: the merged closure has gcdfo: terms with no label or no definition
-     <https://w3id.org/gcdfo/salmon#NoDefinition>	"definition"
+❌ Labels and definitions: the merged closure has gcdfo: terms with a wrong label or definition
+     <https://w3id.org/gcdfo/salmon#NoDefinition>	<http://www.w3.org/2004/02/skos/core#definition>	"no text with a language tag"
 ❌ Module checks found 3 problem(s).' ]; then
   echo "✅ Module checks rejected the broken module, for its undeclared class, its two match strengths and its missing definition only"
 else
