@@ -1,6 +1,8 @@
 # Count the classes and object properties that each loaded ontology file declares or
-# uses. A name counts if the file has it in any place and a loaded file says that it is
-# a class or an object property. A file with none gives 0 and 0.
+# uses. A name counts if the file has it in any place and it is a class or an object
+# property in what ROBOT loaded. ROBOT also declares outside terms that a file only uses,
+# such as skos:Concept and sosa:usedProcedure, so the numbers are higher than those of the
+# declarations in the files. A file with no such name gives 0 and 0.
 # scripts/check-logic.sh runs it on what the reasoner reads, with one graph per file.
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 

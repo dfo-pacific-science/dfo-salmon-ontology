@@ -47,6 +47,9 @@ if ! java -jar "$ROBOT_JAR" query --catalog "$ROBOT_CATALOG" --input "$ONTOLOGY_
 fi
 
 awk -F'\t' 'NR > 1 { print "     " $2 " classes and " $3 " object properties declared or used in " $1; if ($2 + $3 == 0) empty = 1 }
-  END { exit NR < 2 || empty }' "$run_dir/counts.tsv" \
+  END { exit empty }' "$run_dir/counts.tsv" \
   || { echo "❌ Logic: ELK read no class and no object property in $ONTOLOGY_FILE or in a file that it imports, so it checked nothing there"; exit 1; }
+# ROBOT reads smn only because the ontology imports it, and says nothing when that line is gone.
+grep -q $'^<https://w3id.org/smn>\t' "$run_dir/counts.tsv" \
+  || { echo "❌ Logic: ELK did not read smn, so a statement that contradicts smn would pass. $ONTOLOGY_FILE must have 'owl:imports <https://w3id.org/smn>', and the smn file must have that name."; exit 1; }
 echo "✅ Logic: ELK found no contradiction in $ONTOLOGY_FILE read together with its imports ($INFERRED_FILE has the inferred facts)"

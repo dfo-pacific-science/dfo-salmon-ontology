@@ -88,11 +88,12 @@
 #  12. Logic. scripts/check-logic.sh over tests/fixtures/robot/contradiction.ttl
 #      must fail and must name ex:Bad only. The file contradicts itself only
 #      together with smn, so this also proves that the reasoner reads smn. The
-#      same file without its one wrong line must pass. With an object property or
-#      an individual that contradicts itself in place of that line, it must fail
-#      for that one. A file with no class and no object property must fail, also
-#      when it imports smn, and a file that only adds a statement about smn classes
-#      must pass. The check must stop if the ROBOT catalog is missing, and it must
+#      same file without its one wrong line must pass, and must give the inferred
+#      file. Without the line that imports smn it must fail, for that reason. With an
+#      object property or an individual that contradicts itself in place of the wrong
+#      line, it must fail for that one. A file with no class and no object property
+#      must fail, also when it imports smn. A file that only adds a statement about
+#      smn classes must pass, and so must one that has only object properties. The check must stop if the ROBOT catalog is missing, and it must
 #      read the smn that the catalog names, not the live one. If ROBOT stops for
 #      another reason, the check must not say that there is a contradiction.
 #      Retires with that check.
@@ -460,17 +461,29 @@ check_logic() {
 }
 if check_logic contradiction "$FIXTURES/robot/contradiction.ttl"; then
   fail "The logic check PASSED its broken fixture (see $OUT_DIR/contradiction.log). It may not be loading smn."
-elif [ "$(grep -o 'unsatisfiable.*: http.*' "$OUT_DIR/contradiction.log")" = "unsatisfiable: https://example.org/contradiction#Bad" ]; then
+elif [ "$(grep -o 'unsatisfiable.*: http.*' "$OUT_DIR/contradiction.log")" = "unsatisfiable: https://example.org/contradiction#Bad" ] \
+  && grep -qF "ELK found a contradiction in" "$OUT_DIR/contradiction.log"; then
   echo "✅ Logic check rejected the fixture, because nothing can be an ex:Bad, and named no other class"
 else
   fail "The logic check failed, but not on ex:Bad alone (see $OUT_DIR/contradiction.log)"
 fi
 
 sed '/# THE FAULT$/d' "$FIXTURES/robot/contradiction.ttl" > "$OUT_DIR/contradiction-corrected.ttl"
-if check_logic contradiction-corrected "$OUT_DIR/contradiction-corrected.ttl"; then
-  echo "✅ Logic check passed the fixture without its one wrong line"
+rm -f "$OUT_DIR/contradiction-corrected-inferred.ttl"
+if check_logic contradiction-corrected "$OUT_DIR/contradiction-corrected.ttl" && [ -s "$OUT_DIR/contradiction-corrected-inferred.ttl" ]; then
+  echo "✅ Logic check passed the fixture without its one wrong line, and wrote the inferred file"
 else
-  fail "The logic check refused the fixture without its one wrong line (see $OUT_DIR/contradiction-corrected.log)"
+  fail "The logic check refused the fixture without its one wrong line, or wrote no inferred file (see $OUT_DIR/contradiction-corrected.log)"
+fi
+
+# With the fault and without the import, ELK finds nothing, because the clash needs smn.
+sed '/^ *owl:imports /d; s/ a owl:Ontology ;$/ a owl:Ontology ./' "$FIXTURES/robot/contradiction.ttl" > "$OUT_DIR/no-import.ttl"
+if check_logic no-import "$OUT_DIR/no-import.ttl"; then
+  fail "The logic check PASSED a file that does not import smn (see $OUT_DIR/no-import.log)"
+elif grep -qF "ELK did not read smn" "$OUT_DIR/no-import.log"; then
+  echo "✅ Logic check refused a file that does not import smn"
+else
+  fail "The logic check failed on a file that does not import smn, but for another reason (see $OUT_DIR/no-import.log)"
 fi
 
 # ROBOT looks at the properties only when every class can have members, and names no
@@ -480,7 +493,8 @@ logic_kind() {
   { cat "$OUT_DIR/contradiction-corrected.ttl"; echo "$2"; } > "$OUT_DIR/contradiction-$1.ttl"
   if check_logic "contradiction-$1" "$OUT_DIR/contradiction-$1.ttl"; then
     fail "The logic check PASSED $3 (see $OUT_DIR/contradiction-$1.log)"
-  elif [ "$(grep -o 'unsatisfiable[^:]*: http.*\|The ontology is inconsistent' "$OUT_DIR/contradiction-$1.log")" = "$4" ]; then
+  elif [ "$(grep -o 'unsatisfiable[^:]*: http.*\|The ontology is inconsistent' "$OUT_DIR/contradiction-$1.log")" = "$4" ] \
+    && grep -qF "ELK found a contradiction in" "$OUT_DIR/contradiction-$1.log"; then
     echo "✅ Logic check rejected $3"
   else
     fail "The logic check failed on $3, but for another reason (see $OUT_DIR/contradiction-$1.log)"
@@ -511,6 +525,16 @@ if check_logic smn-only "$OUT_DIR/smn-only.ttl" && grep -qF "2 classes and 0 obj
   echo "✅ Logic check passed a file that only adds a statement about two smn classes, and counted both"
 else
   fail "The logic check refused, or did not count, a file that only adds a statement about two smn classes (see $OUT_DIR/smn-only.log)"
+fi
+
+# One property that the file declares, one that it only uses as a link, and one that is only the value of a link.
+echo '@prefix smn: <https://w3id.org/smn/> . @prefix ex: <https://example.org/properties#> .
+<https://example.org/properties> a <http://www.w3.org/2002/07/owl#Ontology> ; <http://www.w3.org/2002/07/owl#imports> <https://w3id.org/smn> .
+ex:p a <http://www.w3.org/2002/07/owl#ObjectProperty> ; <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> smn:hasDeme . ex:a smn:hasPopulation ex:b .' > "$OUT_DIR/properties.ttl"
+if check_logic properties "$OUT_DIR/properties.ttl" && grep -qF "0 classes and 3 object properties declared or used in <https://example.org/properties>" "$OUT_DIR/properties.log"; then
+  echo "✅ Logic check passed a file with object properties and no class, and counted all three"
+else
+  fail "The logic check refused, or did not count, a file with object properties and no class (see $OUT_DIR/properties.log)"
 fi
 
 if check_logic no-catalog "$FIXTURES/robot/contradiction.ttl" "$OUT_DIR/no-such-catalog.xml"; then
