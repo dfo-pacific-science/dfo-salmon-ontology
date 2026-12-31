@@ -491,11 +491,12 @@
   }
 
   // Listen from the start, because the reader can act before the page has loaded. A key that was
-  // already down does not count: with Ctrl+R, some systems repeat Ctrl in the new page.
+  // already down does not count: with Ctrl+R, some systems repeat Ctrl in the new page. Ctrl or
+  // Alt alone does not count, as in Alt+Tab, but the End of Ctrl+End does.
   var readerActed = false;
   ["wheel", "touchstart", "pointerdown", "click", "keydown"].forEach(function (action) {
     window.addEventListener(action, function (event) {
-      if (!event.repeat) readerActed = true;
+      if (!event.repeat && !["Alt", "Control", "Meta", "Shift"].includes(event.key)) readerActed = true;
     }, { passive: true });
   });
   // A link in the page, such as one in the contents panel, gives a new entry to stay at. Going

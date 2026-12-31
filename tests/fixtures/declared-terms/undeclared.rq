@@ -11,6 +11,9 @@
 # expect: https://w3id.org/smn/NoSuchTerm/ | not declared in the pinned smn
 # A namespace in a filter that starts with http:
 # expect: http://w3id.org/gcdfo/salmon# | not in the gcdfo or smn namespace
+# The address of an ontology in a filter, with no "#" or "/" at the end:
+# expect: https://w3id.org/gcdfo/salmon | not the address of a namespace
+# expect: https://w3id.org/smn | not the address of a namespace
 # A prefix with no "/" at the end, and a name after it:
 # expect: https://w3id.org/smn | the prefix smn stands for https://w3id.org/smn/
 # expect: https://w3id.org/smnPopulation | not in the gcdfo or smn namespace
@@ -23,7 +26,8 @@
 # Not used, only mentioned: gcdfo:OnlyInAComment
 
 PREFIX gcdfo: <https://w3id.org/gcdfo/salmon#>
-PREFIX skos: <http://www.w3.org/2004/02/skos/core#> PREFIX smn: # two on one line
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#> PREFIX # two on one line
+  smn: # and a comment in each gap
   <https://w3id.org/smn>
 
 SELECT ?unit WHERE {
@@ -33,6 +37,8 @@ SELECT ?unit WHERE {
   FILTER(STR(?part) != "https://w3id.org/gcdfo/salmon#NoSuchTheme")
   FILTER(STRSTARTS(STR(?part), "http://w3id.org/gcdfo/salmon#"))
   FILTER(STRSTARTS(STR(?part), STR(gcdfo:))) ?part <https://w3id.org/gcdfo/salmon#noSuchProperty> gcdfo:NoSuchUnit .
-  # A namespace in a filter must pass.
+  FILTER(STRSTARTS(STR(?part), "https://w3id.org/gcdfo/salmon") || STRSTARTS(STR(?part), "https://w3id.org/smn"))
+  # A namespace in a filter, and the address of an ontology that is not a text, must pass.
   FILTER(STRSTARTS(STR(?part), "https://w3id.org/gcdfo/salmon#"))
+  FILTER(?part != <https://w3id.org/gcdfo/salmon>)
 }

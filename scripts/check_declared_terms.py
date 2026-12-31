@@ -23,8 +23,10 @@ Other names (Darwin Core, units, taxa, URNs, example records) are counted and no
 judged. So is the address of a namespace or of an ontology version, but only where one
 belongs: in a prefix line, in the text of a filter, and as the value of the four
 properties in ADDRESS_LINKS. There, one that looks like a salmon vocabulary must be the
-real one, and as the value of any other property it is refused. The prefixes gcdfo: and
-smn: must stand for their real addresses.
+real one, and as the value of any other property it is refused. The address of an ontology
+has no "#" or "/" at the end, so it is not the address of its terms. Of the four, only
+owl:imports may have it, and the text of a filter may not. The prefixes gcdfo: and smn:
+must stand for their real addresses.
 
 Two rules are different for the ontology and its modules. They may name a term that
 only a module declares, because core points readers to the lists in the modules. And
@@ -79,17 +81,27 @@ STANDARD = [DCTERMS, FOAF, OWL, PROV, RDF, RDFS, SH, SKOS, SOSA, XSD]
 # Any address that looks like a salmon vocabulary, right or wrong. With no "/" or "#" at the
 # end of a prefix, the name of a term comes directly after it.
 SALMON_LIKE = re.compile(r"https?://(www\.)?w3id\.org/(gcdfo|smn|salmon|dfo)", re.I)
-# The address of a namespace or of a version of this ontology, and the properties that ask for one.
+# The address of a namespace, of a version of this ontology, and of the two ontologies.
 ADDRESS = re.compile(r".*[#/]")
 VERSION = re.compile(r"https://w3id\.org/gcdfo/salmon/[0-9]+\.[0-9]+\.[0-9]+")
-ADDRESS_LINKS = {OWL.imports, OWL.priorVersion, OWL.versionIRI, VANN.preferredNamespaceUri}
+ONTOLOGIES = {GCDFO.rstrip("#"), SMN.rstrip("/")}
+# The properties that ask for an address, and what one that looks like ours must be there. An
+# import may name smn with or without its "/", as the catalog does.
+IMPORT = re.compile(rf"https://w3id\.org/(gcdfo/salmon|smn/?)|{VERSION.pattern}")
+NAMESPACE = re.compile(r"https://w3id\.org/(gcdfo/salmon#|smn/)")
+ADDRESS_LINKS = {
+    OWL.imports: ("an ontology", IMPORT),
+    OWL.priorVersion: ("a version", VERSION),
+    OWL.versionIRI: ("a version", VERSION),
+    VANN.preferredNamespaceUri: ("a namespace", NAMESPACE),
+}
 
 # SPARQL tokens. The order matters: an IRI or a string can hold a '#'. A prefix line is one
 # token, and it is the same in Turtle.
 TOKEN = re.compile(
-    r"(?P<line>(?<![\w:?$-])@?(?i:prefix)\s+(?P<name>[A-Za-z][\w-]*)?:(?:\s|#[^\n]*\n)*<(?P<address>[^>]*)>)"
+    r"(?P<line>(?<![\w:?$-])@?(?i:prefix)(?:\s|#[^\n]*\n)+(?P<name>[A-Za-z][\w-]*)?:(?:\s|#[^\n]*\n)*<(?P<address>[^>]*)>)"
     r'|(?P<iri><[^<>"{}|^`\\\x00-\x20]*>)'
-    r"|(?P<string>\"\"\"[\s\S]*?\"\"\"|'''[\s\S]*?'''|\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*')"
+    r"|(?P<string>\"\"\"(?:\\.|[^\\])*?\"\"\"|'''(?:\\.|[^\\])*?'''|\"(?:[^\"\\\n]|\\.)*\"|'(?:[^'\\\n]|\\.)*')"
     r"|(?P<comment>#[^\n]*)"
     r"|(?P<pname>(?<![\w:?$@])(?P<prefix>[A-Za-z][\w-]*)?:(?P<local>\w(?:[\w.-]*[\w-])?)?)"
 )
@@ -117,29 +129,34 @@ def is_address(iri):
 
 
 def names_in_turtle(path):
-    """The names in the file, the addresses in a place that asks for one, the names that are
-    only in statements about a term that the file itself retires, and those terms."""
+    """The names in the file, the addresses in a place that asks for one, the wrong ones there
+    with what is wrong, the names that are only in statements about a term that the file itself
+    retires, and those terms."""
     graph = Graph().parse(path, format="turtle")
     # A shapes file declares its own shapes and its own document.
     own = {s for kind in (SH.NodeShape, SH.PropertyShape, OWL.Ontology) for s in graph.subjects(RDF.type, kind)}
     retired = declared(graph)[1]
-    names, addresses, kept = set(), set(), set()
+    names, addresses, wrong, kept = set(), set(), set(), set()
     for subject, link, value in graph:
         found = kept if str(subject) in retired else names
-        for node in (subject, link, value):
-            if isinstance(node, URIRef) and node not in own:
-                allowed = node is value and link in ADDRESS_LINKS and is_address(str(node))
-                (addresses if allowed else found).add(str(node))
-            elif isinstance(node, Literal) and link in ADDRESS_LINKS:
-                (addresses if is_address(str(node)) else found).add(str(node))
-            elif isinstance(node, Literal) and node.datatype:
-                found.add(str(node.datatype))
-    return names | kept, addresses, kept - names, retired
+        found.update(str(node) for node in (subject, link) if isinstance(node, URIRef) and node not in own)
+        if isinstance(value, Literal) and value.datatype:
+            found.add(str(value.datatype))
+        if link in ADDRESS_LINKS and isinstance(value, (URIRef, Literal)):
+            kind, right = ADDRESS_LINKS[link]
+            if SALMON_LIKE.match(value) and not right.fullmatch(value):
+                wrong.add((str(value), f"not the address of {kind}"))
+            else:
+                (addresses if right.fullmatch(value) or is_address(value) else found).add(str(value))
+        elif isinstance(value, URIRef) and value not in own:
+            found.add(str(value))
+    return names | kept, addresses, wrong, kept - names, retired
 
 
 def names_in_sparql(path):
-    """The names in the file, and the addresses in its prefix lines and strings. A query retires nothing."""
-    prefixes, names, addresses = {}, set(), set()
+    """The names in the file, the addresses in its prefix lines and strings, and the wrong ones in
+    its strings. A query retires nothing."""
+    prefixes, names, addresses, wrong = {}, set(), set(), set()
     for token in TOKEN.finditer(path.read_text(encoding="utf-8")):
         if token["line"]:
             prefixes[token["name"] or ""] = token["address"]
@@ -148,11 +165,14 @@ def names_in_sparql(path):
             names.add(token["iri"][1:-1])
         elif token["string"]:
             for iri in re.findall(r"https?://[^\s\"'\\]+", token["string"]):
-                (addresses if is_address(iri) else names).add(iri)
+                if iri in ONTOLOGIES:
+                    wrong.add((iri, "not the address of a namespace"))
+                else:
+                    (addresses if is_address(iri) else names).add(iri)
         elif token["local"] is not None:
             prefix = token["prefix"] or ""
             names.add(prefixes[prefix] + token["local"] if prefix in prefixes else token["pname"])
-    return names, addresses, set(), set()
+    return names, addresses, wrong, set(), set()
 
 
 def problem(name, vocabularies, may_be_retired):
@@ -179,13 +199,13 @@ def check(paths, vocabularies_for, in_use_elsewhere):
     faults, judged, skipped = {}, set(), set()
     for path in paths:
         vocabularies = vocabularies_for(path)
-        names, addresses, kept, retired = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
+        names, addresses, wrong, kept, retired = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
         if not names:
             raise SystemExit(f"❌ {path}: no names found, so the check cannot judge it.")
         skipped |= addresses
         not_its_own = retired & in_use_elsewhere(path)
         prefixes = [(token["name"], token["address"]) for token in TOKEN.finditer(path.read_text(encoding="utf-8")) if token["name"] in NAMESPACES]
-        verdicts = [(address, f"the prefix {prefix} stands for {NAMESPACES[prefix]}") for prefix, address in prefixes if address != NAMESPACES[prefix]]
+        verdicts = [*wrong, *((address, f"the prefix {prefix} stands for {NAMESPACES[prefix]}") for prefix, address in prefixes if address != NAMESPACES[prefix])]
         for name in names:
             verdicts.append((name, "retired here, but in use in another file" if name in not_its_own else problem(name, vocabularies, name in kept)))
         for name, fault in verdicts:
