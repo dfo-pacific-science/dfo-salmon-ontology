@@ -6,10 +6,13 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 # Every gcdfo: term whose label or definition is not what docs/CONVENTIONS.md requires
 # for its kind: rdfs:label and iao:0000115 for a class or property, skos:prefLabel and
 # skos:definition for a concept or scheme. Each value must be a text with a language
-# tag, and a term has one definition. A label in a second language is correct. The
-# ROBOT report cannot refuse such a term: it does not read the SKOS properties, so its
-# two rules for this are only INFO (docs/ROBOT_SETUP.md). A retired term counts too,
-# because it keeps its label and definition (docs/CONVENTIONS.md, section 6.7.3).
+# tag, and a term has one definition: a concept that also has iao:0000115 must say the
+# same there. A label in a second language is correct here, but the ROBOT report refuses
+# a second rdfs:label in any language (rule multiple_labels). That report cannot refuse
+# the terms that this query finds: it does not read the SKOS properties, so its two
+# rules for a missing label or definition are only INFO (docs/ROBOT_SETUP.md). A retired
+# term counts too, because it keeps its label and definition (docs/CONVENTIONS.md,
+# section 6.7.3).
 SELECT DISTINCT ?term ?property ?problem
 WHERE {
   VALUES (?type ?label ?definition) {
@@ -29,7 +32,7 @@ WHERE {
   OPTIONAL { ?term ?property ?text }
   BIND(COALESCE(isLiteral(?text) && LANG(?text) != "" && REGEX(STR(?text), "\\S"), false) AS ?valid)
   OPTIONAL {
-    ?term ?property ?other .
+    ?term iao:0000115|skos:definition ?other .
     FILTER(?property = ?definition && !sameTerm(?text, ?other))
   }
   FILTER(!?valid || BOUND(?other))

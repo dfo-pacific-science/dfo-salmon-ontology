@@ -28,7 +28,8 @@ Two rules are different for the ontology and its modules. They may name a term t
 only a module declares, because core points readers to the lists in the modules. And
 the ontology may name its own retired terms, because it keeps them (docs/CONVENTIONS.md,
 section 6.7.3). In a module only a term that the module itself retires may do that,
-because it keeps its statements; a term in use may not.
+because it keeps its statements; a term in use may not. No file may retire a term that
+the ontology or another module has in use.
 
 Terms that stay undeclared for a stated reason are in
 scripts/config/undeclared-terms.known.tsv, each with the files that may name it. In
@@ -101,8 +102,8 @@ def declared(graph):
 
 
 def names_in_turtle(path):
-    """The names in the file, the addresses in a place that asks for one, and the names that
-    are only in statements about a term that the file itself retires."""
+    """The names in the file, the addresses in a place that asks for one, the names that are
+    only in statements about a term that the file itself retires, and those terms."""
     graph = Graph().parse(path, format="turtle")
     # A shapes file declares its own shapes and its own document.
     own = {s for kind in (SH.NodeShape, SH.PropertyShape, OWL.Ontology) for s in graph.subjects(RDF.type, kind)}
@@ -116,7 +117,7 @@ def names_in_turtle(path):
                 (addresses if allowed else found).add(str(node))
             elif isinstance(node, Literal) and node.datatype:
                 found.add(str(node.datatype))
-    return names | kept, addresses, kept - names
+    return names | kept, addresses, kept - names, retired
 
 
 def names_in_sparql(path):
@@ -138,7 +139,7 @@ def names_in_sparql(path):
         elif token["local"] is not None:
             prefix = token["prefix"] or ""
             names.add(prefixes[prefix] + token["local"] if prefix in prefixes else token["pname"])
-    return names, addresses, set()
+    return names, addresses, set(), set()
 
 
 def problem(name, vocabularies, may_be_retired):
@@ -160,17 +161,18 @@ def problem(name, vocabularies, may_be_retired):
     return ""
 
 
-def check(paths, vocabularies_for):
+def check(paths, vocabularies_for, in_use_elsewhere):
     """Map each faulty name to its problem and files, and count what was judged."""
     faults, judged, skipped = {}, set(), set()
     for path in paths:
         vocabularies = vocabularies_for(path)
-        names, addresses, kept = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
+        names, addresses, kept, retired = names_in_turtle(path) if path.suffix == ".ttl" else names_in_sparql(path)
         if not names:
             raise SystemExit(f"❌ {path}: no names found, so the check cannot judge it.")
         skipped |= addresses
+        not_its_own = retired & in_use_elsewhere(path)
         for name in names:
-            fault = problem(name, vocabularies, name in kept)
+            fault = "retired here, but in use in another file" if name in not_its_own else problem(name, vocabularies, name in kept)
             if fault == "":
                 skipped.add(name)
                 continue
@@ -199,13 +201,13 @@ def refused(faults, allowed):
     return {name: (fault, files) for name, (fault, files) in left.items() if files}
 
 
-def known_bad_is_refused(vocabularies_for, allowed):
+def known_bad_is_refused(vocabularies_for, in_use_elsewhere, allowed):
     """Each known-bad file lists, in its `# expect:` lines, exactly what must be refused."""
     for path in (KNOWN_BAD / name for name in KNOWN_BAD_FILES):
         if not path.is_file():
             return f"{path} is missing"
         expected = dict(re.findall(r"^# expect: (\S+) \| (.+)$", path.read_text(encoding="utf-8"), re.M))
-        found = {name: fault for name, (fault, _) in refused(check([path], vocabularies_for)[0], allowed).items()}
+        found = {name: fault for name, (fault, _) in refused(check([path], vocabularies_for, in_use_elsewhere)[0], allowed).items()}
         if not expected or found != expected:
             return f"{path}: expected {expected}, found {found}"
     return None
@@ -231,9 +233,13 @@ def main(arguments):
             return in_ontology
         return in_module if path in modules or path == KNOWN_BAD / "retired-in-module.ttl" else elsewhere
 
+    def in_use_elsewhere(path):
+        files = {ontology: (core, core_retired), **modules}
+        return set().union(*(names - gone for file, (names, gone) in files.items() if file != path))
+
     allowed = exceptions()
 
-    broken = known_bad_is_refused(vocabularies_for, allowed)
+    broken = known_bad_is_refused(vocabularies_for, in_use_elsewhere, allowed)
     if broken:
         print(f"❌ Declared terms: the check does not report a known-bad file correctly, so its result cannot be trusted. {broken}", file=sys.stderr)
         return 1
@@ -246,7 +252,7 @@ def main(arguments):
                 print(f"❌ Declared terms: {pattern} matches no file.", file=sys.stderr)
                 return 1
             paths += matches
-    faults, judged, skipped = check(paths, vocabularies_for)
+    faults, judged, skipped = check(paths, vocabularies_for, in_use_elsewhere)
 
     new = refused(faults, allowed)
     found = {(name, file) for name, (_, files) in faults.items() for file in files}

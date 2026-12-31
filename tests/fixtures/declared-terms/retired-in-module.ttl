@@ -6,6 +6,8 @@
 # expect: https://w3id.org/gcdfo/salmon#AgeNotation | retired in gcdfo
 # A concept in use has a link to a concept that this file retires:
 # expect: https://w3id.org/gcdfo/salmon#AgeDimension | retired in gcdfo
+# A term that this file retires, and that the ontology has in use:
+# expect: https://w3id.org/gcdfo/salmon#AmberZone | retired here, but in use in another file
 
 @prefix gcdfo: <https://w3id.org/gcdfo/salmon#> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -17,6 +19,7 @@ ex:InUse a skos:Concept ;
     skos:related gcdfo:AgeDimension .
 
 gcdfo:AgeDimension a skos:Concept ; owl:deprecated true .
+gcdfo:AmberZone owl:deprecated true .
 
 # Controls: a concept that this file retires keeps its declaration and its links, also a
 # link to another retired term (ontology/modules/README.md, check F).
